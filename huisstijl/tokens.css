@@ -1,0 +1,100 @@
+/* Baak landmeten — generated from tokens.json */
+:root, [data-theme="light"] {
+  --paper: #ffffff;
+  --paper-2: #f4f5f8;
+  --line: #d9dce3;
+  --ink: #040707;
+  --ink-muted: #555b66;
+  --baak: #1e32be;
+  --on-baak: #ffffff;
+  --baak-tint: #e8ebfa;
+  --hogent-cyaan: #3caae9;
+  --cyaan-tekst: #0b6fa8;
+  --meetrood: #d7261e;
+  --controle: #1e7d46;
+}
+[data-theme="dark"] {
+  --paper: #0b0d14;
+  --paper-2: #161a26;
+  --line: #2c3244;
+  --ink: #f3f4f7;
+  --ink-muted: #a7aebc;
+  --baak: #8e9bff;
+  --on-baak: #0b0d14;
+  --baak-tint: #1c2353;
+  --hogent-cyaan: #3caae9;
+  --cyaan-tekst: #6cc4f2;
+  --meetrood: #ff6b5e;
+  --controle: #4cc283;
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 40px;
+  --space-6: 64px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  --font-sans: Montserrat, "Segoe UI", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, monospace;
+  --text-display: 800 48px/52px var(--font-sans);
+  --text-h1: 800 34px/38px var(--font-sans);
+  --text-h2: 700 24px/30px var(--font-sans);
+  --text-h3: 700 18px/24px var(--font-sans);
+  --text-body: 400 16px/26px var(--font-sans);
+  --text-small: 400 14px/20px var(--font-sans);
+  --text-label: 600 13px/16px var(--font-sans);
+  --text-num: 500 14px/20px var(--font-mono);
+}
+.display {
+  font-family: var(--font-sans);
+  font-size: 48px;
+  line-height: 52px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+.h1 {
+  font-family: var(--font-sans);
+  font-size: 34px;
+  line-height: 38px;
+  font-weight: 800;
+}
+.h2 {
+  font-family: var(--font-sans);
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: 700;
+}
+.h3 {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 700;
+}
+.body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 26px;
+  font-weight: 400;
+}
+.small {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+}
+.label {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 600;
+}
+.num {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}
