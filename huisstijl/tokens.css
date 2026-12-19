@@ -1,17 +1,17 @@
-/* Baak landmeten — generated from tokens.json */
+/* Ba Vastgoed Landmeten — generated from tokens.json */
 :root, [data-theme="light"] {
-  --paper: #ffffff;
-  --paper-2: #f4f5f8;
-  --line: #d9dce3;
-  --ink: #040707;
-  --ink-muted: #555b66;
-  --baak: #1e32be;
-  --on-baak: #ffffff;
-  --baak-tint: #e8ebfa;
-  --hogent-cyaan: #3caae9;
-  --cyaan-tekst: #0b6fa8;
-  --meetrood: #d7261e;
-  --controle: #1e7d46;
+  --paper: #ffffff; /* Achtergrond van pagina's en tekenvlakken. HOGENT werkt op wit. */
+  --paper-2: #f4f5f8; /* Zijbalken, kaarten en panelen boven paper. */
+  --line: #d9dce3; /* Haarlijnen, kaders, rasters en assen op paper en paper-2. */
+  --ink: #040707; /* Tekst en vaste, gegeven elementen in tekeningen (gekende punten, basislijnen). Het zwart van het HOGENT-logo. */
+  --ink-muted: #555b66; /* Ondertitels, bijschriften, eenheden en labels van hulpelementen; 6,3:1 of meer op paper en paper-2. */
+  --blauw: #1e32be; /* Huisblauw, overgenomen uit Jordy's eerdere logo-ontwerp: de huiskleur. Actieve elementen, links, knoppen en het gemeten of berekende element in een tekening. 8,5:1 of meer op paper en paper-2. */
+  --op-blauw: #ffffff; /* Tekst en iconen op een blauw vlak. */
+  --blauw-tint: #e8ebfa; /* Zacht vlak achter geselecteerde items of een uitgelicht resultaat; blauwe tekst erop haalt 5,8:1 of meer. */
+  --hogent-cyaan: #3caae9; /* Accentblauw uit het HOGENT-sjabloon. Enkel voor vlakken, hulplijnen en grafische accenten; op licht niet als tekst (2,6:1). */
+  --cyaan-tekst: #0b6fa8; /* Tekstvariant van hogent-cyaan, voor tweede reeks in grafieken of hulplabels; 5:1 of meer. */
+  --meetrood: #d7261e; /* Rood van de baakverdeling. Fouten, sluitfouten, afwijkingen en waarschuwingen; nooit als gewone accentkleur. */
+  --controle: #1e7d46; /* Gecontroleerd en binnen tolerantie: een sluitfout die klopt, een geslaagde controle. */
 }
 [data-theme="dark"] {
   --paper: #0b0d14;
@@ -19,35 +19,35 @@
   --line: #2c3244;
   --ink: #f3f4f7;
   --ink-muted: #a7aebc;
-  --baak: #8e9bff;
-  --on-baak: #0b0d14;
-  --baak-tint: #1c2353;
+  --blauw: #8e9bff;
+  --op-blauw: #0b0d14;
+  --blauw-tint: #1c2353;
   --hogent-cyaan: #3caae9;
   --cyaan-tekst: #6cc4f2;
   --meetrood: #ff6b5e;
   --controle: #4cc283;
 }
 :root {
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 16px;
-  --space-4: 24px;
-  --space-5: 40px;
-  --space-6: 64px;
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 16px;
-  --radius-pill: 999px;
+  --space-1: 4px; /* Afstand tussen label en waarde. */
+  --space-2: 8px; /* Binnen knoppen en kleine groepen. */
+  --space-3: 16px; /* Kaartpadding, tussen items in een lijst; ook de steek van de baakverdeling. */
+  --space-4: 24px; /* Panelen, tussen secties binnen een paneel. */
+  --space-5: 40px; /* Tussen grote secties. */
+  --space-6: 64px; /* Rond paginatitels en lege toestanden. */
+  --radius-sm: 4px; /* Labels, invoervelden, kleine badges. */
+  --radius-md: 8px; /* Knoppen, kaarten, tabbladen; past bij de afgeronde hoeken van het woordmerk. */
+  --radius-lg: 16px; /* Grote panelen en het tekenvlak. */
+  --radius-pill: 999px; /* Statusbadges (klaar, gepland). */
   --font-sans: Montserrat, "Segoe UI", Arial, sans-serif;
   --font-mono: "JetBrains Mono", Consolas, monospace;
-  --text-display: 800 48px/52px var(--font-sans);
-  --text-h1: 800 34px/38px var(--font-sans);
-  --text-h2: 700 24px/30px var(--font-sans);
-  --text-h3: 700 18px/24px var(--font-sans);
-  --text-body: 400 16px/26px var(--font-sans);
-  --text-small: 400 14px/20px var(--font-sans);
-  --text-label: 600 13px/16px var(--font-sans);
-  --text-num: 500 14px/20px var(--font-mono);
+  --text-display: 800 48px/52px var(--font-sans); /* Paginatitel, één per pagina. */
+  --text-h1: 800 34px/38px var(--font-sans); /* Titel van een vak of hoofdstuk. */
+  --text-h2: 700 24px/30px var(--font-sans); /* Titel van een visualisatie of sectie. */
+  --text-h3: 700 18px/24px var(--font-sans); /* Tussentitel, kaarttitel. */
+  --text-body: 400 16px/26px var(--font-sans); /* Lopende tekst. */
+  --text-small: 400 14px/20px var(--font-sans); /* Bijschriften, noten, bronnen. */
+  --text-label: 600 13px/16px var(--font-sans); /* Labels in tekeningen, knoppen en tabbladen. */
+  --text-num: 500 14px/20px var(--font-sans); /* Coördinaten, aflezingen en berekende waarden; vaste cijferbreedte zodat kolommen uitlijnen. */
 }
 .display {
   font-family: var(--font-sans);
@@ -61,40 +61,47 @@
   font-size: 34px;
   line-height: 38px;
   font-weight: 800;
+  letter-spacing: 0;
 }
 .h2 {
   font-family: var(--font-sans);
   font-size: 24px;
   line-height: 30px;
   font-weight: 700;
+  letter-spacing: 0;
 }
 .h3 {
   font-family: var(--font-sans);
   font-size: 18px;
   line-height: 24px;
   font-weight: 700;
+  letter-spacing: 0;
 }
 .body {
   font-family: var(--font-sans);
   font-size: 16px;
   line-height: 26px;
   font-weight: 400;
+  letter-spacing: 0;
 }
 .small {
   font-family: var(--font-sans);
   font-size: 14px;
   line-height: 20px;
   font-weight: 400;
+  letter-spacing: 0;
 }
 .label {
   font-family: var(--font-sans);
   font-size: 13px;
   line-height: 16px;
   font-weight: 600;
+  letter-spacing: 0;
 }
 .num {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 14px;
   line-height: 20px;
   font-weight: 500;
+  letter-spacing: 0;
 }

@@ -12,7 +12,7 @@ Open de site via GitHub Pages, of open `index.html` rechtstreeks in een browser.
 
 ## Huisstijl
 
-De map `huisstijl/` bevat de huisstijl *Baak landmeten*: HOGENT als basis (zwart op wit, Montserrat) met baak-blauw als eigen kleur. Zie `huisstijl/README.md` voor logo-gebruik, kleuren en de kleurbetekenis in visualisaties; `tokens.css` bevat de kleuren als CSS-variabelen.
+De map `huisstijl/` bevat de huisstijl *Ba Vastgoed Landmeten*: HOGENT als basis (zwart op wit, Montserrat) met één eigen blauw en een zelf getekend woordmerk. Zie `huisstijl/README.md` voor logo-gebruik, kleuren en de kleurbetekenis in visualisaties; `tokens.css` bevat de kleuren als CSS-variabelen.
 
 ## Structuur
 
