@@ -88,6 +88,7 @@ aside.side{background:var(--paper-2);border-right:1px solid var(--line);padding:
 @media(max-width:820px){.fh{display:none}.fly{position:static;width:auto;max-height:none;box-shadow:none;border:0;border-radius:0;background:var(--paper);padding:0 0 6px}.gs.open .pijl{transform:rotate(90deg)}}
 #gtip{position:fixed;z-index:60;max-width:320px;background:var(--ink);color:var(--paper);border-radius:8px;padding:10px 12px;font-size:13px;line-height:1.45;box-shadow:0 8px 24px rgba(0,0,0,.22);pointer-events:none}
 #gtip b{display:block;font-size:14px;margin-bottom:3px}#gtip p{margin:0}
+th.gw,td.gw,label.gw,b.gw,dt.gw{text-decoration:underline dotted;text-underline-offset:3px;cursor:help}
 details.glos{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:14px 0}
 details.glos summary{cursor:pointer;font-weight:700;font-size:14px;min-height:28px;display:flex;align-items:center}
 details.glos dl{margin:0;display:grid;gap:8px}details.glos dt{font-weight:700;font-size:13px}details.glos dd{margin:0;font-size:13px;color:var(--muted)}
@@ -300,7 +301,152 @@ const GLOS={
  [/^raakpunt/,'Raakpunt (horizon)','Het punt waar de zichtlijn naar de horizon de aarde raakt. De straal R staat daar loodrecht op de zichtlijn.'],
  [/^h$/,'Berghoogte h','De hoogte van de berg boven het aardoppervlak, gekend uit een eerdere meting.'],
  [/^R$/,'Aardstraal R','De straal die je zoekt: R = h · cos θ / (1 − cos θ).'],
- [/^θ$/,'Dalingshoek θ','De hoek tussen de horizontale en de zichtlijn naar de horizon. Dezelfde hoek vind je in het middelpunt van de aarde terug.']]
+ [/^θ$/,'Dalingshoek θ','De hoek tussen de horizontale en de zichtlijn naar de horizon. Dezelfde hoek vind je in het middelpunt van de aarde terug.']],
+'bol-sinusregel':[
+ [/^A$/,'A: hoekpunt en hoek','Het hoekpunt A op de bol. De cyaan A bij D is de boldriehoekshoek A: de hoek tussen de vlakken OAB en OAC, gezien in het vlak loodrecht op OA door C.'],
+ [/^B$/,'B: hoekpunt en hoek','Het hoekpunt B op de bol. De zwarte B bij E is de hoek B: de hoek tussen de vlakken OBA en OBC.'],
+ [/^C$/,'Hoekpunt C','Het derde hoekpunt van de boldriehoek. Sleep om C hoger of lager te zetten.'],
+ [/^O$/,'Middelpunt O','Het middelpunt van de bol (straal 1). De zijden a, b en c zijn hoeken in dit middelpunt.'],
+ [/^D$/,'Voetpunt D','Het voetpunt van de loodlijn uit C op de straal OA. Omdat de straal 1 is, is CD = sin b.'],
+ [/^E$/,'Voetpunt E','Het voetpunt van de loodlijn uit C op de straal OB. Hier is CE = sin a.'],
+ [/^P$/,'Projectie P','De loodrechte projectie van C op het vlak OAB. De hoogte CP is op twee manieren te schrijven: sin b · sin A = sin a · sin B. Daaruit volgt de sinusregel.'],
+ [/^a$/,'Zijde a','De boog BC, uitgedrukt als hoek in het middelpunt O (in graden of gon, niet in meter).'],
+ [/^b$/,'Zijde b','De boog CA, als hoek in het middelpunt O.'],
+ [/^c$/,'Zijde c','De boog AB, als hoek in het middelpunt O.']],
+'vlakke-sinusregel':[
+ [/^[AB]$/,'A en B: hoekpunt en hoek','Vaste hoekpunten van de basis AB (c = 100 m). De gekleurde letter bij de boog is de hoek in dat hoekpunt.'],
+ [/^C$/,'Hoekpunt C','Sleep C om de driehoek te veranderen. De sinusregel blijft gelden, ook als de hoek bij A of B stomp wordt.'],
+ [/^P$/,'Voetpunt P','Het voetpunt van de hoogtelijn uit C op AB (of het verlengde ervan).'],
+ [/^h$/,'Hoogte h','De loodrechte afstand van C tot AB: h = b · sin A = a · sin B.'],
+ [/^a$/,'Zijde a','De zijde BC, tegenover hoek A.'],
+ [/^b$/,'Zijde b','De zijde CA, tegenover hoek B.'],
+ [/^c$/,'Zijde c','De basis AB, tegenover hoek C.']],
+'precisie-nauwkeurigheid':[
+ [/^ware waarde$/,'Ware waarde','De echte ligging van het punt. In de praktijk ken je die niet; je benadert ze met een controlemeting van hogere orde.'],
+ [/^gemiddelde$/,'Gemiddelde','Het gemiddelde van alle meetuitkomsten. De afstand tot de ware waarde is de systematische afwijking.'],
+ [/^Verdeling/,'Verdeling van de afwijkingen','Histogram van de X-afwijkingen. Een smalle verdeling betekent een hoge precisie; een verschoven verdeling een systematische afwijking.']],
+'polygonatie':[
+ [/^O$/,'Oriëntatiepunt O','Een gekend punt waarop je vanuit A de eerste richting meet. Zo ken je de kaarthoek waarmee de polygoon start.'],
+ [/^A$/,'Beginpunt A','Het gekende punt waar de polygoon start.'],
+ [/^B$/,'Eindpunt B (gekend)','Het gekende punt waar de polygoon aansluit. Met de gekende ligging van B controleer je de meting.'],
+ [/^C$/,'Polygoonpunt','Een tussenliggend punt waarvan je de coördinaten berekent uit de gemeten hoeken en afstanden.'],
+ [/^B′$/,'Berekend B′','Waar je rekening het eindpunt doet uitkomen. De afstand B′B is de lineaire sluitfout.']],
+'insnijding':[
+ [/^[AB]$/,'Gekend punt','Een punt met gekende coördinaten. Bij voorwaartse insnijding meet je vanuit dit punt de richting naar P.'],
+ [/^C$/,'Gekend punt C','Bij achterwaartse insnijding het derde gekende punt: vanuit P meet je de hoeken tussen A, B en C.'],
+ [/^P$/,'Nieuw punt P','Het punt dat je bepaalt uit hoekmetingen alleen. De blauwe wolk toont de spreiding door meetfouten.']],
+'gelijkvormigheid':[
+ [/\(lokaal\)$/,'Lokale assen','Richting van de x- en y-as van het lokale stelsel, hier getekend vanaf paspunt 1. Hun draaiing tegenover het raster is de rotatie α.'],
+ [/^[12]$/,'Paspunt','Een punt dat je in beide stelsels kent. Twee paspunten bepalen de vier parameters; extra paspunten geven controle.'],
+ [/^[3-9]$/,'Om te zetten punt','Een punt dat je alleen lokaal kent. Met de vier parameters reken je het om naar het doelsysteem.']],
+'foutenvoortplanting':[
+ [/^\d+ m$/,'Afstandscirkel','De afstand d vanaf A. Hoe verder P ligt, hoe groter de dwarsfout d · σψ door de hoekfout.'],
+ [/^N$/,'Noorden','De richting waarvan de kaarthoek ψ vertrekt, wijzerzin.'],
+ [/^A$/,'Standplaats A','Het gekende punt van waaruit je P uitzet met afstand d en kaarthoek ψ.'],
+ [/^P$/,'Uitgezet punt P','De ellips rond P toont de 1σ-onzekerheid: langs de richting door de afstandsfout, dwars erop door de hoekfout.'],
+ [/^vergroot/,'Vergroting','De ellips is sterk vergroot getekend: echte fouten zijn millimeters, de tekening is meters breed.']],
+'cosinusregel-grootcirkel':[
+ [/^N$/,'Noordpool','Derde hoekpunt van de boldriehoek. De zijden naar A en B zijn 90° − φ; de hoek bij de pool is het lengteverschil Δλ.'],
+ [/^Oostende$/,'Plaats A','Vertrekpunt met breedte φ en lengte λ.'],
+ [/^New York$/,'Plaats B','Bestemming. De grootcirkelafstand volgt uit cos d = sin φA sin φB + cos φA cos φB cos Δλ.']],
+'parallel-vs-grootcirkel':[
+ [/^[AB]$/,'Plaats op dezelfde breedte','Twee plaatsen met dezelfde breedte φ. Langs de parallel is de afstand Δλ · R · cos φ; de grootcirkel ertussen is korter.']],
+'centrum-scheefheid':[
+ [/^x̄$/,'Gemiddelde x̄','Som gedeeld door aantal. De staart van een scheve verdeling trekt het gemiddelde het sterkst mee.'],
+ [/^Me$/,'Mediaan','De middelste waarneming: 50 % ligt eronder, 50 % erboven.'],
+ [/^Mo$/,'Modus','De waarde (klasse) die het vaakst voorkomt: de top van de verdeling.']],
+'betrouwbaarheidsinterval':[
+ [/mm$/,'Afwijking van μ','Afwijking ten opzichte van de echte afstand μ = 125,000 m, in mm. Elk horizontaal streepje is één interval; rood = μ valt erbuiten.']],
+'regressie':[
+ [/^m²$/,'Verklarende variabele x','Oppervlakte in m²: de variabele waarmee je voorspelt.'],
+ [/^k€$/,'Afhankelijke variabele y','Prijs in k€: de variabele die je voorspelt.'],
+ [/^\(x̄, ȳ\)$/,'Zwaartepunt (x̄, ȳ)','Het punt met de gemiddelde x en y. De regressielijn gaat er altijd door.']],
+'kegelprojecties':[
+ [/^België$/,'België','Het gebied tussen ongeveer 49,5° en 51,5° N, mooi tussen de twee standaardparallellen van Lambert.'],
+ [/^k = 1$/,'Schaalfactor k = 1','Geen schaalfout. Op een snijdende kegel geldt dit op de twee standaardparallellen.'],
+ [/ppm/,'Schaalfout in ppm','(k − 1) in miljoenste delen: 10 ppm betekent 1 cm per km. Negatief = kaart te klein.']],
+'orthodroom-loxodroom':[
+ [/^Brussel$/,'Vertrekpunt','Brussel, startpunt van beide routes.'],
+ [/^New York$/,'Bestemming','New York. De orthodroom is korter, de loxodroom houdt één vaste koers aan.']],
+'helmert':[
+ [/^(Oostende|Brugge|Gent|Antwerpen|Brussel|Hasselt|Namen|Luik|Arlon|Bergen)$/,'Voorbeeldpunt','Een punt op GRS80. De pijl toont hoe ver het verschuift door de gekozen Helmert-parameters.'],
+ [/^pijl van/,'Schaal van de pijlen','De verplaatsingen zijn klein tegenover België; daarom zijn de pijlen vergroot. Deze legende geeft de schaal.']],
+'gnss-principe':[
+ [/^S\d$/,'Satelliet','Zendt een signaal met het tijdstip van verzending. Uit de looptijd volgt een (pseudo-)afstand.'],
+ [/^ontvanger$/,'Ontvanger','Meet de looptijden. Omdat zijn klok niet perfect is, zijn alle afstanden met hetzelfde bedrag fout: de klokfout b is een extra onbekende.']],
+'afstandsmeting':[
+ [/^gevel$/,'Gevel','Het te meten object: de openingen en hoeken langs de gevel.'],
+ [/^losse maten$/,'Losse maten','Elk stuk apart gemeten. Bij optellen stapelen de fouten: σ · √n op het laatste punt.'],
+ [/^cumulatief$/,'Cumulatief meten','Alle maten vanaf hetzelfde nulpunt afgelezen. Elk punt heeft maar één meetfout σ.'],
+ [/^nulpunt$/,'Nulpunt','Het begin van de meetband of de Disto. Op de meetschets aangeduid met een pijl.'],
+ [/^fout per punt/,'Foutbalkjes','De fout per punt, sterk vergroot om het verschil zichtbaar te maken.']],
+'plattegrond-driehoeken':[
+ [/^[ABCD]$/,'Hoekpunt van de kamer','Een hoek van de kamer. Met vier zijden en één diagonaal ligt de vorm vast; de tweede diagonaal controleert.']],
+'prismakruis':[
+ [/^A \(nulpunt\)$/,'Nulpunt A','Begin van de meetlijn. De abscissen worden cumulatief vanaf hier gemeten.'],
+ [/^B$/,'Jalon B','Het andere uiteinde van de meetlijn AB.'],
+ [/^gebouw$/,'Gebouw','Het object waarvan je de hoekpunten (detailpunten) opmeet.'],
+ [/^prismakruis$/,'Prismakruis','Twee pentagoonprisma’s boven elkaar. Je ziet tegelijk A en B, en ziet zo wanneer je op de lijn staat; een derde beeld toont de loodrechte richting.'],
+ [/^P$/,'Detailpunt P','Het punt dat je opmeet: abscis = afstand van A tot het voetpunt, ordinaat = loodrechte afstand van het voetpunt tot P.']],
+'coordinatenlijst':[
+ [/^slokker$/,'Slokker','Een straatkolk (storm drain). Zo staat de code in de cursus Pythagoras.'],
+ [/^boordsteen10$/,'Boordsteen10','Punten op de boordsteen (curbstone10). In Pythagoras krijgen ze de laag “boordsteen10” en worden ze met een polylijn verbonden.'],
+ [/boog$/,'Code met boog','Variant van de code: tussen punten met deze code teken je in de polylijn een boog in plaats van een recht stuk (in de cursus: commentaar “arc”).'],
+ [/^voorkant goot$/,'Voorkant goot','De voorrand van de straatgoot (front street gutter), op de laag “goot”.']],
+'loodrechte-parallel':[
+ [/^[AB]$/,'Lijn AB','De gegeven lijn. Haar kaarthoek ψAB bepaalt de richting van de evenwijdige; de loodlijn heeft ψAB ± 100 gon.'],
+ [/^P$/,'Punt P','Het punt waardoor je de loodlijn of evenwijdige construeert.'],
+ [/^F$/,'Voetpunt F','Het voetpunt van de loodlijn uit P op AB: F = A + t · (B − A).']],
+'wms':[
+ [/^BBOX/,'BBOX','De bounding box: de uitsnede die Pythagoras opvraagt, met de coördinaten linksonder en rechtsboven in het gekozen CRS.'],
+ [/^rechtsboven/,'BBOX rechtsboven','De rechterbovenhoek van de opgevraagde uitsnede.']],
+'kansregels':[
+ [/^privé$/,'Privéwagen','Eerste vertakking: P(privé) = 0,795 in de opgave.'],
+ [/^bedrijf$/,'Bedrijfswagen','P(bedrijf) = 1 − P(privé).'],
+ [/^(hybride|elektrisch|fossiel)$/,'Aandrijving','Tweede vertakking: voorwaardelijke kans, bijvoorbeeld P(hybride | privé).'],
+ [/^P\(tak\)/,'Productregel langs een tak','De kans op een volledige tak is het product van de kansen erlangs: P(A ∩ B) = P(A) · P(B | A).']],
+'chikwadraat':[
+ [/^χ²/,'Toetsingsgrootheid χ²','Σ (O − E)²/E over alle cellen. Valt ze in het kritieke gebied, dan verwerp je de onafhankelijkheid.'],
+ [/^kritiek gebied/,'Kritiek gebied','De χ²-waarden die bij onafhankelijkheid maar een kans α hebben. De grens hangt af van de vrijheidsgraden (r − 1)(k − 1).']],
+'gnss-spreiding':[
+ [/^LAM_[ABC]$/,'Landmeter','De 50 metingen van één landmeter. Smal blauw: interval voor het gemiddelde (x̄ ± t·s/√n); breed cyaan: voor een individuele meting (x̄ ± z·s).']],
+'rechtsbronnen':[
+ [/^Internationale verdragen$/,'Internationale verdragen','Akkoorden tussen staten. Met directe werking gaan ze voor op nationaal recht.'],
+ [/^Europees recht$/,'Europees recht','Verordeningen gelden rechtstreeks; richtlijnen moeten in nationaal recht worden omgezet.'],
+ [/^Grondwet$/,'Grondwet','De hoogste Belgische norm: staatsinrichting en grondrechten.'],
+ [/^Wetten/,'Wetten, decreten, ordonnanties','Normen van de parlementen: federaal (wet), gemeenschappen en gewesten (decreet), Brussel (ordonnantie). Gelijke rang, elk binnen de eigen bevoegdheid.'],
+ [/^Uitvoeringsbesluiten$/,'Uitvoeringsbesluiten','Besluiten van de regeringen (KB, MB, besluit van de Vlaamse Regering) die een wet of decreet uitvoeren.']],
+'staatsstructuur':[
+ [/^Federale staat/,'Federale staat','Bevoegd voor het hele land: justitie, defensie, sociale zekerheid, financiën en de restbevoegdheden.'],
+ [/Gewest$|^\(Waals\)$/,'Gewest','Bevoegd voor grondgebonden zaken: ruimtelijke ordening, milieu, wonen, mobiliteit en economie.'],
+ [/Gemeenschap$|^Duitstalig$/,'Gemeenschap','Bevoegd voor persoonsgebonden zaken: onderwijs, cultuur, welzijn en taalgebruik.'],
+ [/^Brussel/,'Brussel','Brussels Hoofdstedelijk Gewest. Voor gemeenschapszaken zijn zowel de Vlaamse als de Franse Gemeenschap bevoegd.'],
+ [/taalgebied$|^Duits$|^2-talig$/,'Taalgebied','Een van de vier taalgebieden uit de Grondwet: Nederlands, Frans, Duits en tweetalig Brussel-Hoofdstad.']],
+'erfrecht':[
+ [/^Erflater/,'Erflater','De overledene wiens nalatenschap verdeeld wordt.'],
+ [/^Langstlevende$/,'Langstlevende echtgenoot (LLE)','Met afstammelingen: vruchtgebruik op de hele nalatenschap. Met 2e of 3e orde: volle eigendom van zijn deel van het gemeenschappelijk vermogen plus vruchtgebruik op de rest.'],
+ [/^Kind/,'Kind (1e orde)','Afstammeling in de eerste graad. Kinderen erven gelijke delen; een vooroverleden kind wordt vervangen door zijn kinderen (plaatsvervulling).'],
+ [/^KK\d/,'Kleinkind','Erft bij plaatsvervulling het deel van het vooroverleden kind (per staak).'],
+ [/^(Vader|Moeder)$/,'Ouder','2e orde (samen met broers en zussen) of 3e orde (zonder broers en zussen).'],
+ [/^(Grootvader|Grootmoeder)$/,'Grootouder','3e orde: erft als er geen 1e en 2e orde is. Verdeling via kloving, langs vaders- en moederszijde.'],
+ [/broer|zus/,'Broers en zussen','2e orde, samen met de ouders.']],
+'zakenrecht-perceel':[
+ [/^straat$/,'Openbare weg','Grenst aan de percelen.'],
+ [/^Perceel 1/,'Perceel 1','Bij een erfdienstbaarheid het heersend erf: het perceel dat er voordeel van heeft.'],
+ [/^Perceel 2/,'Perceel 2','Bij een erfdienstbaarheid het lijdend erf: het perceel dat de last draagt.'],
+ [/^woning$/,'Woning','Het gebouw op perceel 2.'],
+ [/^gebouw van de opstalhouder$/,'Opstal','Het gebouw is eigendom van de opstalhouder; de grond blijft van de grondeigenaar.'],
+ [/^recht van overgang$/,'Recht van overgang','Een erfdienstbaarheid: de eigenaar van perceel 1 mag over perceel 2 naar de straat.']],
+'waterpasstaat':[
+ [/^Opst\.$/,'Opstelling','Elke stand van het waterpastoestel, met een achterwaartse (A) en een voorwaartse (V) baak.'],
+ [/boven$/,'Bovendraad','Aflezing aan de bovenste stadiadraad.'],
+ [/midden$/,'Middendraad','De eigenlijke aflezing voor het hoogteverschil.'],
+ [/onder$/,'Onderdraad','Aflezing aan de onderste stadiadraad.'],
+ [/^Test [AV]$/,'Draadcontrole','(boven + onder)/2 − midden in mm. Door afronding mag dat ±1 mm zijn; meer kleurt rood.'],
+ [/^Afst\. [AV]$/,'Stadia-afstand','Afstand instrument–baak: (boven − onder) × 100, in mm, gedeeld door 1000 voor meter.'],
+ [/^dA − dV$/,'Afstandsverschil dA − dV','Verschil tussen de afstanden naar baak A en baak V. Houd het klein (hier rood boven 5 m), dan valt de collimatiefout weg.'],
+ [/^Δh$/,'Hoogteverschil Δh','A midden − V midden, in mm: positief als het terrein stijgt.'],
+ [/^H$/,'Hoogte H','Hoogte in mm na deze opstelling, opgeteld vanaf het startpunt op 10 000 mm (de nulpas uit het sjabloon).']]
 };
 
 let HUIDIG='';window.GLOS=GLOS;
@@ -320,13 +466,23 @@ function glosHover(cv){
   cv.addEventListener('pointermove',e=>{const b=hit(e);if(b){if(!cv._overTerm)cv._base=cv.style.cursor;cv._overTerm=true;cv.style.cursor='help';if(e.buttons===0)show(b,e)}else{if(cv._overTerm){cv._overTerm=false;cv.style.cursor=cv._base||''}if(e.pointerType==='mouse')hide()}});
   cv.addEventListener('pointerdown',e=>{const b=hit(e);if(b&&e.pointerType!=='mouse')show(b,e);else hide()});
   cv.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')hide();cv._overTerm=false});
-  if(!window._gtipInit){window._gtipInit=1;addEventListener('scroll',hide,{passive:true});addEventListener('hashchange',hide);document.addEventListener('pointerdown',e=>{if(!e.target.closest('canvas'))hide()})}
+  if(!window._gtipInit){window._gtipInit=1;addEventListener('scroll',hide,{passive:true});addEventListener('hashchange',hide);document.addEventListener('pointerdown',e=>{if(!e.target.closest('canvas,.gw'))hide()})}
 }
-function glosLegend(){const gl=GLOS[HUIDIG],lg=document.querySelector('#main .legend');if(!gl||!lg)return;const seen=new Set(),rows=gl.filter(g=>!seen.has(g[1])&&seen.add(g[1]));
+function glosHtml(gl){const fig=document.querySelector('#main .fig.html');if(!fig)return;
+  const scan=()=>{fig.querySelectorAll('th,td,label,b,dt,button').forEach(el=>{if(el.children.length||el.classList.contains('gw'))return;const s=el.textContent.trim(),g=gl.find(e=>e[0].test(s));if(g){el.classList.add('gw');el._g=g;el.tabIndex=el.tabIndex<0&&el.tagName!=='BUTTON'?0:el.tabIndex}})};
+  scan();new MutationObserver(scan).observe(fig,{childList:true,subtree:true});
+  const pos=(el,e)=>{const r=el.getBoundingClientRect();return e&&e.clientX?e:{clientX:r.left+r.width/2,clientY:r.bottom}};
+  fig.addEventListener('pointerover',e=>{const el=e.target.closest('.gw');if(el)glosShow(el._g,pos(el,e))});
+  fig.addEventListener('pointerout',e=>{const el=e.target.closest('.gw');if(el&&!el.contains(e.relatedTarget))glosHide()});
+  fig.addEventListener('focusin',e=>{const el=e.target.closest('.gw');if(el)glosShow(el._g,pos(el))});
+  fig.addEventListener('focusout',glosHide)}
+function glosShow(g,e){const t=glosTip();if(t._b!==g){t.innerHTML='<b>'+g[1]+'</b><p>'+g[2]+'</p>';t._b=g}t.hidden=false;const w=t.offsetWidth,h=t.offsetHeight;let x=e.clientX+14,y=e.clientY+16;if(x+w>innerWidth-8)x=e.clientX-w-14;if(y+h>innerHeight-8)y=e.clientY-h-12;t.style.left=Math.max(8,x)+'px';t.style.top=Math.max(8,y)+'px'}
+function glosHide(){const t=$('gtip');if(t){t.hidden=true;t._b=null}}
+function glosLegend(){const gl=GLOS[HUIDIG],lg=document.querySelector('#main .legend');if(!gl||!lg)return;glosHtml(gl);const seen=new Set(),rows=gl.filter(g=>!seen.has(g[1])&&seen.add(g[1]));
   const d=document.createElement('details');d.className='glos';d.innerHTML='<summary>Begrippen in de tekening ('+rows.length+')</summary><p class="note" style="margin:6px 0 10px">Woorden met een stippellijn in de tekening: ga erover met de muis (of tik erop) voor uitleg.</p><dl>'+rows.map(g=>'<dt>'+g[1]+'</dt><dd>'+g[2]+'</dd>').join('')+'</dl>';
   const src=[...lg.querySelectorAll('p.note')].pop();src?lg.insertBefore(d,src):lg.appendChild(d)}
 const T=(ctx,t,x,y,c,o={})=>{ctx.fillStyle=c;ctx.font=(o.w||600)+' '+(o.s||13)+'px '+(o.m?MONO:FONT);ctx.textAlign=o.a||'left';ctx.textBaseline=o.b||'alphabetic';ctx.fillText(t,x,y);
-  const gl=ctx.canvas._gl;if(gl){const s=String(t).trim(),g=gl.find(e=>e[0].test(s));if(g){const sz=o.s||13,w=ctx.measureText(t).width,al=o.a||'left',x0=al==='center'?x-w/2:al==='right'?x-w:x,bl=o.b||'alphabetic',y0=bl==='middle'?y-sz/2:bl==='top'?y:bl==='bottom'?y-sz:y-sz*0.78,y1=y0+sz*1.02;ctx.canvas._lab.push([x0,y0,x0+w,y1,g]);ctx.save();ctx.globalAlpha*=0.7;ctx.setLineDash([1.5,2.5]);ctx.strokeStyle=c;ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(x0,y1+2);ctx.lineTo(x0+w,y1+2);ctx.stroke();ctx.restore()}}
+  const gl=ctx.canvas._gl;if(gl){const s=String(t).trim(),g=gl.find(e=>e[0].test(s));if(g){const sz=o.s||13,w=ctx.measureText(t).width,al=o.a||'left',x0=al==='center'?x-w/2:al==='right'?x-w:x,bl=o.b||'alphabetic',y0=bl==='middle'?y-sz/2:bl==='top'?y:bl==='bottom'?y-sz:y-sz*0.78,y1=y0+sz*1.02;{const m=ctx.getTransform(),d=ctx.canvas.width/(ctx.canvas.clientWidth||1),cs=[[x0,y0],[x0+w,y0],[x0,y1],[x0+w,y1]].map(([a,b])=>[(m.a*a+m.c*b+m.e)/d,(m.b*a+m.d*b+m.f)/d]),xs=cs.map(c=>c[0]),ys=cs.map(c=>c[1]);ctx.canvas._lab.push([Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys),g])}ctx.save();ctx.globalAlpha*=0.7;ctx.setLineDash([1.5,2.5]);ctx.strokeStyle=c;ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(x0,y1+2);ctx.lineTo(x0+w,y1+2);ctx.stroke();ctx.restore()}}
   ctx.textAlign='left';ctx.textBaseline='alphabetic'};
 const Ln=(ctx,x1,y1,x2,y2,c,w=1,dash)=>{ctx.beginPath();ctx.setLineDash(dash||[]);ctx.strokeStyle=c;ctx.lineWidth=w;ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.setLineDash([])};
 const Dot=(ctx,x,y,r,fill,stroke,sw=2)=>{ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI);if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=sw;ctx.stroke()}};
@@ -415,7 +571,7 @@ init(){
   const cv=$('cv');let C=[0.38,0.22],geo=null;
   const c=setupCanvas(cv,(ctx,W,H)=>{
     const k=K();ctx.clearRect(0,0,W,H);
-    const m=Math.min(W,H),ox=(W-m*1.3)/2,sc=m*1.3,sy=m;
+    const m=Math.min(W,H),sc=Math.min(m*1.3,W*0.92),ox=(W-sc)/2,sy=m;
     const X=p=>[ox+p[0]*sc,(H-sy)/2+p[1]*sy];
     const A=[0.1,0.78],B=[0.9,0.78];geo={X,sc,sy,ox,H};
     const pA=X(A),pB=X(B),pC=X(C),pP=[pC[0],pA[1]];
@@ -835,7 +991,7 @@ init(){
     vf=viewFit([[T1[0]-40,T1[1]-60],[T1[0]+160,T1[1]+120]],W,H,30);const Q=vf.P;
     for(let g=Math.ceil((T1[0]-60)/20)*20;g<T1[0]+180;g+=20){const a=Q([g,T1[1]-80]),b=Q([g,T1[1]+140]);Ln(ctx,a[0],a[1],b[0],b[1],k.ln,.6)}
     for(let g=Math.ceil((T1[1]-80)/20)*20;g<T1[1]+140;g+=20){const a=Q([T1[0]-60,g]),b=Q([T1[0]+180,g]);Ln(ctx,a[0],a[1],b[0],b[1],k.ln,.6)}
-    const o=tf([0,0]),ex=tf([60,0]),ey=tf([0,60]);[[ex,'x'],[ey,'y']].forEach(([e,l])=>{const a=Q(o),b=Q(e);Ln(ctx,a[0],a[1],b[0],b[1],k.ct,2);T(ctx,l+' (lokaal)',b[0]+6,b[1],k.ct,{s:12})});
+    const o=tf([100,100]),ex=tf([128,100]),ey=tf([100,128]);[[ex,'x'],[ey,'y']].forEach(([e,l])=>{const a=Q(o),b=Q(e);Ln(ctx,a[0],a[1],b[0],b[1],k.ct,2);T(ctx,l+' (lokaal)',b[0]+6,b[1],k.ct,{s:12})});
     const poly=out.slice(2);ctx.beginPath();poly.forEach((p,i)=>{const q=Q(p);i?ctx.lineTo(...q):ctx.moveTo(...q)});ctx.closePath();ctx.fillStyle=k.tint;ctx.fill();ctx.strokeStyle=k.bk;ctx.lineWidth=2.5;ctx.stroke();
     Ln(ctx,...Q(out[0]),...Q(out[1]),k.ink,1.2,[5,4]);
     out.forEach((p,i)=>{const q=Q(p);if(i<2){Tri(ctx,q[0],q[1],10,k.ink);if(i===1)Dot(ctx,q[0],q[1],7,k.bk,k.pp,2)}else Dot(ctx,q[0],q[1],4,k.bk,null);T(ctx,String(i+1),q[0]+10,q[1]-8,i<2?k.ink:k.bk,{w:800,s:13})});
@@ -1202,7 +1358,7 @@ init(){
     const pl=40,pr=24,pt=40,pb=50,X=v=>pl+(v-lo)/(hi-lo)*(W-pl-pr),Y=v=>H-pb-v/ym*(H-pt-pb);
     cnt.forEach((v,i)=>{if(!v)return;ctx.fillStyle=k.tint;ctx.fillRect(X(lo+i*bw)+1,Y(v),X(bw)-X(0)-2,Y(0)-Y(v));ctx.strokeStyle=k.bk;ctx.lineWidth=1;ctx.strokeRect(X(lo+i*bw)+1,Y(v),X(bw)-X(0)-2,Y(0)-Y(v))});
     axes(ctx,X,Y,lo,hi,0,ym,k,Array.from({length:Math.floor(hi/200)+1},(_,i)=>i*200));
-    [[m,k.bk,'x̄',[]],[me,k.ink,'Me',[6,4]],[mo,k.ct,'Mo',[2,3]]].forEach(([v,cl,l,da],i)=>{Ln(ctx,X(v),Y(ym*.98),X(v),Y(0),cl,2.5,da);T(ctx,l,X(v)+(i===1?-6:6),pt-8+i*14,cl,{w:800,s:13,a:i===1?'right':'left'})});
+    [[m,k.bk,'x̄',[]],[me,k.ink,'Me',[6,4]],[mo,k.ct,'Mo',[2,3]]].forEach(([v,cl,l,da],i)=>{Ln(ctx,X(v),Y(ym*.98),X(v),Y(0),cl,2.5,da);{const yy=pt+14+i*18,xx=X(v)+(i===1?-8:8);ctx.font='800 13px '+FONT;const tw=ctx.measureText(l).width;ctx.fillStyle=k.pp;ctx.fillRect(i===1?xx-tw-3:xx-3,yy-12,tw+6,16);T(ctx,l,xx,yy,cl,{w:800,s:13,a:i===1?'right':'left'})}});
     $('m').textContent=nl(m,1);$('me').textContent=nl(me,1);$('mo').textContent=nl(mo,0);
     const S=3*(m-me)/s;$('rs').innerHTML=`Scheefheid S = 3·(${nl(m,1)} − ${nl(me,1)}) / ${nl(s,1)} = <span class="num">${sg(S,2)}</span><br>${Math.abs(S)<0.1?'Nagenoeg symmetrisch.':S>0?'Rechtsscheef: x̄ > Me > Mo.':'Linksscheef.'}`;
   });
@@ -1699,7 +1855,7 @@ init(){
     const x0=2.4,x1=6.5,y0=49.4,y1=51.6,pad=50,s=Math.min((W-2*pad)/((x1-x0)*0.63),(H-2*pad)/(y1-y0)),ox=(W-(x1-x0)*0.63*s)/2,oy=(H-(y1-y0)*s)/2,Q=(f,l)=>[ox+(l-x0)*0.63*s,H-oy-(f-y0)*s];
     ctx.strokeStyle=k.ln;ctx.strokeRect(ox,oy,(x1-x0)*0.63*s,(y1-y0)*s);
     const mx=Math.max(...res.map(r=>Math.hypot(r.E,r.N)))||1,ks=70/mx;
-    res.forEach(r=>{const p=Q(r.f,r.l),q=[p[0]+r.E*ks,p[1]-r.N*ks];Ln(ctx,p[0],p[1],q[0],q[1],k.bk,2.5);const an=Math.atan2(q[1]-p[1],q[0]-p[0]);ctx.beginPath();ctx.moveTo(q[0],q[1]);ctx.lineTo(q[0]-8*Math.cos(an-.4),q[1]-8*Math.sin(an-.4));ctx.lineTo(q[0]-8*Math.cos(an+.4),q[1]-8*Math.sin(an+.4));ctx.closePath();ctx.fillStyle=k.bk;ctx.fill();Dot(ctx,p[0],p[1],4,k.ink,null);T(ctx,r.n,p[0]+6,p[1]+14,k.mu,{s:11})});
+    res.forEach(r=>{const p=Q(r.f,r.l),q=[p[0]+r.E*ks,p[1]-r.N*ks];Ln(ctx,p[0],p[1],q[0],q[1],k.bk,2.5);const an=Math.atan2(q[1]-p[1],q[0]-p[0]);ctx.beginPath();ctx.moveTo(q[0],q[1]);ctx.lineTo(q[0]-8*Math.cos(an-.4),q[1]-8*Math.sin(an-.4));ctx.lineTo(q[0]-8*Math.cos(an+.4),q[1]-8*Math.sin(an+.4));ctx.closePath();ctx.fillStyle=k.bk;ctx.fill();Dot(ctx,p[0],p[1],4,k.ink,null);T(ctx,r.n,p[0]+(r.n==='Oostende'?-6:6),p[1]+(r.n==='Oostende'?4:14),k.mu,{s:11,a:r.n==='Oostende'?'right':'left'})});
     T(ctx,'pijl van '+nl(mx,1)+' m = 70 px',16,H-14,k.mu,{s:12});
     $('t').textContent=Tr.map(v=>nl(v,2)).join(' ; ');$('r').textContent=prm.r.map(v=>nl(on.r?v*m:0,3)).join(' ; ');$('s').textContent=nl(on.s?prm.s:0,2);
     $('tb').innerHTML=res.map(r=>`<tr><td>${r.n}</td><td>${sg(r.E,3)}</td><td>${sg(r.N,3)}</td><td>${sg(r.U,3)}</td></tr>`).join('');
@@ -1930,7 +2086,7 @@ init(){
     const P=[A,B,C,D],pp=P.map(Q);ctx.beginPath();pp.forEach((q,i)=>i?ctx.lineTo(...q):ctx.moveTo(...q));ctx.closePath();ctx.fillStyle=k.p2;ctx.fill();ctx.strokeStyle=k.ink;ctx.lineWidth=5;ctx.stroke();
     if(d1.checked)Ln(ctx,...pp[0],...pp[2],k.bk,2.5,[8,5]);if(d2.checked)Ln(ctx,...pp[1],...pp[3],k.ct,2.5,[8,5]);
     const L=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]);
-    [[0,1],[1,2],[2,3],[3,0]].forEach(([i,j])=>{const m=[(pp[i][0]+pp[j][0])/2,(pp[i][1]+pp[j][1])/2];T(ctx,nl(L(P[i],P[j]),0),m[0],m[1]+(i===0?22:i===2?-10:0)+(i===1||i===3?4:0),k.ink,{s:12,a:'center',m:1})});
+    [[0,1],[1,2],[2,3],[3,0]].forEach(([i,j])=>{const m=[(pp[i][0]+pp[j][0])/2,(pp[i][1]+pp[j][1])/2];T(ctx,nl(L(P[i],P[j]),0),m[0]+(i===1?24:i===3?-24:0),m[1]+(i===0?22:i===2?-10:0)+(i===1||i===3?4:0),k.ink,{s:12,a:'center',m:1})});
     'ABCD'.split('').forEach((l,i)=>T(ctx,l,pp[i][0]+(i===1||i===2?12:-12),pp[i][1]+(i<2?18:-8),k.ink,{w:800,s:15,a:'center'}));
     Dot(ctx,...pp[2],8,k.bk,k.pp,2);
     const ac=L(A,C),bd=L(B,D),angA=Math.acos((B[0]*D[0]+B[1]*D[1])/(L(A,B)*L(A,D)))/G;
@@ -1946,7 +2102,7 @@ init(){
 }},
 {id:'waterpasstaat',
 html:`<div class="mod">
-<figure class="fig html"><div class="wp"><table class="tbl" id="wt"><thead><tr><th>Opst.</th><th>A boven</th><th>A midden</th><th>A onder</th><th>V boven</th><th>V midden</th><th>V onder</th></tr></thead><tbody id="tb"></tbody></table><div class="btns"><button class="btn" id="ad">+ Opstelling</button><button class="btn" id="rm">− Opstelling</button><button class="btn" id="vb">Voorbeeld</button></div><div class="scroll"><table class="tbl"><thead><tr><th>Opst.</th><th>Test A</th><th>Test V</th><th>Afst. A</th><th>Afst. V</th><th>A − V</th><th>Δh</th><th>H</th></tr></thead><tbody id="ob"></tbody></table></div></div></figure>
+<figure class="fig html"><div class="wp"><table class="tbl" id="wt"><thead><tr><th>Opst.</th><th>A boven</th><th>A midden</th><th>A onder</th><th>V boven</th><th>V midden</th><th>V onder</th></tr></thead><tbody id="tb"></tbody></table><div class="btns"><button class="btn" id="ad">+ Opstelling</button><button class="btn" id="rm">− Opstelling</button><button class="btn" id="vb">Voorbeeld</button></div><div class="scroll"><table class="tbl"><thead><tr><th>Opst.</th><th>Test A</th><th>Test V</th><th>Afst. A</th><th>Afst. V</th><th>dA − dV</th><th>Δh</th><th>H</th></tr></thead><tbody id="ob"></tbody></table></div></div></figure>
 <aside class="legend">
 <h2>Waterpasstaat met draadcontrole</h2>
 <p class="lead">Per baak lees je drie draden af: boven, midden en onder. De middendraad geeft de hoogte, de twee andere een controle en de afstand. Vul je eigen aflezingen in (mm), de staat rekent mee.</p>
