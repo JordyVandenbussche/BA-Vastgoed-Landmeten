@@ -75,7 +75,7 @@ aside.side{background:var(--paper-2);border-right:1px solid var(--line);padding:
 .gs{position:relative}
 .gk{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;padding:10px 14px 10px 20px;min-height:46px;cursor:pointer;font-size:14px;font-weight:600;line-height:1.3}
 .gk:focus-visible{outline:2px solid var(--blauw);outline-offset:-2px}
-.gn{flex:1;min-width:0}.gn small{display:block;font-size:12px;font-weight:700;color:var(--blauw);margin-top:2px}
+.gn{flex:1;min-width:0;hyphens:auto;overflow-wrap:anywhere}.gn small{display:block;font-size:12px;font-weight:700;color:var(--blauw);margin-top:2px}
 .gc{font-size:12px;color:var(--muted);font-family:'JetBrains Mono',monospace}
 .pijl{font-size:18px;color:var(--muted);transition:transform .15s}
 .gs:hover>.gk,.gs.open>.gk{background:color-mix(in srgb,var(--ink) 6%,transparent)}
@@ -86,6 +86,11 @@ aside.side{background:var(--paper-2);border-right:1px solid var(--line);padding:
 .fh{font-size:12px;font-weight:700;color:var(--muted);padding:8px 16px 6px}
 .fly a{padding:9px 16px}
 @media(max-width:820px){.fh{display:none}.fly{position:static;width:auto;max-height:none;box-shadow:none;border:0;border-radius:0;background:var(--paper);padding:0 0 6px}.gs.open .pijl{transform:rotate(90deg)}}
+#gtip{position:fixed;z-index:60;max-width:320px;background:var(--ink);color:var(--paper);border-radius:8px;padding:10px 12px;font-size:13px;line-height:1.45;box-shadow:0 8px 24px rgba(0,0,0,.22);pointer-events:none}
+#gtip b{display:block;font-size:14px;margin-bottom:3px}#gtip p{margin:0}
+details.glos{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:14px 0}
+details.glos summary{cursor:pointer;font-weight:700;font-size:14px;min-height:28px;display:flex;align-items:center}
+details.glos dl{margin:0;display:grid;gap:8px}details.glos dt{font-weight:700;font-size:13px}details.glos dd{margin:0;font-size:13px;color:var(--muted)}
 .legenda{display:flex;gap:14px;padding:16px 20px 0;font-size:12px;color:var(--muted)}
 .legenda span{display:flex;align-items:center;gap:6px}
 #main{container-type:inline-size;min-width:0}
@@ -171,13 +176,158 @@ const FONT='Montserrat,Arial,sans-serif',MONO='"JetBrains Mono",Consolas,monospa
 const add=(p,q)=>[p[0]+q[0],p[1]+q[1],p[2]+q[2]],sub=(p,q)=>[p[0]-q[0],p[1]-q[1],p[2]-q[2]],mul=(p,s)=>[p[0]*s,p[1]*s,p[2]*s],dot=(p,q)=>p[0]*q[0]+p[1]*q[1]+p[2]*q[2],nrm=p=>mul(p,1/Math.sqrt(dot(p,p)));
 function rng(seed){let s=seed>>>0||1;return ()=>{s^=s<<13;s>>>=0;s^=s>>17;s^=s<<5;s>>>=0;return s/4294967296}}
 function gauss(r){let u=0,v=0;while(u===0)u=r();v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
-function setupCanvas(cv,draw){
+const GLOS={
+'hemelbol':[
+ [/^N$/,'Noordpunt','Het punt van de horizon recht onder de noordelijke hemelpool, waar de meridiaan de horizon snijdt. Azimut A = 0°.'],
+ [/^Z$/,'Zuidpunt','Het punt van de horizon tegenover het noordpunt, ook op de meridiaan. Azimut A = 180°.'],
+ [/^O$/,'Oostpunt','Snijpunt van horizon en hemelequator aan de kant waar de sterren opkomen. Azimut A = 90°.'],
+ [/^W$/,'Westpunt','Snijpunt van horizon en hemelequator aan de kant waar de sterren ondergaan. Azimut A = 270°.'],
+ [/^zenit$/,'Zenit','Het punt van de hemelbol recht boven de waarnemer, in het verlengde van het schietlood. Het zenit heeft hoogte h = 90°; het tegenoverliggende punt is het nadir.'],
+ [/^hemelpool$/,'Hemelpool','Snijpunt van het verlengde van de aardas met de hemelbol. De sterrenhemel lijkt rond deze as te draaien. Op breedte φ staat de noordelijke hemelpool op hoogte φ boven het noordpunt.'],
+ [/^ster$/,'Ster','Een hemellichaam met vaste equatoriale coördinaten: declinatie δ en rechte klimming. Door de draaiing van de aarde lijkt ze elke sterrendag een cirkel rond de hemelpool te beschrijven.'],
+ [/^horizon$/,'Horizon','De grootcirkel van de hemelbol loodrecht op het schietlood van de waarnemer. Vanaf de horizon meet je de hoogte h; langs de horizon meet je het azimut A.'],
+ [/^hemelequator$/,'Hemelequator','De aardse evenaar geprojecteerd op de hemelbol: de grootcirkel loodrecht op de as door de hemelpolen. Vanaf de hemelequator meet je de declinatie δ.'],
+ [/^dagboog/,'Dagboog','De cirkel die een ster in één dag beschrijft, evenwijdig aan de hemelequator op declinatie δ. Het deel boven de horizon is zichtbaar; onder de horizon staat het hier gestippeld.'],
+ [/^meridiaan$/,'Meridiaan (hemelmeridiaan)','De grootcirkel door zenit, hemelpolen, noord- en zuidpunt. Een ster culmineert, dus bereikt haar hoogste stand, wanneer ze de meridiaan passeert.']],
+'breedte-poolster-zon':[
+ [/^aardas$/,'Aardas','De as waarrond de aarde draait, van de geografische zuidpool naar de noordpool. Ze wijst (bijna) naar de poolster.'],
+ [/^evenaar$/,'Evenaar','De grootcirkel op de aarde loodrecht op de aardas. Breedte φ = 0°; de breedte wordt vanaf het evenaarsvlak gemeten.'],
+ [/^φ$/,'Breedte φ','De hoek tussen het evenaarsvlak en de lijn naar de waarnemer (de verticaal), van 0° aan de evenaar tot 90° aan de pool, noord of zuid. Oostende ligt op ongeveer 51°13′ N.'],
+ [/^horizon$/,'Horizon','Het vlak door de waarnemer loodrecht op het schietlood: het raakvlak aan de aarde in de standplaats. Hoogtes van sterren meet je vanaf dit vlak.'],
+ [/poolster/,'Poolster (Polaris)','Een heldere ster die op ongeveer 0,7° van de noordelijke hemelpool staat. Ze staat zo ver weg dat de lichtstralen evenwijdig aan de aardas binnenkomen.'],
+ [/^N$/,'Noorden','De noordkant van de horizon, naar de hemelpool toe.'],
+ [/^Z$/,'Zuiden','De zuidkant van de horizon: daar culmineert de middagzon voor een waarnemer op het noordelijk halfrond.'],
+ [/^h = φ$/,'Hoogte poolster = breedte','De hoogte van de hemelpool boven de horizon is gelijk aan de breedte φ van de waarnemer: horizon en verticaal draaien samen mee met φ.'],
+ [/zon/,'Middagzon','De zon op het moment van culminatie: ze staat dan in het zuiden op haar hoogste punt. Hoogte h = 90° − φ + δ, met δ de declinatie van de zon die dag.']],
+'lengte-zon':[
+ [/^Greenwich/,'Meridiaan van Greenwich','De nulmeridiaan (λ = 0°) door de sterrenwacht van Greenwich, internationaal afgesproken in 1884. Lengtes worden tot 180° oost of west gemeten.'],
+ [/^λ$/,'Lengte λ','De hoek in het evenaarsvlak tussen de meridiaan van Greenwich en de meridiaan van de waarnemer. Eén uur tijdsverschil met Greenwich komt overeen met 15°.'],
+ [/^oost$/,'Oost','Lengtes ten oosten van Greenwich: daar culmineert de zon vroeger dan in Greenwich.'],
+ [/^west$/,'West','Lengtes ten westen van Greenwich: daar culmineert de zon later dan in Greenwich.'],
+ [/^jij$/,'Meridiaan van de waarnemer','De halve grootcirkel van pool tot pool door jouw standplaats. De zon culmineert als ze boven deze meridiaan staat.'],
+ [/^draaizin/,'Draaizin van de aarde','De aarde draait van west naar oost, 360° per sterrendag: ongeveer 15° per uur. Gezien vanaf de noordpool is dat tegenwijzerzin.']],
+'geoide-hoogtes':[
+ [/^terrein$/,'Terrein','Het echte aardoppervlak waarop je meet: daar staat je instrument of GNSS-ontvanger.'],
+ [/^geoïde/,'Geoïde','Het equipotentiaalvlak van de zwaartekracht dat het best aansluit bij het gemiddelde zeeniveau. Het schietlood staat er overal loodrecht op; door de ongelijke massaverdeling golft het.'],
+ [/^ellipsoïde/,'Ellipsoïde (GRS80)','Een wiskundig gladde, aan de polen afgeplatte bol die de aarde benadert. GNSS rekent op deze referentie; GRS80 is de ellipsoïde van ETRS89 en Lambert 2008.'],
+ [/^h$/,'Ellipsoïdische hoogte h','De hoogte van een punt boven de ellipsoïde, gemeten langs de normaal. Dit is de hoogte die een GNSS-ontvanger rechtstreeks geeft.'],
+ [/^H$/,'Orthometrische hoogte H','De hoogte boven de geoïde, gemeten langs de schietloodlijn. De TAW-hoogte uit een waterpassing is daar een praktische vorm van.'],
+ [/^N$/,'Geoïdehoogte N','De afstand van de geoïde boven de ellipsoïde. Er geldt h = H + N; in België is N ongeveer 40 à 47 m ten opzichte van GRS80.'],
+ [/^P$/,'Punt P','Het gemeten terreinpunt. Sleep het om te zien hoe h, H en N langs het profiel veranderen.']],
+'ellipsoide':[
+ [/^a$/,'Halve lange as a','De equatorstraal van de ellipsoïde: de afstand van het middelpunt tot de evenaar. Voor WGS84 en GRS80 is a = 6 378 137 m.'],
+ [/^b$/,'Halve korte as b','De poolstraal: de afstand van het middelpunt tot de pool, b = a(1 − f). De aarde is ongeveer 21 km afgeplat.'],
+ [/^φ$/,'Geodetische breedte φ','De hoek tussen het equatorvlak en de normaal in het punt. Dit is de breedte op kaarten en in GNSS-coördinaten.'],
+ [/^ψ$/,'Geocentrische breedte ψ','De hoek tussen het equatorvlak en de lijn van het punt naar het middelpunt van de ellipsoïde. Ze is iets kleiner dan φ, behalve aan evenaar en pool.'],
+ [/^normaal$/,'Normaal','De lijn loodrecht op het ellipsoïdeoppervlak in het punt. Op een ellipsoïde gaat ze in het algemeen niet door het middelpunt.'],
+ [/^P$/,'Punt P','Het punt op de ellipsoïde waarvoor φ en ψ berekend worden.']],
+'polair-rechthoekig':[
+ [/^Y \(noord\)$/,'Y-as (noord)','In het Belgische Lambertstelsel is Y de noordcoördinaat. Kaarthoeken worden vanaf deze as gemeten.'],
+ [/^X \(oost\)$/,'X-as (oost)','In het Belgische Lambertstelsel is X de oostcoördinaat. Let op: in de wiskunde is de x-as de beginrichting, hier is dat de Y-as.'],
+ [/^I ·/,'Kwadrant I (0–100 gon)','ΔX > 0 en ΔY > 0: noordoost. De kaarthoek is de hoek uit bgtg(ΔX/ΔY) zonder correctie.'],
+ [/^II ·/,'Kwadrant II (100–200 gon)','ΔX > 0 en ΔY < 0: zuidoost. Tel 200 gon op bij de hoek uit bgtg(ΔX/ΔY).'],
+ [/^III ·/,'Kwadrant III (200–300 gon)','ΔX < 0 en ΔY < 0: zuidwest. Tel 200 gon op bij de hoek uit bgtg(ΔX/ΔY).'],
+ [/^IV ·/,'Kwadrant IV (300–400 gon)','ΔX < 0 en ΔY > 0: noordwest. Tel 400 gon op bij de hoek uit bgtg(ΔX/ΔY).'],
+ [/^XB − XA$/,'ΔX','Het coördinaatverschil in oostrichting van A naar B: ΔX = ℓ · sin ψ.'],
+ [/^YB − YA$/,'ΔY','Het coördinaatverschil in noordrichting van A naar B: ΔY = ℓ · cos ψ.'],
+ [/^ℓAB$/,'Afstand ℓAB','De horizontale afstand tussen A en B: ℓ = √(ΔX² + ΔY²).'],
+ [/^ψAB$/,'Kaarthoek ψAB','De hoek van het noorden (Y-as) naar de richting A→B, wijzerzin, in gon van 0 tot 400. De omgekeerde richting is ψBA = ψAB ± 200 gon.']],
+'doorgaande-waterpassing':[
+ [/^A \d/,'Achterwaartse aflezing (A)','De aflezing op de baak terug naar het punt met de gekende of al berekende hoogte. Δh = A − V.'],
+ [/^V \d/,'Voorwaartse aflezing (V)','De aflezing op de baak vooruit naar het volgende punt. Δh = A − V; is A groter dan V, dan stijgt het terrein.'],
+ [/^W\d+$/,'Wisselpunt','Een tijdelijk punt (op een baakvoet of spijker) waar de baak blijft staan terwijl het instrument verplaatst: eerst voorwaarts, daarna achterwaarts afgelezen.'],
+ [/^A$/,'Beginpunt A','Het vertrekpunt met gekende hoogte, bijvoorbeeld een NGI-hoogtemerk.'],
+ [/^B$/,'Eindpunt B','Het aansluitpunt met gekende hoogte. Het verschil tussen berekende en gekende hoogte van B is de sluitfout ε.'],
+ [/^\d+ m$/,'Hoogte-as','Hoogte in meter, schematisch: de terreinvorm is overdreven.']],
+'waterpasinstrument':[
+ [/^a \d/,'Aflezing op baak A','Wat je op baak A afleest met de (gekantelde) vizierlijn. De fout op deze aflezing is dA · tan α.'],
+ [/^b \d/,'Aflezing op baak B','Wat je op baak B afleest. De fout is dB · tan α; die is gelijk aan de fout op A als dA = dB.'],
+ [/^dA = /,'Afstand dA','De horizontale afstand van het instrument tot baak A.'],
+ [/^dB = /,'Afstand dB','De horizontale afstand van het instrument tot baak B. Met dA = dB valt de collimatiefout weg in Δh.'],
+ [/^A$/,'Baak A','De achterwaartse baak, op het punt met gekende hoogte.'],
+ [/^B$/,'Baak B','De voorwaartse baak, op het punt waarvan je de hoogte zoekt.']],
+'eenheidscirkel':[
+ [/^I$/,'Kwadrant I','0–90° (0–100 gon): sin, cos en tan zijn positief.'],
+ [/^II$/,'Kwadrant II','90–180° (100–200 gon): sin positief, cos en tan negatief.'],
+ [/^III$/,'Kwadrant III','180–270° (200–300 gon): tan positief, sin en cos negatief.'],
+ [/^IV$/,'Kwadrant IV','270–360° (300–400 gon): cos positief, sin en tan negatief.'],
+ [/^sin$/,'Sinus','Op de eenheidscirkel: de y-coördinaat van het punt, dus het verticale lijnstuk van het punt tot de x-as.'],
+ [/^cos$/,'Cosinus','Op de eenheidscirkel: de x-coördinaat van het punt, dus het horizontale lijnstuk van het middelpunt tot de voet van de sinus.'],
+ [/^tan$/,'Tangens','tan = sin / cos. Op de tekening het lijnstuk op de raaklijn in (1, 0), van de x-as tot het verlengde van de straal.']],
+'belgische-stelsels':[
+ [/^zee/,'Zee (getij)','Het zeeniveau schommelt met eb en vloed. Een hoogtestelsel kiest daarom een vaste referentie.'],
+ [/^TAW-nulpunt/,'TAW-nulpunt','Het nulpeil van de Tweede Algemene Waterpassing: het gemiddelde zeeniveau bij laagwater in Oostende. TAW-hoogtes zijn dus bijna altijd positief.'],
+ [/^NW-referentie/,'NW-referentie','Het peil van de Nauwkeurigheidswaterpassing (1889–1892), 2,012 m boven het TAW-nulpunt (D-nulpeil).'],
+ [/^H$/,'TAW-hoogte H','De hoogte van het punt boven het TAW-nulpunt.'],
+ [/^Datum$/,'Datum','Het geodetisch referentiestelsel: welke ellipsoïde je gebruikt en hoe die ten opzichte van de aarde ligt.'],
+ [/^BD72/,'BD72','Belgian Datum 1972: een lokaal datum, gekozen om goed aan te sluiten bij België, met de Hayford-ellipsoïde.'],
+ [/^ETRS89/,'ETRS89','European Terrestrial Reference System 1989: een Europees datum dat meebeweegt met de Euraziatische plaat. Basis van GNSS-metingen in Europa.'],
+ [/^Ellipsoïde$/,'Ellipsoïde','De afgeplatte referentiebol van het datum, bepaald door de halve lange as a en de afplatting f.'],
+ [/^Hayford/,'Hayford-ellipsoïde (1924)','De internationale ellipsoïde van 1924, gebruikt in BD72 en Lambert 72.'],
+ [/^GRS80/,'GRS80','Geodetic Reference System 1980: de ellipsoïde van ETRS89 en Lambert 2008, bijna gelijk aan WGS84.'],
+ [/^Fundamenteel punt$/,'Fundamenteel punt','Het punt waar een lokaal datum aan de aarde vastgemaakt wordt. Voor BD72 is dat de Koninklijke Sterrenwacht in Ukkel.'],
+ [/^Koninklijke Sterrenwacht/,'Koninklijke Sterrenwacht','De sterrenwacht in Ukkel, het fundamenteel punt van BD72.'],
+ [/^Realisatie$/,'Realisatie','Hoe het datum in de praktijk beschikbaar is: voor ETRS89 via een netwerk van permanente GNSS-stations met gekende coördinaten.'],
+ [/^GNSS-netwerk/,'GNSS-netwerk (ETRF)','De European Terrestrial Reference Frame: de concrete coördinaten van referentiestations die ETRS89 realiseren. In Vlaanderen bijvoorbeeld via het FLEPOS-netwerk.'],
+ [/^Kaartprojectie$/,'Kaartprojectie','De wiskundige regel die ellipsoïdische coördinaten (φ, λ) omzet naar vlakke kaartcoördinaten (X, Y).'],
+ [/^Lambert (72|2008)/,'Lambertprojectie','Een conforme kegelprojectie met twee standaardparallellen (49°50′ en 51°10′). Hoeken blijven behouden en de schaalfout blijft over heel België klein.'],
+ [/^Code$/,'EPSG-code','Een uniek nummer voor een coördinatenstelsel. Software zoals QGIS herkent een stelsel via deze code.'],
+ [/^EPSG 31370$/,'EPSG 31370','Belge 1972 / Belgian Lambert 72.'],
+ [/^EPSG 3812$/,'EPSG 3812','ETRS89 / Belgian Lambert 2008.']],
+'theodoliet-fouten':[
+ [/^cirkel links$/,'Cirkel links (CL)','Eerste stand van de kijker: de verticale rand staat links van de kijker, gezien vanuit de waarnemer.'],
+ [/^cirkel rechts$/,'Cirkel rechts (CR)','Tweede stand: kijker doorgeslagen en het instrument 200 gon gedraaid. Collimatie- en kipasfout hebben nu het tegengestelde teken.'],
+ [/^gemiddelde$/,'Gemiddelde van beide standen','Het gemiddelde van CL en CR (na 200 gon correctie). Collimatie- en kipasfout vallen weg; de fout van een niet-verticale staande as niet.'],
+ [/^fout op de richting/,'Fout op de richting','Het verschil tussen de afgelezen en de juiste horizontale richting, in mgon.'],
+ [/gon$/,'Hoogtehoek van het doel','De hoek tussen het horizontale vlak en de richting naar het doel. Hoe steiler je viseert, hoe groter de invloed van collimatie- en kipasfout.']],
+'spreiding-boxplot':[
+ [/^x̄$/,'Gemiddelde x̄','De som van alle waarnemingen gedeeld door hun aantal. Gevoelig voor uitschieters.'],
+ [/^Q1$/,'Eerste kwartiel Q1','25 % van de waarnemingen ligt eronder: de linkerrand van de doos.'],
+ [/^Me$/,'Mediaan Me','De middelste waarneming na sorteren: 50 % ligt eronder. Ongevoelig voor uitschieters.'],
+ [/^Q3$/,'Derde kwartiel Q3','75 % van de waarnemingen ligt eronder: de rechterrand van de doos.'],
+ [/IQR/,'Grens voor uitschieters','Q3 + 1,5 · IQR, met IQR = Q3 − Q1 de interkwartielafstand. Waarnemingen voorbij Q1 − 1,5 · IQR of Q3 + 1,5 · IQR tellen als uitschieter.']],
+'hypothesetest':[
+ [/^x̄$/,'Steekproefgemiddelde x̄','Het gemiddelde van je metingen. De toetsingsgrootheid z vergelijkt het met μ₀.'],
+ [/H₀/,'Verdeling onder H₀','De steekproefverdeling van x̄ als de nulhypothese klopt: centrum μ₀ en standaardafwijking σ/√n. Het rode deel is het kritieke gebied met kans α.'],
+ [/H₁/,'Verdeling onder H₁','De steekproefverdeling als er echt een verschil is. Het cyaan deel buiten het kritieke gebied is β: de kans dat je dat verschil mist.'],
+ [/mm$/,'Afwijking (mm)','Afwijking van het steekproefgemiddelde ten opzichte van de opgegeven waarde μ₀ = 50,000 m.']],
+'azimutale-projecties':[
+ [/^raakvlak$/,'Raakvlak','Het kaartvlak dat de bol in één punt raakt, hier de pool. Daar is de kaart vervormingsvrij.'],
+ [/^pool$/,'Pool (raakpunt)','Het centrum van de azimutale projectie. Vanuit dit punt zijn de richtingen (azimuts) op de kaart juist.'],
+ [/^kaartbeeld$/,'Kaartbeeld','Hoe de breedtecirkels er op het kaartvlak uitzien: concentrische cirkels met straal ρ volgens de formule van de projectie.']],
+'omtrek-aarde':[
+ [/^horizontaal$/,'Horizontaal','Het horizontale vlak op de bergtop, loodrecht op de straal door de berg.'],
+ [/^raakpunt/,'Raakpunt (horizon)','Het punt waar de zichtlijn naar de horizon de aarde raakt. De straal R staat daar loodrecht op de zichtlijn.'],
+ [/^h$/,'Berghoogte h','De hoogte van de berg boven het aardoppervlak, gekend uit een eerdere meting.'],
+ [/^R$/,'Aardstraal R','De straal die je zoekt: R = h · cos θ / (1 − cos θ).'],
+ [/^θ$/,'Dalingshoek θ','De hoek tussen de horizontale en de zichtlijn naar de horizon. Dezelfde hoek vind je in het middelpunt van de aarde terug.']]
+};
+
+let HUIDIG='';window.GLOS=GLOS;
+function setupCanvas(cv,draw0){
   const ctx=cv.getContext('2d');let W=0,H=0;
+  const gl=GLOS[HUIDIG];if(gl){cv._gl=gl;cv._lab=[];glosHover(cv)}
+  const draw=(c,w,h)=>{if(cv._gl)cv._lab=[];draw0(c,w,h)};
   const fit=()=>{const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;H=r.height;if(!W||!H)return;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);draw(ctx,W,H)};
   const ro=new ResizeObserver(fit);ro.observe(cv);
   return {redraw:()=>W&&draw(ctx,W,H),stop:()=>ro.disconnect()};
 }
-const T=(ctx,t,x,y,c,o={})=>{ctx.fillStyle=c;ctx.font=(o.w||600)+' '+(o.s||13)+'px '+(o.m?MONO:FONT);ctx.textAlign=o.a||'left';ctx.textBaseline=o.b||'alphabetic';ctx.fillText(t,x,y);ctx.textAlign='left';ctx.textBaseline='alphabetic'};
+function glosTip(){let t=$('gtip');if(!t){t=document.createElement('div');t.id='gtip';t.setAttribute('role','tooltip');t.hidden=true;document.body.appendChild(t)}return t}
+function glosHover(cv){
+  const hit=e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;for(let i=cv._lab.length-1;i>=0;i--){const b=cv._lab[i];if(x>=b[0]-4&&x<=b[2]+4&&y>=b[1]-4&&y<=b[3]+4)return b}return null};
+  const show=(b,e)=>{const t=glosTip();if(t._b!==b[4]){t.innerHTML='<b>'+b[4][1]+'</b><p>'+b[4][2]+'</p>';t._b=b[4]}t.hidden=false;const w=t.offsetWidth,h=t.offsetHeight;let x=e.clientX+14,y=e.clientY+16;if(x+w>innerWidth-8)x=e.clientX-w-14;if(y+h>innerHeight-8)y=e.clientY-h-12;t.style.left=Math.max(8,x)+'px';t.style.top=Math.max(8,y)+'px'};
+  const hide=()=>{const t=$('gtip');if(t){t.hidden=true;t._b=null}};
+  cv.addEventListener('pointermove',e=>{const b=hit(e);if(b){if(!cv._overTerm)cv._base=cv.style.cursor;cv._overTerm=true;cv.style.cursor='help';if(e.buttons===0)show(b,e)}else{if(cv._overTerm){cv._overTerm=false;cv.style.cursor=cv._base||''}if(e.pointerType==='mouse')hide()}});
+  cv.addEventListener('pointerdown',e=>{const b=hit(e);if(b&&e.pointerType!=='mouse')show(b,e);else hide()});
+  cv.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')hide();cv._overTerm=false});
+  if(!window._gtipInit){window._gtipInit=1;addEventListener('scroll',hide,{passive:true});addEventListener('hashchange',hide);document.addEventListener('pointerdown',e=>{if(!e.target.closest('canvas'))hide()})}
+}
+function glosLegend(){const gl=GLOS[HUIDIG],lg=document.querySelector('#main .legend');if(!gl||!lg)return;const seen=new Set(),rows=gl.filter(g=>!seen.has(g[1])&&seen.add(g[1]));
+  const d=document.createElement('details');d.className='glos';d.innerHTML='<summary>Begrippen in de tekening ('+rows.length+')</summary><p class="note" style="margin:6px 0 10px">Woorden met een stippellijn in de tekening: ga erover met de muis (of tik erop) voor uitleg.</p><dl>'+rows.map(g=>'<dt>'+g[1]+'</dt><dd>'+g[2]+'</dd>').join('')+'</dl>';
+  const src=[...lg.querySelectorAll('p.note')].pop();src?lg.insertBefore(d,src):lg.appendChild(d)}
+const T=(ctx,t,x,y,c,o={})=>{ctx.fillStyle=c;ctx.font=(o.w||600)+' '+(o.s||13)+'px '+(o.m?MONO:FONT);ctx.textAlign=o.a||'left';ctx.textBaseline=o.b||'alphabetic';ctx.fillText(t,x,y);
+  const gl=ctx.canvas._gl;if(gl){const s=String(t).trim(),g=gl.find(e=>e[0].test(s));if(g){const sz=o.s||13,w=ctx.measureText(t).width,al=o.a||'left',x0=al==='center'?x-w/2:al==='right'?x-w:x,bl=o.b||'alphabetic',y0=bl==='middle'?y-sz/2:bl==='top'?y:bl==='bottom'?y-sz:y-sz*0.78,y1=y0+sz*1.02;ctx.canvas._lab.push([x0,y0,x0+w,y1,g]);ctx.save();ctx.globalAlpha*=0.7;ctx.setLineDash([1.5,2.5]);ctx.strokeStyle=c;ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(x0,y1+2);ctx.lineTo(x0+w,y1+2);ctx.stroke();ctx.restore()}}
+  ctx.textAlign='left';ctx.textBaseline='alphabetic'};
 const Ln=(ctx,x1,y1,x2,y2,c,w=1,dash)=>{ctx.beginPath();ctx.setLineDash(dash||[]);ctx.strokeStyle=c;ctx.lineWidth=w;ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.setLineDash([])};
 const Dot=(ctx,x,y,r,fill,stroke,sw=2)=>{ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI);if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=sw;ctx.stroke()}};
 const Tri=(ctx,x,y,r,fill)=>{ctx.beginPath();ctx.moveTo(x,y-r);ctx.lineTo(x+r*.9,y+r*.6);ctx.lineTo(x-r*.9,y+r*.6);ctx.closePath();ctx.fillStyle=fill;ctx.fill()};
@@ -185,7 +335,7 @@ function dragger(cv,hit,move){
   let on=false;
   const pos=ev=>{const r=cv.getBoundingClientRect();return [ev.clientX-r.left,ev.clientY-r.top]};
   cv.addEventListener('pointerdown',ev=>{const p=pos(ev);if(hit(p)){on=true;cv.setPointerCapture(ev.pointerId);cv.style.cursor='grabbing';move(p)}});
-  cv.addEventListener('pointermove',ev=>{const p=pos(ev);if(on)move(p);else cv.style.cursor=hit(p)?'grab':'default'});
+  cv.addEventListener('pointermove',ev=>{const p=pos(ev);if(on)move(p);else cv.style.cursor=hit(p)?'grab':(cv._overTerm?'help':'default')});
   cv.addEventListener('pointerup',()=>{on=false;cv.style.cursor='default'});
 }
 const slider=(id,fn)=>{const e=$(id),o=$(id+'v');const f=()=>{const v=+e.value;if(o)o.textContent=fn?fn(v):v};e.addEventListener('input',f);f();return e};
@@ -1332,18 +1482,18 @@ init(){
   let mode='p',dOverride=null;const la=slider('la',v=>v.toFixed(1).replace('.',',')+'°'),cv=$('cv');
   const parseD=()=>{const m=$('dt').value.match(/(\d+)\s*[\/\-.]\s*(\d+)/);if(!m)return null;const d=+m[1],mo=+m[2];if(mo<1||mo>12||d<1||d>31)return null;return dayOf(mo,d)};
   const c=setupCanvas(cv,(ctx,W,H)=>{
-    const k=K();ctx.clearRect(0,0,W,H);const f=(+la.value)*d2r,R=Math.min(W,H)*0.3,cx=W*0.42,cy=H*0.55;
+    const k=K();ctx.clearRect(0,0,W,H);const f=(+la.value)*d2r,R=Math.min(W*0.3,H*0.28),cx=W*0.42,cy=H*0.6;
     const N=parseD()??193,dl=declin(N)*d2r;
     Dot(ctx,cx,cy,R,k.p2,k.ink,1.5);Ln(ctx,cx,cy-R*1.35,cx,cy+R*1.35,k.mu,1,[5,4]);T(ctx,'aardas',cx+6,cy-R*1.3,k.mu,{s:12});
     Ln(ctx,cx-R*1.2,cy,cx+R*1.2,cy,k.ct,1.2);T(ctx,'evenaar',cx-R*1.2,cy-6,k.ct,{s:12});
     const ox=cx+R*Math.cos(f),oy=cy-R*Math.sin(f),tx=-Math.sin(f),ty=-Math.cos(f);
     Ln(ctx,cx,cy,ox,oy,k.mu,1);ctx.beginPath();ctx.arc(cx,cy,R*0.22,0,-f,true);ctx.strokeStyle=k.ink;ctx.stroke();T(ctx,'φ',cx+R*0.28,cy-R*0.08,k.ink,{w:800});
-    Ln(ctx,ox-tx*R*0.9,oy+ty*R*0.9,ox+tx*R*0.9,oy-ty*R*0.9,k.ink,2.5);T(ctx,'horizon',ox+tx*R*0.6+6,oy-ty*R*0.6-6,k.ink,{s:12});
+    Ln(ctx,ox-tx*R*0.9,oy-ty*R*0.9,ox+tx*R*0.9,oy+ty*R*0.9,k.ink,2.5);T(ctx,'horizon',ox-tx*R*0.9+8,oy-ty*R*0.9+4,k.ink,{s:12,w:700});T(ctx,'N',ox+tx*R*0.9-8,oy+ty*R*0.9-6,k.mu,{w:800,s:12,a:'right'});T(ctx,'Z',ox-tx*R*0.9+8,oy-ty*R*0.9+20,k.mu,{w:800,s:12});
     Dot(ctx,ox,oy,6,k.bk,k.pp,2);
     if(mode==='p'){
-      Ln(ctx,ox,oy,ox,oy-R*1.1,k.bk,2.5);Tri(ctx,ox,oy-R*1.15,8,k.bk);T(ctx,'naar de poolster (∥ aardas)',ox+10,oy-R*1.1,k.bk,{s:12,w:700});
-      ctx.beginPath();ctx.arc(ox,oy,R*0.3,-Math.PI/2,-Math.PI/2-(Math.PI/2-f),true);ctx.strokeStyle=k.bk;ctx.lineWidth=2;ctx.stroke();
-      const hp=f;T(ctx,'h = φ',ox-R*0.38,oy-R*0.2,k.bk,{w:800,a:'right'});
+      Ln(ctx,ox,oy,ox,oy-R*0.85,k.bk,2.5);Tri(ctx,ox,oy-R*0.9,8,k.bk);T(ctx,'naar de poolster (∥ aardas)',ox+10,oy-R*0.85,k.bk,{s:12,w:700});
+      ctx.beginPath();ctx.arc(ox,oy,R*0.3,-Math.PI/2,-Math.PI/2-f,true);ctx.strokeStyle=k.bk;ctx.lineWidth=2;ctx.stroke();
+      const hp=f,ma=-Math.PI/2-f/2;T(ctx,'h = φ',ox+Math.cos(ma)*R*0.42,oy+Math.sin(ma)*R*0.42+5,k.bk,{w:800,a:'right'});
       $('st').innerHTML=`<li style="--c:var(--blauw)"><b>Hoogte poolster</b>h = <span class="num">${dm(hp/d2r)}</span></li><li style="--c:var(--ink)"><b>Breedte</b>φ = h = <span class="num">${dm(f/d2r)}</span></li>`;
       $('rs').textContent='De poolster ligt op ongeveer 0,7° van de hemelpool; voor nauwkeurig werk corrigeer je daarvoor.';
     } else {
@@ -1677,10 +1827,10 @@ init(){
   const c=setupCanvas(cv,(ctx,W,H)=>{
     const k=K();ctx.clearRect(0,0,W,H);const lw=W*0.42,pt=40,pb=50,z0=-4,z1=13,Y=z=>H-pb-(z-z0)/(z1-z0)*(H-pt-pb),x0=50,x1=lw-10;
     ctx.fillStyle=k.tint;ctx.fillRect(x0,Y(0.6),x1-x0,Y(-3.6)-Y(0.6));T(ctx,'zee (getij)',x0+6,Y(-1.5),k.bk,{s:11});
-    [[0,'TAW-nulpunt (gemiddeld laagwater Oostende)',k.ink,2.5],[2.012,'NW-referentie (+2,012 m)',k.ct,1.5]].forEach(([z,l,cl,w])=>{Ln(ctx,x0,Y(z),x1,Y(z),cl,w,z?[6,4]:null);T(ctx,l,x0+4,Y(z)-6,cl,{s:11,w:700})});
+    [[0,'TAW-nulpunt',k.ink,2.5],[2.012,'NW-referentie +2,012 m',k.ct,1.5]].forEach(([z,l,cl,w])=>{Ln(ctx,x0,Y(z),x1,Y(z),cl,w,z?[6,4]:null);T(ctx,l,x0+4,Y(z)-6,cl,{s:11,w:700})});
     for(let z=-2;z<=12;z+=2){T(ctx,nl(z,0)+' m',x0-6,Y(z)+4,k.mu,{s:10,a:'right',m:1})}
-    const h=+hz.value;ctx.fillStyle=k.p2;ctx.fillRect(x0+(x1-x0)*0.55,Y(h),(x1-x0)*0.3,Y(z0)-Y(h));ctx.strokeStyle=k.ink;ctx.strokeRect(x0+(x1-x0)*0.55,Y(h),(x1-x0)*0.3,Y(z0)-Y(h));
-    Dot(ctx,x0+(x1-x0)*0.7,Y(h),6,k.bk,k.pp,2);Ln(ctx,x0+(x1-x0)*0.62,Y(0),x0+(x1-x0)*0.62,Y(h),k.bk,2.5);T(ctx,'H',x0+(x1-x0)*0.62-6,(Y(0)+Y(h))/2,k.bk,{w:800,a:'right'});
+    const h=+hz.value;ctx.fillStyle=k.p2;ctx.fillRect(x0+(x1-x0)*0.68,Y(h),(x1-x0)*0.3,Y(z0)-Y(h));ctx.strokeStyle=k.ink;ctx.strokeRect(x0+(x1-x0)*0.68,Y(h),(x1-x0)*0.3,Y(z0)-Y(h));
+    Dot(ctx,x0+(x1-x0)*0.83,Y(h),6,k.bk,k.pp,2);Ln(ctx,x0+(x1-x0)*0.75,Y(0),x0+(x1-x0)*0.75,Y(h),k.bk,2.5);T(ctx,'H',x0+(x1-x0)*0.75-6,(Y(0)+Y(h))/2,k.bk,{w:800,a:'right'});
     const rx=lw+30,rw=W-rx-20,steps=D[L],bh=Math.min(58,(H-80)/steps.length-12);
     steps.forEach(([t,v],i)=>{const y=40+i*(bh+12);ctx.fillStyle=i===3?k.bk:k.p2;ctx.fillRect(rx,y,rw,bh);ctx.strokeStyle=i===3?k.bk:k.ln;ctx.strokeRect(rx,y,rw,bh);
       T(ctx,t,rx+12,y+bh/2-4,i===3?k.pp:k.mu,{s:11,w:700});T(ctx,v,rx+12,y+bh/2+13,i===3?k.pp:k.ink,{s:13,w:600});if(i<steps.length-1)T(ctx,'↓',rx+rw/2,y+bh+11,k.mu,{s:12,a:'center'})});
@@ -2451,7 +2601,7 @@ function show(){
   $('side').innerHTML=`<a href="#${vak.id}" class="ov"${item?'':' aria-current="page"'}>Overzicht</a>`+vak.groepen.map(([g,its],gi)=>{const hier=item&&its.some(it=>it.id===item.id),kl=its.filter(it=>klaar[it.id]).length;return `<div class="gs${hier?' hier':''}"><button class="gk" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="fl${gi}"><span class="gn">${g}${hier?`<small>${item.t}</small>`:''}</span><span class="gc">${kl}/${its.length}</span><span class="pijl" aria-hidden="true">›</span></button><div class="fly" id="fl${gi}" aria-label="${g}"><div class="fh">${g}</div>`+its.map(it=>`<a href="#${it.id}"${item&&item.id===it.id?' aria-current="page"':''}><span class="dot${klaar[it.id]?' ok':''}"></span>${it.t}</a>`).join('')+'</div></div>'}).join('')+(vak.groepen.length?'<div class="legenda"><span><span class="dot ok"></span>klaar</span><span><span class="dot"></span>gepland</span></div>':'');
   cur?.stop();cur=null;
   const m=$('main');
-  if(item&&klaar[item.id]){m.innerHTML=klaar[item.id].html;cur=klaar[item.id].init()}
+  if(item&&klaar[item.id]){m.innerHTML=klaar[item.id].html;HUIDIG=item.id;cur=klaar[item.id].init();glosLegend()}
   else if(item){m.innerHTML=`<div class="page"><div class="plan"><span class="badge">Gepland</span>${item.ster?' <span class="badge ster">Sterk aanbevolen</span>':''}<h2>${item.t}</h2><p>${item.d}</p><dl><dt>Hoofdstuk</dt><dd>${item.groep}</dd><dt>Interactie</dt><dd>${item.i}</dd><dt>Bron in je map</dt><dd><code>${item.bron}</code></dd></dl></div></div>`}
   else{const [k,n]=tel(vak);m.innerHTML=`<div class="page"><h2>${vak.naam}</h2><p class="sub">${vak.sub||''}${n?` ${k} van ${n} visualisaties zijn klaar.`:''}</p>`+(vak.leeg?`<div class="leeg">${vak.leeg}</div>`:vak.groepen.map(([g,its])=>`<div class="grp">${g}</div><div class="cards">`+its.map(it=>`<a class="card" href="#${it.id}">${klaar[it.id]?'<span class="badge ok">Klaar</span>':'<span class="badge">Gepland</span>'}${it.ster?' <span class="badge ster">Sterk aanbevolen</span>':''}<h3>${it.t}</h3><p>${klaar[it.id]?'Open de interactieve tekening.':it.d}</p></a>`).join('')+'</div>').join(''))+'</div>'}
   if(item)document.title=item.t+' · Landmeetkunde visueel';else document.title='Landmeetkunde visueel · Ba Vastgoed Landmeten';
