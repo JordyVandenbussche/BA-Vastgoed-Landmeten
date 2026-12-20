@@ -88,7 +88,7 @@ aside.side{background:var(--paper-2);border-right:1px solid var(--line);padding:
 @media(max-width:820px){.fh{display:none}.fly{position:static;width:auto;max-height:none;box-shadow:none;border:0;border-radius:0;background:var(--paper);padding:0 0 6px}.gs.open .pijl{transform:rotate(90deg)}}
 #gtip{position:fixed;z-index:60;max-width:320px;background:var(--ink);color:var(--paper);border-radius:8px;padding:10px 12px;font-size:13px;line-height:1.45;box-shadow:0 8px 24px rgba(0,0,0,.22);pointer-events:none}
 #gtip b{display:block;font-size:14px;margin-bottom:3px}#gtip p{margin:0}
-th.gw,td.gw,label.gw,b.gw,dt.gw{text-decoration:underline dotted;text-underline-offset:3px;cursor:help}
+th.gw,td.gw,label.gw,b.gw,dt.gw,button.gw{text-decoration:underline dotted;text-underline-offset:3px;cursor:help}
 details.glos{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:14px 0}
 details.glos summary{cursor:pointer;font-weight:700;font-size:14px;min-height:28px;display:flex;align-items:center}
 details.glos dl{margin:0;display:grid;gap:8px}details.glos dt{font-weight:700;font-size:13px}details.glos dd{margin:0;font-size:13px;color:var(--muted)}
@@ -446,7 +446,58 @@ const GLOS={
  [/^Afst\. [AV]$/,'Stadia-afstand','Afstand instrument–baak: (boven − onder) × 100, in mm, gedeeld door 1000 voor meter.'],
  [/^dA − dV$/,'Afstandsverschil dA − dV','Verschil tussen de afstanden naar baak A en baak V. Houd het klein (hier rood boven 5 m), dan valt de collimatiefout weg.'],
  [/^Δh$/,'Hoogteverschil Δh','A midden − V midden, in mm: positief als het terrein stijgt.'],
- [/^H$/,'Hoogte H','Hoogte in mm na deze opstelling, opgeteld vanaf het startpunt op 10 000 mm (de nulpas uit het sjabloon).']]
+ [/^H$/,'Hoogte H','Hoogte in mm na deze opstelling, opgeteld vanaf het startpunt op 10 000 mm (de nulpas uit het sjabloon).']],
+'tissot':[
+ [/^φ = /,'Gekozen breedte','De breedtecirkel waarvoor de schaalfactoren h en k rechts berekend worden.'],
+ [/^indicatrix$/,'Indicatrix van Tissot','Het beeld van een klein, overal even groot cirkeltje op de bol. Een cirkel betekent conform; even groot overal betekent equivalent.'],
+ [/^evenaar$/,'Evenaar','Breedte 0°. Bij de cilindrische projecties is de schaal langs de evenaar juist (bij Peters op 45°).'],
+ [/^pool$/,'Pool','Het centrum van de azimutale projecties in poolaspect.']],
+'cilinderprojecties':[
+ [/^evenaar$/,'Evenaar','Breedte 0°: een rechte horizontale lijn in alle normale cilindrische projecties.'],
+ [/^nulmeridiaan$/,'Nulmeridiaan','λ = 0°. Alle meridianen worden evenwijdige verticale rechten, op gelijke afstanden.'],
+ [/^centrale meridiaan$/,'Centrale meridiaan','Bij de transversale Mercator raakt de cilinder de bol langs deze meridiaan; daar is de schaal juist. Basis van UTM, met zones van 6°.'],
+ [/^standaardparallel/,'Standaardparallel','Breedte φ₀ waar de cilinder de bol snijdt (of raakt): daar is de schaal juist. Raakt de cilinder, dan is dat de evenaar.']],
+'meetschalen':[
+ [/^Nominaal$/,'Nominaal','Categorieën zonder volgorde. Je kunt alleen tellen en vergelijken op gelijk of verschillend; modus en staafdiagram.'],
+ [/^Ordinaal$/,'Ordinaal','Categorieën met een volgorde, maar de stappen zijn niet gelijk. Mediaan en percentielen kunnen; een gemiddelde niet.'],
+ [/^Interval$/,'Interval','Gelijke stappen, maar geen natuurlijk nulpunt. Verschillen hebben betekenis, verhoudingen niet.'],
+ [/^Ratio$/,'Ratio','Gelijke stappen en een natuurlijk nulpunt: ook “twee keer zoveel” heeft betekenis.']],
+'contract-beslisboom':[
+ [/^Dwaling$/,'Dwaling','Een vergissing over een doorslaggevend element van het contract. Leidt tot nietigheid als ze verschoonbaar is.'],
+ [/^Bedrog$/,'Bedrog','Kunstgrepen of verzwijgen door de andere partij om je tot het contract te brengen.'],
+ [/hoofdbedrog$/,'Hoofdbedrog','Zonder het bedrog was het contract niet gesloten: relatieve nietigheid.'],
+ [/incidenteel bedrog$/,'Incidenteel bedrog','Zonder het bedrog was het contract wel gesloten, maar aan andere voorwaarden: schadevergoeding.'],
+ [/^Geweld$/,'Geweld','Fysieke of morele dwang die een redelijk persoon angst aanjaagt.'],
+ [/^Misbruik van omstandigheden$/,'Misbruik van omstandigheden','Een partij misbruikt de zwakke positie van de andere (nood, onervarenheid) en krijgt zo een kennelijk onevenwichtig contract.'],
+ [/^Benadeling/,'Benadeling','Bij verkoop van een onroerend goed: de verkoper krijgt minder dan 5/12 van de waarde. Hij kan de verkoop binnen 2 jaar laten vernietigen.'],
+ [/^Toch de prestatie$/,'Uitvoering in natura','De schuldeiser eist dat de schuldenaar alsnog uitvoert wat beloofd was, eventueel met een dwangsom.'],
+ [/^Uit het contract stappen$/,'Ontbinding','Het contract wordt beëindigd, eventueel met schadevergoeding.'],
+ [/^Minder betalen$/,'Prijsvermindering','De tegenprestatie wordt verminderd in verhouding tot de gebrekkige uitvoering.'],
+ [/^Zelf ook niet presteren$/,'Exceptie van niet-uitvoering','Je schort je eigen verbintenis op zolang de andere partij niet uitvoert.']],
+'onderzoeksroute':[
+ [/^Probleem$/,'Probleem','Een concreet praktijkprobleem voor een professional in een gemeente, met bronnen die tonen waarom het ertoe doet.'],
+ [/^Doel en onderzoeksvraag$/,'Doel en onderzoeksvraag','Wat de professional na je onderzoek beter kan, en een SMART, open hoofdvraag.'],
+ [/^Deelvragen$/,'Deelvragen','3 tot 5 kleinere vragen die samen de hoofdvraag beantwoorden.'],
+ [/^Zoeken en selecteren$/,'Zoeken en selecteren','Reproduceerbare zoekstrategieën en een selectie van bronnen met de CRAAP-test.'],
+ [/^Toetsen in de praktijk$/,'Toetsen in de praktijk','Een interview met een echte professional om de literatuur aan de lokale praktijk te toetsen.'],
+ [/^Kernbevindingen$/,'Kernbevindingen','2 tot 3 belangrijkste resultaten, elk gesteund door een bron.'],
+ [/^Conclusie en advies$/,'Conclusie en advies','Het antwoord op de hoofdvraag, getoetst aan de lokale praktijk, met 1 tot 2 concrete adviezen.'],
+ [/^Referenties$/,'Referenties (APA 7)','De lijst van alle gebruikte bronnen, alfabetisch, in APA 7-stijl.']],
+'bronnen-weegschaal':[
+ [/Currency/,'Currency (actualiteit)','Is de informatie recent genoeg? Kijk naar publicatie- of wijzigingsdatum.'],
+ [/Relevance/,'Relevance (relevantie)','Beantwoordt de bron je deelvraag, voor de juiste regio en doelgroep?'],
+ [/Authority/,'Authority (autoriteit)','Wie is de auteur of organisatie, en is die deskundig?'],
+ [/Accuracy/,'Accuracy (juistheid)','Is de inhoud onderbouwd met data, wetteksten of onderzoek, en controleerbaar?'],
+ [/Purpose/,'Purpose (doel)','Waarom bestaat de bron: informeren, verkopen of overtuigen?'],
+ [/^sterk$/,'Sterk','De bron voldoet duidelijk aan dit criterium.'],
+ [/^twijfel$/,'Twijfel','Gedeeltelijk of niet te controleren: controleer met een tweede bron.'],
+ [/^zwak$/,'Zwak','De bron voldoet niet aan dit criterium.']],
+'argumentatie':[
+ [/^geldig en waar$/,'Geldig en waar','De conclusie volgt logisch uit de premissen, en die premissen kloppen: dan is de conclusie waar.'],
+ [/^geldig, niet waar$/,'Geldig, niet waar','De vorm is logisch correct, maar minstens één premisse klopt niet. De conclusie is dan niet bewezen.'],
+ [/^niet geldig$/,'Niet geldig','De conclusie volgt niet logisch uit de premissen, ook al klinken ze waar.'],
+ [/^Test$/,'Testen','Probeer een reeks. Een reeks die je eigen idee zou weerleggen, leert je het meest (falsifiëren).'],
+ [/^2 – 4 – 6/,'Startreeks','Een voorbeeld dat de regel volgt. Veel regels passen erbij; alleen testen kan ze onderscheiden.']]
 };
 
 let HUIDIG='';window.GLOS=GLOS;
@@ -1192,6 +1243,10 @@ init(){
     lats.forEach(f0=>{for(let l0=-150;l0<=150;l0+=(p.az?30:60)){ctx.beginPath();for(let t=0;t<=360;t+=10){const v=sph(f0,l0),e=[-Math.sin(l0*d2r),Math.cos(l0*d2r),0],n=[-Math.sin(f0*d2r)*Math.cos(l0*d2r),-Math.sin(f0*d2r)*Math.sin(l0*d2r),Math.cos(f0*d2r)],a=rad*d2r;
       const w=[0,1,2].map(j=>v[j]*Math.cos(a)+(e[j]*Math.cos(t*d2r)+n[j]*Math.sin(t*d2r))*Math.sin(a)),ff=Math.asin(w[2])/d2r,ll=Math.atan2(w[1],w[0])/d2r;if(Math.abs(ff)>84)continue;const q=F(ff,ll);t?ctx.lineTo(...q):ctx.moveTo(...q)}
       ctx.closePath();ctx.globalAlpha=.25;ctx.fillStyle=k.bk;ctx.fill();ctx.globalAlpha=1;ctx.strokeStyle=k.bk;ctx.lineWidth=1.5;ctx.stroke()}});
+    {const lab=(q,tx,cl,o2)=>{if(!q||!isFinite(q[0]))return;ctx.font='700 12px '+FONT;const w=ctx.measureText(tx).width,x=o2.a==='right'?q[0]-w:q[0];ctx.globalAlpha=.85;ctx.fillStyle=k.pp;ctx.fillRect(x-3,q[1]-11,w+6,15);ctx.globalAlpha=1;T(ctx,tx,q[0],q[1],cl,{w:700,s:12,...o2})};
+     const fa=+la.value,qp=p.az?F(fa,135):F(fa,-178);lab(qp?[qp[0]+(p.az?6:4),qp[1]-6]:null,'φ = '+fa+'°',k.ct,{});
+     const qi=p.az?F(30,-150):F(30,-120);lab([qi[0]+14,qi[1]-12],'indicatrix',k.bk,{});
+     if(!p.az){const qe=F(0,178);lab([qe[0]-4,qe[1]-6],'evenaar',k.mu,{a:'right'})}else{const qn=F(85,0);lab([qn[0]+8,qn[1]+4],'pool',k.mu,{})}}
     const fr=(+la.value)*d2r,[h,kk]=p.hk(fr);
     $('ei').textContent=p.n;$('h').textContent=nl(h,3);$('k').textContent=nl(kk,3);$('hk').textContent=nl(h*kk,3);$('r').textContent=nl(h/kk,3);
   });
@@ -1733,6 +1788,11 @@ init(){
     for(let f=lat[0];f<=lat[1];f+=15){const pts=[];for(let l=lonR[0];l<=lonR[1];l+=2)pts.push(F(f,l));line(pts,f===0?k.ct:k.ln,f===0?1.8:1)}
     for(let l=lonR[0];l<=lonR[1];l+=15){const pts=[];for(let f=lat[0];f<=lat[1];f+=1)pts.push(F(f,l));line(pts,l===0?k.ink:k.ln,l===0?1.5:1)}
     if(pj!=='tm'){const ph=+p0.value;[ph,-ph].forEach(v=>{const pts=[];for(let l=-180;l<=180;l+=2)pts.push(F(v,l));line(pts,k.rd,2.5)})}else{const pts=[];for(let f=-89;f<=89;f++)pts.push(F(f,0));line(pts,k.rd,2.5)}
+    {const lab=(q,tx,cl,o2)=>{if(!q||!isFinite(q[0]))return;ctx.font='700 12px '+FONT;const w=ctx.measureText(tx).width,x=o2.a==='right'?q[0]-w:q[0];ctx.globalAlpha=.85;ctx.fillStyle=k.pp;ctx.fillRect(x-3,q[1]-11,w+6,15);ctx.globalAlpha=1;T(ctx,tx,q[0],q[1],cl,{w:700,s:12,...o2})};
+     const L0=lonR[0]+4,qe=Q(F(0,L0));lab([qe[0]+2,qe[1]-6],'evenaar',k.ct,{});
+     const qm=Q(F(pj==='me'?70:75,0));lab([qm[0]+6,qm[1]],pj==='tm'?'centrale meridiaan':'nulmeridiaan',pj==='tm'?k.rd:k.ink,{});
+     if(pj!=='tm'&&+p0.value>0){const qs=Q(F(+p0.value,lonR[1]-4));lab([qs[0]-2,qs[1]-6],'standaardparallel',k.rd,{a:'right'})}
+     if(pj!=='tm'&&+p0.value===0){const qs=Q(F(0,lonR[1]-4));lab([qs[0]-2,qs[1]+16],'standaardparallel = evenaar',k.rd,{a:'right'})}}
     $('fo').textContent=d.fo;$('ei').textContent=d.e;$('cap').textContent=pj==='tm'?'Halve wereld (λ −90° tot +90°) · raster per 15°':'Raster per 15°';p0.disabled=pj==='tm';
   });
   p0.addEventListener('input',c.redraw);
