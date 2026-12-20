@@ -1267,7 +1267,7 @@ init(){
 }},
 {id:'hemelbol',
 html:`<div class="mod">
-<figure class="fig"><canvas id="cv" aria-label="Hemelbol voor een waarnemer met horizon, hemelequator, hemelpool en een ster"></canvas><figcaption>Sleep om te draaien</figcaption></figure>
+<figure class="fig"><canvas id="cv" aria-label="Hemelbol voor een waarnemer met horizon, hemelequator, hemelpool en een ster"></canvas><figcaption style="text-align:right">Sleep om te draaien</figcaption></figure>
 <aside class="legend">
 <h2>De hemelbol</h2>
 <p class="lead">Voor een waarnemer op breedte φ staat de hemelnoordpool φ boven de noordelijke horizon. Een ster met declinatie δ draait in een dag rond die pool. Universele coördinaten (δ, uurhoek) veranderen per plaats niet; plaatselijke (hoogte h, azimut A) wel.</p>
@@ -1302,7 +1302,11 @@ init(){
     const sv=eqv(t,dl),sp=pr(sv);Dot(ctx,pp[0],pp[1],3,k.ink,null);
     const foot=pr([sv[0],sv[1],0]);Ln(ctx,sp[0],sp[1],foot[0],foot[1],k.bk,1.5,[3,3]);
     ctx.globalAlpha=sp[2]>0?1:.45;Dot(ctx,sp[0],sp[1],7,sv[2]>=0?k.bk:k.pp,k.bk,2);T(ctx,'ster',sp[0]+10,sp[1]-8,k.bk,{w:800,s:13});ctx.globalAlpha=1;
-    T(ctx,'horizon',pr([0,1,0])[0]+6,pr([0,1,0])[1]+16,k.mu,{s:12});T(ctx,'hemelequator',pr(eqv(Math.PI*1.5,0))[0]+6,pr(eqv(Math.PI*1.5,0))[1]-6,k.ct,{s:12});
+    const lab=(pts,other,txt,cl,used)=>{const op=other.map(pr);let best=null,bs=-1;pts.forEach(v=>{const p=pr(v);if(p[2]<0.15)return;let d=1e9;op.forEach(q=>{d=Math.min(d,Math.hypot(p[0]-q[0],p[1]-q[1]))});used.forEach(u=>{d=Math.min(d,Math.hypot(p[0]-u[0],p[1]-u[1])*0.8)});if(d>bs){bs=d;best=p}});if(!best)return;
+      const dx=best[0]-cx,dy=best[1]-cy,n=Math.hypot(dx,dy)||1,lx=best[0]+dx/n*14,ly=best[1]+dy/n*14;Dot(ctx,best[0],best[1],3.5,cl,null);
+      ctx.font='800 13px Montserrat,sans-serif';const w=ctx.measureText(txt).width,x=dx<0?lx-w:lx;ctx.globalAlpha=.85;ctx.fillStyle=k.pp;ctx.fillRect(x-3,ly-11,w+6,16);ctx.globalAlpha=1;T(ctx,txt,x,ly+2,cl,{w:800,s:13});used.push([lx,ly])};
+    const used=[pn,sp,...[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1]].map(pr)];lab(hor,eq.concat(mer),'horizon',k.ink,used);lab(eq,hor.concat(mer),'hemelequator',k.ct,used);
+    [['horizon',k.ink,[]],['hemelequator',k.ct,[]],['dagboog van de ster',k.bk,[]],['meridiaan',k.ln,[]]].forEach(([t_,cl],i)=>{Ln(ctx,14,44+i*18,40,44+i*18,cl,i===3?1:2);T(ctx,t_,48,48+i*18,k.ink,{s:12})});
     const h=Math.asin(sv[2]),A=((Math.atan2(sv[1],sv[0])/d2r)+360)%360,hc=90-(+la.value)+(+de.value);
     $('h').textContent=dm(h/d2r);$('A').textContent=nl(A,1)+'°';$('hc').textContent=dm(hc>90?180-hc:hc);
     const circ=(+la.value)>0?(+de.value)>90-(+la.value):(+de.value)<-90-(+la.value),never=(+la.value)>0?(+de.value)<(+la.value)-90:(+de.value)>(+la.value)+90;
