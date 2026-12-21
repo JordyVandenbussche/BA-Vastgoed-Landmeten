@@ -2725,11 +2725,11 @@ init(){
 mods.push(
 {id:'lambdas-cilinder',
 html:`<div class="mod">
-<figure class="fig"><canvas id="cv" aria-label="Links de bol met de meridianen λ₀ en λ, rechts de cilinderkaart met de x-coördinaat"></canvas><figcaption>Sleep de bol om hem rond te draaien · dubbelklik om te centreren</figcaption></figure>
+<figure class="fig"><canvas id="cv" aria-label="Links de bol met de meridianen λ₀ en λ, rechts de cilinderkaart met de x-coördinaat"></canvas><figcaption>Sleep om te draaien · scroll of knijp om te zoomen · dubbelklik om te centreren</figcaption></figure>
 <aside class="legend">
 <h2>λ, λ₀, Δλ en dλ: van lengte naar x op de kaart</h2>
 <p class="lead">Op een cilinderkaart hangt x alleen af van het lengteverschil met de centrale meridiaan: x = R · π/180° · (λ − λ₀) · cos φ₀. Op de bol is hetzelfde lengteverschil korter naarmate je hoger zit, want een parallel is een kleinere cirkel (straal R · cos φ). Dat verschil is de schaalfactor SFx.</p>
-<div class="btns"><button class="btn" id="cen">Bol centreren</button></div>
+<div class="btns"><button class="btn" id="zin" aria-label="Inzoomen">+ Inzoomen</button><button class="btn" id="zut" aria-label="Uitzoomen">− Uitzoomen</button><button class="btn" id="cen">Bol centreren</button></div>
 <label class="ctl">λ₀ centrale meridiaan<input type="range" id="l0" min="-30" max="30" step="1" value="0"><output id="l0v"></output></label>
 <label class="ctl">λ lengte van punt P<input type="range" id="l1" min="-90" max="90" step="1" value="45"><output id="l1v"></output></label>
 <label class="ctl">φ breedte van punt P<input type="range" id="ph" min="0" max="80" step="1" value="51"><output id="phv"></output></label>
@@ -2745,18 +2745,18 @@ html:`<div class="mod">
 <p class="note">Met de muis draai je de bol in alle richtingen; op een tablet draai je horizontaal. Gestippeld is de achterkant van de bol. De y-formule verschilt per projectie (plate carrée, Lambert, Mercator); de x-formule is voor alle normale cilinderprojecties dezelfde. Voor de tekening rechts is y = R · φ gebruikt. R = 6371 km.<br><b>Bron:</b> Afleiding_Cilindrisch_Conform_Mercator.pdf (x_kaart = R · π/180° · (λ − λ₀), SFx = 1/cos φ), 3_2_Cartografie.pptx.</p>
 </aside></div>`,
 init(){
-  const view={l:null,t:22};let G={gx:0,gy:0,gr:0},drag=null;const l0=slider('l0',v=>v+'°'),l1=slider('l1',v=>v+'°'),ph=slider('ph',v=>v+'°'),p0=slider('p0',v=>v+'°'),cv=$('cv'),R=6371;
+  const view={l:null,t:22,z:1};let G={gx:0,gy:0,gr:0},drag=null;const l0=slider('l0',v=>v+'°'),l1=slider('l1',v=>v+'°'),ph=slider('ph',v=>v+'°'),p0=slider('p0',v=>v+'°'),cv=$('cv'),R=6371;
   const c=setupCanvas(cv,(ctx,W,H)=>{
     const k=K();ctx.clearRect(0,0,W,H);
     const L0=+l0.value,L1=+l1.value,F=+ph.value,F0=+p0.value,dl=L1-L0,dr=dl*Math.PI/180,c0=Math.cos(F0*d2r),cf=Math.cos(F*d2r);
-    const stack=W<900||H>W*0.75,gw=stack?W:W*0.5,gh=stack?H*0.52:H;
+    const stack=W<900||H>W*0.75,gw=stack?W:W*0.5,gh=stack?H*0.6:H;
     // ---- bol ----
-    const gr=Math.min(gw*0.36,(gh-60)*0.46),gx=gw/2,gy=40+(gh-40)/2,cl=(view.l==null?(L0+L1)/2:view.l)*d2r,ti=view.t*d2r;G={gx,gy,gr};
+    const gr0=Math.min(gw*0.44,(gh-56)*0.5),gr=gr0*view.z,gx=gw/2,gy=40+(gh-40)/2,cl=(view.l==null?(L0+L1)/2:view.l)*d2r,ti=view.t*d2r;G={gx,gy,gr,gw,gh};ctx.save();ctx.beginPath();ctx.rect(0,34,gw,gh-34);ctx.clip();
     const pr=(f,l)=>{f*=d2r;l=l*d2r-cl;return [gx+gr*Math.cos(f)*Math.sin(l),gy-gr*(Math.cos(ti)*Math.sin(f)-Math.sin(ti)*Math.cos(f)*Math.cos(l)),Math.sin(ti)*Math.sin(f)+Math.cos(ti)*Math.cos(f)*Math.cos(l)]};
-    const path=(pts,cl_,w,dash,back)=>{const seg=(front)=>{ctx.beginPath();let on=false;pts.forEach(p=>{if((p[2]>=0)!==front){on=false;return}on?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]);on=true})};if(back){seg(false);ctx.setLineDash([3,4]);ctx.globalAlpha=.35;ctx.strokeStyle=cl_;ctx.lineWidth=Math.max(1,w*0.6);ctx.stroke();ctx.globalAlpha=1}seg(true);ctx.setLineDash(dash||[]);ctx.strokeStyle=cl_;ctx.lineWidth=w;ctx.stroke();ctx.setLineDash([])};
-    ctx.beginPath();ctx.arc(gx,gy,gr,0,7);ctx.fillStyle=k.p2;ctx.fill();ctx.strokeStyle=k.ln;ctx.lineWidth=1;ctx.stroke();
-    for(let f=-60;f<=80;f+=20){const a=[];for(let l=-180;l<=180;l+=3)a.push(pr(f,l));path(a,k.ln,.7)}
-    for(let l=-180;l<180;l+=15){const a=[];for(let f=-90;f<=90;f+=3)a.push(pr(f,l));path(a,k.ln,.7)}
+    const path=(pts,cl_,w,dash,back)=>{const seg=(front)=>{ctx.beginPath();let on=false;pts.forEach(p=>{if((p[2]>=0)!==front){on=false;return}on?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]);on=true})};if(back){seg(false);if(back<1){ctx.globalAlpha=back;ctx.strokeStyle=cl_;ctx.lineWidth=w;ctx.stroke()}else{ctx.setLineDash([4,4]);ctx.globalAlpha=.55;ctx.strokeStyle=cl_;ctx.lineWidth=Math.max(1.2,w*0.7);ctx.stroke()}ctx.globalAlpha=1;ctx.setLineDash([])}seg(true);ctx.setLineDash(dash||[]);ctx.strokeStyle=cl_;ctx.lineWidth=w;ctx.stroke();ctx.setLineDash([])};
+    {const gg=ctx.createRadialGradient(gx-gr*0.35,gy-gr*0.35,gr*0.1,gx,gy,gr);gg.addColorStop(0,k.tint);gg.addColorStop(1,k.p2);ctx.beginPath();ctx.arc(gx,gy,gr,0,7);ctx.globalAlpha=.35;ctx.fillStyle=gg;ctx.fill();ctx.globalAlpha=1;ctx.strokeStyle=k.mu;ctx.lineWidth=1.2;ctx.stroke()}
+    for(let f=-60;f<=80;f+=20){const a=[];for(let l=-180;l<=180;l+=3)a.push(pr(f,l));path(a,k.ln,.8,null,.3)}
+    for(let l=-180;l<180;l+=15){const a=[];for(let f=-90;f<=90;f+=3)a.push(pr(f,l));path(a,k.ln,.8,null,.3)}
     const mer=(l,col)=>{const a=[];for(let f=-90;f<=90;f+=2)a.push(pr(f,l));path(a,col,2.2,null,1)};
     mer(L0,k.rd);mer(L1,k.bk);
     const arc=(f,cl_,w)=>{const a=[],n=Math.max(2,Math.abs(dl));for(let i=0;i<=n;i++)a.push(pr(f,L0+dl*i/n));path(a,cl_,w,null,1)};
@@ -2770,6 +2770,8 @@ init(){
     lab([P[0]+8,P[1]+16,P[2]],'P',k.bk);
     {const np=pr(90,0);if(np[2]>=0){Dot(ctx,np[0],np[1],3,k.ink,null);lab([np[0]+6,np[1]-4,1],'N',k.mu)}const sp=pr(-90,0);if(sp[2]>=0){Dot(ctx,sp[0],sp[1],3,k.ink,null);lab([sp[0]+6,sp[1]+12,1],'Z',k.mu)}}
     T(ctx,'Bol',14,48,k.ink,{w:800,s:14});
+    if(view.z>1.01)T(ctx,'zoom ×'+nl(view.z,1),gw-12,52,k.mu,{s:12,a:'right'});
+    ctx.restore();
     // ---- kaart ----
     const mx=stack?0:gw,my=stack?gh:0,mw=stack?W:W-gw,mh=stack?H-gh:H;
     const xmax=Math.PI*0.62,ymax=85*d2r,sc=Math.min((mw-40)/(2*xmax),(mh-(stack?80:110))/ymax),ox=mx+mw/2,oy=my+mh-36;
@@ -2798,11 +2800,17 @@ init(){
   });
   [l0,l1,ph,p0].forEach(e=>e.addEventListener('input',c.redraw));
   cv.style.touchAction='pan-y';
-  const inG=e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;return Math.hypot(x-G.gx,y-G.gy)<=G.gr+6};
+  const inG=e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;return Math.hypot(x-G.gx,y-G.gy)<=G.gr+6&&x<=G.gw&&y<=G.gh&&y>=34};
   cv.addEventListener('pointerdown',e=>{if(!inG(e))return;drag={x:e.clientX,y:e.clientY,l:view.l==null?(+l0.value+ +l1.value)/2:view.l,t:view.t,touch:e.pointerType!=='mouse'};cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'});
   cv.addEventListener('pointermove',e=>{if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y,s=90/G.gr;view.l=drag.l-dx*s;if(!drag.touch)view.t=Math.max(-89,Math.min(89,drag.t+dy*s));c.redraw();return}if(!cv._overTerm)cv.style.cursor=inG(e)?'grab':''});
+  const zoom=f=>{view.z=Math.max(1,Math.min(6,view.z*f));c.redraw()};
+  cv.addEventListener('wheel',e=>{if(!inG(e))return;e.preventDefault();zoom(Math.exp(-e.deltaY*0.0015))},{passive:false});
+  $('zin').addEventListener('click',()=>zoom(1.4));$('zut').addEventListener('click',()=>zoom(1/1.4));
+  const pts=new Map();let pinch=0;cv.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'){pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===2){const [a,b]=[...pts.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1]);drag=null}}});
+  cv.addEventListener('pointermove',e=>{if(pts.has(e.pointerId)){pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===2&&pinch){const [a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);zoom(d/pinch);pinch=d}}});
+  const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=0};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
   const end=()=>{if(drag){drag=null;cv.style.cursor='grab'}};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
-  const centre=()=>{view.l=null;view.t=22;c.redraw()};cv.addEventListener('dblclick',e=>{if(inG(e))centre()});$('cen').addEventListener('click',centre);
+  const centre=()=>{view.l=null;view.t=22;view.z=1;c.redraw()};cv.addEventListener('dblclick',e=>{if(inG(e))centre()});$('cen').addEventListener('click',centre);
   return c;
 }});
 
