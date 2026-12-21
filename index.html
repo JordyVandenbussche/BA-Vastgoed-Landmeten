@@ -507,6 +507,8 @@ const GLOS={
  [/^x = R·Δλ·cos φ₀$/,'x-coördinaat op de kaart','x = R · π/180° · (λ − λ₀) · cos φ₀. Bij een rakende cilinder (φ₀ = 0) wordt dat R · Δλ.'],
  [/^ook R·Δλ/,'Zelfde lengte op elke breedte','Op de cilinder zijn alle parallellen even lang. Daarom wordt een parallel uitgerekt met factor cos φ₀ / cos φ: dat is SFx.'],
  [/^φ₀$/,'Standaardparallel φ₀','Waar de snijdende cilinder de bol raakt: daar is SFx = 1.'],
+ [/^N$/,'Noordpool','Hier komen alle meridianen samen. Op de kaart wordt dit punt een hele lijn: daar is de uitrekking oneindig.'],
+ [/^Z$/,'Zuidpool','De andere pool, waar de meridianen ook samenkomen.'],
  [/^Bol$/,'Bol','Het origineel: meridianen komen samen in de polen, parallellen worden kleiner naar de pool.'],
  [/^Kaart \(cilinder\)$/,'Kaart','De uitgerolde cilinder: meridianen zijn evenwijdige verticale lijnen, op afstand R · Δλ · cos φ₀ van elkaar.']]
 };
@@ -2723,10 +2725,11 @@ init(){
 mods.push(
 {id:'lambdas-cilinder',
 html:`<div class="mod">
-<figure class="fig"><canvas id="cv" aria-label="Links de bol met de meridianen λ₀ en λ, rechts de cilinderkaart met de x-coördinaat"></canvas><figcaption>De bol en de uitgerolde cilinder · verschuif de schuiven</figcaption></figure>
+<figure class="fig"><canvas id="cv" aria-label="Links de bol met de meridianen λ₀ en λ, rechts de cilinderkaart met de x-coördinaat"></canvas><figcaption>Sleep de bol om hem rond te draaien · dubbelklik om te centreren</figcaption></figure>
 <aside class="legend">
 <h2>λ, λ₀, Δλ en dλ: van lengte naar x op de kaart</h2>
 <p class="lead">Op een cilinderkaart hangt x alleen af van het lengteverschil met de centrale meridiaan: x = R · π/180° · (λ − λ₀) · cos φ₀. Op de bol is hetzelfde lengteverschil korter naarmate je hoger zit, want een parallel is een kleinere cirkel (straal R · cos φ). Dat verschil is de schaalfactor SFx.</p>
+<div class="btns"><button class="btn" id="cen">Bol centreren</button></div>
 <label class="ctl">λ₀ centrale meridiaan<input type="range" id="l0" min="-30" max="30" step="1" value="0"><output id="l0v"></output></label>
 <label class="ctl">λ lengte van punt P<input type="range" id="l1" min="-90" max="90" step="1" value="45"><output id="l1v"></output></label>
 <label class="ctl">φ breedte van punt P<input type="range" id="ph" min="0" max="80" step="1" value="51"><output id="phv"></output></label>
@@ -2739,32 +2742,33 @@ html:`<div class="mod">
 <li style="--c:var(--ink)"><b>Δλ = λ − λ₀</b>het lengteverschil. Alleen dat telt voor x. Met π/180° zet je het om van graden naar radialen, zodat R · Δλ een booglengte in meter wordt.</li>
 <li style="--c:var(--cyaan-t)"><b>dλ</b>een heel klein stukje lengteverschil rond P. Je gebruikt het om de schaalfactor op één plek te vinden: kaart R·dλ tegenover bol R·cos φ·dλ, dus SFx = 1/cos φ.</li>
 </ol>
-<p class="note">De y-formule verschilt per projectie (plate carrée, Lambert, Mercator); de x-formule is voor alle normale cilinderprojecties dezelfde. Voor de tekening rechts is y = R · φ gebruikt. R = 6371 km.<br><b>Bron:</b> Afleiding_Cilindrisch_Conform_Mercator.pdf (x_kaart = R · π/180° · (λ − λ₀), SFx = 1/cos φ), 3_2_Cartografie.pptx.</p>
+<p class="note">Met de muis draai je de bol in alle richtingen; op een tablet draai je horizontaal. Gestippeld is de achterkant van de bol. De y-formule verschilt per projectie (plate carrée, Lambert, Mercator); de x-formule is voor alle normale cilinderprojecties dezelfde. Voor de tekening rechts is y = R · φ gebruikt. R = 6371 km.<br><b>Bron:</b> Afleiding_Cilindrisch_Conform_Mercator.pdf (x_kaart = R · π/180° · (λ − λ₀), SFx = 1/cos φ), 3_2_Cartografie.pptx.</p>
 </aside></div>`,
 init(){
-  const l0=slider('l0',v=>v+'°'),l1=slider('l1',v=>v+'°'),ph=slider('ph',v=>v+'°'),p0=slider('p0',v=>v+'°'),cv=$('cv'),R=6371;
+  const view={l:null,t:22};let G={gx:0,gy:0,gr:0},drag=null;const l0=slider('l0',v=>v+'°'),l1=slider('l1',v=>v+'°'),ph=slider('ph',v=>v+'°'),p0=slider('p0',v=>v+'°'),cv=$('cv'),R=6371;
   const c=setupCanvas(cv,(ctx,W,H)=>{
     const k=K();ctx.clearRect(0,0,W,H);
     const L0=+l0.value,L1=+l1.value,F=+ph.value,F0=+p0.value,dl=L1-L0,dr=dl*Math.PI/180,c0=Math.cos(F0*d2r),cf=Math.cos(F*d2r);
     const stack=W<900||H>W*0.75,gw=stack?W:W*0.5,gh=stack?H*0.52:H;
     // ---- bol ----
-    const gr=Math.min(gw*0.36,(gh-60)*0.46),gx=gw/2,gy=40+(gh-40)/2,cl=(L0+L1)/2*d2r,ti=22*d2r;
+    const gr=Math.min(gw*0.36,(gh-60)*0.46),gx=gw/2,gy=40+(gh-40)/2,cl=(view.l==null?(L0+L1)/2:view.l)*d2r,ti=view.t*d2r;G={gx,gy,gr};
     const pr=(f,l)=>{f*=d2r;l=l*d2r-cl;return [gx+gr*Math.cos(f)*Math.sin(l),gy-gr*(Math.cos(ti)*Math.sin(f)-Math.sin(ti)*Math.cos(f)*Math.cos(l)),Math.sin(ti)*Math.sin(f)+Math.cos(ti)*Math.cos(f)*Math.cos(l)]};
-    const path=(pts,cl_,w,dash)=>{ctx.beginPath();let on=false;pts.forEach(p=>{if(p[2]<0){on=false;return}on?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]);on=true});ctx.setLineDash(dash||[]);ctx.strokeStyle=cl_;ctx.lineWidth=w;ctx.stroke();ctx.setLineDash([])};
+    const path=(pts,cl_,w,dash,back)=>{const seg=(front)=>{ctx.beginPath();let on=false;pts.forEach(p=>{if((p[2]>=0)!==front){on=false;return}on?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]);on=true})};if(back){seg(false);ctx.setLineDash([3,4]);ctx.globalAlpha=.35;ctx.strokeStyle=cl_;ctx.lineWidth=Math.max(1,w*0.6);ctx.stroke();ctx.globalAlpha=1}seg(true);ctx.setLineDash(dash||[]);ctx.strokeStyle=cl_;ctx.lineWidth=w;ctx.stroke();ctx.setLineDash([])};
     ctx.beginPath();ctx.arc(gx,gy,gr,0,7);ctx.fillStyle=k.p2;ctx.fill();ctx.strokeStyle=k.ln;ctx.lineWidth=1;ctx.stroke();
     for(let f=-60;f<=80;f+=20){const a=[];for(let l=-180;l<=180;l+=3)a.push(pr(f,l));path(a,k.ln,.7)}
     for(let l=-180;l<180;l+=15){const a=[];for(let f=-90;f<=90;f+=3)a.push(pr(f,l));path(a,k.ln,.7)}
-    const mer=(l,col)=>{const a=[];for(let f=-90;f<=90;f+=2)a.push(pr(f,l));path(a,col,2.2)};
+    const mer=(l,col)=>{const a=[];for(let f=-90;f<=90;f+=2)a.push(pr(f,l));path(a,col,2.2,null,1)};
     mer(L0,k.rd);mer(L1,k.bk);
-    const arc=(f,cl_,w)=>{const a=[],n=Math.max(2,Math.abs(dl));for(let i=0;i<=n;i++)a.push(pr(f,L0+dl*i/n));path(a,cl_,w)};
+    const arc=(f,cl_,w)=>{const a=[],n=Math.max(2,Math.abs(dl));for(let i=0;i<=n;i++)a.push(pr(f,L0+dl*i/n));path(a,cl_,w,null,1)};
     {const a=[];for(let l=-180;l<=180;l+=3)a.push(pr(0,l));path(a,k.mu,1,[3,3])}
     arc(0,k.ink,3.5);arc(F,k.ct,3.5);
-    const P=pr(F,L1);Dot(ctx,P[0],P[1],5,k.bk,k.pp);
+    const P=pr(F,L1);if(P[2]>=0)Dot(ctx,P[0],P[1],5,k.bk,k.pp);else{ctx.globalAlpha=.4;Dot(ctx,P[0],P[1],4,k.bk,k.pp);ctx.globalAlpha=1}
     const lab=(q,tx,col,o)=>{if(!q||q[2]<0)return;ctx.font='700 12px '+FONT;const w=ctx.measureText(tx).width,x=o&&o.a==='right'?q[0]-w:o&&o.a==='center'?q[0]-w/2:q[0];ctx.globalAlpha=.85;ctx.fillStyle=k.pp;ctx.fillRect(x-3,q[1]-11,w+6,15);ctx.globalAlpha=1;T(ctx,tx,q[0],q[1],col,{w:700,s:12,...(o||{})})};
     const n0=pr(70,L0),n1=pr(70,L1);lab([n0[0]+(dl>=0?-6:6),n0[1],n0[2]],'λ₀',k.rd,{a:dl>=0?'right':'left'});lab([n1[0]+(dl>=0?6:-6),n1[1],n1[2]],'λ',k.bk,{a:dl>=0?'left':'right'});
     const me=pr(0,L0+dl/2);lab([me[0],me[1]+18,me[2]],'R·Δλ',k.ink,{a:'center'});
     const mf=pr(F,L0+dl/2);lab([mf[0],mf[1]-9,mf[2]],'R·cos φ·Δλ',k.ct,{a:'center'});
     lab([P[0]+8,P[1]+16,P[2]],'P',k.bk);
+    {const np=pr(90,0);if(np[2]>=0){Dot(ctx,np[0],np[1],3,k.ink,null);lab([np[0]+6,np[1]-4,1],'N',k.mu)}const sp=pr(-90,0);if(sp[2]>=0){Dot(ctx,sp[0],sp[1],3,k.ink,null);lab([sp[0]+6,sp[1]+12,1],'Z',k.mu)}}
     T(ctx,'Bol',14,48,k.ink,{w:800,s:14});
     // ---- kaart ----
     const mx=stack?0:gw,my=stack?gh:0,mw=stack?W:W-gw,mh=stack?H-gh:H;
@@ -2793,6 +2797,12 @@ init(){
     $('rs').innerHTML=dl===0?'λ = λ₀: het punt ligt op de centrale meridiaan, dus x = 0.':`Controle: kaart / bol = ${nl(Math.abs(xk),1)} / ${nl(wa,1)} = ${nl(Math.abs(xk)/wa,3)}, en cos φ₀ / cos φ = ${nl(c0,3)} / ${nl(cf,3)} = ${nl(c0/cf,3)}. ${Math.abs(F-F0)<0.5?'Op de standaardparallel is SFx = 1: daar klopt de kaart.':F>F0?'Boven de standaardparallel is de kaart in oost-westrichting te groot.':'Tussen de standaardparallellen is de kaart in oost-westrichting te klein.'}`;
   });
   [l0,l1,ph,p0].forEach(e=>e.addEventListener('input',c.redraw));
+  cv.style.touchAction='pan-y';
+  const inG=e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;return Math.hypot(x-G.gx,y-G.gy)<=G.gr+6};
+  cv.addEventListener('pointerdown',e=>{if(!inG(e))return;drag={x:e.clientX,y:e.clientY,l:view.l==null?(+l0.value+ +l1.value)/2:view.l,t:view.t,touch:e.pointerType!=='mouse'};cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'});
+  cv.addEventListener('pointermove',e=>{if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y,s=90/G.gr;view.l=drag.l-dx*s;if(!drag.touch)view.t=Math.max(-89,Math.min(89,drag.t+dy*s));c.redraw();return}if(!cv._overTerm)cv.style.cursor=inG(e)?'grab':''});
+  const end=()=>{if(drag){drag=null;cv.style.cursor='grab'}};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+  const centre=()=>{view.l=null;view.t=22;c.redraw()};cv.addEventListener('dblclick',e=>{if(inG(e))centre()});$('cen').addEventListener('click',centre);
   return c;
 }});
 
