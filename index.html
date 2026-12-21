@@ -520,6 +520,8 @@ const GLOS={
  [/^Bol$/,'Bol','Het origineel: meridianen komen samen in de polen, parallellen worden kleiner naar de pool.'],
  [/^Kaart \(cilinder\)$/,'Kaart','De uitgerolde cilinder: meridianen zijn evenwijdige verticale lijnen, op afstand R · Δλ · cos φ₀ van elkaar.']],
 'cilinder-3d':[
+ [/^×\d/,'Uitrekking van een stukje meridiaan','Bij Mercator wordt elk stukje meridiaan uitgerekt met 1/cos(φ) op die breedte, even veel als de parallel. Daardoor is de projectie conform. De som van de uitgerekte stukjes is y = R · ln tan(45° + φ/2).'],
+ [/^stukjes van 10°/,'Stukjes van 10° op de bol','De meridiaan van P, opgedeeld in stukken van 10°. Op de bol zijn ze allemaal even lang; op de cilinder rekt Mercator ze steeds meer uit naar de pool.'],
  [/^projectiepunt S$/,'Projectiepunt S','Stereografisch: de stralen vertrekken uit het punt op de evenaar tegenover P (in het meridiaanvlak van P). Daaruit volgt y = R · (1 + cos(φ₀)) · tan(φ/2).'],
  [/^projectiepunt \(centrum\)$/,'Projectiepunt: centrum','Gnomisch: de stralen vertrekken uit het centrum van de bol. Daaruit volgt y = R · tan(φ).'],
  [/^boog R/,'Boog langs de meridiaan','Van de evenaar tot P langs de meridiaan: de booglengte is R · φ · π/180.'],
@@ -2978,7 +2980,7 @@ init(){
     seg([0,0,-hz],[0,0,hz],k.mu,1,[2,4]);
     ring(c0,Math.sin(F0*d2r),k.rd,2.4,1);if(F0>0)ring(c0,-Math.sin(F0*d2r),k.rd,2.4,1);
     // parallellen en hun beeld
-    const lr=g.s.cl/d2r+70;
+    const lr=lP;
     for(let f=-75;f<=75;f+=15){const fr=f*d2r,y=yf(fr);if(Math.abs(y)>hz)continue;ring(c0,y,k.ct,1,.3);
       const a=[Math.cos(fr)*Math.cos(lr*d2r),Math.cos(fr)*Math.sin(lr*d2r),Math.sin(fr)],b=[c0*Math.cos(lr*d2r),c0*Math.sin(lr*d2r),y];
       const Sp=[-Math.cos(lr*d2r),-Math.sin(lr*d2r),0];if(m==='gno'){seg([0,0,0],b,k.bk,.9,[3,3])}else if(m==='ste'){seg(Sp,b,k.bk,.9,[3,3])}else if(m==='ort'&&F0===0){seg(a,b,k.bk,.9,[3,3])}else{const hb=[b[0],b[1],Math.sin(fr)];seg(a,hb,k.mu,.8,[2,3]);seg(hb,b,k.bk,1.2,[3,3])}}
@@ -2988,6 +2990,10 @@ init(){
     if(m==='gno')seg([0,0,0],pb,k.bk,2.4);else if(m==='ste')seg(SP,pb,k.bk,2.4);else if(m==='ort'&&F0===0)seg(pa,pb,k.bk,2.4);else{seg(pa,[pb[0],pb[1],Math.sin(F)],k.bk,1.6,[3,3]);seg([pb[0],pb[1],Math.sin(F)],pb,k.bk,2.4)}
     {const a=[];for(let l=0;l<=360;l+=3)a.push(S(F/d2r,l));path(a,k.ct,2.4,null,1)}
     if(Math.abs(yP)<=hz)ring(c0,yP,k.ct,2.4,1);
+    if(m==='con'){const cs=[k.ok,k.bk],lc=lP*d2r;for(let i=0;i<7;i++){const f1=i*10,f2=f1+10,col=cs[i%2],a=[];for(let f=f1;f<=f2;f+=1)a.push(S(f,lP));path(a,col,4.5,null,1);
+        const y1=yf(f1*d2r),y2=yf(f2*d2r);seg([c0*Math.cos(lc),c0*Math.sin(lc),y1],[c0*Math.cos(lc),c0*Math.sin(lc),y2],col,4.5);
+        if(i%2===0){const q=P(c0*Math.cos(lc),c0*Math.sin(lc),(y1+y2)/2);lab([q[0]+10,q[1]+4,q[2]],'×'+nl((y2-y1)/(10*d2r),2),col)}}
+      const sm=S(25,lP+25);lab([sm[0],sm[1],sm[2]],'stukjes van 10° op de bol',k.bk,{a:'center'})}
     if(m==='eqd'){const a=[];for(let f=0;f<=F/d2r+0.01;f+=1)a.push(S(Math.min(f,F/d2r),lP));path(a,k.ok,4,null,1);
       const e0=P(c0*Math.cos(lP*d2r),c0*Math.sin(lP*d2r),0);seg([c0*Math.cos(lP*d2r),c0*Math.sin(lP*d2r),0],pb,k.ok,4);
       const sm=S(F/d2r/2,lP);lab([sm[0]-10,sm[1],sm[2]],'boog R · φ · π/180',k.ok,{a:'right'});const cm=P(c0*Math.cos(lP*d2r),c0*Math.sin(lP*d2r),yP/2);lab([cm[0]+10,cm[1],cm[2]],'recht stuk, even lang',k.ok);
@@ -3051,7 +3057,7 @@ init(){
     if(z0<1)g.ring(Math.cos(+p0.value*d2r),z0,k.rd,2.4,1);
     const d=persp[m],pc=m==='gno'?[0,0,0]:m==='ste'?[0,0,-1]:null;
     const cutR=(r)=>r<=L*1.15;
-    const lr=g.s.cl/d2r+70;
+    const lr=lP;
     for(let f=80;f>=fLow;f-=10){const cc=(90-f)*d2r,r=rho(cc,z0);if(!isFinite(r)||!cutR(r))continue;g.ring(r,z0,k.ct,1,.3);
       const a=[Math.cos(f*d2r)*Math.cos(lr*d2r),Math.cos(f*d2r)*Math.sin(lr*d2r),Math.sin(f*d2r)],b=[r*Math.cos(lr*d2r),r*Math.sin(lr*d2r),z0];
       if(m==='ort')seg(a,b,k.bk,.9,[3,3]);else if(pc)seg(pc,b,k.bk,.8,[3,3]);else{seg(a,b,k.bk,1,[3,3])}}
@@ -3137,7 +3143,7 @@ init(){
     // parallellen op de kegel
     const sRef=pj.slant(pj.r1,pj.z1),rRef=pj.rho(f1),scl=m==='gno'?1:sRef/rRef;
     const onCone=f=>{const r=pj.rho(f);if(!isFinite(r))return null;const s=r*scl,z=pj.za-s*Math.sqrt(1-pj.ngeo*pj.ngeo)*Math.sign(pj.za);return z};
-    const lr=g.s.cl/d2r+70;
+    const lr=lP;
     for(let f=10;f<=80;f+=10){const z=onCone(f*d2r);if(z==null||z<zb||z>zt)continue;g.ring(pj.rz(z),z,k.ct,1,.3);
       const a=[Math.cos(f*d2r)*Math.cos(lr*d2r),Math.cos(f*d2r)*Math.sin(lr*d2r),Math.sin(f*d2r)],b=conePt(z,lr);
       if(m==='gno')seg([0,0,0],b,k.bk,.8,[3,3]);else seg(a,b,k.bk,1,[3,3])}
