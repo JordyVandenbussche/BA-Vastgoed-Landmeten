@@ -501,10 +501,10 @@ const GLOS={
 'lambdas-cilinder':[
  [/^λ₀/,'Centrale meridiaan λ₀','De lengte waar de kaart x = 0 heeft. Je kiest ze zelf: het midden van het kaartgebied of van een UTM-zone.'],
  [/^λ$/,'Lengte λ','De lengte van punt P, gemeten vanaf Greenwich (oost positief).'],
- [/^R·Δλ$/,'Boog op de evenaar','Op de evenaar is de cirkel even groot als de aarde: booglengte = R · Δλ, met Δλ in radialen.'],
- [/^R·cos φ·Δλ$/,'Boog op de parallel','Een parallel op breedte φ is een cirkel met straal R · cos φ. Hetzelfde Δλ geeft daar een kortere boog.'],
+ [/^R·Δλ·π\/180°$/,'Boog op de evenaar','Op de evenaar is de cirkel even groot als de aarde: booglengte = R · Δλ · π/180°, met Δλ in graden.'],
+ [/^R·cos φ·Δλ·π\/180°$/,'Boog op de parallel','Een parallel op breedte φ is een cirkel met straal R · cos φ. Hetzelfde Δλ geeft daar een kortere boog: R · cos φ · Δλ · π/180°.'],
  [/^P$/,'Punt P','Het punt met lengte λ en breedte φ.'],
- [/^x = R·Δλ·cos φ₀$/,'x-coördinaat op de kaart','x = R · π/180° · (λ − λ₀) · cos φ₀. Bij een rakende cilinder (φ₀ = 0) wordt dat R · Δλ.'],
+ [/^X = R·Δλ·π\/180°·cos φ₀$/,'X-coördinaat op de kaart','X = R · (λ − λ₀) · π/180° · cos φ₀, met λ in graden. Bij een rakende cilinder (φ₀ = 0) wordt dat R · Δλ · π/180°.'],
  [/^ook R·Δλ/,'Zelfde lengte op elke breedte','Op de cilinder zijn alle parallellen even lang. Daarom wordt een parallel uitgerekt met factor cos φ₀ / cos φ: dat is SFx.'],
  [/^snijlijn φ₀$/,'Snijlijn φ₀','Een van de twee parallellen waar de snijdende cilinder door de bol gaat. Daar is de cilinderstraal gelijk aan R · cos φ₀ = de straal van de parallel, dus SFx = 1.'],
  [/^snijlijn −φ₀$/,'Snijlijn −φ₀','De tweede snijlijn, even ver ten zuiden van de evenaar.'],
@@ -1839,9 +1839,9 @@ html:`<div class="mod">
 </aside></div>`,
 init(){
   let pj='eq';const p0=slider('p0',v=>v+'°'),cv=$('cv');
-  const D={eq:{f:(f,l,c0)=>[l*c0,f],fo:'x = R·(λ − λ₀)·cos φ₀, y = R·φ (hoeken in radialen)',e:'Equidistant langs de meridianen.'},
-    ea:{f:(f,l,c0)=>[l*c0,Math.sin(f)/c0],fo:'x = R·(λ − λ₀)·cos φ₀, y = R·sin φ / cos φ₀',e:'Equivalent: oppervlakten kloppen, vormen niet.'},
-    me:{f:(f,l,c0)=>{const m=merc(f,l);return [m[0]*c0,m[1]*c0]},fo:'x = R·(λ − λ₀)·cos φ₀, y = R·cos φ₀·ln tan(45° + φ/2)',e:'Conform: hoeken kloppen; rechte lijnen zijn loxodromen.'},
+  const D={eq:{f:(f,l,c0)=>[l*c0,f],fo:'X = R · (λ − λ₀) · π/180° · cos φ₀, Y = R · φ · π/180°',e:'Equidistant langs de meridianen.'},
+    ea:{f:(f,l,c0)=>[l*c0,Math.sin(f)/c0],fo:'X = R · (λ − λ₀) · π/180° · cos φ₀, Y = R · sin φ / cos φ₀',e:'Equivalent: oppervlakten kloppen, vormen niet.'},
+    me:{f:(f,l,c0)=>{const m=merc(f,l);return [m[0]*c0,m[1]*c0]},fo:'X = R · (λ − λ₀) · π/180° · cos φ₀, Y = R · cos φ₀ · ln tg(45° + φ/2)',e:'Conform: hoeken kloppen; rechte lijnen zijn loxodromen.'},
     tm:{f:(f,l)=>{const B=Math.cos(f)*Math.sin(l);if(Math.abs(B)>0.995)return [NaN,NaN];return [0.5*Math.log((1+B)/(1-B)),Math.atan2(Math.tan(f),Math.cos(l))]},fo:'x = R·artanh(cos φ · sin(λ − λ₀)), y = R·bgtg(tg φ / cos(λ − λ₀))',e:'Conform; schaal juist langs de centrale meridiaan.'}};
   const c=setupCanvas(cv,(ctx,W,H)=>{
     const k=K();ctx.clearRect(0,0,W,H);const d=D[pj],c0=Math.cos((+p0.value)*d2r),F=(f,l)=>d.f(f*d2r,l*d2r,c0);
@@ -2779,7 +2779,7 @@ html:`<div class="mod">
 <figure class="fig" style="position:relative;height:clamp(760px,125vh,1100px)"><canvas id="cv" aria-label="Boven de draaibare bol met de cilinder en de meridianen λ₀ en λ, onder de uitgerolde cilinderkaart"></canvas><figcaption>Sleep om te draaien · scroll of knijp om te zoomen · dubbelklik om te centreren</figcaption></figure>
 <aside class="legend">
 <h2>Cilindrische projecties: formules voor x (λ, λ₀, Δλ en dλ)</h2>
-<p class="lead">Op een cilinderkaart hangt x alleen af van het lengteverschil met de centrale meridiaan: x = R · π/180° · (λ − λ₀) · cos φ₀. Op de bol is hetzelfde lengteverschil korter naarmate je hoger zit, want een parallel is een kleinere cirkel (straal R · cos φ). Dat verschil is de schaalfactor SFx.</p>
+<p class="lead">Op een cilinderkaart hangt x alleen af van het lengteverschil met de centrale meridiaan: X = R · (λ − λ₀) · π/180° · cos φ₀. Op de bol is hetzelfde lengteverschil korter naarmate je hoger zit, want een parallel is een kleinere cirkel (straal R · cos φ). Dat verschil is de schaalfactor SFx.</p>
 <div class="btns"><button class="btn" id="zin" aria-label="Inzoomen">+ Inzoomen</button><button class="btn" id="zut" aria-label="Uitzoomen">− Uitzoomen</button><button class="btn" id="cen">Bol centreren</button></div>
 <label class="ctl">λ₀ centrale meridiaan<input type="range" id="l0" min="-30" max="30" step="1" value="0"><output id="l0v"></output></label>
 <label class="ctl">λ lengte van punt P<input type="range" id="l1" min="-90" max="90" step="1" value="45"><output id="l1v"></output></label>
@@ -2793,7 +2793,7 @@ html:`<div class="mod">
 <li style="--c:var(--ink)"><b>Δλ = λ − λ₀</b>het lengteverschil. Alleen dat telt voor x. Met π/180° zet je het om van graden naar radialen, zodat R · Δλ een booglengte in meter wordt.</li>
 <li style="--c:var(--cyaan-t)"><b>dλ</b>een heel klein stukje lengteverschil rond P. Je gebruikt het om de schaalfactor op één plek te vinden: kaart R·dλ tegenover bol R·cos φ·dλ, dus SFx = 1/cos φ.</li>
 </ol>
-<p class="note">Met de muis draai je de bol in alle richtingen; op een tablet draai je horizontaal. Gestippeld is de achterkant van de bol. Rood zijn de lijnen waar de cilinder de bol raakt of snijdt; met de rode handle op de cilinderwand maak je de cilinder smaller (snijdend, straal R·cos φ₀) of breder (rakend, straal R); de cyaan stippellijn is de parallel van P, recht naar buiten geprojecteerd op de cilinder. De parallel gaat hier horizontaal naar de cilinder, dus op de kaart is y = R · sin φ (zoals bij Lambert). Andere cilinderprojecties (plate carrée, Mercator) schuiven de parallel alleen hoger of lager; de x-formule blijft voor alle normale cilinderprojecties dezelfde. R = 6371 km.<br><b>Bron:</b> Afleiding_Cilindrisch_Conform_Mercator.pdf (x_kaart = R · π/180° · (λ − λ₀), SFx = 1/cos φ), 3_2_Cartografie.pptx.</p>
+<p class="note">Met de muis draai je de bol in alle richtingen; op een tablet draai je horizontaal. Gestippeld is de achterkant van de bol. Rood zijn de lijnen waar de cilinder de bol raakt of snijdt; met de rode handle op de cilinderwand maak je de cilinder smaller (snijdend, straal R·cos φ₀) of breder (rakend, straal R); de cyaan stippellijn is de parallel van P, recht naar buiten geprojecteerd op de cilinder. De parallel gaat hier horizontaal naar de cilinder, dus op de kaart is Y = R · sin φ (zoals bij Lambert). Andere cilinderprojecties (plate carrée, Mercator) schuiven de parallel alleen hoger of lager; de x-formule blijft voor alle normale cilinderprojecties dezelfde. R = 6371 km.<br><b>Bron:</b> Afleiding_Cilindrisch_Conform_Mercator.pdf (x_kaart = R · π/180° · (λ − λ₀), SFx = 1/cos φ), 3_2_Cartografie.pptx.</p>
 </aside></div>`,
 init(){
   const view={l:null,t:22,z:1};let G={gx:0,gy:0,gr:0},drag=null,hdrag=null,HD=null;const l0=slider('l0',v=>v+'°'),l1=slider('l1',v=>v+'°'),ph=slider('ph',v=>v+'°'),p0=slider('p0',v=>v+'°'),cv=$('cv'),R=6371;
@@ -2824,8 +2824,8 @@ init(){
     const P=pr(F,L1);if(P[2]>=0)Dot(ctx,P[0],P[1],5,k.bk,k.pp);else{ctx.globalAlpha=.4;Dot(ctx,P[0],P[1],4,k.bk,k.pp);ctx.globalAlpha=1}
     const lab=(q,tx,col,o)=>{if(!q||q[2]<0)return;ctx.font='700 12px '+FONT;const w=ctx.measureText(tx).width,x=o&&o.a==='right'?q[0]-w:o&&o.a==='center'?q[0]-w/2:q[0];ctx.globalAlpha=.85;ctx.fillStyle=k.pp;ctx.fillRect(x-3,q[1]-11,w+6,15);ctx.globalAlpha=1;T(ctx,tx,q[0],q[1],col,{w:700,s:12,...(o||{})})};
     const n0=pr(70,L0),n1=pr(70,L1);lab([n0[0]+(dl>=0?-6:6),n0[1],n0[2]],'λ₀',k.rd,{a:dl>=0?'right':'left'});lab([n1[0]+(dl>=0?6:-6),n1[1],n1[2]],'λ',k.bk,{a:dl>=0?'left':'right'});
-    const me=pr(0,L0+dl/2);lab([me[0],me[1]+18,me[2]],'R·Δλ',k.ink,{a:'center'});
-    const mf=pr(F,L0+dl/2);lab([mf[0],mf[1]-9,mf[2]],'R·cos φ·Δλ',k.ct,{a:'center'});
+    const me=pr(0,L0+dl/2);lab([me[0],me[1]+18,me[2]],'R·Δλ·π/180°',k.ink,{a:'center'});
+    const mf=pr(F,L0+dl/2);lab([mf[0],mf[1]-9,mf[2]],'R·cos φ·Δλ·π/180°',k.ct,{a:'center'});
     lab([P[0]+8,P[1]+16,P[2]],'P',k.bk);
     {const best=(z,txt,col)=>{let q=null;for(let l=-180;l<180;l+=5){const p=prV([c0*Math.cos(l*d2r),c0*Math.sin(l*d2r),z]);if(p[2]>0&&(!q||p[0]>q[0]))q=p}if(q){ctx.font='700 12px '+FONT;const w=ctx.measureText(txt).width;q[0]+6+w>gw-8?lab([q[0]-6,q[1]-10,1],txt,col,{a:'right'}):lab([q[0]+6,q[1]+4,1],txt,col)}};
      best(cz,F0>0?'snijlijn φ₀':'raaklijn (evenaar)',k.rd);if(F0>0)best(-cz,'snijlijn −φ₀',k.rd);
@@ -2862,15 +2862,15 @@ init(){
     if(Math.abs(x1)<=xmax)Dot(ctx,X(x1),Y(Math.sin(F*d2r)),5,k.bk,k.pp);
     const ml=(X(0)+X(xc))/2;
     ctx.save();ctx.strokeStyle=k.ink;ctx.lineWidth=1;Ln(ctx,X(0),Y(0)+16,X(xc),Y(0)+16,k.ink,1);Ln(ctx,X(0),Y(0)+11,X(0),Y(0)+21,k.ink,1);Ln(ctx,X(xc),Y(0)+11,X(xc),Y(0)+21,k.ink,1);ctx.restore();
-    lab([ml,Y(0)+30,1],'x = R·Δλ·cos φ₀',k.ink,{a:'center'});
-    lab([ml,Y(Math.sin(F*d2r))-9,1],F0>0?'ook R·Δλ·cos φ₀':'ook R·Δλ',k.ct,{a:'center'});
-    lab([X(0)+(dl>=0?-6:6),Y(ymax)+16,1],'λ₀ (x = 0)',k.rd,{a:dl>=0?'right':'left'});
+    lab([ml,Y(0)+30,1],'X = R·Δλ·π/180°·cos φ₀',k.ink,{a:'center'});
+    lab([ml,Y(Math.sin(F*d2r))-9,1],F0>0?'ook R·Δλ·π/180°·cos φ₀':'ook R·Δλ·π/180°',k.ct,{a:'center'});
+    lab([X(0)+(dl>=0?-6:6),Y(ymax)+16,1],'λ₀ (X = 0)',k.rd,{a:dl>=0?'right':'left'});
     if(Math.abs(x1)<=xmax)lab([X(x1)+(dl>=0?6:-6),Y(ymax)+16,1],'λ',k.bk,{a:dl>=0?'left':'right'});
     T(ctx,'Kaart (cilinder)',mx+14,my+(stack?18:48),k.ink,{w:800,s:14});
     if(!stack)Ln(ctx,gw,40,gw,H-10,k.ln,1);else Ln(ctx,10,gh,W-10,gh,k.ln,1);
     // ---- getallen ----
     const xk=R*dr*c0,wa=Math.abs(R*cf*dr);
-    $('tb').innerHTML=`<tr><td>Δλ = λ − λ₀</td><td>${nl(dl,0)}°</td></tr><tr><td>Δλ (rad) = Δλ · π/180°</td><td>${nl(dr,4)}</td></tr><tr><td>kaart: x = R·Δλ·cos φ₀</td><td>${nl(xk,1)} km</td></tr><tr><td>bol: R·cos φ·|Δλ|</td><td>${nl(wa,1)} km</td></tr><tr><td>SFx = cos φ₀ / cos φ</td><td>${nl(c0/cf,3)}</td></tr>`;
+    $('tb').innerHTML=`<tr><td>Δλ = λ − λ₀</td><td>${nl(dl,0)}°</td></tr><tr><td>Δλ (rad) = Δλ · π/180°</td><td>${nl(dr,4)}</td></tr><tr><td>kaart: X = R·Δλ·π/180°·cos φ₀</td><td>${nl(xk,1)} km</td></tr><tr><td>bol: R·cos φ·|Δλ|·π/180°</td><td>${nl(wa,1)} km</td></tr><tr><td>SFx = cos φ₀ / cos φ</td><td>${nl(c0/cf,3)}</td></tr>`;
     $('rs').innerHTML=dl===0?'λ = λ₀: het punt ligt op de centrale meridiaan, dus x = 0.':`Controle: kaart / bol = ${nl(Math.abs(xk),1)} / ${nl(wa,1)} = ${nl(Math.abs(xk)/wa,3)}, en cos φ₀ / cos φ = ${nl(c0,3)} / ${nl(cf,3)} = ${nl(c0/cf,3)}. ${Math.abs(F-F0)<0.5?'Op de standaardparallel is SFx = 1: daar klopt de kaart.':F>F0?'Boven de standaardparallel is de kaart in oost-westrichting te groot.':'Tussen de standaardparallellen is de kaart in oost-westrichting te klein.'}`;
   });
   [l0,l1,ph,p0].forEach(e=>e.addEventListener('input',c.redraw));
@@ -2950,7 +2950,7 @@ mods.push(
 html:`<div class="mod">${G3FIG('Draaibare bol in een cilinder; projectiestralen tonen hoe de parallellen op de cilinder komen; eronder de uitgerolde cilinder')}
 <aside class="legend">
 <h2>Cilindrische projecties in 3D: hoe de parallellen op de cilinder komen</h2>
-<p class="lead">x is voor elke normale cilinderprojectie gelijk: x = R · Δλ · cos φ₀. De methodes verschillen alleen in waar een parallel in de hoogte terechtkomt (y). Kies een methode en kijk hoe de parallellen van de bol naar de cilinder gaan.</p>
+<p class="lead">X is voor elke normale cilinderprojectie gelijk: X = R · (λ − λ₀) · π/180° · cos φ₀. De methodes verschillen alleen in waar een parallel in de hoogte terechtkomt (Y). Kies een methode en kijk hoe de parallellen van de bol naar de cilinder gaan.</p>
 ${methodBtns('mt',[['hor','Horizontaal (Lambert)'],['cen','Centraal (middelpunt)'],['pc','Plate carrée'],['mer','Mercator']],'hor')}
 ${G3BTN}
 <label class="ctl">φ breedte van punt P<input type="range" id="ph" min="0" max="80" step="1" value="51"><output id="phv"></output></label>
@@ -2958,12 +2958,12 @@ ${G3BTN}
 <div class="result" id="fo"></div>
 <div class="scroll"><table class="tbl"><tbody id="tb"></tbody></table></div>
 <div class="result" id="rs"></div>
-<p class="note">h = schaalfactor langs de meridiaan, k = langs de parallel. h = k: conform (hoeken juist). h · k = 1: equivalent (oppervlaktes juist). Horizontaal en centraal zijn echte perspectieven (stralen); plate carrée en Mercator zijn berekend, de stippellijn toont hoe ver de parallel verschuift tegenover horizontaal. Bij een snijdende cilinder deelt de echte Lambert-projectie y nog door cos φ₀ om equivalent te blijven.<br><b>Bron:</b> 3_2_Cartografie.pptx, Afleiding_Cilindrisch_Conform_Mercator.pdf.</p>
+<p class="note">h = schaalfactor langs de meridiaan, k = langs de parallel. h = k: conform (hoeken juist). h · k = 1: equivalent (oppervlaktes juist). Horizontaal en centraal zijn echte perspectieven (stralen); plate carrée en Mercator zijn berekend, de stippellijn toont hoe ver de parallel verschuift tegenover horizontaal. Bij een snijdende cilinder deelt de echte Lambert-projectie Y nog door cos φ₀ om equivalent te blijven.<br><b>Bron:</b> 3_2_Cartografie.pptx, Afleiding_Cilindrisch_Conform_Mercator.pdf.</p>
 </aside></div>`,
 init(){
   let m='hor';const ph=slider('ph',x=>x+'°'),p0=slider('p0',x=>x+'°'),cv=$('cv');const g=G3(cv,{l:25,t:18,zin:'zin',zut:'zut',cen:'cen',ext:4.1,wf:0.30});
   const Y={hor:f=>Math.sin(f),cen:(f,c0)=>c0*Math.tan(f),pc:f=>f,mer:(f,c0)=>c0*Math.log(Math.tan(Math.PI/4+f/2))};
-  const FO={hor:'y = R · sin φ (horizontale stralen)',cen:'y = R · cos φ₀ · tg φ (stralen vanuit het middelpunt)',pc:'y = R · φ (meridianen op ware lengte, φ in radialen)',mer:'y = R · cos φ₀ · ln tg(45° + φ/2) (conform)'};
+  const FO={hor:'Y = R · sin φ (horizontale stralen)',cen:'Y = R · cos φ₀ · tg φ (stralen vanuit het middelpunt)',pc:'Y = R · φ · π/180° (meridianen op ware lengte)',mer:'Y = R · cos φ₀ · ln tg(45° + φ/2) (conform)'};
   const c=setupCanvas(cv,(ctx,W,Hh)=>{
     const k=K();ctx.clearRect(0,0,W,Hh);const F=+ph.value*d2r,F0=+p0.value,c0=Math.cos(F0*d2r),gh=Hh*0.68,hz=1.75,lP=20;
     g.begin(ctx,k,[0,0,W,gh]);const {P,S,C,path,lab,ring,seg}=g,yf=f=>Y[m](f,c0);
@@ -3004,8 +3004,8 @@ init(){
     ctx.restore();ctx.strokeStyle=k.ln;ctx.strokeRect(X(-xm),Yc(ym),2*xm*sc,2*ym*sc);
     // getallen
     const hh=(yf(F+1e-5)-yf(F-1e-5))/2e-5,kk=c0/Math.cos(F);
-    $('fo').innerHTML=`<b>${FO[m]}</b><br>x = R · Δλ · cos φ₀ (voor alle normale cilinderprojecties)`;
-    $('tb').innerHTML=`<tr><td>y van P′ (R = 1)</td><td>${fmt3(yP)}</td></tr><tr><td>h langs de meridiaan = dy/dφ</td><td>${fmt3(hh)}</td></tr><tr><td>k langs de parallel = cos φ₀ / cos φ</td><td>${fmt3(kk)}</td></tr><tr><td>h · k (oppervlakte)</td><td>${fmt3(hh*kk)}</td></tr><tr><td>h / k (vorm)</td><td>${fmt3(hh/kk)}</td></tr>`;
+    $('fo').innerHTML=`<b>${FO[m]}</b><br>X = R · (λ − λ₀) · π/180° · cos φ₀ (voor alle normale cilinderprojecties)`;
+    $('tb').innerHTML=`<tr><td>Y van P′ (R = 1)</td><td>${fmt3(yP)}</td></tr><tr><td>h langs de meridiaan = dY/dφ</td><td>${fmt3(hh)}</td></tr><tr><td>k langs de parallel = cos φ₀ / cos φ</td><td>${fmt3(kk)}</td></tr><tr><td>h · k (oppervlakte)</td><td>${fmt3(hh*kk)}</td></tr><tr><td>h / k (vorm)</td><td>${fmt3(hh/kk)}</td></tr>`;
     const conf=Math.abs(hh/kk-1)<1e-3,eq=Math.abs(hh*kk-1)<1e-3;
     $('rs').textContent=conf?'h = k: deze projectie is conform. De ellipsjes blijven cirkels, maar worden groter naar de pool.':eq?'h · k = 1: deze projectie is equivalent. De ellipsjes hebben overal dezelfde oppervlakte, maar worden platter naar de pool.':m==='pc'?'h = 1: langs de meridianen is de kaart op ware lengte (equidistant). Hoeken noch oppervlaktes blijven juist.':'Niet conform en niet equivalent: zowel vorm als oppervlakte worden naar de pool sterk vergroot.';
   });
@@ -3031,7 +3031,7 @@ init(){
   let m='ste';const ph=slider('ph',x=>x+'°'),p0=slider('p0',x=>x+'°'),cv=$('cv');const g=G3(cv,{l:25,t:28,zin:'zin',zut:'zut',cen:'cen',ext:2.6,wf:0.34,dy:0.25});
   const persp={gno:0,ste:1,ort:Infinity};
   const rho=(c,z0)=>{if(m==='ort')return Math.sin(c);if(m==='eqd')return c;if(m==='eqa')return 2*Math.sin(c/2);const d=persp[m],den=Math.cos(c)+d;return den<=1e-6?Infinity:(z0+d)*Math.sin(c)/den};
-  const FO={gno:'ρ = R · tg c (centrum in het middelpunt)',ste:'ρ = 2R · tg(c/2) (centrum in de tegenpool)',ort:'ρ = R · sin c (centrum op oneindig)',eqd:'ρ = R · c (c in radialen: afstanden vanaf de pool juist)',eqa:'ρ = 2R · sin(c/2) (oppervlaktes juist)'};
+  const FO={gno:'ρ = R · tg c (centrum in het middelpunt)',ste:'ρ = 2R · tg(c/2) (centrum in de tegenpool)',ort:'ρ = R · sin c (centrum op oneindig)',eqd:'ρ = R · c · π/180° (afstanden vanaf de pool juist)',eqa:'ρ = 2R · sin(c/2) (oppervlaktes juist)'};
   const c=setupCanvas(cv,(ctx,W,Hh)=>{
     const k=K();ctx.clearRect(0,0,W,Hh);const F=+ph.value,isP=m in persp&&m!=='ort',z0=isP?Math.sin(+p0.value*d2r):1,L=2.0,fLow=(m==='gno'||m==='ort')?0:-30,gh=Hh*0.66,lP=20;
     g.begin(ctx,k,[0,0,W,gh]);const {P,S,path,lab,seg}=g;
