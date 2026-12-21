@@ -506,7 +506,11 @@ const GLOS={
  [/^P$/,'Punt P','Het punt met lengte λ en breedte φ.'],
  [/^x = R·Δλ·cos φ₀$/,'x-coördinaat op de kaart','x = R · π/180° · (λ − λ₀) · cos φ₀. Bij een rakende cilinder (φ₀ = 0) wordt dat R · Δλ.'],
  [/^ook R·Δλ/,'Zelfde lengte op elke breedte','Op de cilinder zijn alle parallellen even lang. Daarom wordt een parallel uitgerekt met factor cos φ₀ / cos φ: dat is SFx.'],
- [/^φ₀$/,'Standaardparallel φ₀','Waar de snijdende cilinder de bol raakt: daar is SFx = 1.'],
+ [/^snijlijn φ₀$/,'Snijlijn φ₀','Een van de twee parallellen waar de snijdende cilinder door de bol gaat. Daar is de cilinderstraal gelijk aan R · cos φ₀ = de straal van de parallel, dus SFx = 1.'],
+ [/^snijlijn −φ₀$/,'Snijlijn −φ₀','De tweede snijlijn, even ver ten zuiden van de evenaar.'],
+ [/^raaklijn \(evenaar\)$/,'Raaklijn (evenaar)','Met φ₀ = 0 raakt de cilinder de bol alleen langs de evenaar. Daar is SFx = 1; overal elders is de kaart breder dan de bol.'],
+ [/^op de cilinder$/,'Parallel op de cilinder','De parallel van P recht naar buiten op de cilinder geprojecteerd. Het stuk tussen λ₀ en λ is daar R · cos φ₀ · Δλ lang: precies de x die je op de uitgerolde kaart ziet.'],
+ [/^cilinder$/,'Cilinder','Het kaartvlak, met straal R · cos φ₀ rond de aardas. Na het uitrollen is dat de kaart eronder.'],
  [/^N$/,'Noordpool','Hier komen alle meridianen samen. Op de kaart wordt dit punt een hele lijn: daar is de uitrekking oneindig.'],
  [/^Z$/,'Zuidpool','De andere pool, waar de meridianen ook samenkomen.'],
  [/^Bol$/,'Bol','Het origineel: meridianen komen samen in de polen, parallellen worden kleiner naar de pool.'],
@@ -2725,7 +2729,7 @@ init(){
 mods.push(
 {id:'lambdas-cilinder',
 html:`<div class="mod">
-<figure class="fig"><canvas id="cv" aria-label="Links de bol met de meridianen λ₀ en λ, rechts de cilinderkaart met de x-coördinaat"></canvas><figcaption>Sleep om te draaien · scroll of knijp om te zoomen · dubbelklik om te centreren</figcaption></figure>
+<figure class="fig" style="position:relative;height:clamp(760px,125vh,1100px)"><canvas id="cv" aria-label="Boven de draaibare bol met de cilinder en de meridianen λ₀ en λ, onder de uitgerolde cilinderkaart"></canvas><figcaption>Sleep om te draaien · scroll of knijp om te zoomen · dubbelklik om te centreren</figcaption></figure>
 <aside class="legend">
 <h2>λ, λ₀, Δλ en dλ: van lengte naar x op de kaart</h2>
 <p class="lead">Op een cilinderkaart hangt x alleen af van het lengteverschil met de centrale meridiaan: x = R · π/180° · (λ − λ₀) · cos φ₀. Op de bol is hetzelfde lengteverschil korter naarmate je hoger zit, want een parallel is een kleinere cirkel (straal R · cos φ). Dat verschil is de schaalfactor SFx.</p>
@@ -2742,16 +2746,16 @@ html:`<div class="mod">
 <li style="--c:var(--ink)"><b>Δλ = λ − λ₀</b>het lengteverschil. Alleen dat telt voor x. Met π/180° zet je het om van graden naar radialen, zodat R · Δλ een booglengte in meter wordt.</li>
 <li style="--c:var(--cyaan-t)"><b>dλ</b>een heel klein stukje lengteverschil rond P. Je gebruikt het om de schaalfactor op één plek te vinden: kaart R·dλ tegenover bol R·cos φ·dλ, dus SFx = 1/cos φ.</li>
 </ol>
-<p class="note">Met de muis draai je de bol in alle richtingen; op een tablet draai je horizontaal. Gestippeld is de achterkant van de bol. De y-formule verschilt per projectie (plate carrée, Lambert, Mercator); de x-formule is voor alle normale cilinderprojecties dezelfde. Voor de tekening rechts is y = R · φ gebruikt. R = 6371 km.<br><b>Bron:</b> Afleiding_Cilindrisch_Conform_Mercator.pdf (x_kaart = R · π/180° · (λ − λ₀), SFx = 1/cos φ), 3_2_Cartografie.pptx.</p>
+<p class="note">Met de muis draai je de bol in alle richtingen; op een tablet draai je horizontaal. Gestippeld is de achterkant van de bol. Rood zijn de lijnen waar de cilinder de bol raakt of snijdt; de cyaan stippellijn is de parallel van P, recht naar buiten geprojecteerd op de cilinder. De parallel gaat hier horizontaal naar de cilinder, dus op de kaart is y = R · sin φ (zoals bij Lambert). Andere cilinderprojecties (plate carrée, Mercator) schuiven de parallel alleen hoger of lager; de x-formule blijft voor alle normale cilinderprojecties dezelfde. R = 6371 km.<br><b>Bron:</b> Afleiding_Cilindrisch_Conform_Mercator.pdf (x_kaart = R · π/180° · (λ − λ₀), SFx = 1/cos φ), 3_2_Cartografie.pptx.</p>
 </aside></div>`,
 init(){
   const view={l:null,t:22,z:1};let G={gx:0,gy:0,gr:0},drag=null;const l0=slider('l0',v=>v+'°'),l1=slider('l1',v=>v+'°'),ph=slider('ph',v=>v+'°'),p0=slider('p0',v=>v+'°'),cv=$('cv'),R=6371;
   const c=setupCanvas(cv,(ctx,W,H)=>{
     const k=K();ctx.clearRect(0,0,W,H);
     const L0=+l0.value,L1=+l1.value,F=+ph.value,F0=+p0.value,dl=L1-L0,dr=dl*Math.PI/180,c0=Math.cos(F0*d2r),cf=Math.cos(F*d2r);
-    const stack=W<900||H>W*0.75,gw=stack?W:W*0.5,gh=stack?H*0.6:H;
+    const stack=W<900||H>W*0.75,gw=stack?W:W*0.5,gh=stack?H*0.68:H;
     // ---- bol ----
-    const gr0=Math.min(gw*0.44,(gh-56)*0.5),gr=gr0*view.z,gx=gw/2,gy=40+(gh-40)/2,cl=(view.l==null?(L0+L1)/2:view.l)*d2r,ti=view.t*d2r;G={gx,gy,gr,gw,gh};ctx.save();ctx.beginPath();ctx.rect(0,34,gw,gh-34);ctx.clip();
+    const gr0=Math.min(gw*0.40,(gh-60)/2.75),gr=gr0*view.z,gx=gw/2,gy=40+(gh-40)/2,cl=(view.l==null?(L0+L1)/2:view.l)*d2r,ti=view.t*d2r;G={gx,gy,gr,gw,gh};ctx.save();ctx.beginPath();ctx.rect(0,34,gw,gh-34);ctx.clip();
     const pr=(f,l)=>{f*=d2r;l=l*d2r-cl;return [gx+gr*Math.cos(f)*Math.sin(l),gy-gr*(Math.cos(ti)*Math.sin(f)-Math.sin(ti)*Math.cos(f)*Math.cos(l)),Math.sin(ti)*Math.sin(f)+Math.cos(ti)*Math.cos(f)*Math.cos(l)]};
     const path=(pts,cl_,w,dash,back)=>{const seg=(front)=>{ctx.beginPath();let on=false;pts.forEach(p=>{if((p[2]>=0)!==front){on=false;return}on?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]);on=true})};if(back){seg(false);if(back<1){ctx.globalAlpha=back;ctx.strokeStyle=cl_;ctx.lineWidth=w;ctx.stroke()}else{ctx.setLineDash([4,4]);ctx.globalAlpha=.55;ctx.strokeStyle=cl_;ctx.lineWidth=Math.max(1.2,w*0.7);ctx.stroke()}ctx.globalAlpha=1;ctx.setLineDash([])}seg(true);ctx.setLineDash(dash||[]);ctx.strokeStyle=cl_;ctx.lineWidth=w;ctx.stroke();ctx.setLineDash([])};
     {const gg=ctx.createRadialGradient(gx-gr*0.35,gy-gr*0.35,gr*0.1,gx,gy,gr);gg.addColorStop(0,k.tint);gg.addColorStop(1,k.p2);ctx.beginPath();ctx.arc(gx,gy,gr,0,7);ctx.globalAlpha=.35;ctx.fillStyle=gg;ctx.fill();ctx.globalAlpha=1;ctx.strokeStyle=k.mu;ctx.lineWidth=1.2;ctx.stroke()}
@@ -2762,33 +2766,45 @@ init(){
     const arc=(f,cl_,w)=>{const a=[],n=Math.max(2,Math.abs(dl));for(let i=0;i<=n;i++)a.push(pr(f,L0+dl*i/n));path(a,cl_,w,null,1)};
     {const a=[];for(let l=-180;l<=180;l+=3)a.push(pr(0,l));path(a,k.mu,1,[3,3])}
     arc(0,k.ink,3.5);arc(F,k.ct,3.5);
+    // cilinder
+    const prV=v=>{const r=Math.hypot(v[0],v[1]),l=Math.atan2(v[1],v[0])-cl;return [gx+gr*r*Math.sin(l),gy-gr*(Math.cos(ti)*v[2]-Math.sin(ti)*r*Math.cos(l)),Math.sin(ti)*v[2]+Math.cos(ti)*r*Math.cos(l)+(r>1.0001?0.0001:0)]};
+    const cz=Math.sin(F0*d2r),hz=1.12,ring=(z,col,w,b)=>{const a=[];for(let l=0;l<=360;l+=3)a.push(prV([c0*Math.cos(l*d2r),c0*Math.sin(l*d2r),z]));path(a,col,w,null,b)};
+    ring(hz,k.mu,1,.25);ring(-hz,k.mu,1,.25);
+    [cl+Math.PI/2,cl-Math.PI/2].forEach(l=>{const a=[prV([c0*Math.cos(l),c0*Math.sin(l),-hz]),prV([c0*Math.cos(l),c0*Math.sin(l),hz])];ctx.beginPath();ctx.moveTo(a[0][0],a[0][1]);ctx.lineTo(a[1][0],a[1][1]);ctx.strokeStyle=k.mu;ctx.lineWidth=1;ctx.stroke()});
+    ring(cz,k.rd,2.6,1);if(F0>0)ring(-cz,k.rd,2.6,1);
+    {const a=[],n=Math.max(2,Math.abs(dl));for(let i=0;i<=n;i++){const l=(L0+dl*i/n)*d2r;a.push(prV([c0*Math.cos(l),c0*Math.sin(l),Math.sin(F*d2r)]))}path(a,k.ct,2.2,[6,4],1);
+     [L0,L1].forEach(L=>{const l=L*d2r,z=Math.sin(F*d2r),p1=prV([cf*Math.cos(l),cf*Math.sin(l),z]),p2=prV([c0*Math.cos(l),c0*Math.sin(l),z]);ctx.save();ctx.globalAlpha=p1[2]<0&&p2[2]<0?.35:1;ctx.setLineDash([2,3]);ctx.strokeStyle=k.ct;ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(p1[0],p1[1]);ctx.lineTo(p2[0],p2[1]);ctx.stroke();ctx.restore()})}
     const P=pr(F,L1);if(P[2]>=0)Dot(ctx,P[0],P[1],5,k.bk,k.pp);else{ctx.globalAlpha=.4;Dot(ctx,P[0],P[1],4,k.bk,k.pp);ctx.globalAlpha=1}
     const lab=(q,tx,col,o)=>{if(!q||q[2]<0)return;ctx.font='700 12px '+FONT;const w=ctx.measureText(tx).width,x=o&&o.a==='right'?q[0]-w:o&&o.a==='center'?q[0]-w/2:q[0];ctx.globalAlpha=.85;ctx.fillStyle=k.pp;ctx.fillRect(x-3,q[1]-11,w+6,15);ctx.globalAlpha=1;T(ctx,tx,q[0],q[1],col,{w:700,s:12,...(o||{})})};
     const n0=pr(70,L0),n1=pr(70,L1);lab([n0[0]+(dl>=0?-6:6),n0[1],n0[2]],'λ₀',k.rd,{a:dl>=0?'right':'left'});lab([n1[0]+(dl>=0?6:-6),n1[1],n1[2]],'λ',k.bk,{a:dl>=0?'left':'right'});
     const me=pr(0,L0+dl/2);lab([me[0],me[1]+18,me[2]],'R·Δλ',k.ink,{a:'center'});
     const mf=pr(F,L0+dl/2);lab([mf[0],mf[1]-9,mf[2]],'R·cos φ·Δλ',k.ct,{a:'center'});
     lab([P[0]+8,P[1]+16,P[2]],'P',k.bk);
+    {const best=(z,txt,col)=>{let q=null;for(let l=-180;l<180;l+=5){const p=prV([c0*Math.cos(l*d2r),c0*Math.sin(l*d2r),z]);if(p[2]>0&&(!q||p[0]>q[0]))q=p}if(q){ctx.font='700 12px '+FONT;const w=ctx.measureText(txt).width;q[0]+6+w>gw-8?lab([q[0]-6,q[1]-10,1],txt,col,{a:'right'}):lab([q[0]+6,q[1]+4,1],txt,col)}};
+     best(cz,F0>0?'snijlijn φ₀':'raaklijn (evenaar)',k.rd);if(F0>0)best(-cz,'snijlijn −φ₀',k.rd);
+     const pm=prV([c0*Math.cos((L0+dl/2)*d2r),c0*Math.sin((L0+dl/2)*d2r),Math.sin(F*d2r)]);lab([pm[0],pm[1]+16,pm[2]],'op de cilinder',k.ct,{a:'center'});
+     const tq=prV([c0*Math.cos(cl-Math.PI/2),c0*Math.sin(cl-Math.PI/2),hz]);lab([tq[0]+6,tq[1]+14,1],'cilinder',k.mu)}
     {const np=pr(90,0);if(np[2]>=0){Dot(ctx,np[0],np[1],3,k.ink,null);lab([np[0]+6,np[1]-4,1],'N',k.mu)}const sp=pr(-90,0);if(sp[2]>=0){Dot(ctx,sp[0],sp[1],3,k.ink,null);lab([sp[0]+6,sp[1]+12,1],'Z',k.mu)}}
     T(ctx,'Bol',14,48,k.ink,{w:800,s:14});
     if(view.z>1.01)T(ctx,'zoom ×'+nl(view.z,1),gw-12,52,k.mu,{s:12,a:'right'});
     ctx.restore();
     // ---- kaart ----
     const mx=stack?0:gw,my=stack?gh:0,mw=stack?W:W-gw,mh=stack?H-gh:H;
-    const xmax=Math.PI*0.62,ymax=85*d2r,sc=Math.min((mw-40)/(2*xmax),(mh-(stack?80:110))/ymax),ox=mx+mw/2,oy=my+mh-36;
+    const ymax=1,sc=Math.min((mh-(stack?90:120))/ymax,(mw-40)/2),xmax=Math.min(Math.PI*0.62,(mw-40)/(2*sc)),ox=mx+mw/2,oy=my+mh-36;
     const X=x=>ox+x*sc,Y=y=>oy-y*sc;
     ctx.fillStyle=k.p2;ctx.fillRect(X(-xmax),Y(ymax),2*xmax*sc,ymax*sc);ctx.strokeStyle=k.ln;ctx.strokeRect(X(-xmax),Y(ymax),2*xmax*sc,ymax*sc);
-    for(let f=0;f<=80;f+=20)Ln(ctx,X(-xmax),Y(f*d2r),X(xmax),Y(f*d2r),k.ln,.7);
+    for(let f=0;f<=80;f+=20)Ln(ctx,X(-xmax),Y(Math.sin(f*d2r)),X(xmax),Y(Math.sin(f*d2r)),k.ln,.7);
     for(let l=-105;l<=105;l+=15){const x=l*d2r*c0;if(Math.abs(x)<=xmax)Ln(ctx,X(x),Y(0),X(x),Y(ymax),k.ln,.7)}
     const x1=dr*c0;
     Ln(ctx,X(0),Y(0),X(0),Y(ymax),k.rd,2.2);if(Math.abs(x1)<=xmax)Ln(ctx,X(x1),Y(0),X(x1),Y(ymax),k.bk,2.2);
     const xc=Math.max(-xmax,Math.min(xmax,x1));
-    Ln(ctx,X(0),Y(0),X(xc),Y(0),k.ink,3.5);Ln(ctx,X(0),Y(F*d2r),X(xc),Y(F*d2r),k.ct,3.5);
-    if(F0>0){Ln(ctx,X(-xmax),Y(F0*d2r),X(xmax),Y(F0*d2r),k.rd,1.2,[6,4]);T(ctx,'φ₀',X(-xmax)+4,Y(F0*d2r)-4,k.rd,{w:700,s:12})}
-    if(Math.abs(x1)<=xmax)Dot(ctx,X(x1),Y(F*d2r),5,k.bk,k.pp);
+    Ln(ctx,X(0),Y(0),X(xc),Y(0),k.ink,3.5);Ln(ctx,X(0),Y(Math.sin(F*d2r)),X(xc),Y(Math.sin(F*d2r)),k.ct,3.5);
+    if(F0>0){Ln(ctx,X(-xmax),Y(cz),X(xmax),Y(cz),k.rd,2,[6,4]);T(ctx,'snijlijn φ₀',X(-xmax)+4,Y(cz)-5,k.rd,{w:700,s:12})}else{Ln(ctx,X(-xmax),Y(0),X(xmax),Y(0),k.rd,2.6);T(ctx,'raaklijn (evenaar)',X(-xmax)+4,Y(0)-5,k.rd,{w:700,s:12})}
+    if(Math.abs(x1)<=xmax)Dot(ctx,X(x1),Y(Math.sin(F*d2r)),5,k.bk,k.pp);
     const ml=(X(0)+X(xc))/2;
     ctx.save();ctx.strokeStyle=k.ink;ctx.lineWidth=1;Ln(ctx,X(0),Y(0)+16,X(xc),Y(0)+16,k.ink,1);Ln(ctx,X(0),Y(0)+11,X(0),Y(0)+21,k.ink,1);Ln(ctx,X(xc),Y(0)+11,X(xc),Y(0)+21,k.ink,1);ctx.restore();
     lab([ml,Y(0)+30,1],'x = R·Δλ·cos φ₀',k.ink,{a:'center'});
-    lab([ml,Y(F*d2r)-9,1],F0>0?'ook R·Δλ·cos φ₀':'ook R·Δλ',k.ct,{a:'center'});
+    lab([ml,Y(Math.sin(F*d2r))-9,1],F0>0?'ook R·Δλ·cos φ₀':'ook R·Δλ',k.ct,{a:'center'});
     lab([X(0)+(dl>=0?-6:6),Y(ymax)+16,1],'λ₀ (x = 0)',k.rd,{a:dl>=0?'right':'left'});
     if(Math.abs(x1)<=xmax)lab([X(x1)+(dl>=0?6:-6),Y(ymax)+16,1],'λ',k.bk,{a:dl>=0?'left':'right'});
     T(ctx,'Kaart (cilinder)',mx+14,my+(stack?18:48),k.ink,{w:800,s:14});
