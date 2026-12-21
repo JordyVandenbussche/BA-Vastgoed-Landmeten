@@ -518,7 +518,50 @@ const GLOS={
  [/^N$/,'Noordpool','Hier komen alle meridianen samen. Op de kaart wordt dit punt een hele lijn: daar is de uitrekking oneindig.'],
  [/^Z$/,'Zuidpool','De andere pool, waar de meridianen ook samenkomen.'],
  [/^Bol$/,'Bol','Het origineel: meridianen komen samen in de polen, parallellen worden kleiner naar de pool.'],
- [/^Kaart \(cilinder\)$/,'Kaart','De uitgerolde cilinder: meridianen zijn evenwijdige verticale lijnen, op afstand R · Δλ · cos φ₀ van elkaar.']]
+ [/^Kaart \(cilinder\)$/,'Kaart','De uitgerolde cilinder: meridianen zijn evenwijdige verticale lijnen, op afstand R · Δλ · cos φ₀ van elkaar.']],
+'cilinder-3d':[
+ [/^P$/,'Punt P','Het punt op de bol, op breedte φ (schuif) en lengte 20°.'],
+ [/^P′$/,'Beeldpunt P′','Waar P op de cilinder (en dus op de kaart) terechtkomt volgens de gekozen methode.'],
+ [/^N$/,'Noordpool','Bij Mercator en centraal ligt de pool op oneindig: hij komt nooit op de cilinder.'],
+ [/^Z$/,'Zuidpool','De andere pool.'],
+ [/^projectiecentrum$/,'Projectiecentrum','Het middelpunt van de bol: van hieruit gaan de stralen bij de centrale cilinderprojectie (y = R · cos φ₀ · tg φ).'],
+ [/^cilinder$/,'Cilinder','Het kaartvlak rond de aardas, straal R · cos φ₀.'],
+ [/^snijlijn φ₀$/,'Snijlijn φ₀','Waar de snijdende cilinder door de bol gaat: k = 1.'],
+ [/^raaklijn \(evenaar\)$/,'Raaklijn (evenaar)','De rakende cilinder raakt de bol langs de evenaar: k = 1 op de evenaar.'],
+ [/^sleep: /,'Handle','Sleep naar binnen: de cilinder wordt smaller en snijdt de bol op ±φ₀.'],
+ [/^Bol en cilinder$/,'Bol en cilinder','Draai en zoom de bol om de stralen van alle kanten te bekijken.'],
+ [/^Uitgerolde cilinder$/,'Uitgerolde cilinder','De kaart: blauwe lijnen zijn parallellen om de 15°, de ellipsjes tonen de vervorming (indicatrix van Tissot).'],
+ [/^zoom/,'Zoomfactor','Hoe ver je ingezoomd bent; dubbelklik zet terug op 1×.']],
+'azimutaal-3d':[
+ [/^P$/,'Punt P','Het punt op de bol, op breedte φ en lengte 20°.'],
+ [/^P′$/,'Beeldpunt P′','Waar de straal door P het kaartvlak treft. De afstand tot de pool is ρ.'],
+ [/^N$/,'Noordpool','Het raakpunt van het vlak en het middelpunt van de kaart.'],
+ [/^Z$/,'Zuidpool','Bij stereografisch het projectiecentrum.'],
+ [/projectiecentrum \(middelpunt\)/,'Projectiecentrum: middelpunt','Gnomonisch: stralen uit het middelpunt. Elke grootcirkel ligt in een vlak door het middelpunt en wordt dus een rechte.'],
+ [/projectiecentrum \(zuidpool\)/,'Projectiecentrum: tegenpool','Stereografisch: stralen uit de zuidpool. Deze projectie is conform.'],
+ [/^stralen evenwijdig/,'Centrum op oneindig','Orthografisch: alle stralen staan loodrecht op het vlak, zoals licht van heel ver weg.'],
+ [/^raakvlak$/,'Raakvlak','Het kaartvlak raakt de bol in de pool: daar is de schaal juist.'],
+ [/^snijvlak$/,'Snijvlak','Het vlak ligt lager en snijdt de bol langs de snijcirkel φ₀: daar is de schaal juist.'],
+ [/^snijcirkel φ₀$/,'Snijcirkel φ₀','De parallel waar het snijvlak de bol snijdt.'],
+ [/^sleep: /,'Handle','Sleep omlaag om van raakvlak naar snijvlak te gaan (alleen voor perspectieve projecties).'],
+ [/^Bol en kaartvlak$/,'Bol en kaartvlak','Draai de bol en kijk hoe de stralen het vlak raken.'],
+ [/^Kaartvlak van bovenaf$/,'Kaartvlak van bovenaf','De kaart: parallellen worden cirkels rond de pool, meridianen rechten vanuit het middelpunt.'],
+ [/^zoom/,'Zoomfactor','Dubbelklik zet terug op 1×.']],
+'kegel-3d':[
+ [/^P$/,'Punt P','Het punt op de bol, op breedte φ en lengte 20°.'],
+ [/^P′$/,'Beeldpunt P′','Waar P op de kegel en in de waaier terechtkomt.'],
+ [/^N$/,'Noordpool','Op de waaier wordt de pool een punt (Lambert) of een cirkelboog (equidistant).'],
+ [/^Z$/,'Zuidpool','Ligt buiten het bruikbare deel van de kegel.'],
+ [/^projectiecentrum$/,'Projectiecentrum','Het middelpunt van de bol: van hieruit gaan de stralen bij de centrale kegelprojectie.'],
+ [/^top van de kegel$/,'Top van de kegel','Hier komen alle meridianen samen. Bij een rakende kegel ligt hij op hoogte R / sin φ₀ boven het middelpunt.'],
+ [/^kegel$/,'Kegel','Het kaartvlak. Uitgerold is het een waaier met hoek θ = n · Δλ.'],
+ [/^raaklijn φ₀$/,'Raaklijn φ₀','De kegel raakt de bol langs deze parallel: k = 1 en n = sin φ₀.'],
+ [/^snijlijn φ₁$/,'Snijlijn φ₁','Eerste standaardparallel van de snijdende kegel: k = 1.'],
+ [/^snijlijn φ₂$/,'Snijlijn φ₂','Tweede standaardparallel. Tussen φ₁ en φ₂ is k iets kleiner dan 1, erbuiten groter.'],
+ [/^sleep: /,'Handle','Sleep naar binnen: de kegel wordt smaller en snijdt de bol langs twee parallellen.'],
+ [/^Bol en kegel$/,'Bol en kegel','Draai de bol om de kegel en de stralen van alle kanten te zien.'],
+ [/^Uitgerolde kegel/,'Waaier','De uitgerolde kegel: meridianen zijn rechten door de top, parallellen cirkelbogen met straal ρ.'],
+ [/^zoom/,'Zoomfactor','Dubbelklik zet terug op 1×.']]
 };
 
 let HUIDIG='';window.GLOS=GLOS;
@@ -1785,7 +1828,7 @@ html:`<div class="mod">
 <figure class="fig"><canvas id="cv" aria-label="Wereldraster in een cilindrische projectie"></canvas><figcaption id="cap"></figcaption></figure>
 <aside class="legend">
 <h2>Cilindrische projecties</h2>
-<p class="lead">Een cilinder raakt of snijdt de bol. Meridianen worden evenwijdige rechte lijnen; het verschil zit in hoe ver de breedtecirkels uit elkaar komen te liggen. Rood zijn de standaardparallellen, waar de schaal juist is. Hoe λ, λ₀ en Δλ samenhangen, zie je in <a href="#lambdas-cilinder">λ, λ₀, Δλ en dλ</a>.</p>
+<p class="lead">Een cilinder raakt of snijdt de bol. Meridianen worden evenwijdige rechte lijnen; het verschil zit in hoe ver de breedtecirkels uit elkaar komen te liggen. Rood zijn de standaardparallellen, waar de schaal juist is. Hoe λ, λ₀ en Δλ samenhangen, zie je in <a href="#lambdas-cilinder">Cilindrische projecties: formules voor x</a>; hoe de parallellen op de cilinder komen in <a href="#cilinder-3d">Cilindrische projecties in 3D</a>.</p>
 <div class="btns" id="pj"><button class="btn pri" data-p="eq">Equidistant</button><button class="btn" data-p="ea">Equivalent (Lambert)</button><button class="btn" data-p="me">Mercator</button><button class="btn" data-p="tm">Transversaal Mercator</button></div>
 <label class="ctl">Standaardparallel φ₀<input type="range" id="p0" min="0" max="60" step="5" value="0"><output id="p0v"></output></label>
 <ol class="steps">
@@ -2735,7 +2778,7 @@ mods.push(
 html:`<div class="mod">
 <figure class="fig" style="position:relative;height:clamp(760px,125vh,1100px)"><canvas id="cv" aria-label="Boven de draaibare bol met de cilinder en de meridianen λ₀ en λ, onder de uitgerolde cilinderkaart"></canvas><figcaption>Sleep om te draaien · scroll of knijp om te zoomen · dubbelklik om te centreren</figcaption></figure>
 <aside class="legend">
-<h2>λ, λ₀, Δλ en dλ: van lengte naar x op de kaart</h2>
+<h2>Cilindrische projecties: formules voor x (λ, λ₀, Δλ en dλ)</h2>
 <p class="lead">Op een cilinderkaart hangt x alleen af van het lengteverschil met de centrale meridiaan: x = R · π/180° · (λ − λ₀) · cos φ₀. Op de bol is hetzelfde lengteverschil korter naarmate je hoger zit, want een parallel is een kleinere cirkel (straal R · cos φ). Dat verschil is de schaalfactor SFx.</p>
 <div class="btns"><button class="btn" id="zin" aria-label="Inzoomen">+ Inzoomen</button><button class="btn" id="zut" aria-label="Uitzoomen">− Uitzoomen</button><button class="btn" id="cen">Bol centreren</button></div>
 <label class="ctl">λ₀ centrale meridiaan<input type="range" id="l0" min="-30" max="30" step="1" value="0"><output id="l0v"></output></label>
@@ -2847,6 +2890,286 @@ init(){
   const centre=()=>{view.l=null;view.t=22;view.z=1;c.redraw()};cv.addEventListener('dblclick',e=>{if(inG(e))centre()});$('cen').addEventListener('click',centre);
   return c;
 }});
+/* gedeelde 3D-bol: draaien, zoomen, handle, transparantie */
+function G3(cv,o){
+  const v={l:o.l||20,t:o.t||22,z:1};let s=null,drag=null,hdrag=null,H=null;const pts=new Map();let pinch=0;
+  const A={v};
+  A.begin=(ctx,k,box)=>{const gr0=Math.min(box[2]*(o.wf||0.40),(box[3]-60)/(o.ext||2.75)),gr=gr0*v.z;
+    s={ctx,k,box,gr,gx:box[0]+box[2]/2,gy:box[1]+40+(box[3]-40)/2+(o.dy||0)*gr,cl:v.l*d2r,ti:v.t*d2r};A.s=s;H=null;
+    ctx.save();ctx.beginPath();ctx.rect(box[0],box[1]+34,box[2],box[3]-34);ctx.clip()};
+  A.end=()=>{const {ctx,k,box}=s;if(v.z>1.01)T(ctx,'zoom ×'+nl(v.z,1),box[0]+box[2]-12,box[1]+52,k.mu,{s:12,a:'right'});ctx.restore()};
+  A.P=(x,y,z)=>{const ca=Math.cos(s.cl),sa=Math.sin(s.cl),xp=x*ca+y*sa,yp=-x*sa+y*ca,ny=Math.cos(s.ti)*z-Math.sin(s.ti)*xp,dep=Math.sin(s.ti)*z+Math.cos(s.ti)*xp,d2=yp*yp+ny*ny;
+    return [s.gx+s.gr*yp,s.gy-s.gr*ny,(d2>=1||dep>=Math.sqrt(1-d2)-2e-3)?1:-1]};
+  A.S=(f,l,r=1)=>{f*=d2r;l*=d2r;return A.P(r*Math.cos(f)*Math.cos(l),r*Math.cos(f)*Math.sin(l),r*Math.sin(f))};
+  A.C=(r,l,z)=>A.P(r*Math.cos(l*d2r),r*Math.sin(l*d2r),z);
+  A.path=(p,col,w,dash,back)=>{const {ctx}=s,seg=f=>{ctx.beginPath();let on=false;p.forEach(q=>{if((q[2]>=0)!==f){on=false;return}on?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);on=true})};
+    if(back){seg(false);if(back<1){ctx.globalAlpha=back;ctx.strokeStyle=col;ctx.lineWidth=w;ctx.stroke()}else{ctx.setLineDash([4,4]);ctx.globalAlpha=.55;ctx.strokeStyle=col;ctx.lineWidth=Math.max(1.2,w*0.7);ctx.stroke()}ctx.globalAlpha=1;ctx.setLineDash([])}
+    seg(true);ctx.setLineDash(dash||[]);ctx.strokeStyle=col;ctx.lineWidth=w;ctx.stroke();ctx.setLineDash([])};
+  A.seg=(a,b,col,w,dash)=>{const n=24,p=[];for(let i=0;i<=n;i++){const t=i/n;p.push(A.P(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t))}A.path(p,col,w,dash,1)};
+  A.lab=(q,tx,col,op)=>{if(!q||q[2]<0)return;const {ctx,k,box}=s;ctx.font='700 12px '+FONT;const w=ctx.measureText(tx).width;let a=op&&op.a||'left',x=q[0];
+    if(a==='left'&&x+w>box[0]+box[2]-6){a='right';x=q[0]-12}if(a==='right'&&x-w<box[0]+6){a='left';x=q[0]+12}
+    const x0=a==='right'?x-w:a==='center'?x-w/2:x;ctx.globalAlpha=.85;ctx.fillStyle=k.pp;ctx.fillRect(x0-3,q[1]-11,w+6,15);ctx.globalAlpha=1;T(ctx,tx,x,q[1],col,{w:700,s:12,a})};
+  A.sphere=()=>{const {ctx,k,gx,gy,gr}=s,g=ctx.createRadialGradient(gx-gr*.35,gy-gr*.35,gr*.1,gx,gy,gr);g.addColorStop(0,k.tint);g.addColorStop(1,k.p2);
+    ctx.beginPath();ctx.arc(gx,gy,gr,0,7);ctx.globalAlpha=.35;ctx.fillStyle=g;ctx.fill();ctx.globalAlpha=1;ctx.strokeStyle=k.mu;ctx.lineWidth=1.2;ctx.stroke();
+    for(let f=-60;f<=80;f+=20){const a=[];for(let l=-180;l<=180;l+=4)a.push(A.S(f,l));A.path(a,k.ln,.8,null,.3)}
+    for(let l=-180;l<180;l+=30){const a=[];for(let f=-90;f<=90;f+=4)a.push(A.S(f,l));A.path(a,k.ln,.8,null,.3)}
+    {const a=[];for(let l=-180;l<=180;l+=3)a.push(A.S(0,l));A.path(a,k.mu,1,[3,3],.3)}
+    const np=A.S(90,0);if(np[2]>=0){Dot(ctx,np[0],np[1],3,k.ink,null);A.lab([np[0]+6,np[1]-5,1],'N',k.mu)}
+    const sp=A.S(-90,0);if(sp[2]>=0){Dot(ctx,sp[0],sp[1],3,k.ink,null);A.lab([sp[0]+6,sp[1]+13,1],'Z',k.mu)}};
+  A.ring=(r,z,col,w,back,dash)=>{const a=[];for(let l=0;l<=360;l+=3)a.push(A.C(r,l,z));A.path(a,col,w,dash,back)};
+  A.handle=(q,txt,cb)=>{const {ctx,k}=s;H={x:q[0],y:q[1],cb};ctx.beginPath();ctx.arc(q[0],q[1],9,0,7);ctx.fillStyle=k.rd;ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=k.pp;ctx.stroke();
+    ctx.fillStyle=k.pp;[1,-1].forEach(d=>{ctx.beginPath();ctx.moveTo(q[0]+d*6,q[1]);ctx.lineTo(q[0]+d*2,q[1]-3.5);ctx.lineTo(q[0]+d*2,q[1]+3.5);ctx.closePath();ctx.fill()});
+    if(o.vh){ctx.save();ctx.translate(q[0],q[1]);ctx.restore()}A.lab([q[0]-14,q[1]+4,1],txt,k.rd,{a:'right'})};
+  const rel=e=>{const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
+  const inG=e=>{if(!s)return false;const [x,y]=rel(e),b=s.box;return x>=b[0]&&x<=b[0]+b[2]&&y>=b[1]+34&&y<=b[1]+b[3]&&Math.hypot(x-s.gx,y-s.gy)<=s.gr*(o.hit||1.6)};
+  const onH=e=>{if(!H)return false;const [x,y]=rel(e);return Math.hypot(x-H.x,y-H.y)<=14};
+  cv.style.touchAction='pan-y';
+  cv.addEventListener('pointerdown',e=>{if(onH(e)){hdrag=true;cv.setPointerCapture(e.pointerId);e.stopImmediatePropagation()}},true);
+  cv.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'){pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===2){const [a,b]=[...pts.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1]);drag=null;return}}
+    if(hdrag||!inG(e))return;drag={x:e.clientX,y:e.clientY,l:v.l,t:v.t,touch:e.pointerType!=='mouse'};cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'});
+  cv.addEventListener('pointermove',e=>{if(pts.has(e.pointerId)){pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===2&&pinch){const [a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);A.zoom(d/pinch);pinch=d;return}}
+    if(hdrag&&H){const [x,y]=rel(e);H.cb(x,y);return}if(onH(e)){cv.style.cursor='ew-resize';return}
+    if(drag){const sc=90/s.gr;v.l=drag.l-(e.clientX-drag.x)*sc;if(!drag.touch)v.t=Math.max(-89,Math.min(89,drag.t+(e.clientY-drag.y)*sc));A.redraw();return}
+    if(!cv._overTerm)cv.style.cursor=inG(e)?'grab':''});
+  const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=0;hdrag=null;if(drag){drag=null;cv.style.cursor='grab'}};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+  A.zoom=f=>{v.z=Math.max(1,Math.min(6,v.z*f));A.redraw()};
+  cv.addEventListener('wheel',e=>{if(!inG(e))return;e.preventDefault();A.zoom(Math.exp(-e.deltaY*0.0015))},{passive:false});
+  const centre=()=>{v.l=o.l||20;v.t=o.t||22;v.z=1;A.redraw()};cv.addEventListener('dblclick',e=>{if(inG(e))centre()});
+  if(o.zin)$(o.zin).addEventListener('click',()=>A.zoom(1.4));if(o.zut)$(o.zut).addEventListener('click',()=>A.zoom(1/1.4));if(o.cen)$(o.cen).addEventListener('click',centre);
+  A.redraw=()=>{};return A;
+}
+const G3BTN=`<div class="btns"><button class="btn" id="zin">+ Inzoomen</button><button class="btn" id="zut">− Uitzoomen</button><button class="btn" id="cen">Bol centreren</button></div>`;
+const G3FIG=(aria)=>`<figure class="fig" style="position:relative;height:clamp(760px,125vh,1100px)"><canvas id="cv" aria-label="${aria}"></canvas><figcaption>Sleep om te draaien · scroll of knijp om te zoomen · dubbelklik om te centreren</figcaption></figure>`;
+function methodBtns(id,list,cur){return `<div class="btns" id="${id}">${list.map(([k,t])=>`<button class="btn${k===cur?' pri':''}" data-m="${k}">${t}</button>`).join('')}</div>`}
+function bindMethods(id,set){$(id).addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;[...$(id).children].forEach(x=>x.classList.toggle('pri',x===b));set(b.dataset.m)})}
+const fmt3=v=>isFinite(v)?nl(v,3):'∞';
+
+mods.push(
+/* ================= CILINDER ================= */
+{id:'cilinder-3d',
+html:`<div class="mod">${G3FIG('Draaibare bol in een cilinder; projectiestralen tonen hoe de parallellen op de cilinder komen; eronder de uitgerolde cilinder')}
+<aside class="legend">
+<h2>Cilindrische projecties in 3D: hoe de parallellen op de cilinder komen</h2>
+<p class="lead">x is voor elke normale cilinderprojectie gelijk: x = R · Δλ · cos φ₀. De methodes verschillen alleen in waar een parallel in de hoogte terechtkomt (y). Kies een methode en kijk hoe de parallellen van de bol naar de cilinder gaan.</p>
+${methodBtns('mt',[['hor','Horizontaal (Lambert)'],['cen','Centraal (middelpunt)'],['pc','Plate carrée'],['mer','Mercator']],'hor')}
+${G3BTN}
+<label class="ctl">φ breedte van punt P<input type="range" id="ph" min="0" max="80" step="1" value="51"><output id="phv"></output></label>
+<label class="ctl">φ₀ standaardparallel (of sleep de handle)<input type="range" id="p0" min="0" max="60" step="1" value="0"><output id="p0v"></output></label>
+<div class="result" id="fo"></div>
+<div class="scroll"><table class="tbl"><tbody id="tb"></tbody></table></div>
+<div class="result" id="rs"></div>
+<p class="note">h = schaalfactor langs de meridiaan, k = langs de parallel. h = k: conform (hoeken juist). h · k = 1: equivalent (oppervlaktes juist). Horizontaal en centraal zijn echte perspectieven (stralen); plate carrée en Mercator zijn berekend, de stippellijn toont hoe ver de parallel verschuift tegenover horizontaal. Bij een snijdende cilinder deelt de echte Lambert-projectie y nog door cos φ₀ om equivalent te blijven.<br><b>Bron:</b> 3_2_Cartografie.pptx, Afleiding_Cilindrisch_Conform_Mercator.pdf.</p>
+</aside></div>`,
+init(){
+  let m='hor';const ph=slider('ph',x=>x+'°'),p0=slider('p0',x=>x+'°'),cv=$('cv');const g=G3(cv,{l:25,t:18,zin:'zin',zut:'zut',cen:'cen',ext:4.1,wf:0.30});
+  const Y={hor:f=>Math.sin(f),cen:(f,c0)=>c0*Math.tan(f),pc:f=>f,mer:(f,c0)=>c0*Math.log(Math.tan(Math.PI/4+f/2))};
+  const FO={hor:'y = R · sin φ (horizontale stralen)',cen:'y = R · cos φ₀ · tg φ (stralen vanuit het middelpunt)',pc:'y = R · φ (meridianen op ware lengte, φ in radialen)',mer:'y = R · cos φ₀ · ln tg(45° + φ/2) (conform)'};
+  const c=setupCanvas(cv,(ctx,W,Hh)=>{
+    const k=K();ctx.clearRect(0,0,W,Hh);const F=+ph.value*d2r,F0=+p0.value,c0=Math.cos(F0*d2r),gh=Hh*0.68,hz=1.75,lP=20;
+    g.begin(ctx,k,[0,0,W,gh]);const {P,S,C,path,lab,ring,seg}=g,yf=f=>Y[m](f,c0);
+    T(ctx,'Bol en cilinder',14,48,k.ink,{w:800,s:14});
+    g.sphere();
+    ring(c0,hz,k.mu,1,.25);ring(c0,-hz,k.mu,1,.25);
+    const la=g.s.cl/d2r+90,lb=g.s.cl/d2r-90;[la,lb].forEach(l=>seg([c0*Math.cos(l*d2r),c0*Math.sin(l*d2r),-hz],[c0*Math.cos(l*d2r),c0*Math.sin(l*d2r),hz],k.mu,1));
+    seg([0,0,-hz],[0,0,hz],k.mu,1,[2,4]);
+    ring(c0,Math.sin(F0*d2r),k.rd,2.4,1);if(F0>0)ring(c0,-Math.sin(F0*d2r),k.rd,2.4,1);
+    // parallellen en hun beeld
+    const lr=g.s.cl/d2r+70;
+    for(let f=-75;f<=75;f+=15){const fr=f*d2r,y=yf(fr);if(Math.abs(y)>hz)continue;ring(c0,y,k.ct,1,.3);
+      const a=[Math.cos(fr)*Math.cos(lr*d2r),Math.cos(fr)*Math.sin(lr*d2r),Math.sin(fr)],b=[c0*Math.cos(lr*d2r),c0*Math.sin(lr*d2r),y];
+      if(m==='cen'){seg([0,0,0],b,k.bk,.9,[3,3])}else if(m==='hor'){seg(a,b,k.bk,.9,[3,3])}else{const hb=[b[0],b[1],Math.sin(fr)];seg(a,hb,k.mu,.8,[2,3]);seg(hb,b,k.bk,1.2,[3,3])}}
+    if(m==='cen')Dot(ctx,...P(0,0,0).slice(0,2),4,k.bk,k.pp);
+    // P
+    const pa=[Math.cos(F)*Math.cos(lP*d2r),Math.cos(F)*Math.sin(lP*d2r),Math.sin(F)],yP=yf(F),pb=[c0*Math.cos(lP*d2r),c0*Math.sin(lP*d2r),Math.min(hz,yP)];
+    if(m==='cen')seg([0,0,0],pb,k.bk,2.4);else if(m==='hor')seg(pa,pb,k.bk,2.4);else{seg(pa,[pb[0],pb[1],Math.sin(F)],k.bk,1.6,[3,3]);seg([pb[0],pb[1],Math.sin(F)],pb,k.bk,2.4)}
+    {const a=[];for(let l=0;l<=360;l+=3)a.push(S(F/d2r,l));path(a,k.ct,2.4,null,1)}
+    if(Math.abs(yP)<=hz)ring(c0,yP,k.ct,2.4,1);
+    const qa=P(...pa),qb=P(...pb);Dot(ctx,qa[0],qa[1],5,k.bk,k.pp);if(yP<=hz)Dot(ctx,qb[0],qb[1],5,k.bk,k.pp);lab([qa[0]-8,qa[1]-8,qa[2]],'P',k.bk,{a:'right'});if(yP<=hz)lab([qb[0]+8,qb[1]-8,qb[2]],'P′',k.bk);
+    if(m==='cen'){const o=P(0,0,0);lab([o[0]+8,o[1]+14,1],'projectiecentrum',k.bk)}
+    {const t=P(c0*Math.cos(lb*d2r),c0*Math.sin(lb*d2r),hz);lab([t[0]+6,t[1]+14,1],'cilinder',k.mu)}
+    {const q=P(c0*Math.cos(la*d2r),c0*Math.sin(la*d2r),Math.sin(F0*d2r));lab([q[0]+6,q[1]+4,1],F0>0?'snijlijn φ₀':'raaklijn (evenaar)',k.rd)}
+    const hp=P(c0*Math.cos(la*d2r),c0*Math.sin(la*d2r),-0.6);
+    g.handle(hp,'sleep: cilinder smaller of breder',(x)=>{const rr=Math.max(0.5,Math.min(1,(x-g.s.gx)/g.s.gr));const f0=Math.round(Math.acos(rr)/d2r);if(f0!==+p0.value){p0.value=f0;p0.dispatchEvent(new Event('input'))}});
+    g.end();
+    // kaart
+    const my=gh,mh=Hh-gh,ym=2.0,sx=(W-40)/(2*Math.PI*c0),sy=(mh-70)/(2*ym),sc=Math.min(sx,sy),ox=W/2,oy=my+28+mh/2-14,X=x=>ox+x*sc,Yc=y=>oy-y*sc;
+    Ln(ctx,10,my,W-10,my,k.ln,1);T(ctx,'Uitgerolde cilinder',14,my+20,k.ink,{w:800,s:14});
+    const xm=Math.PI*c0;ctx.save();ctx.beginPath();ctx.rect(X(-xm),Yc(ym),2*xm*sc,2*ym*sc);ctx.clip();ctx.fillStyle=k.p2;ctx.fillRect(X(-xm),Yc(ym),2*xm*sc,2*ym*sc);
+    for(let l=-180;l<=180;l+=30)Ln(ctx,X(l*d2r*c0),Yc(ym),X(l*d2r*c0),Yc(-ym),k.ln,.8);
+    for(let f=-75;f<=75;f+=15){const y=yf(f*d2r);Ln(ctx,X(-xm),Yc(y),X(xm),Yc(y),f===0?k.mu:k.ct,f===0?1.2:.9)}
+    Ln(ctx,X(-xm),Yc(yf(F0*d2r)),X(xm),Yc(yf(F0*d2r)),k.rd,2,F0>0?[6,4]:null);if(F0>0)Ln(ctx,X(-xm),Yc(-yf(F0*d2r)),X(xm),Yc(-yf(F0*d2r)),k.rd,2,[6,4]);
+    // indicatrices
+    for(let f=-60;f<=60;f+=30)for(let l=-150;l<=150;l+=60){const fr=f*d2r,kk=c0/Math.cos(fr),hh=(yf(fr+1e-4)-yf(fr-1e-4))/2e-4,r0=0.07;ctx.beginPath();ctx.ellipse(X(l*d2r*c0),Yc(yf(fr)),r0*kk*sc,r0*hh*sc,0,0,7);ctx.fillStyle=k.tint;ctx.fill();ctx.strokeStyle=k.bk;ctx.lineWidth=1;ctx.stroke()}
+    if(Math.abs(yP)<=ym){Dot(ctx,X(lP*d2r*c0),Yc(yP),5,k.bk,k.pp);T(ctx,'P′',X(lP*d2r*c0)+8,Yc(yP)-6,k.bk,{w:800,s:12})}
+    ctx.restore();ctx.strokeStyle=k.ln;ctx.strokeRect(X(-xm),Yc(ym),2*xm*sc,2*ym*sc);
+    // getallen
+    const hh=(yf(F+1e-5)-yf(F-1e-5))/2e-5,kk=c0/Math.cos(F);
+    $('fo').innerHTML=`<b>${FO[m]}</b><br>x = R · Δλ · cos φ₀ (voor alle normale cilinderprojecties)`;
+    $('tb').innerHTML=`<tr><td>y van P′ (R = 1)</td><td>${fmt3(yP)}</td></tr><tr><td>h langs de meridiaan = dy/dφ</td><td>${fmt3(hh)}</td></tr><tr><td>k langs de parallel = cos φ₀ / cos φ</td><td>${fmt3(kk)}</td></tr><tr><td>h · k (oppervlakte)</td><td>${fmt3(hh*kk)}</td></tr><tr><td>h / k (vorm)</td><td>${fmt3(hh/kk)}</td></tr>`;
+    const conf=Math.abs(hh/kk-1)<1e-3,eq=Math.abs(hh*kk-1)<1e-3;
+    $('rs').textContent=conf?'h = k: deze projectie is conform. De ellipsjes blijven cirkels, maar worden groter naar de pool.':eq?'h · k = 1: deze projectie is equivalent. De ellipsjes hebben overal dezelfde oppervlakte, maar worden platter naar de pool.':m==='pc'?'h = 1: langs de meridianen is de kaart op ware lengte (equidistant). Hoeken noch oppervlaktes blijven juist.':'Niet conform en niet equivalent: zowel vorm als oppervlakte worden naar de pool sterk vergroot.';
+  });
+  g.redraw=c.redraw;[ph,p0].forEach(e=>e.addEventListener('input',c.redraw));bindMethods('mt',x=>{m=x;c.redraw()});
+  return c;
+}},
+/* ================= AZIMUTAAL ================= */
+{id:'azimutaal-3d',
+html:`<div class="mod">${G3FIG('Draaibare bol met een raakvlak op de noordpool; projectiestralen vanuit het projectiecentrum; eronder het kaartvlak van bovenaf')}
+<aside class="legend">
+<h2>Azimutale projecties in 3D: van bol naar raakvlak</h2>
+<p class="lead">Een vlak raakt de bol in de pool. Een punt komt op het vlak langs een straal uit het projectiecentrum. Waar dat centrum ligt, bepaalt de projectie. Richtingen vanuit de pool (azimuts) blijven bij alle methodes juist; alleen de afstand ρ tot het middelpunt verschilt.</p>
+${methodBtns('mt',[['gno','Gnomonisch'],['ste','Stereografisch'],['ort','Orthografisch'],['eqd','Equidistant'],['eqa','Equivalent (Lambert)']],'ste')}
+${G3BTN}
+<label class="ctl">φ breedte van punt P<input type="range" id="ph" min="-30" max="85" step="1" value="40"><output id="phv"></output></label>
+<label class="ctl">φ₀ snijcirkel (of sleep de handle)<input type="range" id="p0" min="60" max="90" step="1" value="90"><output id="p0v"></output></label>
+<div class="result" id="fo"></div>
+<div class="scroll"><table class="tbl"><tbody id="tb"></tbody></table></div>
+<div class="result" id="rs"></div>
+<p class="note">c = 90° − φ is de hoekafstand tot de pool. Gnomonisch: centrum in het middelpunt, grootcirkels worden rechten. Stereografisch: centrum in de tegenpool, conform. Orthografisch: centrum op oneindig, evenwijdige stralen. Equidistant en equivalent zijn berekend (geen echte stralen); daar blijft het vlak rakend. Met de handle zak je het vlak tot een snijvlak: daar is de schaal juist op de snijcirkel φ₀.<br><b>Bron:</b> 3_3_Cartografie.pptx, Bewijs_Azimutaal_Stereografisch_conform.pdf, Bewijs_Azimutaal_Equivalent.pdf.</p>
+</aside></div>`,
+init(){
+  let m='ste';const ph=slider('ph',x=>x+'°'),p0=slider('p0',x=>x+'°'),cv=$('cv');const g=G3(cv,{l:25,t:28,zin:'zin',zut:'zut',cen:'cen',ext:2.6,wf:0.34,dy:0.25});
+  const persp={gno:0,ste:1,ort:Infinity};
+  const rho=(c,z0)=>{if(m==='ort')return Math.sin(c);if(m==='eqd')return c;if(m==='eqa')return 2*Math.sin(c/2);const d=persp[m],den=Math.cos(c)+d;return den<=1e-6?Infinity:(z0+d)*Math.sin(c)/den};
+  const FO={gno:'ρ = R · tg c (centrum in het middelpunt)',ste:'ρ = 2R · tg(c/2) (centrum in de tegenpool)',ort:'ρ = R · sin c (centrum op oneindig)',eqd:'ρ = R · c (c in radialen: afstanden vanaf de pool juist)',eqa:'ρ = 2R · sin(c/2) (oppervlaktes juist)'};
+  const c=setupCanvas(cv,(ctx,W,Hh)=>{
+    const k=K();ctx.clearRect(0,0,W,Hh);const F=+ph.value,isP=m in persp&&m!=='ort',z0=isP?Math.sin(+p0.value*d2r):1,L=2.0,fLow=(m==='gno'||m==='ort')?0:-30,gh=Hh*0.66,lP=20;
+    g.begin(ctx,k,[0,0,W,gh]);const {P,S,path,lab,seg}=g;
+    T(ctx,'Bol en kaartvlak',14,48,k.ink,{w:800,s:14});
+    g.sphere();
+    // vlak
+    {const q=[[-L,-L],[L,-L],[L,L],[-L,L]].map(([x,y])=>P(x,y,z0));ctx.beginPath();q.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.globalAlpha=.07;ctx.fillStyle=k.bk;ctx.fill();ctx.globalAlpha=1;ctx.strokeStyle=k.mu;ctx.lineWidth=1;ctx.stroke()}
+    if(z0<1)g.ring(Math.cos(+p0.value*d2r),z0,k.rd,2.4,1);
+    const d=persp[m],pc=m==='gno'?[0,0,0]:m==='ste'?[0,0,-1]:null;
+    const cutR=(r)=>r<=L*1.15;
+    const lr=g.s.cl/d2r+70;
+    for(let f=80;f>=fLow;f-=10){const cc=(90-f)*d2r,r=rho(cc,z0);if(!isFinite(r)||!cutR(r))continue;g.ring(r,z0,k.ct,1,.3);
+      const a=[Math.cos(f*d2r)*Math.cos(lr*d2r),Math.cos(f*d2r)*Math.sin(lr*d2r),Math.sin(f*d2r)],b=[r*Math.cos(lr*d2r),r*Math.sin(lr*d2r),z0];
+      if(m==='ort')seg(a,b,k.bk,.9,[3,3]);else if(pc)seg(pc,b,k.bk,.8,[3,3]);else{seg(a,b,k.bk,1,[3,3])}}
+    for(let l=0;l<360;l+=30)seg([0,0,z0],[L*Math.cos(l*d2r),L*Math.sin(l*d2r),z0],k.ln,.6);
+    // P
+    const cP=(90-F)*d2r,rP=rho(cP,z0),pa=[Math.cos(F*d2r)*Math.cos(lP*d2r),Math.cos(F*d2r)*Math.sin(lP*d2r),Math.sin(F*d2r)];
+    {const a=[];for(let l=0;l<=360;l+=3)a.push(S(F,l));path(a,k.ct,2.4,null,1)}
+    const inP=isFinite(rP)&&rP<=L*1.15,pb=inP?[rP*Math.cos(lP*d2r),rP*Math.sin(lP*d2r),z0]:null;
+    if(pb){if(pc)seg(pc,pb,k.bk,2.4);else seg(pa,pb,k.bk,2.4);g.ring(rP,z0,k.ct,2.4,1)}
+    if(pc){const o=P(...pc);Dot(ctx,o[0],o[1],5,k.rd,k.pp);lab([o[0]+9,o[1]+14,1],m==='gno'?'projectiecentrum (middelpunt)':'projectiecentrum (zuidpool)',k.rd)}
+    if(m==='ort'){const t=P(0,0,1.55);lab([t[0],t[1],1],'stralen evenwijdig (centrum op oneindig)',k.rd,{a:'center'})}
+    const qa=P(...pa);Dot(ctx,qa[0],qa[1],5,k.bk,k.pp);lab([qa[0]-8,qa[1]+16,qa[2]],'P',k.bk,{a:'right'});
+    if(pb){const qb=P(...pb);Dot(ctx,qb[0],qb[1],5,k.bk,k.pp);lab([qb[0]+8,qb[1]-8,qb[2]],'P′',k.bk)}
+    {const a=(g.s.cl/d2r-90)*d2r,t=P(1.3*Math.cos(a),1.3*Math.sin(a),z0);lab([t[0]+4,t[1]-6,1],z0<1?'snijvlak':'raakvlak',k.mu)}
+    if(z0<1){const q=P(Math.cos(+p0.value*d2r)*Math.cos((g.s.cl/d2r+90)*d2r),Math.cos(+p0.value*d2r)*Math.sin((g.s.cl/d2r+90)*d2r),z0);lab([q[0]+6,q[1]+4,1],'snijcirkel φ₀',k.rd)}
+    if(isP){const hp=P(1.35*Math.cos((g.s.cl/d2r+90)*d2r),1.35*Math.sin((g.s.cl/d2r+90)*d2r),z0);
+      g.handle(hp,'sleep: vlak omlaag of omhoog',(x,y)=>{const top=P(0,0,1),bot=P(0,0,Math.sin(60*d2r)),t=Math.max(0,Math.min(1,(y-top[1])/((bot[1]-top[1])||1))),f0=Math.round(90-t*30);if(f0!==+p0.value){p0.value=f0;p0.dispatchEvent(new Event('input'))}})}
+    g.end();
+    // kaart van bovenaf
+    const my=gh,mh=Hh-gh;Ln(ctx,10,my,W-10,my,k.ln,1);T(ctx,'Kaartvlak van bovenaf',14,my+20,k.ink,{w:800,s:14});
+    let rD=0;for(let f=80;f>=fLow;f-=10){const r=rho((90-f)*d2r,z0);if(isFinite(r)&&r<=L)rD=Math.max(rD,r)}const R0=Math.min(W*0.45,(mh-46)/2),sc=R0/Math.max(0.5,rD*1.08),ox=W/2,oy=my+26+(mh-26)/2;
+    ctx.save();ctx.beginPath();ctx.arc(ox,oy,R0,0,7);ctx.clip();ctx.fillStyle=k.p2;ctx.fillRect(ox-R0,oy-R0,2*R0,2*R0);
+    for(let l=0;l<360;l+=30)Ln(ctx,ox,oy,ox+R0*Math.sin(l*d2r),oy-R0*Math.cos(l*d2r),k.ln,.8);
+    for(let f=80;f>=fLow;f-=10){const r=rho((90-f)*d2r,z0);if(isFinite(r)&&r<L*1.5){ctx.beginPath();ctx.arc(ox,oy,r*sc,0,7);ctx.strokeStyle=f===0?k.mu:k.ct;ctx.lineWidth=f===0?1.3:.9;ctx.stroke()}}
+    if(z0<1){ctx.beginPath();ctx.arc(ox,oy,Math.cos(+p0.value*d2r)*sc,0,7);ctx.setLineDash([6,4]);ctx.strokeStyle=k.rd;ctx.lineWidth=2;ctx.stroke();ctx.setLineDash([])}
+    for(let f=60;f>=0;f-=30)for(let l=0;l<360;l+=60){const cc=(90-f)*d2r,r=rho(cc,z0);if(!isFinite(r)||r>L)continue;const kk=r/Math.sin(cc),hh=(rho(cc+1e-4,z0)-rho(cc-1e-4,z0))/2e-4,r0=0.07,x=ox+r*sc*Math.sin(l*d2r),y=oy-r*sc*Math.cos(l*d2r);
+      ctx.beginPath();ctx.ellipse(x,y,r0*kk*sc,r0*hh*sc,l*d2r,0,7);ctx.fillStyle=k.tint;ctx.fill();ctx.strokeStyle=k.bk;ctx.lineWidth=1;ctx.stroke()}
+    if(pb){const x=ox+rP*sc*Math.sin(lP*d2r),y=oy-rP*sc*Math.cos(lP*d2r);Dot(ctx,x,y,5,k.bk,k.pp);T(ctx,'P′',x+8,y-6,k.bk,{w:800,s:12})}
+    ctx.restore();ctx.beginPath();ctx.arc(ox,oy,R0,0,7);ctx.strokeStyle=k.ln;ctx.lineWidth=1;ctx.stroke();Dot(ctx,ox,oy,3,k.ink,null);T(ctx,'N',ox+6,oy-6,k.mu,{w:800,s:12});
+    // getallen
+    const hh=(rho(cP+1e-5,z0)-rho(cP-1e-5,z0))/2e-5,kk=rP/Math.sin(cP);
+    $('fo').innerHTML=`<b>${FO[m]}</b>${isP&&z0<1?`<br>Met snijvlak op φ₀ = ${p0.value}°: alle ρ worden kleiner met factor ${nl((z0+d)/(1+d),3)}.`:''}`;
+    $('tb').innerHTML=`<tr><td>c = 90° − φ</td><td>${nl(90-F,0)}°</td></tr><tr><td>ρ van P′ (R = 1)</td><td>${fmt3(rP)}</td></tr><tr><td>h langs de meridiaan = dρ/dc</td><td>${fmt3(hh)}</td></tr><tr><td>k langs de parallel = ρ / sin c</td><td>${fmt3(kk)}</td></tr><tr><td>h · k</td><td>${fmt3(hh*kk)}</td></tr>`;
+    $('rs').textContent=!isFinite(rP)?'Dit punt komt nooit op het vlak: bij gnomonisch kan je maar een halve bol (c < 90°) afbeelden.':m==='ste'?'Stereografisch is conform: h = k, de ellipsjes blijven cirkels.':m==='eqa'?'Equivalent: h · k = 1, oppervlaktes blijven juist.':m==='eqd'?'Equidistant: h = 1, afstanden vanaf de pool zijn juist.':m==='ort'?'Orthografisch: zo zie je de aarde van heel ver weg. Naar de rand worden de ellipsjes plat.':'Gnomonisch: elke grootcirkel wordt een rechte, maar naar de rand groeit de vertekening snel.';
+  });
+  g.redraw=c.redraw;[ph,p0].forEach(e=>e.addEventListener('input',c.redraw));bindMethods('mt',x=>{m=x;c.redraw()});
+  return c;
+}},
+/* ================= KEGEL ================= */
+{id:'kegel-3d',
+html:`<div class="mod">${G3FIG('Draaibare bol met een rakende of snijdende kegel; eronder de uitgerolde kegel als waaier')}
+<aside class="legend">
+<h2>Kegelprojecties in 3D: rakend en snijdend</h2>
+<p class="lead">Een kegel raakt de bol langs één parallel φ₀ of snijdt hem langs twee parallellen φ₁ en φ₂. Uitgerold wordt de kegel een waaier: meridianen worden rechten door de top, parallellen cirkelbogen. De kegelconstante n bepaalt hoe ver de waaier opengaat: θ = n · Δλ.</p>
+${methodBtns('mt',[['cen','Centraal (middelpunt)'],['eqd','Equidistant'],['lcc','Lambert conform']],'lcc')}
+${G3BTN}
+<label class="ctl">φ breedte van punt P<input type="range" id="ph" min="10" max="80" step="1" value="51"><output id="phv"></output></label>
+<label class="ctl">midden tussen de standaardparallellen<input type="range" id="pm" min="25" max="65" step="1" value="50"><output id="pmv"></output></label>
+<label class="ctl">halve afstand φ₁ ↔ φ₂ (of sleep de handle)<input type="range" id="sp" min="0" max="15" step="1" value="0"><output id="spv"></output></label>
+<div class="result" id="fo"></div>
+<div class="scroll"><table class="tbl"><tbody id="tb"></tbody></table></div>
+<div class="result" id="rs"></div>
+<p class="note">Rakend: n = sin φ₀. Snijdend: n volgt uit beide standaardparallellen. Centraal is een echt perspectief (stralen uit het middelpunt). Equidistant en Lambert conform zijn berekend; op de 3D-kegel staan hun parallellen schematisch, op de waaier eronder exact. Lambert 72 en 2008 zijn conforme kegelprojecties met φ₁ = 49°50′ en φ₂ = 51°10′.<br><b>Bron:</b> 3_4_Cartografie.pptx, 3_5_Cartografie.pptx.</p>
+</aside></div>`,
+init(){
+  let m='lcc';const ph=slider('ph',x=>x+'°'),pm=slider('pm',x=>x+'°'),sp=slider('sp',x=>x+'°'),cv=$('cv');const g=G3(cv,{l:25,t:14,zin:'zin',zut:'zut',cen:'cen',ext:3.4,wf:0.26,dy:0.1});
+  const t45=f=>Math.tan(Math.PI/4+f/2);
+  const proj=(f1,f2)=>{ // geeft n en rho(f) volgens methode, plus geometrische kegel
+    const tang=Math.abs(f2-f1)<1e-9;let r1=Math.cos(f1),z1=Math.sin(f1),mm;
+    if(tang)mm=-Math.tan(f1);else mm=(Math.cos(f2)-Math.cos(f1))/(Math.sin(f2)-Math.sin(f1));
+    const za=z1-r1/mm,ngeo=Math.abs(mm)/Math.hypot(1,mm),rz=z=>r1+(z-z1)*mm;
+    const slant=(r,z)=>Math.hypot(r,za-z);
+    let n,rho;
+    if(m==='cen'){n=ngeo;rho=f=>{const t=(r1-z1*mm)/(Math.cos(f)-mm*Math.sin(f));if(!(t>0))return NaN;return slant(t*Math.cos(f),t*Math.sin(f))}}
+    else if(m==='eqd'){if(tang){n=Math.sin(f1);const G=1/Math.tan(f1)+f1;rho=f=>G-f}else{n=(Math.cos(f1)-Math.cos(f2))/(f2-f1);const G=Math.cos(f1)/n+f1;rho=f=>G-f}}
+    else{if(tang)n=Math.sin(f1);else n=Math.log(Math.cos(f1)/Math.cos(f2))/Math.log(t45(f2)/t45(f1));const Fc=Math.cos(f1)*Math.pow(t45(f1),n)/n;rho=f=>Fc/Math.pow(t45(f),n)}
+    return {tang,za,ngeo,rz,mm,n,rho,slant,r1,z1};
+  };
+  const FO={cen:'Stralen vanuit het middelpunt van de bol tot op de kegel',eqd:'ρ = G − φ: de meridianen zijn op ware lengte',lcc:'ρ = F / tg^n(45° + φ/2): conform, zoals Lambert 72'};
+  const c=setupCanvas(cv,(ctx,W,Hh)=>{
+    const k=K();ctx.clearRect(0,0,W,Hh);const F=+ph.value*d2r,f1=(+pm.value - +sp.value)*d2r,f2=(+pm.value + +sp.value)*d2r,pj=proj(f1,f2),gh=Hh*0.66,lP=20;
+    g.begin(ctx,k,[0,0,W,gh]);const {P,S,path,lab,seg}=g;
+    T(ctx,'Bol en kegel',14,48,k.ink,{w:800,s:14});
+    g.sphere();
+    const zb=0.05,zt=Math.min(pj.za,2.4),la=g.s.cl/d2r+90,lb=g.s.cl/d2r-90,apex=[0,0,pj.za];
+    const conePt=(z,l)=>{const r=pj.rz(z);return [r*Math.cos(l*d2r),r*Math.sin(l*d2r),z]};
+    g.ring(pj.rz(zb),zb,k.mu,1,.25);
+    [la,lb].forEach(l=>seg(conePt(zb,l),pj.za<=2.4?apex:conePt(zt,l),k.mu,1.1));
+    if(pj.za<=2.4){const a=P(...apex);Dot(ctx,a[0],a[1],3.5,k.ink,null);lab([a[0]+8,a[1]+4,1],'top van de kegel',k.mu)}
+    seg([0,0,zb],[0,0,Math.min(pj.za,2.4)],k.mu,1,[2,4]);
+    g.ring(Math.cos(f1),Math.sin(f1),k.rd,2.4,1);if(!pj.tang)g.ring(Math.cos(f2),Math.sin(f2),k.rd,2.4,1);
+    // parallellen op de kegel
+    const sRef=pj.slant(pj.r1,pj.z1),rRef=pj.rho(f1),scl=m==='cen'?1:sRef/rRef;
+    const onCone=f=>{const r=pj.rho(f);if(!isFinite(r))return null;const s=r*scl,z=pj.za-s*Math.sqrt(1-pj.ngeo*pj.ngeo)*Math.sign(pj.za);return z};
+    const lr=g.s.cl/d2r+70;
+    for(let f=10;f<=80;f+=10){const z=onCone(f*d2r);if(z==null||z<zb||z>zt)continue;g.ring(pj.rz(z),z,k.ct,1,.3);
+      const a=[Math.cos(f*d2r)*Math.cos(lr*d2r),Math.cos(f*d2r)*Math.sin(lr*d2r),Math.sin(f*d2r)],b=conePt(z,lr);
+      if(m==='cen')seg([0,0,0],b,k.bk,.8,[3,3]);else seg(a,b,k.bk,1,[3,3])}
+    for(let l=-180;l<180;l+=30)seg(conePt(zb,l),conePt(Math.min(zt,pj.za-0.02),l),k.ln,.6);
+    const pa=[Math.cos(F)*Math.cos(lP*d2r),Math.cos(F)*Math.sin(lP*d2r),Math.sin(F)],zP=onCone(F);
+    {const a=[];for(let l=0;l<=360;l+=3)a.push(S(F/d2r,l));path(a,k.ct,2.4,null,1)}
+    if(m==='cen'){const o=P(0,0,0);Dot(ctx,o[0],o[1],4,k.rd,k.pp);lab([o[0]+8,o[1]+14,1],'projectiecentrum',k.rd)}
+    let pb=null;if(zP!=null&&zP>=zb&&zP<=zt){pb=conePt(zP,lP);if(m==='cen')seg([0,0,0],pb,k.bk,2.4);else seg(pa,pb,k.bk,2.4);g.ring(pj.rz(zP),zP,k.ct,2.4,1)}
+    const qa=P(...pa);Dot(ctx,qa[0],qa[1],5,k.bk,k.pp);lab([qa[0]-8,qa[1]+16,qa[2]],'P',k.bk,{a:'right'});
+    if(pb){const qb=P(...pb);Dot(ctx,qb[0],qb[1],5,k.bk,k.pp);lab([qb[0]+8,qb[1]-8,qb[2]],'P′',k.bk)}
+    {const q=P(Math.cos(f1)*Math.cos(la*d2r),Math.cos(f1)*Math.sin(la*d2r),Math.sin(f1));lab([q[0]+6,q[1]+(pj.tang?4:14),1],pj.tang?'raaklijn φ₀':'snijlijn φ₁',k.rd)}
+    if(!pj.tang){const q=P(Math.cos(f2)*Math.cos(la*d2r),Math.cos(f2)*Math.sin(la*d2r),Math.sin(f2));lab([q[0]+6,q[1]-4,1],'snijlijn φ₂',k.rd)}
+    {const t=conePt(zb,lb),q=P(...t);lab([q[0]+6,q[1]-6,1],'kegel',k.mu)}
+    const hp=P(...conePt(0.2,la));
+    g.handle(hp,'sleep: kegel smaller of breder',(x)=>{const rr=(x-g.s.gx)/g.s.gr,r0=proj(+pm.value*d2r,+pm.value*d2r).rz(0.2);const s=Math.round(Math.max(0,Math.min(15,(r0-rr)*40)));if(s!==+sp.value){sp.value=s;sp.dispatchEvent(new Event('input'))}});
+    g.end();
+    // waaier
+    const my=gh,mh=Hh-gh;Ln(ctx,10,my,W-10,my,k.ln,1);T(ctx,'Uitgerolde kegel (waaier)',14,my+20,k.ink,{w:800,s:14});
+    const fmax=80*d2r,fmin=10*d2r,rmin=pj.rho(fmax),rmax=pj.rho(fmin),th=pj.n*Math.PI*0.75;
+    let bx=[1e9,-1e9,1e9,-1e9];for(let i=0;i<=40;i++){const t=-th+2*th*i/40;[rmin,rmax].forEach(r=>{const x=r*Math.sin(t),y=r*Math.cos(t);bx=[Math.min(bx[0],x),Math.max(bx[1],x),Math.min(bx[2],y),Math.max(bx[3],y)]})}
+    const sc=Math.min((W-40)/(bx[1]-bx[0]),(mh-64)/(bx[3]-bx[2])),ox=W/2-(bx[0]+bx[1])/2*sc,oy=my+36-bx[2]*sc;
+    const XY=(r,t)=>[ox+r*sc*Math.sin(t),oy+r*sc*Math.cos(t)];
+    ctx.save();ctx.beginPath();ctx.rect(10,my+26,W-20,mh-30);ctx.clip();
+    ctx.beginPath();for(let i=0;i<=40;i++){const p=XY(rmax,-th+2*th*i/40);i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])}for(let i=40;i>=0;i--){const p=XY(rmin,-th+2*th*i/40);ctx.lineTo(p[0],p[1])}ctx.closePath();ctx.fillStyle=k.p2;ctx.fill();
+    for(let l=-135;l<=135;l+=15){const t=pj.n*l*d2r,a=XY(rmin,t),b=XY(rmax,t);Ln(ctx,a[0],a[1],b[0],b[1],l===0?k.mu:k.ln,l===0?1.2:.8)}
+    const arcR=(r,col,w,dash)=>{if(!isFinite(r))return;ctx.beginPath();for(let i=0;i<=60;i++){const p=XY(r,-th+2*th*i/60);i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])}ctx.setLineDash(dash||[]);ctx.strokeStyle=col;ctx.lineWidth=w;ctx.stroke();ctx.setLineDash([])};
+    for(let f=10;f<=80;f+=10)arcR(pj.rho(f*d2r),k.ct,.9);
+    arcR(pj.rho(f1),k.rd,2,[6,4]);if(!pj.tang)arcR(pj.rho(f2),k.rd,2,[6,4]);
+    for(let f=20;f<=70;f+=25)for(let l=-90;l<=90;l+=45){const fr=f*d2r,r=pj.rho(fr);if(!isFinite(r))continue;const kk=pj.n*r/Math.cos(fr),hh=Math.abs((pj.rho(fr+1e-4)-pj.rho(fr-1e-4))/2e-4),t=pj.n*l*d2r,p=XY(r,t),r0=0.05;
+      ctx.beginPath();ctx.ellipse(p[0],p[1],r0*kk*sc,r0*hh*sc,-t,0,7);ctx.fillStyle=k.tint;ctx.fill();ctx.strokeStyle=k.bk;ctx.lineWidth=1;ctx.stroke()}
+    const rP=pj.rho(F);if(isFinite(rP)){const p=XY(rP,pj.n*lP*d2r);Dot(ctx,p[0],p[1],5,k.bk,k.pp);T(ctx,'P′',p[0]+8,p[1]-6,k.bk,{w:800,s:12})}
+    {const a=XY(0,0);if(a[1]>my+26){Dot(ctx,a[0],a[1],3,k.ink,null)}}
+    ctx.restore();
+    // getallen
+    const hh=Math.abs((pj.rho(F+1e-5)-pj.rho(F-1e-5))/2e-5),kk=pj.n*rP/Math.cos(F);
+    $('fo').innerHTML=`<b>${FO[m]}</b><br>${pj.tang?`Rakend op φ₀ = ${pm.value}°: n = sin φ₀ = ${nl(pj.n,4)}`:`Snijdend op φ₁ = ${nl(f1/d2r,0)}° en φ₂ = ${nl(f2/d2r,0)}°: n = ${nl(pj.n,4)}`}. Waaierhoek θ = n · Δλ.`;
+    $('tb').innerHTML=`<tr><td>n (kegelconstante)</td><td>${nl(pj.n,4)}</td></tr><tr><td>ρ van P′ (R = 1)</td><td>${fmt3(rP)}</td></tr><tr><td>h langs de meridiaan = |dρ/dφ|</td><td>${fmt3(hh)}</td></tr><tr><td>k langs de parallel = n · ρ / cos φ</td><td>${fmt3(kk)}</td></tr><tr><td>h · k</td><td>${fmt3(hh*kk)}</td></tr>`;
+    $('rs').textContent=m==='lcc'?`Conform: h = k (${fmt3(hh)} en ${fmt3(kk)}). Op de standaardparallel(len) is k = 1.`:m==='eqd'?'Equidistant: h = 1, de meridianen zijn op ware lengte.':'Centraal perspectief: noch conform, noch equivalent; naar de pool loopt de vertekening snel op.';
+  });
+  g.redraw=c.redraw;[ph,pm,sp].forEach(e=>e.addEventListener('input',c.redraw));bindMethods('mt',x=>{m=x;c.redraw()});
+  return c;
+}});
 
 
 const V=(id,t,d,bron,i,ster)=>({id,t,d,bron,i,ster});
@@ -2867,9 +3190,12 @@ const vakken=[
  ['Cartografie',[
   V('tissot','Vervormingen en de indicatrix van Tissot','Conform, equivalent en equidistant: de cirkels van Tissot laten zien wat een projectie opoffert.','3_1_Cartografie.pptx','Projectie wisselen, cirkels zien vervormen',1),
   V('cilinderprojecties','Cilindrische projecties','Plate carrée, Lambert, Peters, Behrmann, Mercator en transversale Mercator: rakend of snijdend.','3_2_Cartografie.pptx, Afleiding_Cilindrisch_Conform_Mercator.pdf','Standaardparallel φ₀ en aspect instellen'),
-  V('lambdas-cilinder','λ, λ₀, Δλ en dλ: van lengte naar x','Waarom op een cilinderkaart alleen λ − λ₀ telt, en waar de schaalfactor 1/cos φ vandaan komt.','Afleiding_Cilindrisch_Conform_Mercator.pdf, 3_2_Cartografie.pptx','λ₀, λ, φ en φ₀ verschuiven'),
+  V('lambdas-cilinder','Cilindrische projecties: formules voor x','Waarom op een cilinderkaart alleen λ − λ₀ telt, en waar de schaalfactor 1/cos φ vandaan komt.','Afleiding_Cilindrisch_Conform_Mercator.pdf, 3_2_Cartografie.pptx','λ₀, λ, φ en φ₀ verschuiven'),
+  V('cilinder-3d','Cilindrische projecties in 3D','Horizontaal, centraal, plate carrée en Mercator: hoe de parallellen op de cilinder komen, met schaalfactoren h en k.','3_2_Cartografie.pptx, Afleiding_Cilindrisch_Conform_Mercator.pdf','Methode kiezen, bol draaien, cilinder schalen'),
   V('azimutale-projecties','Azimutale projecties','Gnomisch, stereografisch en orthografisch als lichtbron op een andere plek; plus equidistant en Lambert equivalent.','3_3_Cartografie.pptx, Bewijs_Azimutaal_*.pdf','Lichtbron verschuiven langs de as'),
-  V('kegelprojecties','Kegelprojecties en Belgische Lambert','Kegelconstante n, rakend tegenover snijdend, en hoe Lambert 72 en 2008 België afbeelden.','3_4_Cartografie.pptx, 3_5_Cartografie.pptx, Lambert_equivalent.pdf','Twee standaardparallellen verslepen',1)]],
+  V('azimutaal-3d','Azimutale projecties in 3D','Raakvlak of snijvlak op de pool, stralen uit het projectiecentrum en het kaartvlak van bovenaf.','3_3_Cartografie.pptx, Bewijs_Azimutaal_*.pdf','Methode kiezen, bol draaien, vlak verschuiven'),
+  V('kegelprojecties','Kegelprojecties en Belgische Lambert','Kegelconstante n, rakend tegenover snijdend, en hoe Lambert 72 en 2008 België afbeelden.','3_4_Cartografie.pptx, 3_5_Cartografie.pptx, Lambert_equivalent.pdf','Twee standaardparallellen verslepen',1),
+  V('kegel-3d','Kegelprojecties in 3D','Rakende of snijdende kegel rond de bol, en de uitgerolde waaier met kegelconstante n.','3_4_Cartografie.pptx, 3_5_Cartografie.pptx','Methode kiezen, bol draaien, kegel schalen')]],
  ['Boldriehoeksmeetkunde',[
   V('bol-sinusregel','Sinusregel op de bol'),
   V('cosinusregel-grootcirkel','Cosinusregel en grootcirkelafstand','Afstand tussen twee plaatsen via de cosinusregel, in graden, km en zeemijl.','4_1_Boldriehoeksmeetkunde.pptx','Twee steden kiezen of punten slepen'),
