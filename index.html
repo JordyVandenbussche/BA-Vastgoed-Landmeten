@@ -510,6 +510,10 @@ const GLOS={
  [/^snijlijn −φ₀$/,'Snijlijn −φ₀','De tweede snijlijn, even ver ten zuiden van de evenaar.'],
  [/^raaklijn \(evenaar\)$/,'Raaklijn (evenaar)','Met φ₀ = 0 raakt de cilinder de bol alleen langs de evenaar. Daar is SFx = 1; overal elders is de kaart breder dan de bol.'],
  [/^op de cilinder$/,'Parallel op de cilinder','De parallel van P recht naar buiten op de cilinder geprojecteerd. Het stuk tussen λ₀ en λ is daar R · cos φ₀ · Δλ lang: precies de x die je op de uitgerolde kaart ziet.'],
+ [/^R·cos φ$/,'Straal van de parallel van P','De afstand van de aardas tot de parallel op breedte φ. Hangt alleen af van waar P ligt, niet van de cilinder.'],
+ [/^straal = R·cos φ₀$/,'Straal van de snijdende cilinder','De cilinder snijdt de bol op breedte ±φ₀, dus zijn straal is de straal van die parallel: R · cos φ₀. Vandaar de factor cos φ₀ in x = R · Δλ · cos φ₀.'],
+ [/^straal = R$/,'Straal van de rakende cilinder','De cilinder raakt de bol langs de evenaar: straal R, dus cos φ₀ = cos 0° = 1.'],
+ [/^sleep: /,'Handle','Sleep naar binnen om de cilinder smaller te maken: dan snijdt hij de bol en stijgt φ₀. Helemaal naar buiten is hij rakend (φ₀ = 0°).'],
  [/^cilinder$/,'Cilinder','Het kaartvlak, met straal R · cos φ₀ rond de aardas. Na het uitrollen is dat de kaart eronder.'],
  [/^N$/,'Noordpool','Hier komen alle meridianen samen. Op de kaart wordt dit punt een hele lijn: daar is de uitrekking oneindig.'],
  [/^Z$/,'Zuidpool','De andere pool, waar de meridianen ook samenkomen.'],
@@ -2737,7 +2741,7 @@ html:`<div class="mod">
 <label class="ctl">λ₀ centrale meridiaan<input type="range" id="l0" min="-30" max="30" step="1" value="0"><output id="l0v"></output></label>
 <label class="ctl">λ lengte van punt P<input type="range" id="l1" min="-90" max="90" step="1" value="45"><output id="l1v"></output></label>
 <label class="ctl">φ breedte van punt P<input type="range" id="ph" min="0" max="80" step="1" value="51"><output id="phv"></output></label>
-<label class="ctl">φ₀ standaardparallel<input type="range" id="p0" min="0" max="60" step="5" value="0"><output id="p0v"></output></label>
+<label class="ctl">φ₀ standaardparallel<input type="range" id="p0" min="0" max="60" step="1" value="0"><output id="p0v"></output></label>
 <div class="scroll"><table class="tbl"><tbody id="tb"></tbody></table></div>
 <div class="result" id="rs"></div>
 <ol class="steps">
@@ -2746,10 +2750,10 @@ html:`<div class="mod">
 <li style="--c:var(--ink)"><b>Δλ = λ − λ₀</b>het lengteverschil. Alleen dat telt voor x. Met π/180° zet je het om van graden naar radialen, zodat R · Δλ een booglengte in meter wordt.</li>
 <li style="--c:var(--cyaan-t)"><b>dλ</b>een heel klein stukje lengteverschil rond P. Je gebruikt het om de schaalfactor op één plek te vinden: kaart R·dλ tegenover bol R·cos φ·dλ, dus SFx = 1/cos φ.</li>
 </ol>
-<p class="note">Met de muis draai je de bol in alle richtingen; op een tablet draai je horizontaal. Gestippeld is de achterkant van de bol. Rood zijn de lijnen waar de cilinder de bol raakt of snijdt; de cyaan stippellijn is de parallel van P, recht naar buiten geprojecteerd op de cilinder. De parallel gaat hier horizontaal naar de cilinder, dus op de kaart is y = R · sin φ (zoals bij Lambert). Andere cilinderprojecties (plate carrée, Mercator) schuiven de parallel alleen hoger of lager; de x-formule blijft voor alle normale cilinderprojecties dezelfde. R = 6371 km.<br><b>Bron:</b> Afleiding_Cilindrisch_Conform_Mercator.pdf (x_kaart = R · π/180° · (λ − λ₀), SFx = 1/cos φ), 3_2_Cartografie.pptx.</p>
+<p class="note">Met de muis draai je de bol in alle richtingen; op een tablet draai je horizontaal. Gestippeld is de achterkant van de bol. Rood zijn de lijnen waar de cilinder de bol raakt of snijdt; met de rode handle op de cilinderwand maak je de cilinder smaller (snijdend, straal R·cos φ₀) of breder (rakend, straal R); de cyaan stippellijn is de parallel van P, recht naar buiten geprojecteerd op de cilinder. De parallel gaat hier horizontaal naar de cilinder, dus op de kaart is y = R · sin φ (zoals bij Lambert). Andere cilinderprojecties (plate carrée, Mercator) schuiven de parallel alleen hoger of lager; de x-formule blijft voor alle normale cilinderprojecties dezelfde. R = 6371 km.<br><b>Bron:</b> Afleiding_Cilindrisch_Conform_Mercator.pdf (x_kaart = R · π/180° · (λ − λ₀), SFx = 1/cos φ), 3_2_Cartografie.pptx.</p>
 </aside></div>`,
 init(){
-  const view={l:null,t:22,z:1};let G={gx:0,gy:0,gr:0},drag=null;const l0=slider('l0',v=>v+'°'),l1=slider('l1',v=>v+'°'),ph=slider('ph',v=>v+'°'),p0=slider('p0',v=>v+'°'),cv=$('cv'),R=6371;
+  const view={l:null,t:22,z:1};let G={gx:0,gy:0,gr:0},drag=null,hdrag=null,HD=null;const l0=slider('l0',v=>v+'°'),l1=slider('l1',v=>v+'°'),ph=slider('ph',v=>v+'°'),p0=slider('p0',v=>v+'°'),cv=$('cv'),R=6371;
   const c=setupCanvas(cv,(ctx,W,H)=>{
     const k=K();ctx.clearRect(0,0,W,H);
     const L0=+l0.value,L1=+l1.value,F=+ph.value,F0=+p0.value,dl=L1-L0,dr=dl*Math.PI/180,c0=Math.cos(F0*d2r),cf=Math.cos(F*d2r);
@@ -2783,7 +2787,19 @@ init(){
     {const best=(z,txt,col)=>{let q=null;for(let l=-180;l<180;l+=5){const p=prV([c0*Math.cos(l*d2r),c0*Math.sin(l*d2r),z]);if(p[2]>0&&(!q||p[0]>q[0]))q=p}if(q){ctx.font='700 12px '+FONT;const w=ctx.measureText(txt).width;q[0]+6+w>gw-8?lab([q[0]-6,q[1]-10,1],txt,col,{a:'right'}):lab([q[0]+6,q[1]+4,1],txt,col)}};
      best(cz,F0>0?'snijlijn φ₀':'raaklijn (evenaar)',k.rd);if(F0>0)best(-cz,'snijlijn −φ₀',k.rd);
      const pm=prV([c0*Math.cos((L0+dl/2)*d2r),c0*Math.sin((L0+dl/2)*d2r),Math.sin(F*d2r)]);lab([pm[0],pm[1]+16,pm[2]],'op de cilinder',k.ct,{a:'center'});
-     const tq=prV([c0*Math.cos(cl-Math.PI/2),c0*Math.sin(cl-Math.PI/2),hz]);lab([tq[0]+6,tq[1]+14,1],'cilinder',k.mu)}
+     const tq=prV([c0*Math.cos(cl-Math.PI/2),c0*Math.sin(cl-Math.PI/2),hz]);lab([tq[0]+6,tq[1]+14,1],'cilinder',k.mu);
+     // stralen: parallel van P (R·cos φ) en cilinder (R·cos φ0)
+     const la=cl+Math.PI/2,sF=Math.sin(F*d2r),ax1=prV([0,0,sF]),ex1=prV([cf*Math.cos(la),cf*Math.sin(la),sF]);
+     ctx.save();ctx.setLineDash([5,3]);Ln(ctx,ax1[0],ax1[1],ex1[0],ex1[1],k.ct,1.8);ctx.restore();Dot(ctx,ex1[0],ex1[1],3,k.ct,null);
+     lab([ax1[0]+(ex1[0]-ax1[0])*0.68,ax1[1]-6,1],'R·cos φ',k.ct,{a:'center'});
+     const ax0=prV([0,0,cz]),ex0=prV([c0*Math.cos(la),c0*Math.sin(la),cz]);Ln(ctx,ax0[0],ax0[1],ex0[0],ex0[1],k.rd,2.2);Dot(ctx,ax0[0],ax0[1],3,k.ink,null);
+     lab([ax0[0]+(ex0[0]-ax0[0])*0.4,ax0[1]+(F0>0?-7:16),1],F0>0?'straal = R·cos φ₀':'straal = R',k.rd,{a:'center'});
+     {const az=prV([0,0,-hz]),at=prV([0,0,hz]);ctx.save();ctx.setLineDash([2,4]);Ln(ctx,az[0],az[1],at[0],at[1],k.mu,1);ctx.restore()}
+     // handle op de cilinderwand
+     const hp=prV([c0*Math.cos(la),c0*Math.sin(la),-0.55]);HD=[hp[0],hp[1]];
+     ctx.beginPath();ctx.arc(hp[0],hp[1],9,0,7);ctx.fillStyle=k.rd;ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=k.pp;ctx.stroke();
+     ctx.fillStyle=k.pp;[[1,0],[-1,0]].forEach(([d])=>{ctx.beginPath();ctx.moveTo(hp[0]+d*6,hp[1]);ctx.lineTo(hp[0]+d*2,hp[1]-3.5);ctx.lineTo(hp[0]+d*2,hp[1]+3.5);ctx.closePath();ctx.fill()});
+     lab([hp[0]-14,hp[1]+4,1],'sleep: cilinder smaller of breder',k.rd,{a:'right'})}
     {const np=pr(90,0);if(np[2]>=0){Dot(ctx,np[0],np[1],3,k.ink,null);lab([np[0]+6,np[1]-4,1],'N',k.mu)}const sp=pr(-90,0);if(sp[2]>=0){Dot(ctx,sp[0],sp[1],3,k.ink,null);lab([sp[0]+6,sp[1]+12,1],'Z',k.mu)}}
     T(ctx,'Bol',14,48,k.ink,{w:800,s:14});
     if(view.z>1.01)T(ctx,'zoom ×'+nl(view.z,1),gw-12,52,k.mu,{s:12,a:'right'});
@@ -2817,15 +2833,17 @@ init(){
   [l0,l1,ph,p0].forEach(e=>e.addEventListener('input',c.redraw));
   cv.style.touchAction='pan-y';
   const inG=e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;return Math.hypot(x-G.gx,y-G.gy)<=G.gr+6&&x<=G.gw&&y<=G.gh&&y>=34};
-  cv.addEventListener('pointerdown',e=>{if(!inG(e))return;drag={x:e.clientX,y:e.clientY,l:view.l==null?(+l0.value+ +l1.value)/2:view.l,t:view.t,touch:e.pointerType!=='mouse'};cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'});
-  cv.addEventListener('pointermove',e=>{if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y,s=90/G.gr;view.l=drag.l-dx*s;if(!drag.touch)view.t=Math.max(-89,Math.min(89,drag.t+dy*s));c.redraw();return}if(!cv._overTerm)cv.style.cursor=inG(e)?'grab':''});
+  const onH=e=>{if(!HD)return false;const r=cv.getBoundingClientRect();return Math.hypot(e.clientX-r.left-HD[0],e.clientY-r.top-HD[1])<=14};
+  cv.addEventListener('pointerdown',e=>{if(onH(e)){hdrag=true;cv.setPointerCapture(e.pointerId);cv.style.cursor='ew-resize';e.stopImmediatePropagation();return}},true);
+  cv.addEventListener('pointerdown',e=>{if(hdrag||!inG(e))return;drag={x:e.clientX,y:e.clientY,l:view.l==null?(+l0.value+ +l1.value)/2:view.l,t:view.t,touch:e.pointerType!=='mouse'};cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'});
+  cv.addEventListener('pointermove',e=>{if(hdrag){const r=cv.getBoundingClientRect(),x=e.clientX-r.left,la=(view.l==null?(+l0.value+ +l1.value)/2:view.l)*d2r+Math.PI/2;const rr=Math.max(0.5,Math.min(1,(x-G.gx)/G.gr));const f0=Math.round(Math.acos(rr)/d2r);if(f0!==+p0.value){p0.value=f0;p0.dispatchEvent(new Event('input'))}return}if(onH(e)){cv.style.cursor='ew-resize';return}if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y,s=90/G.gr;view.l=drag.l-dx*s;if(!drag.touch)view.t=Math.max(-89,Math.min(89,drag.t+dy*s));c.redraw();return}if(!cv._overTerm)cv.style.cursor=inG(e)?'grab':''});
   const zoom=f=>{view.z=Math.max(1,Math.min(6,view.z*f));c.redraw()};
   cv.addEventListener('wheel',e=>{if(!inG(e))return;e.preventDefault();zoom(Math.exp(-e.deltaY*0.0015))},{passive:false});
   $('zin').addEventListener('click',()=>zoom(1.4));$('zut').addEventListener('click',()=>zoom(1/1.4));
   const pts=new Map();let pinch=0;cv.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'){pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===2){const [a,b]=[...pts.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1]);drag=null}}});
   cv.addEventListener('pointermove',e=>{if(pts.has(e.pointerId)){pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===2&&pinch){const [a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);zoom(d/pinch);pinch=d}}});
   const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=0};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
-  const end=()=>{if(drag){drag=null;cv.style.cursor='grab'}};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+  const end=()=>{hdrag=null;if(drag){drag=null;cv.style.cursor='grab'}};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
   const centre=()=>{view.l=null;view.t=22;view.z=1;c.redraw()};cv.addEventListener('dblclick',e=>{if(inG(e))centre()});$('cen').addEventListener('click',centre);
   return c;
 }});
