@@ -65,6 +65,30 @@ Alle tekstkleuren halen minstens 4,5:1 op `paper` en `paper-2`, in beide thema's
 
 Versleepbare punten zijn gevulde blauwe cirkels van 14px met een witte rand van 2px.
 
+### Projectietekeningen (cilinder, azimutaal, kegel, bol)
+
+Deze kleuren en lijndiktes gelden voor alle projectievisualisaties. Ze staan op één plaats: het blok `--vis-*` bovenaan `index.html` (in de eerste `:root`-regel), en dezelfde waarden in `tokens.json` (groep *visualisatie*) en `tokens.css`. Pas je een waarde aan in `index.html`, dan volgen alle tekeningen.
+
+| Variabele | Waarde (licht) | Dikte | Betekenis |
+| --- | --- | --- | --- |
+| `--vis-aarde` | #a9bdec, transparantie `--vis-aarde-alfa` 0,07 | rand `--vis-w-aarde` 1,2 | de aarde, zeer licht en doorzichtig |
+| `--vis-evenaar` | #8a8f99 | `--vis-w-evenaar` 1,6 | evenaar, grijs en iets dikker dan de parallellen; loopt in zijaanzichten door |
+| `--vis-evenaarsvlak` | #9aa0aa, transparantie 0,14 | – | evenaarsvlak in 3D, lichtgrijs en doorzichtig |
+| `--vis-as` | `ink` | `--vis-w-as` 1 | noord-zuidas, dun gestippeld |
+| `--vis-pool` | `ink` | – | NP, ZP, middelpunt O en projectiepunt |
+| `--vis-vlak` | `ink` | `--vis-w-vlak` 1,6 | projectievlak: vlak, cilinderwand, kegelmantel |
+| `--vis-raak` | `meetrood` | `--vis-w-raak` 2,4 | raak- en snijlijnen (schaalfactor 1) |
+| `--vis-toon` | `blauw` | `--vis-w-toon` 1,8 | wat geprojecteerd wordt: boog, koorde, straal naar P, r of y |
+| `--vis-straal` | `blauw` | `--vis-w-straal` 1,1, gestippeld | projectielijnen |
+| (hoekbogen) | `blauw` | `--vis-w-hoek` 1,4 | hoeken φ, D, D/2 |
+| `--vis-punt` | `blauw` | – | P en P′ |
+| `--vis-meridiaan0` | `ink` | `--vis-w-meridiaan` 1,4 | centrale meridiaan λ₀: zwart, zoals de evenaar |
+| `--vis-meridiaan` | #1e8f4e | `--vis-w-meridiaan` 1,4 | meridiaan λ van P: groen |
+| `--vis-parallelbeeld` | #8fd0f2 (licht cyaan) | `--vis-w-raster` 0,6 (ook parallel van P) | beelden van de parallellen op vlak, cilinder of kegel |
+| (boog Δλ) | `cyaan-tekst` | `--vis-w-boog` 1,2 | de boog langs de parallel van P tussen λ₀ en λ |
+
+Het raster op de aarde (overige meridianen en parallellen) is `line`, met dikte `--vis-w-raster` 0,6: dezelfde variabele als alle cyaanlijnen, zodat ze altijd even dun zijn. Lijnen binnen de bol (stralen, stralen naar P, koorde) worden volledig getekend, omdat de aarde transparant is; enkel lijnen op de achterkant van het boloppervlak zijn gestippeld en vager.
+
 ## Typografie
 
 - **Montserrat** (Google Fonts), de letter van HOGENT, voor alle tekst. Titels in 800 of 700, tekst in 400, labels in 600.
