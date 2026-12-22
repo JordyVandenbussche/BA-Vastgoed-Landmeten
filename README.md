@@ -16,8 +16,8 @@ De map `huisstijl/` bevat de huisstijl *Ba Vastgoed Landmeten*: HOGENT als basis
 
 ## Bediening
 
-- De kop heeft twee rijen. Bovenaan staan logo, vaknaam en zoekveld. De tabbalk met de vakken klapt open als je met de muis over de vaknaam gaat (op een tablet: tikken); met "Vastzetten" blijft hij open. De knop ☰ verbergt de zijbalk links.
-- De bedieningskolom rechts (knoppen, formules, tabel) klapt in tot een strip aan de rechterrand en schuift open als je erover gaat; met "Vastzetten" blijft ze staan.
+- De kop heeft twee rijen. Bovenaan staan logo, vaknaam en zoekveld. De tabbalk met de vakken klapt open als je met de muis over de vaknaam gaat (op een tablet: tikken); met "Vastzetten" blijft hij open. De zijbalk links met de visualisaties staat standaard ingeklapt tot een strip aan de linkerrand en schuift open als je erover gaat (of op ☰ tikt); met "Vastzetten" blijft hij staan.
+- De bedieningskolom rechts (knoppen, formules, tabel) staat standaard open. Met "Losmaken" klapt ze in tot een strip aan de rechterrand die openschuift als je erover gaat.
 - De projectiepagina's (cilindrisch, azimutaal, kegel) tonen drie gekoppelde aanzichten: 3D, zijaanzicht en kaart. Wat je in één aanzicht versleept, beweegt mee in de andere. De grijze balkjes tussen de vakken zijn versleepbaar (dubbelklik zet terug), het vergrootglas maakt een vak groot en "Volledige breedte" verbergt beide zijbalken.
 
 ## Structuur

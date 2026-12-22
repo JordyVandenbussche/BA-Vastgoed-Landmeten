@@ -123,7 +123,14 @@ header .hg{order:4;height:26px;margin:0;flex:none}
 :root.tabs-vast .vakk{display:none}
 @media(max-width:700px){header .logo{display:none}.vakk{max-width:42vw}header .hg{height:22px}}
 .app{max-width:none}
-:root.nav-dicht .app{grid-template-columns:minmax(0,1fr)}:root.nav-dicht aside.side{display:none}
+:root.nav-los .app{grid-template-columns:minmax(0,1fr)}
+:root.nav-los aside.side{position:fixed;top:0;left:0;bottom:0;width:min(300px,88vw);max-height:none;overflow-y:auto;overscroll-behavior:contain;z-index:36;border-right:1px solid var(--line);border-bottom:0;box-shadow:12px 0 28px rgba(0,0,0,.14);transform:translateX(-105%);transition:transform .15s}
+:root.nav-los.nav-open aside.side,:root.nav-los aside.side:focus-within{transform:none}
+#nstrip{display:none}
+:root.nav-los:not(.f-focus) #nstrip{display:flex;position:fixed;left:0;top:50%;transform:translateY(-50%) rotate(180deg);z-index:34;width:40px;min-height:150px;align-items:center;justify-content:center;writing-mode:vertical-rl;background:var(--blauw);color:var(--op-blauw);border:0;border-radius:8px 0 0 8px;font:700 13px Montserrat,Arial,sans-serif;cursor:pointer;letter-spacing:.3px}
+:root.nav-open #nstrip{opacity:0;pointer-events:none}
+.npin{display:block;margin:0 16px 6px auto;min-height:36px;padding:4px 10px;border:1px solid var(--line);border-radius:8px;background:var(--paper);font-size:12px;font-weight:600;cursor:pointer;color:var(--muted);white-space:nowrap}
+.npin:hover,.npin[aria-pressed=true]{border-color:var(--blauw);color:var(--blauw)}
 :root.f-focus .app{grid-template-columns:minmax(0,1fr)}:root.f-focus aside.side{display:none}
 :root.f-focus #main .mod{grid-template-columns:minmax(0,1fr)}:root.f-focus #main .legend{display:none}
 </style>
@@ -2679,7 +2686,7 @@ function split3(vw,row,sph,spv,fs,key){
     sp.addEventListener('keydown',e=>{const d={ArrowUp:-.05,ArrowLeft:-.05,ArrowDown:.05,ArrowRight:.05}[e.key];if(d==null)return;e.preventDefault();L[ax]=cl(L[ax]+d);maxed=null;apply()})};
   drag(sph,'r');drag(spv,'c');
   const root=document.documentElement;
-  const setF=f=>{root.classList.toggle('f-focus',f);fs.setAttribute('aria-pressed',f);fs.innerHTML=f?'&#10529; Zijbalken tonen':'&#10530; Volledige breedte';const nb=$('navt');if(nb)nb.setAttribute('aria-pressed',f||root.classList.contains('nav-dicht'))};
+  const setF=f=>{root.classList.toggle('f-focus',f);fs.setAttribute('aria-pressed',f);fs.innerHTML=f?'&#10529; Zijbalken tonen':'&#10530; Volledige breedte';};
   fs.addEventListener('click',()=>setF(!root.classList.contains('f-focus')));
   apply(false);
   return {stop:()=>setF(false)};
@@ -3479,11 +3486,24 @@ document.addEventListener('keydown',e=>{if(e.key==='/'&&!/input|textarea|select/
 
 }
 </script>
+<button id="nstrip" aria-controls="side" aria-expanded="false" title="Visualisaties van dit vak tonen">Visualisaties &#9656;</button>
 <script>
-{const nb=document.getElementById('navt'),root=document.documentElement;
- const set=d=>{root.classList.toggle('nav-dicht',d);nb.setAttribute('aria-pressed',d);nb.setAttribute('aria-label',d?'Zijbalk met visualisaties tonen':'Zijbalk met visualisaties verbergen');try{localStorage.setItem('navDicht',d?'1':'0')}catch(e){}};
- let d0=false;try{d0=localStorage.getItem('navDicht')==='1'}catch(e){}set(d0);
- nb.addEventListener('click',()=>{if(root.classList.contains('f-focus')){const b=document.getElementById('fs3');if(b)b.click();return}set(!root.classList.contains('nav-dicht'))})}
+{const nb=document.getElementById('navt'),root=document.documentElement,side=document.getElementById('side'),strip=document.getElementById('nstrip');let tm=null;
+ const vast=()=>!root.classList.contains('nav-los');
+ const setOpen=o=>{clearTimeout(tm);tm=null;root.classList.toggle('nav-open',o);strip.setAttribute('aria-expanded',o);nb.setAttribute('aria-expanded',o||vast())};
+ const later=()=>{clearTimeout(tm);tm=setTimeout(()=>{tm=null;setOpen(false)},350)};
+ const pinUI=()=>{const b=side.querySelector('.npin');if(!b)return;const v=vast();b.setAttribute('aria-pressed',v);b.innerHTML=v?'&#128204; Losmaken':'&#128204; Vastzetten';b.title=v?'Zijbalk alleen tonen als je erover gaat':'Zijbalk altijd tonen'};
+ const setVast=(v,save)=>{root.classList.toggle('nav-los',!v);setOpen(false);nb.setAttribute('aria-pressed',v);nb.setAttribute('aria-label',v?'Zijbalk losmaken (inklappen)':'Zijbalk met visualisaties tonen');pinUI();if(save)try{localStorage.setItem('navVast',v?'1':'0')}catch(e){}setTimeout(()=>dispatchEvent(new Event('resize')),30)};
+ const hook=()=>{if(side.querySelector('.npin'))return;const b=document.createElement('button');b.className='npin';b.type='button';side.prepend(b);b.addEventListener('click',()=>setVast(!vast(),true));pinUI()};
+ new MutationObserver(hook).observe(side,{childList:true});
+ let v0=false;try{v0=localStorage.getItem('navVast')==='1'}catch(e){}setVast(v0,false);hook();
+ nb.addEventListener('click',()=>{if(root.classList.contains('f-focus')){const b=document.getElementById('fs3');if(b)b.click();return}if(vast())setVast(false,true);else setOpen(!root.classList.contains('nav-open'))});
+ strip.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')setOpen(true)});
+ strip.addEventListener('click',()=>setOpen(!root.classList.contains('nav-open')));
+ document.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||vast()||!root.classList.contains('nav-open'))return;if(e.target.closest('#side,#nstrip,#navt')){clearTimeout(tm);tm=null}else if(!tm)later()});
+ document.addEventListener('pointerdown',e=>{if(root.classList.contains('nav-open')&&!e.target.closest('#side,#nstrip,#navt'))setOpen(false)});
+ side.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(a&&!vast()&&!a.closest('.gk'))setTimeout(()=>setOpen(false),60)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')setOpen(false)})}
 </script>
 <script>
 {const root=document.documentElement,pin=document.getElementById('pin'),vk=document.getElementById('vakk'),nav=document.getElementById('vakken');
@@ -3514,10 +3534,10 @@ document.addEventListener('keydown',e=>{if(e.key==='/'&&!/input|textarea|select/
  const vast=()=>!root.classList.contains('leg-los');
  const setOpen=o=>{clearTimeout(tm);tm=null;root.classList.toggle('leg-open',o);strip.setAttribute('aria-expanded',o)};
  const later=()=>{clearTimeout(tm);tm=setTimeout(()=>{tm=null;setOpen(false)},350)};
- const setVast=v=>{root.classList.toggle('leg-los',!v);setOpen(false);try{localStorage.setItem('legVast',v?'1':'0')}catch(e){}main.querySelectorAll('.lpin').forEach(b=>{b.setAttribute('aria-pressed',v);b.innerHTML=v?'&#128204; Losmaken':'&#128204; Vastzetten';b.title=v?'Kolom alleen tonen als je erover gaat':'Kolom altijd tonen'});setTimeout(()=>dispatchEvent(new Event('resize')),30)};
- let v0=false;try{v0=localStorage.getItem('legVast')==='1'}catch(e){}
+ const setVast=(v,save)=>{root.classList.toggle('leg-los',!v);setOpen(false);if(save)try{localStorage.setItem('legVast2',v?'1':'0')}catch(e){}main.querySelectorAll('.lpin').forEach(b=>{b.setAttribute('aria-pressed',v);b.innerHTML=v?'&#128204; Losmaken':'&#128204; Vastzetten';b.title=v?'Kolom alleen tonen als je erover gaat':'Kolom altijd tonen'});setTimeout(()=>dispatchEvent(new Event('resize')),30)};
+ let v0=true;try{v0=localStorage.getItem('legVast2')!=='0'}catch(e){}
  const hook=()=>{const lg=main.querySelector('.mod>.legend');root.classList.toggle('has-leg',!!lg);setOpen(false);if(!lg||lg.querySelector('.lpin'))return;
-   const b=document.createElement('button');b.className='lpin';b.type='button';lg.prepend(b);b.addEventListener('click',()=>setVast(!vast()));
+   const b=document.createElement('button');b.className='lpin';b.type='button';lg.prepend(b);b.addEventListener('click',()=>setVast(!vast(),true));
    setVast(vast())};
  strip.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')setOpen(true)});
  document.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||vast()||!root.classList.contains('leg-open'))return;if(e.target.closest('.legend,#lstrip')){clearTimeout(tm);tm=null}else if(!tm)later()});
