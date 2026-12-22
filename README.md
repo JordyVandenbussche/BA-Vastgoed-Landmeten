@@ -14,6 +14,12 @@ Open de site via GitHub Pages, of open `index.html` rechtstreeks in een browser.
 
 De map `huisstijl/` bevat de huisstijl *Ba Vastgoed Landmeten*: HOGENT als basis (zwart op wit, Montserrat) met één eigen blauw en een zelf getekend woordmerk. Zie `huisstijl/README.md` voor logo-gebruik, kleuren en de kleurbetekenis in visualisaties; `tokens.css` bevat de kleuren als CSS-variabelen.
 
+## Bediening
+
+- De kop heeft twee rijen. Bovenaan staan logo, vaknaam en zoekveld. De tabbalk met de vakken klapt open als je met de muis over de vaknaam gaat (op een tablet: tikken); met "Vastzetten" blijft hij open. De knop ☰ verbergt de zijbalk links.
+- De bedieningskolom rechts (knoppen, formules, tabel) klapt in tot een strip aan de rechterrand en schuift open als je erover gaat; met "Vastzetten" blijft ze staan.
+- De projectiepagina's (cilindrisch, azimutaal, kegel) tonen drie gekoppelde aanzichten: 3D, zijaanzicht en kaart. Wat je in één aanzicht versleept, beweegt mee in de andere. De grijze balkjes tussen de vakken zijn versleepbaar (dubbelklik zet terug), het vergrootglas maakt een vak groot en "Volledige breedte" verbergt beide zijbalken.
+
 ## Structuur
 
 Alles staat in `index.html`:
