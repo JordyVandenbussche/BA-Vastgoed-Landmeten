@@ -2,7 +2,7 @@
 
 De huisstijl voor Jordy Vandenbussches studiewerk in de bachelor Vastgoed – Landmeten aan HOGENT: de visualisatie-app, verslagen, samenvattingen en presentaties.
 
-**Uitgangspunt:** de HOGENT-huisstijl is de basis (zwart op wit, Montserrat, sober en vet). Daarbij komen één huiskleur, `blauw`, en een eigen woordmerk. Kleur en letterbouw komen uit een logo dat Jordy eerder zelf ontwierp; dat logo is enkel een stijlvoorbeeld, de naam wordt niet gebruikt.
+**Uitgangspunt:** de HOGENT-huisstijl is de basis (zwart op wit, Montserrat, sober en vet). Daarbij komen één huiskleur, `blauw`, en een eigen woordmerk.
 
 ## Principes
 
@@ -112,6 +112,5 @@ Er zijn nog geen eigen iconen. Gebruik waar nodig eenvoudige lijniconen in `ink`
 ## Bronnen
 
 - HOGENT: logo (positief en negatief, RGB) en het Word-sjabloon `Sjabloon.dotx` uit de map *3. Sjablonen* (Montserrat, accent #3caae9).
-- Stijlvoorbeeld: Jordy's eerdere logo-ontwerp (groep *Stijlvoorbeeld*), waaruit de kleur (#1e32be) en de letterbouw komen.
 
-De map `logos/` bevat het woordmerk en beeldmerk als SVG en PNG, plus de scripts (`glyphs.py`, `compose.py`) waarmee de letters getekend zijn. `stijlvoorbeeld/` bevat het oude logo, enkel als referentie.
+De map `logos/` bevat het woordmerk en beeldmerk als SVG en PNG, plus de scripts (`glyphs.py`, `compose.py`) waarmee de letters getekend zijn.
