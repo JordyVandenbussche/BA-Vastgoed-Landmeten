@@ -90,7 +90,7 @@ aside.side{background:var(--paper-2);border-right:1px solid var(--line);padding:
 .fly a{padding:9px 16px}
 @media(max-width:820px){.fh{display:none}.fly{position:static;width:auto;max-height:none;box-shadow:none;border:0;border-radius:0;background:var(--paper);padding:0 0 6px}.gs.open .pijl{transform:rotate(90deg)}}
 #gtip{position:fixed;z-index:60;max-width:320px;background:var(--ink);color:var(--paper);border-radius:8px;padding:10px 12px;font-size:13px;line-height:1.45;box-shadow:0 8px 24px rgba(0,0,0,.22);pointer-events:none}
-#gtip b{display:block;font-size:14px;margin-bottom:3px}#gtip p{margin:0}
+#gtip b{display:block;font-size:14px;margin-bottom:3px}#gtip p{margin:0}#gtip .gr{margin-top:5px;font-size:12px;opacity:.8}
 th.gw,td.gw,label.gw,b.gw,dt.gw,button.gw,span.gw,tspan.gw{text-decoration:underline dotted;text-underline-offset:3px;cursor:help}
 details.glos{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:14px 0}
 details.glos summary{cursor:pointer;font-weight:700;font-size:14px;min-height:28px;display:flex;align-items:center}
@@ -268,6 +268,8 @@ const GLOS={
  [/^normaal$/,'Normaal','De lijn loodrecht op het ellipsoïdeoppervlak in het punt. Op een ellipsoïde gaat ze in het algemeen niet door het middelpunt.'],
  [/^P$/,'Punt P','Het punt op de ellipsoïde waarvoor φ en ψ berekend worden.']],
 'polair-rechthoekig':[
+ [/^A$/,'Punt A','Het vertrekpunt: van hieruit meet je de kaarthoek en de afstand.'],
+ [/^B$/,'Punt B','Het punt waarvan je de richting en de afstand vanuit A zoekt.'],
  [/^Y \(noord\)$/,'Y-as (noord)','In het Belgische Lambertstelsel is Y de noordcoördinaat. Kaarthoeken worden vanaf deze as gemeten.'],
  [/^X \(oost\)$/,'X-as (oost)','In het Belgische Lambertstelsel is X de oostcoördinaat. Let op: in de wiskunde is de x-as de beginrichting, hier is dat de Y-as.'],
  [/^I ·/,'Kwadrant I (0–100 gon)','ΔX > 0 en ΔY > 0: noordoost. De kaarthoek is de hoek uit bgtg(ΔX/ΔY) zonder correctie.'],
@@ -277,6 +279,7 @@ const GLOS={
  [/^XB − XA$/,'ΔX','Het coördinaatverschil in oostrichting van A naar B: ΔX = ℓ · sin ψ.'],
  [/^YB − YA$/,'ΔY','Het coördinaatverschil in noordrichting van A naar B: ΔY = ℓ · cos ψ.'],
  [/^ℓAB$/,'Afstand ℓAB','De horizontale afstand tussen A en B: ℓ = √(ΔX² + ΔY²).'],
+ [/^ψBA$/,'Kaarthoek ψBA','De omgekeerde richting, van B naar A: 200 gon verschil met ψAB.'],
  [/^ψAB$/,'Kaarthoek ψAB','De hoek van het noorden (Y-as) naar de richting A→B, wijzerzin, in gon van 0 tot 400. De omgekeerde richting is ψBA = ψAB ± 200 gon.']],
 'doorgaande-waterpassing':[
  [/^A \d/,'Achterwaartse aflezing (A)','De aflezing op de baak terug naar het punt met de gekende of al berekende hoogte. Δh = A − V.'],
@@ -338,6 +341,10 @@ const GLOS={
  [/H₁/,'Verdeling onder H₁','De steekproefverdeling als er echt een verschil is. Het cyaan deel buiten het kritieke gebied is β: de kans dat je dat verschil mist.'],
  [/mm$/,'Afwijking (mm)','Afwijking van het steekproefgemiddelde ten opzichte van de opgegeven waarde μ₀ = 50,000 m.']],
 'azimutale-projecties':[
+ [/^D$/,'Poolafstand D','De boog langs de meridiaan van de pool tot P: D = 90° − φ.'],
+ [/^r = /,'Formule voor de straal r','Hoe ver P′ van het centrum van de kaart komt, volgens de gekozen methode.'],
+ [/^O( = projectiepunt)?$/,'Middelpunt O','Het middelpunt van de bol.'],
+ [/^y$/,'y-as','De as loodrecht op de centrale meridiaan λ₀.'],
  [/^raakvlak$/,'Raakvlak','Het kaartvlak raakt de bol in de noordpool. Daar is de schaal juist.'],
  [/^snijvlak$/,'Snijvlak','Het vlak ligt lager en snijdt de bol langs de snijcirkel φ₀: daar is de schaal juist, binnen die cirkel iets kleiner dan 1.'],
  [/^snijcirkel φ₀$/,'Snijcirkel φ₀','De parallel waar het snijvlak de bol snijdt. Het vlak ligt op hoogte R · sin(φ₀) boven het middelpunt.'],
@@ -363,6 +370,7 @@ const GLOS={
  [/^Bovenaanzicht/,'Bovenaanzicht','Het kaartvlak recht van boven: parallellen zijn cirkels rond de pool, meridianen rechten vanuit het centrum.'],
  [/^zoom/,'Zoomfactor','Dubbelklik zet terug op 1×.']],
 'cilinderprojecties':[
+ [/^O( = projectiepunt)?$/,'Middelpunt O','Het middelpunt van de bol. Bij gnomisch vertrekken de stralen hier.'],
  [/^raaklijn/,'Raaklijn','Waar de cilinder de bol raakt: de evenaar (normaal aspect) of de centrale meridiaan λ₀ (transversaal). Daar is de schaal juist.'],
  [/^snijlijn φ₀$/,'Snijlijn φ₀','Waar de snijdende cilinder door de bol gaat. De cilinderstraal is daar R · cos(φ₀): schaalfactor 1.'],
  [/^raakt$/,'Raakpunt','De cilinderwand raakt de cirkel: rakende cilinder met straal R.'],
@@ -384,6 +392,7 @@ const GLOS={
  [/^Uitgerolde cilinder$/,'Uitgerolde cilinder','De kaart. Grijs: meridianen en parallellen, rood: λ₀ en de lijnen met schaal 1, blauw: de meridiaan van P, cyaan: de parallel van P.'],
  [/^zoom/,'Zoomfactor','Dubbelklik zet terug op 1×.']],
 'kegelprojecties':[
+ [/^O( = projectiepunt)?$/,'Middelpunt O','Het middelpunt van de bol. Bij gnomisch vertrekken de stralen hier.'],
  [/^top van de kegel$|^top$/,'Top van de kegel','Hier komen alle meridianen samen. Op de waaier het middelpunt van alle cirkelbogen.'],
  [/^raaklijn φ₀$/,'Raaklijn φ₀','De kegel raakt de bol langs deze parallel: schaalfactor 1 en n = sin φ₀.'],
  [/^snijlijn φ₁$|^snijlijn φ₂$|^φ₁ en φ₂$/,'Standaardparallellen','Waar de snijdende kegel door de bol gaat: schaal 1. Ertussen iets te klein, erbuiten te groot.'],
@@ -462,6 +471,7 @@ const GLOS={
  [/^Me$/,'Mediaan','De middelste waarneming: 50 % ligt eronder, 50 % erboven.'],
  [/^Mo$/,'Modus','De waarde (klasse) die het vaakst voorkomt: de top van de verdeling.']],
 'betrouwbaarheidsinterval':[
+ [/^μ( |$)/,'Populatiegemiddelde μ','Het echte gemiddelde: de waarde die de intervallen proberen te vangen.'],
  [/mm$/,'Afwijking van μ','Afwijking ten opzichte van de echte afstand μ = 125,000 m, in mm. Elk horizontaal streepje is één interval; rood = μ valt erbuiten.']],
 'regressie':[
  [/^m²$/,'Verklarende variabele x','Oppervlakte in m²: de variabele waarmee je voorspelt.'],
@@ -653,6 +663,77 @@ const GLOS={
  [/^Cramér’s V$/,'Cramér’s V','Effectgrootte bij een kruistabel, van 0 (geen samenhang) tot 1 (volledige samenhang).']],
 };
 
+// Symbolen in de tekst en de formules naast de tekening. _ = symbolen die hun uitleg uit GLOS halen; de rest is symbool: [titel, uitleg].
+const LET={
+ s:['Standaardafwijking s','Hoe ver de waarden in je steekproef typisch van hun gemiddelde liggen. Schatting van σ.'],
+ n:['Aantal n','Het aantal metingen of waarnemingen in je steekproef.'],
+ xs:['Gemiddelde x̄','Het gemiddelde van je steekproef: som van alle waarden gedeeld door n.'],
+ mu:['Populatiegemiddelde μ','Het echte gemiddelde van de hele populatie. Je schat het met x̄.'],
+ mu0:['Vaste waarde μ₀','De waarde waarmee je vergelijkt, volgens H₀. Hier de opgegeven afstand.'],
+ sig:['Standaardafwijking σ','De typische grootte van een toevallige meetfout. Ongeveer 68 % van de metingen ligt binnen ± σ.'],
+ som:['Som Σ','Tel de uitdrukking erachter op over alle waarden of punten.'],
+ nu:['Vrijheidsgraden ν','Bepaalt welke t-verdeling je gebruikt. Hier ν = n − 1. Geen v, maar een Griekse letter.'],
+ p:['p-waarde','De kans op een resultaat dat minstens zo extreem is als het jouwe, als H₀ waar is.'],
+ al:['Significantieniveau α','De kans die je aanvaardt om H₀ ten onrechte te verwerpen, meestal 5 %.'],
+ H0:['Nulhypothese H₀','De uitspraak waarvan je vertrekt: er is geen verschil of geen verband.'],
+ pi:['Getal π','De verhouding tussen omtrek en diameter van een cirkel, ongeveer 3,14159. 180° = π radialen.'],
+ phi:['Breedte φ','De hoek tussen het evenaarsvlak en de plaats. 0° op de evenaar, 90° aan de pool.'],
+ lam:['Lengte λ','De hoek tussen de meridiaan van Greenwich en die van de plaats. Oost is positief.'],
+ dlam:['Lengteverschil Δλ','Het verschil tussen twee lengtes λ. Δ betekent altijd "verschil van".'],
+ R:['Aardstraal R','De straal van de aarde als je ze als bol benadert, ongeveer 6 371 km.'],
+ psi:['Kaarthoek ψ','De hoek van een richting vanaf het kaartnoorden (Y-as), in wijzerzin, in gon.'],
+ dh:['Hoogteverschil Δh','Het hoogteverschil tussen twee punten: achterwaartse min voorwaartse aflezing.'],
+ X:['X-coördinaat','De coördinaat naar het oosten, in meter.'],
+ Y:['Y-coördinaat','De coördinaat naar het noorden, in meter.'],
+ i:['Volgnummer i','Staat voor een willekeurig punt of een willekeurige meting: 1, 2, 3 …'],
+ SF:['Schaalfactor SF','Lengte op de kaart gedeeld door de echte lengte op de bol. 1 betekent: geen vervorming.']};
+const SYMS={
+ 'bol-sinusregel':{_:'A B C O D E P a b c',h:['Hoogte h','De loodrechte afstand van hoekpunt C tot het vlak OAB.']},
+ 'vlakke-sinusregel':{_:'A B C P h a b c',x:['Hoek x','Een willekeurige hoek. sin(200 gon − x) = sin x geldt altijd.']},
+ 'polair-rechthoekig':{_:'A B',ψ:LET.psi,ψBA:['Kaarthoek ψBA','De omgekeerde richting, van B naar A.'],ℓ:['Afstand ℓ','De horizontale afstand tussen A en B, in meter.'],AB:['Van A naar B','De index zegt van welk punt je vertrekt en naar welk punt je kijkt.'],BA:['Van B naar A','De omgekeerde richting van AB: 200 gon verschil.'],ΔX:['Verschil ΔX','XB − XA: hoeveel B oostelijker ligt dan A.'],ΔY:['Verschil ΔY','YB − YA: hoeveel B noordelijker ligt dan A.'],X:LET.X,Y:LET.Y},
+ 'precisie-nauwkeurigheid':{σ:['Spreiding σ','De standaardafwijking waarmee de metingen gesimuleerd worden: hoe ver ze typisch uit elkaar liggen.'],s:LET.s},
+ 'polygonatie':{_:'O A B B′',α:['Gemeten hoek α','De hoek die je op een station meet tussen de vorige en de volgende zijde, in gon.'],ℓ:['Afstand ℓ','De gemeten lengte van een zijde, in meter.'],g:['Kaarthoek g','De richting van een zijde vanaf het noorden, in wijzerzin, in gon.'],σ:LET.sig,ψ:LET.psi,BC:['Van B naar C','De richting van het gekende punt B naar het volgende gekende punt.'],f:['Sluitfout f','Berekende min gekende waarde in het eindpunt.'],X:LET.X,Y:LET.Y,i:LET.i},
+ 'doorgaande-waterpassing':{A:['A: aflezing of beginpunt','In Δh = A − V is A de achterwaartse aflezing. In de punten is A het gekende beginpunt.'],V:['Voorwaartse aflezing V','De aflezing op de baak in de richting waarin je verder gaat.'],B:['Eindpunt B','Het gekende punt waar de waterpassing eindigt.'],Δh:LET.dh,H:['Hoogte H','De hoogte van een punt boven het nulvlak, in meter.'],v:['Correctie v','Wat je bij de berekende hoogte optelt om de sluitfout te verdelen.'],σ:LET.sig,Σ:LET.som,ΣL:['Afgelegde weg ΣL','De som van alle afstanden tot en met dit punt.'],ε:['Sluitfout ε','Het verschil tussen de berekende en de gekende hoogte van het eindpunt.'],L:['Lengte L','De totale lengte van het traject. In de tolerantie in kilometer.'],i:LET.i},
+ 'waterpasinstrument':{A:['A: aflezing of baak','In Δh = A − V is A de achterwaartse aflezing. In dA is A de achterste baak.'],V:['Voorwaartse aflezing V','De aflezing op de voorste baak.'],B:['Baak B','De baak op het tweede punt.'],Δh:LET.dh,α:['Collimatiefout α','De kleine hoek tussen de vizierlijn en de echte horizontale.'],d:['Afstand d','De afstand van het toestel tot een baak, in meter.'],Z:['Hoogte Z','De lokale hoogte van een punt, in meter.']},
+ 'insnijding':{_:'A B C P',σ:LET.sig,α:['Hoek α','De gemeten hoek in A, tussen de basis en de richting naar P.'],β:['Hoek β','De gemeten hoek in B, tussen de basis en de richting naar P.'],γ:['Snijhoek γ','De hoek waaronder de twee richtingen elkaar in P snijden. Rond 100 gon is het best.']},
+ 'gelijkvormigheid':{x:['Lokale x','De eerste coördinaat in je eigen, lokale stelsel.'],y:['Lokale y','De tweede coördinaat in je eigen, lokale stelsel.'],X:['X in het doelstelsel','De omgezette coördinaat naar het oosten.'],Y:['Y in het doelstelsel','De omgezette coördinaat naar het noorden.'],s:['Schaal s','Verhouding tussen een afstand in het doelstelsel en dezelfde afstand in het lokale stelsel. Hier dus geen standaardafwijking.'],d:['Afstand d','De afstand tussen de twee paspunten, in het bron- of het doelstelsel.'],α:['Rotatie α','De hoek waarover het lokale stelsel gedraaid wordt.'],Ψ:['Kaarthoek Ψ','De richting tussen de twee paspunten, gemeten in elk stelsel.'],i:LET.i},
+ 'foutenvoortplanting':{_:'A P',σ:['Standaardafwijking σ','De typische grootte van een toevallige fout. De index zegt waarop: d = afstand, ψ = hoek, l = lengterichting, q = dwarsrichting.'],ψ:LET.psi,d:['Afstand d','De afstand van standplaats A tot het uit te zetten punt P.'],Σ:LET.som,'∂':['Partiële afgeleide ∂','Hoe sterk het resultaat verandert als je alleen die ene grootheid een beetje wijzigt.'],f:['Functie f','De formule waarmee je het resultaat uit de metingen berekent.'],l:['Lengterichting l','De richting van A naar P.'],q:['Dwarsrichting q','De richting loodrecht op de lijn van A naar P.'],x:['Gemeten grootheid x','Een van de metingen in de formule, zoals een afstand of een hoek.'],X:LET.X,Y:LET.Y,i:LET.i},
+ 'geoide-hoogtes':{_:'h H N'},
+ 'cosinusregel-grootcirkel':{φ:LET.phi,Δλ:LET.dlam,λ:LET.lam,R:LET.R,c:['Zijde c','De boog tussen de twee plaatsen, als hoek in het middelpunt van de aarde.'],A:['Plaats A','Het vertrekpunt.'],B:['Plaats B','De bestemming.']},
+ 'parallel-vs-grootcirkel':{φ:LET.phi,Δλ:LET.dlam,R:LET.R,c:['Boog c','De grootcirkelafstand, als hoek in het middelpunt van de aarde.']},
+ 'tissot':{φ:LET.phi,h:['Schaalfactor h','De uitrekking langs de meridiaan. 1 betekent: juiste lengte.'],k:['Schaalfactor k','De uitrekking langs de parallel. 1 betekent: juiste lengte.']},
+ 'omtrek-aarde':{_:'h R θ',πR:['Omtrek 2πR','De omtrek van een cirkel: 2 maal π (ongeveer 3,14159) maal de aardstraal R.']},
+ 'ellipsoide':{_:'a b φ ψ',f:['Afplatting f','(a − b)/a: hoe sterk de ellipsoïde aan de polen is ingedrukt.'],'e²':['Eerste excentriciteit e²','Maat voor hoe ver de ellips van een cirkel afwijkt: (a² − b²)/a².']},
+ 'centrum-scheefheid':{_:'x̄ Me Mo',S:['Scheefheid S','Positief: staart naar rechts. Negatief: staart naar links. Rond 0: symmetrisch.'],s:LET.s},
+ 'spreiding-boxplot':{_:'x̄ Me Q1 Q3',IQR:['Interkwartielafstand IQR','Q3 − Q1: de breedte van de middelste helft van de waarden.'],s:LET.s,R:['Range R','De grootste min de kleinste waarde.'],VC:['Variatiecoëfficiënt VC','s gedeeld door x̄: de spreiding in procent van het gemiddelde.'],z:['z-score','Hoeveel standaardafwijkingen een waarde van het gemiddelde ligt.'],x:['Waarde x','Eén waarde uit je gegevens.']},
+ 'betrouwbaarheidsinterval':{n:LET.n,μ:LET.mu,σ:LET.sig,s:LET.s,x̄:LET.xs,ν:LET.nu,t:['Factor t','Hoeveel standaardfouten je links en rechts van x̄ neemt als je σ met s schat. Hangt af van ν.'],z:['Factor z','Hoeveel standaardfouten je links en rechts van x̄ neemt als σ gekend is: 1,96 bij 95 %.']},
+ 'hypothesetest':{'H₀':LET.H0,'H₁':['Alternatieve hypothese H₁','Wat je besluit als de data H₀ niet steunen. In je cursus en in de flowchart heet ze Hₐ.'],α:LET.al,β:['Fout van de tweede soort β','De kans dat je H₀ behoudt terwijl er wel een verschil is.'],p:LET.p,'p-waarde':LET.p,μ:LET.mu,'μ₀':LET.mu0,x̄:LET.xs,σ:LET.sig,n:LET.n,z:['Testwaarde z','Hoeveel standaardfouten x̄ van μ₀ ligt, als σ gekend is.']},
+ 'regressie':{ŷ:['Voorspelde waarde ŷ','De y-waarde die de regressielijn geeft voor een bepaalde x.'],y:['Afhankelijke variabele y','Wat je wilt voorspellen, hier de prijs.'],x:['Verklarende variabele x','Waarmee je voorspelt, hier de woonoppervlakte.'],a:['Helling a','Hoeveel y verandert als x met 1 toeneemt.'],b:['Intercept b','Het snijpunt met de y-as: de waarde van y als x = 0.'],r:['Correlatiecoëfficiënt r','Sterkte van het lineaire verband, van −1 (perfect dalend) tot 1 (perfect stijgend).'],'r²':['Determinatiecoëfficiënt r²','Het deel van de spreiding in y dat de lijn verklaart, van 0 tot 1.'],RMSE:['Foutenmarge RMSE','Root mean square error: de typische afstand van de punten tot de lijn, in de eenheid van y.'],Σ:LET.som,x̄:LET.xs,ȳ:['Gemiddelde ȳ','Het gemiddelde van alle y-waarden.']},
+ 'eenheidscirkel':{π:LET.pi,sin:['Sinus','De verticale coördinaat van het punt op de eenheidscirkel.'],cos:['Cosinus','De horizontale coördinaat van het punt op de eenheidscirkel.'],tan:['Tangens','sin gedeeld door cos: de helling van de straal.']},
+ 'hemelbol':{φ:['Breedte φ','De geografische breedte van de waarnemer. Even groot als de hoogte van de hemelpool boven de horizon.'],δ:['Declinatie δ','De hoek van een ster boven (+) of onder (−) de hemelequator.'],h:['Hoogte h','De hoek van de ster boven de horizon. 90° is recht boven je.'],A:['Azimut A','De richting van de ster langs de horizon, vanaf het noorden in wijzerzin.'],t:['Uurhoek t','De hoek van de ster ten westen van de meridiaan. Neemt 15° per uur toe.']},
+ 'breedte-poolster-zon':{φ:LET.phi,δ:['Declinatie δ','De hoek van de zon boven (+) of onder (−) de hemelequator op die dag.'],h:['Gemeten hoogte h','De hoek van de poolster of de middagzon boven de horizon.'],N:['Dagnummer N','De hoeveelste dag van het jaar het is. In de tekening is N het noorden.']},
+ 'lengte-zon':{λ:LET.lam},
+ 'orthodroom-loxodroom':{Δλ:LET.dlam,'φ₁':['Breedte φ₁','De breedte van het vertrekpunt.'],'φ₂':['Breedte φ₂','De breedte van de bestemming.'],A:['Vertrekazimut A','De koers waarmee je vertrekt, vanaf het noorden in wijzerzin.'],R:LET.R},
+ 'helmert':{'X′':['Nieuwe coördinaten X′','De drie coördinaten van het punt in het nieuwe datum.'],X:['Oude coördinaten X','De drie coördinaten van het punt in het oude datum.'],T:['Translatie T','De verschuiving van het middelpunt, in drie richtingen, in meter.'],R:['Rotatiematrix R','De kleine draaiing rond de drie assen. Hier dus niet de aardstraal.'],r:['Rotaties r','De drie draaiingshoeken, in boogseconden.'],s:['Schaalverschil s','Hoeveel groter of kleiner het nieuwe stelsel is, in ppm (mm per km).'],ΔOost:['Verschil ΔOost','Verplaatsing van het punt naar het oosten.'],ΔNoord:['Verschil ΔNoord','Verplaatsing van het punt naar het noorden.'],ΔHoogte:['Verschil ΔHoogte','Verandering van de hoogte van het punt.']},
+ 'gnss-principe':{b:['Klokfout b','De fout van de ontvangerklok, omgerekend naar afstand met de lichtsnelheid.']},
+ 'belgische-stelsels':{φ:LET.phi,λ:LET.lam,a:['Halve lange as a','De straal van de ellipsoïde aan de evenaar.'],f:['Afplatting f','(a − b)/a: hoe sterk de ellipsoïde aan de polen is ingedrukt.'],X:LET.X,Y:LET.Y,Z:['Hoogte Z','De hoogte van een punt, in België in TAW.']},
+ 'theodoliet-fouten':{c:['Collimatiefout c','De vizieras staat niet loodrecht op de kantelas.'],i:['Kipasfout i','De kantelas staat niet loodrecht op de staande as.'],δ:['Indexfout δ','De nul van de verticale rand staat niet precies recht naar boven.'],h:['Hoogtehoek h','De hoek van het doel boven of onder de horizontale.'],z:['Zenitafstand z','De verticale hoek vanaf het zenit naar het doel. 100 gon is horizontaal.'],CL:['Cirkel links CL','De aflezing in de eerste kijkerstand.'],CR:['Cirkel rechts CR','De aflezing in de tweede stand, met de kijker doorgeslagen.']},
+ 'afstandsmeting':{σ:LET.sig,n:['Aantal n','Het aantal losse stukken dat je na elkaar meet.']},
+ 'plattegrond-driehoeken':{_:'A B C D',AC:['Diagonaal AC','De afstand van hoek A tot hoek C.'],BD:['Diagonaal BD','De afstand van hoek B tot hoek D.'],d:['Diagonaal d','De schuine zijde volgens Pythagoras.'],a:['Zijde a','De eerste rechthoekszijde.'],b:['Zijde b','De tweede rechthoekszijde.']},
+ 'waterpasstaat':{σ:LET.sig,Δh:LET.dh,A:['Achterwaartse aflezing A','De aflezing op de baak op het punt met gekende hoogte.'],V:['Voorwaartse aflezing V','De aflezing op de baak op het volgende punt.'],H:['Hoogte H','De hoogte van een punt boven het nulvlak.'],L:['Afstand L','De totale lengte van het traject. In de tolerantie in kilometer.'],ε:['Sluitfout ε','Het verschil tussen de berekende eindhoogte en de verwachte hoogte.']},
+ 'loodrechte-parallel':{_:'A B P F',ψ:LET.psi,AB:['Lijn AB','De lijn van A naar B.'],PF:['Afstand PF','De loodrechte afstand van P tot de lijn.'],AF:['Abscis AF','De afstand langs de lijn van A tot het voetpunt F.'],t:['Verhouding t','Waar F op de lijn ligt: 0 in A, 1 in B, 0,5 in het midden.']},
+ 'kansregels':{P:['Kans P','P(…) is de kans op wat tussen de haakjes staat, van 0 tot 1. P(x | y): de kans op x als y al vaststaat.'],'∩':['En ∩','Doorsnede: beide gebeurtenissen treden samen op.'],'∪':['Of ∪','Vereniging: minstens één van beide gebeurtenissen treedt op.']},
+ 'chikwadraat':{'χ²':['Testwaarde χ²','Hoe sterk de getelde aantallen afwijken van de verwachte. 0 betekent: perfecte overeenkomst.'],Σ:LET.som,O:['Geteld aantal O','Observed: wat je echt telde in een cel.'],E:['Verwacht aantal E','Expected: wat je in een cel verwacht als de variabelen onafhankelijk zijn.'],n:LET.n,r:['Aantal rijen r','De rijen van de kruistabel, zonder de totalen.'],k:['Aantal kolommen k','De kolommen van de kruistabel, zonder de totalen.'],p:LET.p,'p-waarde':LET.p,α:LET.al},
+ 'gnss-spreiding':{x̄:LET.xs,s:LET.s,n:LET.n,z:['Factor z','Aantal standaardafwijkingen links en rechts van x̄: 1,96 bij 95 %.'],t:['Factor t','Zoals z, maar iets groter omdat je σ met s schat. Hangt af van n.']},
+ 'erfrecht':{EV:['Eigen vermogen EV','De goederen die enkel van de overledene waren.'],GV:['Gemeenschappelijk vermogen GV','De goederen van beide echtgenoten samen. De helft valt in de erfenis.'],VG:['Vruchtgebruik VG','Het recht om een goed te gebruiken en de opbrengst te krijgen.'],NE:['Naakte eigendom NE','De eigendom zonder het vruchtgebruik.'],VE:['Volle eigendom VE','Naakte eigendom en vruchtgebruik samen.'],LLE:['Langstlevende echtgenoot LLE','De echtgenoot die overblijft na het overlijden.']},
+ 'azimutale-projecties':{_:'λ₀ λ Θ φ r P P′',D:['Poolafstand D','De boog langs de meridiaan van de pool tot P, in graden: D = 90° − φ.'],'φ₀':['Snijcirkel φ₀','De breedte waarop het vlak de bol snijdt. Daar is de schaal juist.'],R:LET.R,x:['Kaartcoördinaat x','De afstand langs de x-as, die op de centrale meridiaan λ₀ ligt.'],y:['Kaartcoördinaat y','De afstand loodrecht op de x-as.'],Δλ:LET.dlam,π:LET.pi,SF:LET.SF,S:['Zuidpool S','Het punt waaruit de stralen vertrekken bij de stereografische projectie.'],dr:['Klein stukje dr','Een heel kleine verandering van de straal r op de kaart.'],dD:['Klein stukje dD','Een heel kleine verandering van de poolafstand D.'],f:['Functie f','Een formule die van de gekozen methode afhangt.']},
+ 'cilinderprojecties':{_:'φ P P′ λ₀',λ:LET.lam,'φ₀':['Snijlijn φ₀','De breedte waarop de cilinder de bol snijdt. Bij 0° raakt hij aan de evenaar.'],R:LET.R,x:['Kaartcoördinaat x','De afstand op de kaart ten oosten van de centrale meridiaan.'],y:['Kaartcoördinaat y','De afstand op de kaart boven de evenaar.'],Δλ:LET.dlam,π:LET.pi,SF:LET.SF,dy:['Klein stukje dy','Een heel kleine verandering van y op de kaart.'],dφ:['Klein stukje dφ','Een heel kleine verandering van de breedte φ.'],f:['Functie f','Een formule die van de gekozen methode afhangt.'],ln:['Natuurlijke logaritme ln','De omgekeerde bewerking van de e-macht.']},
+ 'kegelprojecties':{_:'φ r P P′',λ:LET.lam,'λ₀':['Centrale meridiaan λ₀','De meridiaan die op de kaart recht omhoog loopt.'],'φ₀':['Raaklijn φ₀','De breedte waarop de kegel de bol raakt, of het midden tussen φ₁ en φ₂.'],'φ₁':['Standaardparallel φ₁','De eerste parallel waarop de kegel de bol snijdt. De schaal is er juist.'],'φ₂':['Standaardparallel φ₂','De tweede parallel waarop de kegel de bol snijdt. De schaal is er juist.'],θ:['Hoek θ op de waaier','De hoek op de kaart tussen de centrale meridiaan en de meridiaan van P.'],n:['Kegelconstante n','Hoe ver de waaier opengaat: een volle ronde van 360° wordt 360° · n.'],'r₀':['Straal r₀','De straal van de parallel door de oorsprong van de kaart.'],R:LET.R,'R′':['Straal R′','De straal van een kleinere bol binnenin.'],F:['Constante F','Een vaste factor die de schaal op de standaardparallellen juist maakt.'],x:['Kaartcoördinaat x','De afstand op de kaart ten oosten van de centrale meridiaan.'],y:['Kaartcoördinaat y','De afstand op de kaart ten noorden van de oorsprong.'],Δλ:LET.dlam,π:LET.pi,SF:LET.SF,dr:['Klein stukje dr','Een heel kleine verandering van de straal r.'],dφ:['Klein stukje dφ','Een heel kleine verandering van de breedte φ.'],f:['Functie f','Een formule die van de gekozen methode afhangt.'],ln:['Natuurlijke logaritme ln','De omgekeerde bewerking van de e-macht.']}
+};
+const GRIEKS={α:'alfa',β:'bèta',γ:'gamma',δ:'delta',Δ:'delta (hoofdletter)',ε:'epsilon',η:'èta',θ:'thèta',Θ:'thèta (hoofdletter)',λ:'lambda',μ:'mu',ν:'nu',π:'pi',ρ:'rho',σ:'sigma',Σ:'sigma (hoofdletter)',τ:'tau',φ:'phi',χ:'chi',ψ:'psi',Ψ:'psi (hoofdletter)'};
+// Inhoud van de pop-up; noemt vanzelf de Griekse letters uit de titel.
+const glosBody=g=>{const l=/Griekse/.test(g[2])?[]:[...new Set(g[1])].filter(c=>GRIEKS[c]);return '<b>'+g[1]+'</b><p>'+g[2]+'</p>'+(l.length?'<p class="gr">'+l.map(c=>c+' = Griekse letter '+GRIEKS[c]).join(' · ')+'</p>':'')};
+
 let HUIDIG='';window.GLOS=GLOS;
 function setupCanvas(cv,draw0){
   const ctx=cv.getContext('2d');let W=0,H=0;
@@ -665,7 +746,7 @@ function setupCanvas(cv,draw0){
 function glosTip(){let t=$('gtip');if(!t){t=document.createElement('div');t.id='gtip';t.setAttribute('role','tooltip');t.hidden=true;document.body.appendChild(t)}return t}
 function glosHover(cv){
   const hit=e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;for(let i=cv._lab.length-1;i>=0;i--){const b=cv._lab[i];if(x>=b[0]-4&&x<=b[2]+4&&y>=b[1]-4&&y<=b[3]+4)return b}return null};
-  const show=(b,e)=>{const t=glosTip();if(t._b!==b[4]){t.innerHTML='<b>'+b[4][1]+'</b><p>'+b[4][2]+'</p>';t._b=b[4]}t.hidden=false;const w=t.offsetWidth,h=t.offsetHeight;let x=e.clientX+14,y=e.clientY+16;if(x+w>innerWidth-8)x=e.clientX-w-14;if(y+h>innerHeight-8)y=e.clientY-h-12;t.style.left=Math.max(8,x)+'px';t.style.top=Math.max(8,y)+'px'};
+  const show=(b,e)=>{const t=glosTip();if(t._b!==b[4]){t.innerHTML=glosBody(b[4]);t._b=b[4]}t.hidden=false;const w=t.offsetWidth,h=t.offsetHeight;let x=e.clientX+14,y=e.clientY+16;if(x+w>innerWidth-8)x=e.clientX-w-14;if(y+h>innerHeight-8)y=e.clientY-h-12;t.style.left=Math.max(8,x)+'px';t.style.top=Math.max(8,y)+'px'};
   const hide=()=>{const t=$('gtip');if(t){t.hidden=true;t._b=null}};
   cv.addEventListener('pointermove',e=>{const b=hit(e);if(b){if(!cv._overTerm)cv._base=cv.style.cursor;cv._overTerm=true;cv.style.cursor='help';if(e.buttons===0)show(b,e)}else{if(cv._overTerm){cv._overTerm=false;cv.style.cursor=cv._base||''}if(e.pointerType==='mouse')hide()}});
   cv.addEventListener('pointerdown',e=>{const b=hit(e);if(b&&e.pointerType!=='mouse')show(b,e);else hide()});
@@ -680,22 +761,30 @@ function glosHtml(gl){const fig=document.querySelector('#main .fig.html');if(!fi
   fig.addEventListener('pointerout',e=>{const el=e.target.closest('.gw');if(el&&!el.contains(e.relatedTarget))glosHide()});
   fig.addEventListener('focusin',e=>{const el=e.target.closest('.gw');if(el)glosShow(el._g,pos(el))});
   fig.addEventListener('focusout',glosHide)}
-function glosShow(g,e){const t=glosTip();if(t._b!==g){t.innerHTML='<b>'+g[1]+'</b><p>'+g[2]+'</p>';t._b=g}t.hidden=false;const w=t.offsetWidth,h=t.offsetHeight;let x=e.clientX+14,y=e.clientY+16;if(x+w>innerWidth-8)x=e.clientX-w-14;if(y+h>innerHeight-8)y=e.clientY-h-12;t.style.left=Math.max(8,x)+'px';t.style.top=Math.max(8,y)+'px'}
+function glosShow(g,e){const t=glosTip();if(t._b!==g){t.innerHTML=glosBody(g);t._b=g}t.hidden=false;const w=t.offsetWidth,h=t.offsetHeight;let x=e.clientX+14,y=e.clientY+16;if(x+w>innerWidth-8)x=e.clientX-w-14;if(y+h>innerHeight-8)y=e.clientY-h-12;t.style.left=Math.max(8,x)+'px';t.style.top=Math.max(8,y)+'px'}
 function glosHide(){const t=$('gtip');if(t){t.hidden=true;t._b=null}}
 // Symbolen midden in een tekst of formule. Elk symbool zoekt zijn uitleg in GLOS; ctx geeft een andere betekenis, bv. {k:'groepen'} zoekt 'k:groepen'.
 const SYM=/Cohen’s d|Cramér’s V|(?<![\p{L}\p{M}’'_])(?:RMSE|MS|p-waarde|H[₀ₐ]|μ_d|μ[₀₁₂ₖ]?|σ[₁₂]?²?|x̄[₁₂]?|d̄|s_[dp]²?|s[₁₂]?²?|n[₁₂]?|r²|ν[₁₂]?|ρₛ?|χ²|η²|t₀|g[₁₂]|[απτΣNFUHWOEkprtzxyabd])(?![\p{L}\p{N}\p{M}_]|-\p{L})|χ²(?=-)/gu;
-function glosSym(root,ctx={}){const gl=GLOS[HUIDIG];if(!gl||!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())if(!w.currentNode.parentElement.closest('.gw,style'))ns.push(w.currentNode);
+const symRx={};
+function symZoek(){const m=SYMS[HUIDIG],gl=GLOS[HUIDIG]||[];if(!m)return {rx:SYM,vind:(t,ctx)=>gl.find(e=>e[0].test(t+(ctx[t]?':'+ctx[t]:'')))};
+  const uit=(m._||'').split(' ').filter(Boolean),rx=symRx[HUIDIG]||(symRx[HUIDIG]=new RegExp('(?<![\\p{L}\\p{M}’\'_]|3(?=D))(?:'+[...uit,...Object.keys(m).filter(k=>k!=='_')].sort((a,b)=>b.length-a.length).join('|')+')(?![\\p{L}\\p{Nd}₀-₉\\p{M}_€′]|-\\p{L})','gu'));
+  return {rx,vind:t=>m[t]?(m[t].g||(m[t].g=[null,...m[t]])):gl.find(e=>e[0].test(t))}}
+function glosSym(root,ctx={}){if(!root||!(SYMS[HUIDIG]||GLOS[HUIDIG]))return;const {rx,vind}=symZoek();const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())if(!w.currentNode.parentElement.closest('.gw,style,option,textarea,details.glos.auto'))ns.push(w.currentNode);
   ns.forEach(nd=>{const s=nd.data,svg=nd.parentElement.namespaceURI.includes('svg'),f=document.createDocumentFragment();let i=0;
-    for(const m of s.matchAll(SYM)){const g=gl.find(e=>e[0].test(m[0]+(ctx[m[0]]?':'+ctx[m[0]]:'')));if(!g)continue;
-      const el=svg?document.createElementNS('http://www.w3.org/2000/svg','tspan'):document.createElement('span');el.setAttribute('class','gw');el.textContent=m[0];el._g=g;if(!svg&&!nd.parentElement.closest('button,a,summary'))el.tabIndex=0;
+    for(const m of s.matchAll(rx)){const g=vind(m[0],ctx);if(!g)continue;
+      const el=svg?document.createElementNS('http://www.w3.org/2000/svg','tspan'):document.createElement('span');el.setAttribute('class','gw');el.textContent=m[0];el._g=g;if(!svg&&!nd.parentElement.closest('button,a,summary,label'))el.tabIndex=0;
       f.append(s.slice(i,m.index),el);i=m.index+m[0].length}
-    if(i){f.append(s.slice(i));nd.replaceWith(f)}})}
+    if(i){f.append(s.slice(i));if(!svg&&/grid|flex/.test(getComputedStyle(nd.parentElement).display)){const h=document.createElement('span');h.append(f);nd.replaceWith(h)}else nd.replaceWith(f)}})}
 function glosSymHost(host){const pos=(el,e)=>{const r=el.getBoundingClientRect();return e&&e.clientX?e:{clientX:r.left+r.width/2,clientY:r.bottom}},el=e=>e.target.closest('.gw');
-  host.addEventListener('pointerover',e=>{const x=el(e);if(x)glosShow(x._g,pos(x,e))});host.addEventListener('pointerout',e=>{if(el(e))glosHide()});
-  host.addEventListener('focusin',e=>{const x=el(e);if(x)glosShow(x._g,pos(x))});host.addEventListener('focusout',glosHide);
-  if(!window._symInit){window._symInit=1;addEventListener('scroll',glosHide,{passive:true});addEventListener('hashchange',glosHide)}}
+  host.addEventListener('pointerover',e=>{const x=el(e);if(x){glosShow(x._g,pos(x,e));glosTip()._el=x}});host.addEventListener('pointerout',e=>{if(el(e)&&e.pointerType==='mouse')glosHide()});
+  host.addEventListener('focusin',e=>{const x=el(e);if(x){glosShow(x._g,pos(x));glosTip()._el=x}});host.addEventListener('focusout',glosHide);
+  if(!window._symInit){window._symInit=1;addEventListener('scroll',glosHide,{passive:true});addEventListener('hashchange',glosHide);document.addEventListener('pointerdown',e=>{if(!e.target.closest('canvas,.gw'))glosHide()})}}
+// Zet de symbooluitleg op de hele rechterkolom en houdt ze bij als een schuif of knop de tekst verandert.
+function glosTekst(){const lg=document.querySelector('#main .legend');if(!lg||!SYMS[HUIDIG])return;glosSymHost(lg);const id=HUIDIG;let ob;
+  const zet=()=>{ob.disconnect();if(HUIDIG!==id)return;glosSym(lg);const t=$('gtip');if(t&&!t.hidden&&t._el&&!t._el.isConnected)glosHide();ob.observe(lg,{childList:true,subtree:true,characterData:true})};
+  ob=new MutationObserver(zet);zet()}
 function glosLegend(){const gl=GLOS[HUIDIG],lg=document.querySelector('#main .legend');if(!gl||!lg)return;glosHtml(gl);const seen=new Set(),rows=gl.filter(g=>!seen.has(g[1])&&seen.add(g[1]));
-  const d=document.createElement('details');d.className='glos';d.innerHTML='<summary>Begrippen in de tekening ('+rows.length+')</summary><p class="note" style="margin:6px 0 10px">Woorden met een stippellijn in de tekening: ga erover met de muis (of tik erop) voor uitleg.</p><dl>'+rows.map(g=>'<dt>'+g[1]+'</dt><dd>'+g[2]+'</dd>').join('')+'</dl>';
+  const d=document.createElement('details');d.className='glos auto';d.innerHTML='<summary>Begrippen in de tekening ('+rows.length+')</summary><p class="note" style="margin:6px 0 10px">Woorden met een stippellijn in de tekening: ga erover met de muis (of tik erop) voor uitleg.</p><dl>'+rows.map(g=>'<dt>'+g[1]+'</dt><dd>'+g[2]+'</dd>').join('')+'</dl>';
   const src=[...lg.querySelectorAll('p.note')].pop();src?lg.insertBefore(d,src):lg.appendChild(d)}
 const T=(ctx,t,x,y,c,o={})=>{ctx.fillStyle=c;ctx.font=(o.w||600)+' '+(o.s||13)+'px '+(o.m?MONO:FONT);ctx.textAlign=o.a||'left';ctx.textBaseline=o.b||'alphabetic';ctx.fillText(t,x,y);
   const gl=ctx.canvas._gl;if(gl){const s=String(t).trim(),g=gl.find(e=>e[0].test(s));if(g){const sz=o.s||13,w=ctx.measureText(t).width,al=o.a||'left',x0=al==='center'?x-w/2:al==='right'?x-w:x,bl=o.b||'alphabetic',y0=bl==='middle'?y-sz/2:bl==='top'?y:bl==='bottom'?y-sz:y-sz*0.78,y1=y0+sz*1.02;{const m=ctx.getTransform(),d=ctx.canvas.width/(ctx.canvas.clientWidth||1),cs=[[x0,y0],[x0+w,y0],[x0,y1],[x0+w,y1]].map(([a,b])=>[(m.a*a+m.c*b+m.e)/d,(m.b*a+m.d*b+m.f)/d]),xs=cs.map(c=>c[0]),ys=cs.map(c=>c[1]);ctx.canvas._lab.push([Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys),g])}ctx.save();ctx.globalAlpha*=0.7;ctx.setLineDash([1.5,2.5]);ctx.strokeStyle=c;ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(x0,y1+2);ctx.lineTo(x0+w,y1+2);ctx.stroke();ctx.restore()}}
@@ -1672,15 +1761,15 @@ html:`<div class="mod">
 <figure class="fig"><canvas id="cv" aria-label="Spreidingsdiagram met versleepbare punten, regressielijn en residuen"></canvas><figcaption>Sleep de punten · woonoppervlakte en prijs, voorbeelddata</figcaption></figure>
 <aside class="legend">
 <h2>Lineaire regressie, r en RMSE</h2>
-<p class="lead">De regressielijn ŷ = a + b·x maakt de som van de gekwadrateerde residuen (de verticale afstanden) zo klein mogelijk. r zegt hoe sterk het lineaire verband is, de RMSE hoe ver je er gemiddeld naast zit.</p>
+<p class="lead">De regressielijn ŷ = a·x + b maakt de som van de gekwadrateerde residuen (de verticale afstanden) zo klein mogelijk. r zegt hoe sterk het lineaire verband is, de RMSE hoe ver je er gemiddeld naast zit.</p>
 <div class="btns"><button class="btn" id="ou">Maak een uitschieter</button><button class="btn pri" id="rs0">Nieuwe data</button></div>
 <ol class="steps">
-<li style="--c:var(--blauw)"><b>Regressielijn</b>ŷ = <span class="num" id="a"></span> + <span class="num" id="b"></span> · x</li>
+<li style="--c:var(--blauw)"><b>Regressielijn</b>ŷ = <span class="num" id="a"></span> · x + <span class="num" id="b"></span></li>
 <li style="--c:var(--ink)"><b>Correlatie</b>r = <span class="num" id="r"></span> · r² = <span class="num" id="r2"></span></li>
 <li style="--c:var(--rood)"><b>Foutenmarge</b>RMSE = <span class="num" id="rm"></span> k€</li>
 </ol>
 <div class="result" id="rs"></div>
-<p class="note">b = Σ(x − x̄)(y − ȳ) / Σ(x − x̄)², a = ȳ − b·x̄. r² is het aandeel van de spreiding in y dat de lijn verklaart. Eén uitschieter kan de lijn sterk kantelen.<br><b>Bron:</b> Hoofdstuk 5 - Kijken naar relaties.pdf (2.1 tot 2.4).</p>
+<p class="note">a = Σ(x − x̄)(y − ȳ) / Σ(x − x̄)², b = ȳ − a·x̄. r² is het aandeel van de spreiding in y dat de lijn verklaart. Eén uitschieter kan de lijn sterk kantelen.<br><b>Bron:</b> Hoofdstuk 5 - Kijken naar relaties.pdf (2.1 tot 2.4).</p>
 </aside></div>`,
 init(){
   let seed=61,pts=[],sel=null,geo;const gen=()=>{const r=rng(seed);pts=Array.from({length:14},()=>{const x=60+Math.round(r()*140);return [x,Math.round(90+2.1*x+28*gauss(r))]})};gen();
@@ -1696,7 +1785,7 @@ init(){
     Ln(ctx,X(x0),Y(a+b*x0),X(x1),Y(a+b*x1),k.bk,3);
     pts.forEach(([x,y],i)=>Dot(ctx,X(x),Y(y),6.5,i===sel?k.ink:k.bk,k.pp,2));
     Dot(ctx,X(mx),Y(my),5,null,k.ink,2);T(ctx,'(x̄, ȳ)',X(mx)+8,Y(my)+16,k.ink,{s:11});
-    $('a').textContent=nl(a,1);$('b').textContent=nl(b,3);$('r').textContent=nl(r,3);$('r2').textContent=nl(r*r,3);$('rm').textContent=nl(rm,1);
+    $('a').textContent=nl(b,3);$('b').textContent=nl(a,1);$('r').textContent=nl(r,3);$('r2').textContent=nl(r*r,3);$('rm').textContent=nl(rm,1);
     $('rs').innerHTML=`${Math.abs(r)>0.8?'Sterk':Math.abs(r)>0.5?'Matig':'Zwak'} ${r>=0?'positief':'negatief'} lineair verband. Elke extra m² kost volgens de lijn ${nl(b,2)} k€.`;
   });
   const hit=p=>{let bi=null,bd=16;pts.forEach(([x,y],i)=>{const d=Math.hypot(p[0]-geo.X(x),p[1]-geo.Y(y));if(d<bd){bd=d;bi=i}});return bi};
@@ -3698,7 +3787,7 @@ function show(){
   $('side').innerHTML=`<a href="#${vak.id}" class="ov"${item?'':' aria-current="page"'}>Overzicht</a>`+vak.groepen.map(([g,its],gi)=>{const hier=item&&its.some(it=>it.id===item.id),kl=its.filter(it=>klaar[it.id]).length;return `<div class="gs${hier?' hier':''}"><button class="gk" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="fl${gi}"><span class="gn">${g}${hier?`<small>${item.t}</small>`:''}</span><span class="gc">${kl}/${its.length}</span><span class="pijl" aria-hidden="true">›</span></button><div class="fly" id="fl${gi}" aria-label="${g}"><div class="fh">${g}</div>`+its.map(it=>`<a href="#${it.id}"${item&&item.id===it.id?' aria-current="page"':''}><span class="dot${klaar[it.id]?' ok':''}"></span>${it.t}</a>`).join('')+'</div></div>'}).join('')+(vak.groepen.length?'<div class="legenda"><span><span class="dot ok"></span>klaar</span><span><span class="dot"></span>gepland</span></div>':'');
   cur?.stop();cur=null;
   const m=$('main');
-  if(item&&klaar[item.id]){m.innerHTML=klaar[item.id].html;HUIDIG=item.id;cur=klaar[item.id].init();glosLegend()}
+  if(item&&klaar[item.id]){m.innerHTML=klaar[item.id].html;HUIDIG=item.id;cur=klaar[item.id].init();glosLegend();glosTekst()}
   else if(item){m.innerHTML=`<div class="page"><div class="plan"><span class="badge">Gepland</span>${item.ster?' <span class="badge ster">Sterk aanbevolen</span>':''}<h2>${item.t}</h2><p>${item.d}</p><dl><dt>Hoofdstuk</dt><dd>${item.groep}</dd><dt>Interactie</dt><dd>${item.i}</dd><dt>Bron in je map</dt><dd><code>${item.bron}</code></dd></dl></div></div>`}
   else{const [k,n]=tel(vak);m.innerHTML=`<div class="page"><h2>${vak.naam}</h2><p class="sub">${vak.sub||''}${n?` ${k} van ${n} visualisaties zijn klaar.`:''}</p>`+(vak.leeg?`<div class="leeg">${vak.leeg}</div>`:vak.groepen.map(([g,its])=>`<div class="grp">${g}</div><div class="cards">`+its.map(it=>`<a class="card" href="#${it.id}">${klaar[it.id]?'<span class="badge ok">Klaar</span>':'<span class="badge">Gepland</span>'}${it.ster?' <span class="badge ster">Sterk aanbevolen</span>':''}<h3>${it.t}</h3><p>${klaar[it.id]?'Open de interactieve tekening.':it.d}</p></a>`).join('')+'</div>').join(''))+'</div>'}
   if(item)document.title=item.t+' · Landmeetkunde visueel';else document.title='Landmeetkunde visueel · Ba Vastgoed Landmeten';
