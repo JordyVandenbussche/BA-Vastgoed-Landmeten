@@ -91,7 +91,7 @@ aside.side{background:var(--paper-2);border-right:1px solid var(--line);padding:
 @media(max-width:820px){.fh{display:none}.fly{position:static;width:auto;max-height:none;box-shadow:none;border:0;border-radius:0;background:var(--paper);padding:0 0 6px}.gs.open .pijl{transform:rotate(90deg)}}
 #gtip{position:fixed;z-index:60;max-width:320px;background:var(--ink);color:var(--paper);border-radius:8px;padding:10px 12px;font-size:13px;line-height:1.45;box-shadow:0 8px 24px rgba(0,0,0,.22);pointer-events:none}
 #gtip b{display:block;font-size:14px;margin-bottom:3px}#gtip p{margin:0}
-th.gw,td.gw,label.gw,b.gw,dt.gw,button.gw{text-decoration:underline dotted;text-underline-offset:3px;cursor:help}
+th.gw,td.gw,label.gw,b.gw,dt.gw,button.gw,span.gw,tspan.gw{text-decoration:underline dotted;text-underline-offset:3px;cursor:help}
 details.glos{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:14px 0}
 details.glos summary{cursor:pointer;font-weight:700;font-size:14px;min-height:28px;display:flex;align-items:center}
 details.glos dl{margin:0;display:grid;gap:8px}details.glos dt{font-weight:700;font-size:13px}details.glos dd{margin:0;font-size:13px;color:var(--muted)}
@@ -595,6 +595,62 @@ const GLOS={
  [/^niet geldig$/,'Niet geldig','De conclusie volgt niet logisch uit de premissen, ook al klinken ze waar.'],
  [/^Test$/,'Testen','Probeer een reeks. Een reeks die je eigen idee zou weerleggen, leert je het meest (falsifiëren).'],
  [/^2 – 4 – 6/,'Startreeks','Een voorbeeld dat de regel volgt. Veel regels passen erbij; alleen testen kan ze onderscheiden.']],
+'test-kiezen':[
+ [/^H₀$/,'H₀ (H nul)','De nulhypothese: de uitspraak waarvan je vertrekt, meestal "er is geen verschil" of "er is geen verband".'],
+ [/^Hₐ$/,'Hₐ (H a)','De alternatieve hypothese: wat je besluit als de data H₀ niet steunen. ≠ is tweezijdig, &lt; en &gt; zijn eenzijdig.'],
+ [/^α$/,'α (alfa)','Griekse letter alfa. Het significantieniveau: de kans die je aanvaardt om H₀ ten onrechte te verwerpen. Meestal 0,05 of 5 %.'],
+ [/^p(-waarde)?$/,'p (p-waarde)','De kans op een testwaarde die minstens zo extreem is als de jouwe, als H₀ waar is. Kleiner dan α: H₀ verwerpen.'],
+ [/^t₀$/,'t₀ (t nul)','De testwaarde of toetsingsgrootheid van een t-test: hoeveel standaardfouten je resultaat afwijkt van wat H₀ voorspelt. Dicht bij 0 steunt H₀.'],
+ [/^μ$/,'μ (mu)','Griekse letter mu. Het echte gemiddelde van de hele populatie. Je kent het meestal niet en schat het met x̄.'],
+ [/^μ₀$/,'μ₀ (mu nul)','De vaste waarde waarmee je vergelijkt, bijvoorbeeld een norm of een gekende afstand.'],
+ [/^μ[₁₂ₖ]$/,'μ₁, μ₂ … μₖ (mu)','De populatiegemiddelden van groep 1, groep 2 enzovoort, tot de laatste groep k.'],
+ [/^μ_d$/,'μ_d (mu van d)','Het populatiegemiddelde van de verschillen d tussen gepaarde waarden.'],
+ [/^x̄$/,'x̄ (x-streep)','Het gemiddelde van je steekproef. Het is de puntschatter voor μ.'],
+ [/^x̄[₁₂]$/,'x̄₁ en x̄₂ (x-streep)','De steekproefgemiddelden van groep 1 en groep 2.'],
+ [/^d$/,'d (verschil)','Het verschil tussen de twee waarden van één paar, bijvoorbeeld meting met toestel 1 min meting met toestel 2.'],
+ [/^d̄$/,'d̄ (d-streep)','Het gemiddelde van alle verschillen d in je steekproef.'],
+ [/^σ$/,'σ (sigma)','Griekse kleine letter sigma. De standaardafwijking van de populatie: hoe ver waarden typisch van μ liggen, in dezelfde eenheid als de data.'],
+ [/^σ²$/,'σ² (sigma kwadraat)','De variantie van de populatie: het kwadraat van de standaardafwijking σ.'],
+ [/^σ[₁₂]²$/,'σ₁² en σ₂² (sigma kwadraat)','De populatievarianties van groep 1 en groep 2.'],
+ [/^s$/,'s','De standaardafwijking van je steekproef. Het is de schatting van σ.'],
+ [/^s²$/,'s² (s kwadraat)','De variantie van je steekproef. Het is de puntschatter voor σ².'],
+ [/^s[₁₂]²$/,'s₁² en s₂² (s kwadraat)','De steekproefvarianties van groep 1 en groep 2.'],
+ [/^s_d$/,'s_d','De standaardafwijking van de verschillen d in je steekproef.'],
+ [/^s_p²?$/,'s_p (gepoolde s)','De gezamenlijke standaardafwijking van beide groepen, gewogen volgens hun grootte. Kan enkel als de varianties gelijk zijn.'],
+ [/^n$/,'n','Het aantal waarnemingen in je steekproef. Bij gepaarde data: het aantal paren.'],
+ [/^n[₁₂]$/,'n₁ en n₂','Het aantal waarnemingen in groep 1 en in groep 2.'],
+ [/^N$/,'N (hoofdletter)','Het totale aantal waarnemingen in alle groepen samen.'],
+ [/^ν[₁₂]?$/,'ν (nu)','Griekse letter nu, geen v. Het aantal vrijheidsgraden, in JASP df. Het bepaalt welke t-, F- of χ²-verdeling je gebruikt.'],
+ [/^k$/,'k (factor)','Het aantal standaardfouten dat je links en rechts van je schatting neemt: 1,645 bij 90 %, 1,960 bij 95 % en 2,576 bij 99 %.'],
+ [/^k:groepen$/,'k (aantal groepen)','Het aantal groepen, reeksen of categorieën dat je vergelijkt.'],
+ [/^k:kolommen$/,'k (kolommen)','Het aantal kolommen in de kruistabel, zonder de totalen.'],
+ [/^r:rijen$/,'r (rijen)','Het aantal rijen in de kruistabel, zonder de totalen.'],
+ [/^t$/,'t (factor)','Vervangt k bij een kleine steekproef. Komt uit de t-tabel, hangt af van ν en is groter dan k, zodat het interval breder wordt.'],
+ [/^π$/,'π (pi)','Griekse letter pi. Hier de fractie of het aandeel in de hele populatie, dus niet 3,14.'],
+ [/^p:fractie$/,'p (steekproeffractie)','Het aandeel in je steekproef, de puntschatter voor π. Hier dus niet de p-waarde.'],
+ [/^g[₁₂]$/,'g₁ en g₂','Twee grenswaarden uit de χ²-verdeling. JASP berekent het interval voor jou.'],
+ [/^z$/,'z','De testwaarde als σ gekend is: hoeveel standaardfouten x̄ van μ₀ ligt.'],
+ [/^F$/,'F','De testwaarde bij ANOVA en bij varianties: variatie tussen de groepen gedeeld door variatie binnen de groepen. Groot spreekt H₀ tegen.'],
+ [/^MS$/,'MS (mean square)','Gemiddelde kwadratensom: de variatie gedeeld door haar vrijheidsgraden.'],
+ [/^η²$/,'η² (èta kwadraat)','Griekse letter èta. Effectgrootte bij ANOVA: welk deel van de totale variatie de groepen verklaren.'],
+ [/^U$/,'U','De testwaarde van Mann-Whitney, berekend met rangnummers in plaats van met de waarden zelf.'],
+ [/^H$/,'H','De testwaarde van Kruskal-Wallis, berekend met rangnummers. Niet verwarren met de hypothesen H₀ en Hₐ.'],
+ [/^W$/,'W','De testwaarde van Shapiro-Wilk. Dicht bij 1 betekent dat de data goed bij een normale verdeling passen.'],
+ [/^χ²$/,'χ² (chi kwadraat)','Griekse letter chi, geen x. De testwaarde die getelde en verwachte aantallen vergelijkt. Hoe groter, hoe sterker de afwijking van H₀.'],
+ [/^Σ$/,'Σ (sigma, hoofdletter)','Somteken: tel de uitdrukking erachter op over alle cellen. Niet verwarren met de kleine σ.'],
+ [/^O$/,'O (observed)','Het getelde aantal in een cel van de tabel.'],
+ [/^E$/,'E (expected)','Het aantal dat je in een cel verwacht als H₀ waar is.'],
+ [/^r²?$/,'r (Pearson)','De correlatiecoëfficiënt van je steekproef, van −1 (perfect dalend) over 0 (geen lineair verband) tot 1 (perfect stijgend).'],
+ [/^ρ$/,'ρ (rho)','Griekse letter rho, geen p. De echte correlatie in de populatie, die je schat met r.'],
+ [/^ρₛ$/,'ρₛ (rho s)','De correlatie van Spearman: de correlatie tussen rangnummers.'],
+ [/^τ$/,'τ (tau)','Griekse letter tau. De correlatie van Kendall, ook op basis van rangorde.'],
+ [/^x$/,'x','De verklarende variabele: wat je kent en waarmee je voorspelt.'],
+ [/^y$/,'y','De te verklaren variabele: wat je wilt voorspellen.'],
+ [/^a$/,'a (helling)','De richtingscoëfficiënt: hoeveel y verandert als x met 1 toeneemt.'],
+ [/^b$/,'b (intercept)','Het snijpunt met de y-as: de waarde van y als x = 0.'],
+ [/^RMSE$/,'RMSE (root mean square error)','De typische afstand van de punten tot de regressierechte, in de eenheid van y.'],
+ [/^Cohen’s d$/,'Cohen’s d','Effectgrootte bij t-testen: het verschil tussen de gemiddelden, uitgedrukt in standaardafwijkingen. Niet hetzelfde als het verschil d per paar.'],
+ [/^Cramér’s V$/,'Cramér’s V','Effectgrootte bij een kruistabel, van 0 (geen samenhang) tot 1 (volledige samenhang).']],
 };
 
 let HUIDIG='';window.GLOS=GLOS;
@@ -626,6 +682,18 @@ function glosHtml(gl){const fig=document.querySelector('#main .fig.html');if(!fi
   fig.addEventListener('focusout',glosHide)}
 function glosShow(g,e){const t=glosTip();if(t._b!==g){t.innerHTML='<b>'+g[1]+'</b><p>'+g[2]+'</p>';t._b=g}t.hidden=false;const w=t.offsetWidth,h=t.offsetHeight;let x=e.clientX+14,y=e.clientY+16;if(x+w>innerWidth-8)x=e.clientX-w-14;if(y+h>innerHeight-8)y=e.clientY-h-12;t.style.left=Math.max(8,x)+'px';t.style.top=Math.max(8,y)+'px'}
 function glosHide(){const t=$('gtip');if(t){t.hidden=true;t._b=null}}
+// Symbolen midden in een tekst of formule. Elk symbool zoekt zijn uitleg in GLOS; ctx geeft een andere betekenis, bv. {k:'groepen'} zoekt 'k:groepen'.
+const SYM=/Cohen’s d|Cramér’s V|(?<![\p{L}\p{M}’'_])(?:RMSE|MS|p-waarde|H[₀ₐ]|μ_d|μ[₀₁₂ₖ]?|σ[₁₂]?²?|x̄[₁₂]?|d̄|s_[dp]²?|s[₁₂]?²?|n[₁₂]?|r²|ν[₁₂]?|ρₛ?|χ²|η²|t₀|g[₁₂]|[απτΣNFUHWOEkprtzxyabd])(?![\p{L}\p{N}\p{M}_]|-\p{L})|χ²(?=-)/gu;
+function glosSym(root,ctx={}){const gl=GLOS[HUIDIG];if(!gl||!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())if(!w.currentNode.parentElement.closest('.gw,style'))ns.push(w.currentNode);
+  ns.forEach(nd=>{const s=nd.data,svg=nd.parentElement.namespaceURI.includes('svg'),f=document.createDocumentFragment();let i=0;
+    for(const m of s.matchAll(SYM)){const g=gl.find(e=>e[0].test(m[0]+(ctx[m[0]]?':'+ctx[m[0]]:'')));if(!g)continue;
+      const el=svg?document.createElementNS('http://www.w3.org/2000/svg','tspan'):document.createElement('span');el.setAttribute('class','gw');el.textContent=m[0];el._g=g;if(!svg&&!nd.parentElement.closest('button,a,summary'))el.tabIndex=0;
+      f.append(s.slice(i,m.index),el);i=m.index+m[0].length}
+    if(i){f.append(s.slice(i));nd.replaceWith(f)}})}
+function glosSymHost(host){const pos=(el,e)=>{const r=el.getBoundingClientRect();return e&&e.clientX?e:{clientX:r.left+r.width/2,clientY:r.bottom}},el=e=>e.target.closest('.gw');
+  host.addEventListener('pointerover',e=>{const x=el(e);if(x)glosShow(x._g,pos(x,e))});host.addEventListener('pointerout',e=>{if(el(e))glosHide()});
+  host.addEventListener('focusin',e=>{const x=el(e);if(x)glosShow(x._g,pos(x))});host.addEventListener('focusout',glosHide);
+  if(!window._symInit){window._symInit=1;addEventListener('scroll',glosHide,{passive:true});addEventListener('hashchange',glosHide)}}
 function glosLegend(){const gl=GLOS[HUIDIG],lg=document.querySelector('#main .legend');if(!gl||!lg)return;glosHtml(gl);const seen=new Set(),rows=gl.filter(g=>!seen.has(g[1])&&seen.add(g[1]));
   const d=document.createElement('details');d.className='glos';d.innerHTML='<summary>Begrippen in de tekening ('+rows.length+')</summary><p class="note" style="margin:6px 0 10px">Woorden met een stippellijn in de tekening: ga erover met de muis (of tik erop) voor uitleg.</p><dl>'+rows.map(g=>'<dt>'+g[1]+'</dt><dd>'+g[2]+'</dd>').join('')+'</dl>';
   const src=[...lg.querySelectorAll('p.note')].pop();src?lg.insertBefore(d,src):lg.appendChild(d)}
@@ -3403,7 +3471,7 @@ html:`<style>
 #tkd dl{display:grid;gap:9px;margin:0 0 14px;font-size:14px}#tkd dt{font-weight:700}#tkd dd{margin:0;overflow-wrap:anywhere}
 #tko{border:1px solid var(--line);border-radius:8px;padding:14px;margin:6px 0 14px}#tko p{font-size:14px;margin:0 0 10px}
 </style><div class="mod">
-<figure class="fig html" style="position:relative"><div class="tk-top"><label class="chk"><input type="checkbox" id="tka"><span>Toon ook tests die niet in de cursus staan (stippelrand)</span></label><span class="tk-k">Klik op een vak. Lichtblauw = de test die je kiest.</span></div><div class="tk-w" id="tkw"></div></figure>
+<figure class="fig html" style="position:relative"><div class="tk-top"><label class="chk"><input type="checkbox" id="tka"><span>Toon ook tests die niet in de cursus staan (stippelrand)</span></label><span class="tk-k">Klik op een vak. Lichtblauw = de test die je kiest. Ga over een symbool met stippellijn voor uitleg.</span></div><div class="tk-w" id="tkw"></div></figure>
 <aside class="legend">
 <h2>Welke test wanneer?</h2>
 <p class="lead">Eén flowchart voor heel Deel 2. Begin bij je onderzoeksvraag, niet bij de test. Klik in het schema of beantwoord de vragen hieronder.</p>
@@ -3440,31 +3508,31 @@ init(){
   const L={
    ciz:['schm','n ≥ 30','Interval met k (normaal)',0,{w:'Een schattingsinterval voor μ uit een grote steekproef.',f:'x̄ ± k · s/√n, met k = 1,96 bij 95 %',v:'Minstens 30 metingen.',j:'Descriptives › Statistics, Confidence interval for mean: Normal model',e:'De gemiddelde perceeloppervlakte in een gemeente, geschat uit 80 percelen.',l:'betrouwbaarheidsinterval'}],
    cit:['schm','n < 30','Interval met t',0,{w:'Een schattingsinterval voor μ uit een kleine steekproef.',f:'x̄ ± t · s/√n met ν = n − 1',v:'Minder dan 30 metingen, ongeveer normaal verdeeld. t is groter dan k, dus het interval wordt breder.',j:'Descriptives › Statistics, Confidence interval for mean: T model',e:'Je meet een zijde 10 keer en schat de echte lengte.',l:'betrouwbaarheidsinterval'}],
-   cif:['sch','fractie π','Interval voor een fractie',0,{w:'Een schattingsinterval voor een aandeel in de populatie.',f:'p ± k · √(p(1 − p)/n)',v:'Meer dan 20 metingen. Bij n < 50 hoort er een continuïteitscorrectie bij: maak het interval aan elke kant 1/(2n) breder.',e:'Van 240 gecontroleerde grenspunten zijn er 36 verdwenen. Hoe groot is dat aandeel in de hele gemeente?'}],
+   cif:['sch','fractie π','Interval voor een fractie',0,{s:{p:'fractie'},w:'Een schattingsinterval voor een aandeel in de populatie.',f:'p ± k · √(p(1 − p)/n)',v:'Meer dan 20 metingen. Bij n < 50 hoort er een continuïteitscorrectie bij: maak het interval aan elke kant 1/(2n) breder.',e:'Van 240 gecontroleerde grenspunten zijn er 36 verdwenen. Hoe groot is dat aandeel in de hele gemeente?'}],
    civ:['sch','variantie σ²','Interval voor de variantie',0,{w:'Een schattingsinterval voor de spreiding in de populatie.',f:'[(n − 1)s²/g₂ ; (n − 1)s²/g₁], met g₁ en g₂ uit de χ²-verdeling, ν = n − 1',v:'Normaal verdeelde data. Je cursus laat dit door JASP berekenen.',e:'Hoe groot is de standaardafwijking van een landmeter die 25 keer dezelfde afstand meet?'}],
    z1:['g1','σ gekend','z-test',1,{h:'H₀: μ = μ₀ · Hₐ: μ ≠ μ₀ (of < of >)',f:'z = (x̄ − μ₀) / (σ/√n)',v:'σ van de populatie gekend; normale data of n ≥ 30.',j:'T-Tests › One Sample T-Test, optie Z Test',e:'Wijkt je gemiddelde af van 50,000 m als σ = 5 mm vastligt?',l:'hypothesetest'}],
-   t1:['g1','normaal','t-test, 1 steekproef',0,{h:'H₀: μ = μ₀ · Hₐ: μ ≠ μ₀ (of < of >)',f:'t = (x̄ − μ₀) / (s/√n) met ν = n − 1',v:'Normaal verdeelde data: Shapiro-Wilk geeft p ≥ 0,05.',j:'T-Tests › One Sample T-Test',g:'Cohen’s d: klein 0,2 · middelmatig 0,5 · groot 0,8',e:'Is de gemiddelde verkoopprijs in een gemeente verschillend van € 300 000?'}],
+   t1:['g1','normaal','t-test, 1 steekproef',0,{h:'H₀: μ = μ₀ · Hₐ: μ ≠ μ₀ (of < of >)',f:'t₀ = (x̄ − μ₀) / (s/√n) met ν = n − 1',v:'Normaal verdeelde data: Shapiro-Wilk geeft p ≥ 0,05.',j:'T-Tests › One Sample T-Test',g:'Cohen’s d: klein 0,2 · middelmatig 0,5 · groot 0,8',e:'Is de gemiddelde verkoopprijs in een gemeente verschillend van € 300 000?'}],
    w1:['g1','niet normaal','Wilcoxon, 1 steekproef',0,{h:'H₀: de mediaan is gelijk aan de opgegeven waarde',f:'rangtest op de verschillen met die waarde',v:'Verdeling van de verschillen ongeveer symmetrisch.',j:'T-Tests › One Sample T-Test, optie Wilcoxon signed-rank',g:'Rank-biserial correlation: klein 0,25 · middelmatig 0,40 · groot 0,65',e:'12 scheve prijzen tegenover een richtprijs.'}],
-   tp:['g2p','ja','Gepaarde t-test',0,{h:'H₀: μ_d = 0 · Hₐ: μ_d ≠ 0 (of < of >)',f:'t = d̄ / (s_d/√n) met ν = n − 1, n = aantal paren',v:'De verschillen d zijn ongeveer normaal verdeeld.',j:'T-Tests › Paired Samples T-Test',n:'Dit is hetzelfde als een t-test met 1 steekproef op de verschillen, met testwaarde 0.',g:'Cohen’s d: klein 0,2 · middelmatig 0,5 · groot 0,8',e:'Dezelfde 15 woningen, telkens geschat met twee taxatiemethodes.'}],
+   tp:['g2p','ja','Gepaarde t-test',0,{h:'H₀: μ_d = 0 · Hₐ: μ_d ≠ 0 (of < of >)',f:'t₀ = d̄ / (s_d/√n) met ν = n − 1, n = aantal paren',v:'De verschillen d zijn ongeveer normaal verdeeld.',j:'T-Tests › Paired Samples T-Test',n:'Dit is hetzelfde als een t-test met 1 steekproef op de verschillen, met testwaarde 0.',g:'Cohen’s d: klein 0,2 · middelmatig 0,5 · groot 0,8',e:'Dezelfde 15 woningen, telkens geschat met twee taxatiemethodes.'}],
    wp:['g2p','nee','Wilcoxon, gepaard',0,{h:'H₀: de mediaan van de verschillen is 0',f:'rangtest op de verschillen d',v:'Verschillen ongeveer symmetrisch verdeeld.',j:'T-Tests › Paired Samples T-Test, optie Wilcoxon signed-rank',g:'Rank-biserial correlation: klein 0,25 · middelmatig 0,40 · groot 0,65',e:'8 punten met twee toestellen gemeten, met enkele uitschieters.'}],
-   ts:['g2o','normaal, gelijk','t-test, 2 groepen (Student)',0,{h:'H₀: μ₁ = μ₂ · Hₐ: μ₁ ≠ μ₂ (of < of >)',f:'t = (x̄₁ − x̄₂) / (s_p · √(1/n₁ + 1/n₂)), ν = n₁ + n₂ − 2, met s_p² = ((n₁ − 1)s₁² + (n₂ − 1)s₂²) / (n₁ + n₂ − 2)',v:'Onafhankelijke groepen, normaal verdeeld (Shapiro-Wilk), gelijke varianties (Levene).',j:'T-Tests › Independent Samples T-Test, optie Student',g:'Cohen’s d: klein 0,2 · middelmatig 0,5 · groot 0,8',e:'Verschilt de gemiddelde prijs van rijwoningen tussen twee gemeenten?'}],
-   tw:['g2o','normaal, ongelijk','t-test van Welch',0,{h:'H₀: μ₁ = μ₂ · Hₐ: μ₁ ≠ μ₂ (of < of >)',f:'t = (x̄₁ − x̄₂) / √(s₁²/n₁ + s₂²/n₂); ν berekent de software',v:'Onafhankelijke groepen, normaal verdeeld. Gelijke varianties zijn niet nodig.',j:'T-Tests › Independent Samples T-Test, optie Welch',g:'Cohen’s d: klein 0,2 · middelmatig 0,5 · groot 0,8',e:'Twee gemeenten, waarbij de prijzen in de ene veel sterker spreiden.'}],
+   ts:['g2o','normaal, gelijk','t-test, 2 groepen (Student)',0,{h:'H₀: μ₁ = μ₂ · Hₐ: μ₁ ≠ μ₂ (of < of >)',f:'t₀ = (x̄₁ − x̄₂) / (s_p · √(1/n₁ + 1/n₂)), ν = n₁ + n₂ − 2, met s_p² = ((n₁ − 1)s₁² + (n₂ − 1)s₂²) / (n₁ + n₂ − 2)',v:'Onafhankelijke groepen, normaal verdeeld (Shapiro-Wilk), gelijke varianties (Levene).',j:'T-Tests › Independent Samples T-Test, optie Student',g:'Cohen’s d: klein 0,2 · middelmatig 0,5 · groot 0,8',e:'Verschilt de gemiddelde prijs van rijwoningen tussen twee gemeenten?'}],
+   tw:['g2o','normaal, ongelijk','t-test van Welch',0,{h:'H₀: μ₁ = μ₂ · Hₐ: μ₁ ≠ μ₂ (of < of >)',f:'t₀ = (x̄₁ − x̄₂) / √(s₁²/n₁ + s₂²/n₂); ν berekent de software',v:'Onafhankelijke groepen, normaal verdeeld. Gelijke varianties zijn niet nodig.',j:'T-Tests › Independent Samples T-Test, optie Welch',g:'Cohen’s d: klein 0,2 · middelmatig 0,5 · groot 0,8',e:'Twee gemeenten, waarbij de prijzen in de ene veel sterker spreiden.'}],
    mw:['g2o','niet normaal','Mann-Whitney',0,{h:'H₀: de twee groepsmedianen zijn gelijk · Hₐ: ze verschillen',f:'U, op basis van rangen',v:'Onafhankelijke groepen. De spreiding hoeft niet gelijk te zijn volgens je cursus: bij niet-normale data kies je altijd deze test.',j:'T-Tests › Independent Samples T-Test, optie Mann-Whitney',n:'In andere handboeken mag een t-test bij grote groepen soms toch. Je cursus doet dat niet.',g:'Rank-biserial correlation',e:'Perceeloppervlakte in woongebied en in landbouwgebied, sterk scheef verdeeld.'}],
-   an:['g3','normaal, gelijk','ANOVA',0,{h:'H₀: μ₁ = μ₂ = … = μₖ · Hₐ: minstens één gemiddelde wijkt af',f:'F = MS tussen / MS binnen met ν₁ = k − 1 en ν₂ = N − k',v:'Onafhankelijke groepen, normaal verdeelde residuen, gelijke varianties.',j:'ANOVA › ANOVA',n:'ANOVA zegt niet wélke groep afwijkt. Is p < α, doe dan een post-hoctest (bv. Tukey).',g:'η²: klein 0,10 · middelmatig 0,25 · groot 0,37',e:'Drie landmeters meten elk 50 keer dezelfde afstand: is hun gemiddelde gelijk?',l:'gnss-spreiding'}],
+   an:['g3','normaal, gelijk','ANOVA',0,{s:{k:'groepen'},h:'H₀: μ₁ = μ₂ = … = μₖ · Hₐ: minstens één gemiddelde wijkt af',f:'F = MS tussen / MS binnen met ν₁ = k − 1 en ν₂ = N − k',v:'Onafhankelijke groepen, normaal verdeelde residuen, gelijke varianties.',j:'ANOVA › ANOVA',n:'ANOVA zegt niet wélke groep afwijkt. Is p < α, doe dan een post-hoctest (bv. Tukey).',g:'η²: klein 0,10 · middelmatig 0,25 · groot 0,37',e:'Drie landmeters meten elk 50 keer dezelfde afstand: is hun gemiddelde gelijk?',l:'gnss-spreiding'}],
    aw:['g3','normaal, ongelijk','ANOVA van Welch',0,{h:'H₀: μ₁ = μ₂ = … = μₖ · Hₐ: minstens één gemiddelde wijkt af',f:'F met aangepaste vrijheidsgraden (software)',v:'Onafhankelijke groepen, normaal verdeeld. Gelijke varianties zijn niet nodig.',j:'ANOVA › ANOVA, Homogeneity corrections: Welch',n:'Post-hoc: Games-Howell.',e:'Drie toestellen waarvan er één veel meer spreiding geeft.'}],
-   kw:['g3','niet normaal','Kruskal-Wallis',0,{h:'H₀: alle groepen hebben dezelfde verdeling',f:'H, op basis van rangen, ν = k − 1',v:'Onafhankelijke groepen, minstens ordinale data.',j:'ANOVA › ANOVA, Nonparametrics',n:'Post-hoc: Dunn.',e:'Grondprijs per m² in vier gemeenten, niet normaal verdeeld.'}],
+   kw:['g3','niet normaal','Kruskal-Wallis',0,{s:{k:'groepen'},h:'H₀: alle groepen hebben dezelfde verdeling',f:'H, op basis van rangen, ν = k − 1',v:'Onafhankelijke groepen, minstens ordinale data.',j:'ANOVA › ANOVA, Nonparametrics',n:'Post-hoc: Dunn.',e:'Grondprijs per m² in vier gemeenten, niet normaal verdeeld.'}],
    ar:['g3','zelfde objecten, normaal','ANOVA, herhaalde metingen',1,{h:'H₀: het gemiddelde is in elke reeks gelijk',f:'F, met de variatie tussen de objecten eruit gehaald',v:'Normaal verdeelde residuen en sfericiteit (Mauchly).',j:'ANOVA › Repeated Measures ANOVA',e:'Dezelfde 20 punten met drie toestellen gemeten.'}],
-   fr:['g3','zelfde objecten, niet normaal','Friedman',1,{h:'H₀: geen verschil tussen de reeksen',f:'χ² op basis van rangen per object, ν = k − 1',v:'Zelfde objecten in elke reeks, minstens ordinale data.',j:'ANOVA › Repeated Measures ANOVA, Nonparametrics',e:'10 klanten geven drie ontwerpen een score van 1 tot 5.'}],
-   pe:['vn','sterkte, lineair','Correlatie van Pearson',0,{h:'H₀: ρ = 0 · Hₐ: ρ ≠ 0',f:'t = r · √(n − 2) / √(1 − r²) met ν = n − 2',v:'Lineair verband, geen sterke uitschieters, beide variabelen ongeveer normaal.',j:'Regression › Correlation, optie Pearson',g:'r, los van het teken: vanaf 0,30 zwak · vanaf 0,50 middelmatig · vanaf 0,70 sterk · vanaf 0,85 zeer sterk',e:'Hoe sterk hangen perceeloppervlakte en waarde samen?',l:'regressie'}],
+   fr:['g3','zelfde objecten, niet normaal','Friedman',1,{s:{k:'groepen'},h:'H₀: geen verschil tussen de reeksen',f:'χ² op basis van rangen per object, ν = k − 1',v:'Zelfde objecten in elke reeks, minstens ordinale data.',j:'ANOVA › Repeated Measures ANOVA, Nonparametrics',e:'10 klanten geven drie ontwerpen een score van 1 tot 5.'}],
+   pe:['vn','sterkte, lineair','Correlatie van Pearson',0,{h:'H₀: ρ = 0 · Hₐ: ρ ≠ 0',f:'t₀ = r · √(n − 2) / √(1 − r²) met ν = n − 2',v:'Lineair verband, geen sterke uitschieters, beide variabelen ongeveer normaal.',j:'Regression › Correlation, optie Pearson',g:'r, los van het teken: vanaf 0,30 zwak · vanaf 0,50 middelmatig · vanaf 0,70 sterk · vanaf 0,85 zeer sterk',e:'Hoe sterk hangen perceeloppervlakte en waarde samen?',l:'regressie'}],
    sp:['vn','sterkte, ordinaal','Correlatie van Spearman',0,{h:'H₀: ρₛ = 0 · Hₐ: ρₛ ≠ 0',f:'correlatie van Pearson, berekend op de rangen',v:'Verband dat enkel stijgt of enkel daalt; numerieke of ordinale data.',n:'Je cursus vermeldt Spearman en Kendall’s τ enkel als keuze bij ordinale gegevens.',j:'Regression › Correlation, optie Spearman',e:'Hangt een tevredenheidsscore samen met de wachttijd?'}],
    re:['vn','y voorspellen uit x','Lineaire regressie',0,{h:'H₀: helling = 0 · Hₐ: helling ≠ 0',f:'y = a · x + b, met a de helling (in JASP: naast de naam van x) en b het snijpunt met de y-as (Intercept). Foutenmarge bij 95 %: ± 1,96 · RMSE',v:'Lineair verband; residuen onafhankelijk, normaal en met constante spreiding.',j:'Regression › Linear Regression',n:'Voorspel enkel binnen het bereik van je x-waarden.',g:'r en RMSE: hoe zwakker r en hoe groter RMSE, hoe minder betrouwbaar je voorspelling',e:'Voorspel de waarde van een perceel van 650 m².',l:'regressie'}],
-   chi:['ver','beide categorisch','Chikwadraat, onafhankelijkheid',0,{h:'H₀: de variabelen zijn onafhankelijk · Hₐ: ze hangen samen',f:'χ² = Σ (O − E)²/E met ν = (r − 1)(k − 1)',v:'Aantallen (geen percentages), elk object één keer geteld. Algemene vuistregel, niet in je cursus: verwachte aantallen E ≥ 5.',j:'Frequencies › Contingency Tables',g:'Cramér’s V. Bij 2 × 2: klein 0,10 · middelmatig 0,30 · groot 0,50. Grotere tabellen hebben lagere grenzen.',e:'Hangt tevreden/ontevreden af van het type kantoor?',l:'chikwadraat'}],
+   chi:['ver','beide categorisch','Chikwadraat, onafhankelijkheid',0,{s:{k:'kolommen',r:'rijen'},h:'H₀: de variabelen zijn onafhankelijk · Hₐ: ze hangen samen',f:'χ² = Σ (O − E)²/E met ν = (r − 1)(k − 1)',v:'Aantallen (geen percentages), elk object één keer geteld. Algemene vuistregel, niet in je cursus: verwachte aantallen E ≥ 5.',j:'Frequencies › Contingency Tables',g:'Cramér’s V. Bij 2 × 2: klein 0,10 · middelmatig 0,30 · groot 0,50. Grotere tabellen hebben lagere grenzen.',e:'Hangt tevreden/ontevreden af van het type kantoor?',l:'chikwadraat'}],
    fi:['ver','beide categorisch, E < 5','Categorieën samenvoegen of Fisher',1,{h:'H₀: de variabelen zijn onafhankelijk',f:'Fisher: exacte kans, zonder χ²-benadering',v:'Voeg enkel categorieën samen als dat inhoudelijk klopt. Fisher is vooral bedoeld voor 2 × 2-tabellen.',j:'Frequencies › Contingency Tables',e:'Een 2 × 2-tabel met maar 14 dossiers.'}],
    terug:['ver','1 numeriek, 1 categorisch','Dit is gemiddelden vergelijken',2,{w:'De categorische variabele vormt de groepen, de numerieke is wat je vergelijkt. "Hangt de prijs af van de gemeente?" is dus dezelfde vraag als "verschilt de gemiddelde prijs per gemeente?".',e:'Prijs (numeriek) en gemeente (categorisch).'}],
    sw:['vr','data normaal?','Shapiro-Wilk',0,{h:'H₀: de data zijn normaal verdeeld · Hₐ: niet normaal',f:'W, met p-waarde uit de software',v:'Bekijk ook een Q-Q-plot: bij grote n wordt een kleine afwijking al significant.',j:'Assumption checks › Normality, bij de t-testen',n:'Let op, omgekeerd: hier hoop je op p ≥ α. Dan is er geen aanwijzing tegen normaliteit.',e:'Mag ik voor mijn 15 metingen een t-test gebruiken?'}],
    le:['vr','varianties gelijk? normaal','Levene',0,{h:'H₀: σ₁² = σ₂² = … · Hₐ: minstens één variantie wijkt af',f:'F op de afwijkingen tot het groepscentrum',v:'Onafhankelijke groepen met normaal verdeelde data.',j:'Assumption checks › Equality of variances',n:'Let op, omgekeerd: hier hoop je op p ≥ α. Dan is er geen aanwijzing tegen gelijke varianties.',e:'Meten twee toestellen even precies?'}],
    bf:['vr','varianties gelijk? niet normaal','Brown-Forsythe',0,{h:'H₀: de varianties zijn gelijk · Hₐ: minstens één variantie wijkt af',f:'F op de afwijkingen tot de groepsmediaan',v:'Onafhankelijke groepen. De data hoeven niet normaal verdeeld te zijn.',j:'Assumption checks › Equality of variances, bij de t-test',n:'Bij 2 groepen verandert de uitkomst je keuze niet: niet normaal betekent altijd Mann-Whitney.',e:'Spreidt de perceeloppervlakte in woongebied even sterk als in landbouwgebied?'}],
-   gof:['vr','aantallen volgens model?','Chikwadraat, aanpassing',1,{h:'H₀: de aantallen volgen de verwachte verdeling',f:'χ² = Σ (O − E)²/E met ν = k − 1',v:'Eén categorische variabele, E ≥ 5 in elke categorie.',j:'Frequencies › Multinomial Test',e:'Klopt de verdeling van woningtypes in je steekproef met die van de gemeente?'}]};
+   gof:['vr','aantallen volgens model?','Chikwadraat, aanpassing',1,{s:{k:'groepen'},h:'H₀: de aantallen volgen de verwachte verdeling',f:'χ² = Σ (O − E)²/E met ν = k − 1',v:'Eén categorische variabele, E ≥ 5 in elke categorie.',j:'Frequencies › Multinomial Test',e:'Klopt de verdeling van woningtypes in je steekproef met die van de gemeente?'}]};
   const CASES=[
    ['Je meet een basislijn 12 keer. De data zijn normaal verdeeld. Wijkt het gemiddelde af van de officiële 100,000 m? Je kent enkel s.','t1'],
    ['Van 18 punten meet je de hoogte met GNSS én met waterpassing. Geven beide methodes gemiddeld hetzelfde? De verschillen zijn normaal verdeeld.','tp'],
@@ -3498,7 +3566,7 @@ init(){
       const ls=q?q[2].split('|'):[L[id][2]],tg=tag(id),tot=(tg?1:0)+ls.length,y0=y-(tot-1)*7.5+4;let i=0;
       const t=[];if(tg)t.push(`<text class="tg" x="${x+9}" y="${y0+15*i++}">${tg}</text>`);ls.forEach(s=>t.push(`<text class="nm" x="${x+9}" y="${y0+15*i++}">${s}</text>`));
       n+=`<g class="tk-n${lf?' leaf':''}${isAlt(id)?' alt':''}${on.has(id)?' on':''}${id===cur?' cur':''}${id===fout?' fout':''}" data-n="${id}" tabindex="0" role="button" aria-label="${(tg?tg+': ':'')+txt(id)}"><rect x="${x}" y="${y-BH/2}" width="${w}" height="${BH}" rx="${lf?8:3}"/>${t.join('')}</g>`}
-    $('tkw').innerHTML=`<svg viewBox="0 0 1000 ${H}" role="group" aria-label="Flowchart om een statistische test te kiezen">${e}${eo}${n}</svg>`};
+    $('tkw').innerHTML=`<svg viewBox="0 0 1000 ${H}" role="group" aria-label="Flowchart om een statistische test te kiezen">${e}${eo}${n}</svg>`;glosHide();glosSym($('tkw'))};
   const kaart=()=>{const p=pathOf(cur),kr=p.length>1?`<p class="tk-p">${p.slice(1).map(tag).join(' → ')}</p>`:'';let h=kr;
     if(Q[cur]){h+=`<h3>${txt(cur)}</h3><p>${Q[cur][3]}</p><div class="btns">${ch(cur).map(k=>`<button class="btn" data-n="${k}">${tag(k)}</button>`).join('')}</div>`}
     else{const d=L[cur][4],r=(a,b)=>b?`<dt>${a}</dt><dd>${b}</dd>`:'';
@@ -3506,18 +3574,19 @@ init(){
       if(isAlt(cur))h+='<p class="tk-p"><b>Niet in je cursus:</b> niet teruggevonden in hoofdstuk 3, 4 en 5 of oefensessie 3 tot 7.</p>';
       h+='<div class="btns">'+(cur==='terug'?'<button class="btn pri" data-n="gem">Naar gemiddelden toetsen</button>':'')+(d.l?`<a class="btn" style="text-decoration:none" href="#${d.l}">Bekijk de visualisatie</a>`:'')+'</div>'}
     if(cur!=='root')h+=`<div class="btns"><button class="btn" data-n="${par(cur)}">Stap terug</button><button class="btn" data-n="root">Opnieuw</button></div>`;
-    $('tkd').innerHTML=h};
+    $('tkd').innerHTML=h;glosSym($('tkd'),L[cur]&&L[cur][4].s)};
   const oefen=()=>{if(!oefBezig){$('tko').innerHTML=`<p>${CASES.length} korte situaties uit landmeten en vastgoed. Jij kiest de test in het schema; bij een fout zie je bij welke stap het misging.</p><div class="btns" style="margin:0"><button class="btn pri" data-o="s">Start</button></div>`;return}
     const [v,a]=CASES[oef];let r='<p class="tk-p">Kies in het schema de test die hier past.</p>';
     if(gekozen){if(gekozen===a)r=`<div class="result ok">Juist: ${L[a][2]}.</div>`;
       else{const A=pathOf(a),B=pathOf(gekozen);let i=0;while(A[i]===B[i])i++;r=`<div class="result bad">Nog niet. Tot "${txt(A[i-1])}" zit je goed. Daar koos je "${tag(B[i])}": lees de opgave daar opnieuw.</div>`}}
-    $('tko').innerHTML=`<p><b>Situatie ${oef+1} van ${CASES.length}.</b> ${v}</p>${r}<div class="btns" style="margin:12px 0 0"><button class="btn" data-o="v">Volgende situatie</button><button class="btn" data-o="t">Toon het antwoord</button></div>`};
+    $('tko').innerHTML=`<p><b>Situatie ${oef+1} van ${CASES.length}.</b> ${v}</p>${r}<div class="btns" style="margin:12px 0 0"><button class="btn" data-o="v">Volgende situatie</button><button class="btn" data-o="t">Toon het antwoord</button></div>`;glosSym($('tko'))};
   const ga=(id,focus)=>{if(!zicht(id))alt.checked=true;cur=id;fout=null;if(L[id]){gekozen=id;const A=pathOf(CASES[oef][1]),B=pathOf(id);let i=0;while(i<B.length&&A[i]===B[i])i++;if(oefBezig&&i<B.length)fout=B[i]}else gekozen=null;draw();kaart();oefen();if(focus)$('tkw').querySelector(`[data-n="${id}"]`)?.focus({preventScroll:true})};
   const klik=e=>{const b=e.target.closest('[data-n]');if(b)ga(b.dataset.n,b.closest('svg'))};
   $('tkw').addEventListener('click',klik);$('tkd').addEventListener('click',klik);
   $('tkw').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();klik(e)}});
   $('tko').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b)return;oefBezig=true;if(b.dataset.o==='s')ga('root');else if(b.dataset.o==='v'){oef=(oef+1)%CASES.length;ga('root')}else ga(CASES[oef][1])});
   alt.addEventListener('change',()=>{while(!zicht(cur))cur=par(cur);ga(cur)});
+  const lg=$('tkd').closest('.legend');glosSymHost(lg);lg.querySelectorAll('details.glos,p.note').forEach(x=>glosSym(x));
   ga('root');
   return noop;
 }});
