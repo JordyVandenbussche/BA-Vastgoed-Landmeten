@@ -3759,7 +3759,7 @@ html:`<style>
 <div class="sec">Oefenen</div>
 <div id="tko"></div>
 <details class="glos"><summary>Begrippen</summary><dl>
-<dt>Nominaal, ordinaal, ratio</dt><dd>Nominaal: namen zonder volgorde (gemeente). Ordinaal: categorieën met een volgorde (slecht, goed, zeer goed). Ratio: getallen waarmee je kunt rekenen (prijs, afstand).</dd>
+<dt>Nominaal, ordinaal, interval, ratio</dt><dd>Nominaal: namen zonder volgorde (gemeente). Ordinaal: categorieën met een volgorde (slecht, goed, zeer goed). Interval: gelijke stappen, maar geen natuurlijk nulpunt (temperatuur in °C, hoogte in m TAW). Ratio: gelijke stappen en een natuurlijk nulpunt (prijs, afstand). Voor de keuze van de test zijn interval en ratio gelijk: volg de strook met ratio.</dd>
 <dt>Gekoppeld</dt><dd>Elke waarde in groep 1 hoort bij precies één waarde in groep 2, bijvoorbeeld de vraagprijs en de verkoopprijs van hetzelfde pand.</dd>
 <dt>Onafhankelijk</dt><dd>De groepen bestaan uit verschillende objecten, zonder koppeling.</dd>
 <dt>Effectgrootte</dt><dd>p zegt of er een verschil of verband is, de effectgrootte zegt hoe sterk het is. Vermeld ze allebei in je conclusie.</dd>
@@ -3829,7 +3829,7 @@ init(){
    re:['pe','p < 0,05','p',1671,190,'Lineaire regressie|y = a · x + b|± 1,96 · RMSE']};
   // Uitleg bij de vakken die geen test zijn
   const U={
-   root:{u:'Kijk naar het meetniveau van je variabelen, niet naar het cijfer: een postcode is nominaal, een prijs in vijf klassen is ordinaal.'},
+   root:{u:'Kijk naar het meetniveau van je variabelen, niet naar het cijfer: een postcode is nominaal, een prijs in vijf klassen is ordinaal. Interval (temperatuur in °C, hoogte in m TAW) behandel je in dit schema zoals ratio.'},
    h1:{u:'De nominale variabele vormt de groepen (gemeente), de ratiovariabele is wat je vergelijkt (prijs). "Hangt de prijs af van de gemeente?" is dus dezelfde vraag als "verschilt de prijs per gemeente?".'},
    h2:{u:'Zelfde soort variabelen, maar met drie of meer groepen. Voer geen reeks losse t-testen uit: bij 3 groepen heb je 3 vergelijkingen en loopt de kans op minstens één fout van de eerste soort op tot ongeveer 14 % in plaats van 5 %.'},
    h3:{u:'Je kunt enkel tellen hoeveel objecten in elke combinatie zitten. Gemiddelden bestaan hier niet, dus een t-test of ANOVA kan niet. Ook twee nominale variabelen horen hier.'},
@@ -3932,7 +3932,7 @@ init(){
     if(d.l)h+=`<div class="btns"><a class="btn" style="text-decoration:none" href="#${d.l}">Bekijk de visualisatie</a></div>`;
     if(cur!=='root')h+=`<div class="btns"><button class="btn" data-n="${par(cur)}">Stap terug</button><button class="btn" data-n="root">Opnieuw</button></div>`;
     $('tkd').innerHTML=h;glosSym($('tkd'),d.s)};
-  const oefen=()=>{if(!oefBezig){$('tko').innerHTML=`<p>${CASES.length} korte situaties uit landmeten en vastgoed. Jij kiest het blauwe vak in het schema; bij een fout zie je bij welke stap het misging.</p><div class="btns" style="margin:0"><button class="btn pri" data-o="s">Start</button></div>`;return}
+  const oefen=()=>{if(!oefBezig){$('tko').innerHTML=`<p>${CASES.length} korte situaties uit landmeten en vastgoed. Jij kiest het juiste vak in het schema: een blauwe test, of regressie als je iets wilt voorspellen; bij een fout zie je bij welke stap het misging.</p><div class="btns" style="margin:0"><button class="btn pri" data-o="s">Start</button></div>`;return}
     const [v,a]=CASES[oef];let r=`<p class="tk-p">Kies in het schema ${a==='re'?'het vak dat':'de test die'} hier past.</p>`;
     if(gekozen){if(gekozen===a)r=`<div class="result ok">Juist: ${naam(a)}.</div>`;
       else{const A=pathOf(a),B=pathOf(gekozen);let i=0;while(i<B.length&&A[i]===B[i])i++;
