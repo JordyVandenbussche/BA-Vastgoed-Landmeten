@@ -89,6 +89,32 @@ Deze kleuren en lijndiktes gelden voor alle projectievisualisaties. Ze staan op 
 
 Het raster op de aarde (overige meridianen en parallellen) is `line`, met dikte `--vis-w-raster` 0,6: dezelfde variabele als alle cyaanlijnen, zodat ze altijd even dun zijn. Lijnen binnen de bol (stralen, stralen naar P, koorde) worden volledig getekend, omdat de aarde transparant is; enkel lijnen op de achterkant van het boloppervlak zijn gestippeld en vager.
 
+### Tekenkleuren per onderwerp
+
+Sommige tekeningen tonen drie tot zes grootheden naast elkaar. Daarvoor zijn er zes tekenkleuren, `--tk-*` bovenaan `index.html` (in de eerste `:root`-regel), met dezelfde waarden in `tokens.json` (groep *tekenkleuren*) en `tokens.css`.
+
+| Variabele | Licht | Donker |
+| --- | --- | --- |
+| `--tk-blauw` | #1e32be | #8e9bff |
+| `--tk-rood` | #9e0301 | #ff2f16 |
+| `--tk-groen` | #045634 | #75f77e |
+| `--tk-oranje` | #a65f00 | #e7a375 |
+| `--tk-paars` | #983ce9 | #be48ff |
+| `--tk-magenta` | #b52c92 | #f378b7 |
+
+Binnen een onderwerp heeft een kleur overal dezelfde betekenis:
+
+| Onderwerp | blauw | rood | groen | oranje | paars | magenta |
+| --- | --- | --- | --- | --- | --- | --- |
+| Goniometrie | cos | sin | tan | | | cotan |
+| Discriminant | b | | c | a | | |
+| Stralen | straal 1 | | straal 2 | straal 3 | beeld | |
+| Hemelsfeer | hemelequator | hemelas | horizon, h | verticaal, z | lokale meridiaan, A | ster, δ |
+| Waterpassing | H_B, vizierlijn | | h_a | h_b | | |
+| Kaarthoek | β, nieuwe zijde | | β − 200 | φ vorig | φ nieuw | |
+
+Alle zes halen minstens 4,5:1 op `paper` en `paper-2`, in beide thema's. Kleur is nooit de enige drager: elke lijn, hoek en maat krijgt ook een label. `meetrood` blijft voor fouten en voor de sleepgreep.
+
 ## Typografie
 
 - **Montserrat** (Google Fonts), de letter van HOGENT, voor alle tekst. Titels in 800 of 700, tekst in 400, labels in 600.

@@ -146,3 +146,21 @@
   --vis-meridiaan: #4cc283;
   --vis-parallelbeeld: #3f86b3;
 }
+
+/* Tekenkleuren per onderwerp (ook bovenaan index.html) */
+:root, [data-theme="light"] {
+  --tk-blauw: #1e32be; /* Goniometrie: cos. Discriminant: b. Stralen: straal 1. Hemelsfeer: hemelequator. Waterpassing: H_B, vizierlijn. Kaarthoek: β, nieuwe zijde. */
+  --tk-rood: #9e0301; /* Goniometrie: sin. Hemelsfeer: hemelas. */
+  --tk-groen: #045634; /* Goniometrie: tan. Discriminant: c. Stralen: straal 2. Hemelsfeer: horizon, h. Waterpassing: h_a. Kaarthoek: β − 200. */
+  --tk-oranje: #a65f00; /* Discriminant: a. Stralen: straal 3. Hemelsfeer: verticaal, z. Waterpassing: h_b. Kaarthoek: φ vorig. */
+  --tk-paars: #983ce9; /* Stralen: beeld. Hemelsfeer: lokale meridiaan, A. Kaarthoek: φ nieuw. */
+  --tk-magenta: #b52c92; /* Goniometrie: cotan. Hemelsfeer: ster, δ. */
+}
+[data-theme="dark"] {
+  --tk-blauw: #8e9bff;
+  --tk-rood: #ff2f16;
+  --tk-groen: #75f77e;
+  --tk-oranje: #e7a375;
+  --tk-paars: #be48ff;
+  --tk-magenta: #f378b7;
+}
