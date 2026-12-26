@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=JetBrains+Mono:wght@500&display=swap">
 <style>
-/* Huisstijl: kleuren. De --vis-* variabelen aan het einde van deze regel bepalen kleur en lijndikte van alle projectietekeningen; zie huisstijl/README.md. */
-:root{color-scheme:light dark;--paper:light-dark(#ffffff,#0b0d14);--paper-2:light-dark(#f4f5f8,#161a26);--line:light-dark(#d9dce3,#2c3244);--ink:light-dark(#040707,#f3f4f7);--muted:light-dark(#555b66,#a7aebc);--blauw:light-dark(#1e32be,#8e9bff);--op-blauw:light-dark(#ffffff,#0b0d14);--blauw-tint:light-dark(#e8ebfa,#1c2353);--cyaan:#3caae9;--cyaan-t:light-dark(#0b6fa8,#6cc4f2);--rood:light-dark(#d7261e,#ff6b5e);--ok:light-dark(#1e7d46,#4cc283);--vis-aarde:light-dark(#a9bdec,#7f95d8);--vis-aarde-alfa:.07;--vis-aarde-rand:light-dark(#9db4ea,#5f76c4);--vis-w-aarde:1.2;--vis-evenaar:light-dark(#8a8f99,#8f96a3);--vis-w-evenaar:1.6;--vis-evenaarsvlak:light-dark(#9aa0aa,#aab0ba);--vis-evenaarsvlak-alfa:.14;--vis-as:var(--ink);--vis-w-as:1;--vis-pool:var(--ink);--vis-vlak:var(--ink);--vis-w-vlak:1.6;--vis-raak:var(--rood);--vis-w-raak:2.4;--vis-toon:var(--blauw);--vis-w-toon:1.8;--vis-straal:var(--blauw);--vis-w-straal:1.1;--vis-w-hoek:1.4;--vis-punt:var(--blauw);--vis-meridiaan0:var(--ink);--vis-meridiaan:light-dark(#1e8f4e,#4cc283);--vis-w-meridiaan:1.4;--vis-parallelbeeld:light-dark(#8fd0f2,#3f86b3);--vis-w-raster:.6;--vis-w-parallelbeeld:var(--vis-w-raster);--vis-w-parallel-p:var(--vis-w-raster);--vis-w-boog:1.2}
+/* Huisstijl: kleuren. De --vis-* variabelen op deze regel bepalen kleur en lijndikte van alle projectietekeningen, de --tk-* variabelen aan het einde zijn de tekenkleuren per onderwerp; zie huisstijl/README.md. */
+:root{color-scheme:light dark;--paper:light-dark(#ffffff,#0b0d14);--paper-2:light-dark(#f4f5f8,#161a26);--line:light-dark(#d9dce3,#2c3244);--ink:light-dark(#040707,#f3f4f7);--muted:light-dark(#555b66,#a7aebc);--blauw:light-dark(#1e32be,#8e9bff);--op-blauw:light-dark(#ffffff,#0b0d14);--blauw-tint:light-dark(#e8ebfa,#1c2353);--cyaan:#3caae9;--cyaan-t:light-dark(#0b6fa8,#6cc4f2);--rood:light-dark(#d7261e,#ff6b5e);--ok:light-dark(#1e7d46,#4cc283);--vis-aarde:light-dark(#a9bdec,#7f95d8);--vis-aarde-alfa:.07;--vis-aarde-rand:light-dark(#9db4ea,#5f76c4);--vis-w-aarde:1.2;--vis-evenaar:light-dark(#8a8f99,#8f96a3);--vis-w-evenaar:1.6;--vis-evenaarsvlak:light-dark(#9aa0aa,#aab0ba);--vis-evenaarsvlak-alfa:.14;--vis-as:var(--ink);--vis-w-as:1;--vis-pool:var(--ink);--vis-vlak:var(--ink);--vis-w-vlak:1.6;--vis-raak:var(--rood);--vis-w-raak:2.4;--vis-toon:var(--blauw);--vis-w-toon:1.8;--vis-straal:var(--blauw);--vis-w-straal:1.1;--vis-w-hoek:1.4;--vis-punt:var(--blauw);--vis-meridiaan0:var(--ink);--vis-meridiaan:light-dark(#1e8f4e,#4cc283);--vis-w-meridiaan:1.4;--vis-parallelbeeld:light-dark(#8fd0f2,#3f86b3);--vis-w-raster:.6;--vis-w-parallelbeeld:var(--vis-w-raster);--vis-w-parallel-p:var(--vis-w-raster);--vis-w-boog:1.2;--tk-blauw:light-dark(#1e32be,#8e9bff);--tk-rood:light-dark(#9e0301,#ff2f16);--tk-groen:light-dark(#045634,#75f77e);--tk-oranje:light-dark(#a65f00,#e7a375);--tk-paars:light-dark(#983ce9,#be48ff);--tk-magenta:light-dark(#b52c92,#f378b7)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Montserrat,"Segoe UI",Arial,sans-serif;overflow-x:clip}
@@ -209,7 +209,8 @@ const $=id=>document.getElementById(id);
 const probe=$('probe');
 const col=n=>{probe.style.color=`var(--${n})`;probe.hidden=false;const c=getComputedStyle(probe).color;probe.hidden=true;return c};
 const K=()=>({ink:col('ink'),mu:col('muted'),ln:col('line'),bk:col('blauw'),cy:col('cyaan'),ct:col('cyaan-t'),rd:col('rood'),ok:col('ok'),pp:col('paper'),p2:col('paper-2'),tint:col('blauw-tint'),
-  aarde:col('vis-aarde'),aardeR:col('vis-aarde-rand'),ev:col('vis-evenaar'),evv:col('vis-evenaarsvlak'),as:col('vis-as'),pool:col('vis-pool'),vlak:col('vis-vlak'),raak:col('vis-raak'),toon:col('vis-toon'),straal:col('vis-straal'),punt:col('vis-punt'),m0:col('vis-meridiaan0'),mp:col('vis-meridiaan'),pb:col('vis-parallelbeeld')});
+  aarde:col('vis-aarde'),aardeR:col('vis-aarde-rand'),ev:col('vis-evenaar'),evv:col('vis-evenaarsvlak'),as:col('vis-as'),pool:col('vis-pool'),vlak:col('vis-vlak'),raak:col('vis-raak'),toon:col('vis-toon'),straal:col('vis-straal'),punt:col('vis-punt'),m0:col('vis-meridiaan0'),mp:col('vis-meridiaan'),pb:col('vis-parallelbeeld'),
+  tb:col('tk-blauw'),tr:col('tk-rood'),tg:col('tk-groen'),to:col('tk-oranje'),tp:col('tk-paars'),tm:col('tk-magenta')});
 /* lijndiktes en transparantie van de visualisaties: komen uit de --vis-* variabelen bovenaan (huisstijl) */
 const VW=()=>{const cs=getComputedStyle(document.documentElement),n=(k,d)=>{const v=parseFloat(cs.getPropertyValue('--vis-'+k));return isFinite(v)?v:d};return {ae:n('w-aarde',1.2),aa:n('aarde-alfa',.07),ev:n('w-evenaar',1.6),ea:n('evenaarsvlak-alfa',.14),as:n('w-as',1),vl:n('w-vlak',1.6),ra:n('w-raak',2.4),rs:n('w-raster',.6),to:n('w-toon',1.8),st:n('w-straal',1.1),ho:n('w-hoek',1.4),me:n('w-meridiaan',1.4),pb:n('w-parallelbeeld',.6),pp:n('w-parallel-p',.6),bo:n('w-boog',1.2)}};
 const DSTR=[4,3];
@@ -787,7 +788,7 @@ function glosLegend(){const gl=GLOS[HUIDIG],lg=document.querySelector('#main .le
   const d=document.createElement('details');d.className='glos auto';d.innerHTML='<summary>Begrippen in de tekening ('+rows.length+')</summary><p class="note" style="margin:6px 0 10px">Woorden met een stippellijn in de tekening: ga erover met de muis (of tik erop) voor uitleg.</p><dl>'+rows.map(g=>'<dt>'+g[1]+'</dt><dd>'+g[2]+'</dd>').join('')+'</dl>';
   const src=[...lg.querySelectorAll('p.note')].pop();src?lg.insertBefore(d,src):lg.appendChild(d)}
 const T=(ctx,t,x,y,c,o={})=>{ctx.fillStyle=c;ctx.font=(o.w||600)+' '+(o.s||13)+'px '+(o.m?MONO:FONT);ctx.textAlign=o.a||'left';ctx.textBaseline=o.b||'alphabetic';ctx.fillText(t,x,y);
-  const gl=ctx.canvas._gl;if(gl){const s=String(t).trim(),g=gl.find(e=>e[0].test(s));if(g){const sz=o.s||13,w=ctx.measureText(t).width,al=o.a||'left',x0=al==='center'?x-w/2:al==='right'?x-w:x,bl=o.b||'alphabetic',y0=bl==='middle'?y-sz/2:bl==='top'?y:bl==='bottom'?y-sz:y-sz*0.78,y1=y0+sz*1.02;{const m=ctx.getTransform(),d=ctx.canvas.width/(ctx.canvas.clientWidth||1),cs=[[x0,y0],[x0+w,y0],[x0,y1],[x0+w,y1]].map(([a,b])=>[(m.a*a+m.c*b+m.e)/d,(m.b*a+m.d*b+m.f)/d]),xs=cs.map(c=>c[0]),ys=cs.map(c=>c[1]);ctx.canvas._lab.push([Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys),g])}ctx.save();ctx.globalAlpha*=0.7;ctx.setLineDash([1.5,2.5]);ctx.strokeStyle=c;ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(x0,y1+2);ctx.lineTo(x0+w,y1+2);ctx.stroke();ctx.restore()}}
+  const gl=ctx.canvas._gl;if(gl&&o.g!==null){const s=String(o.g||t).trim(),g=gl.find(e=>e[0].test(s));if(g){const sz=o.s||13,w=ctx.measureText(t).width,al=o.a||'left',x0=al==='center'?x-w/2:al==='right'?x-w:x,bl=o.b||'alphabetic',y0=bl==='middle'?y-sz/2:bl==='top'?y:bl==='bottom'?y-sz:y-sz*0.78,y1=y0+sz*1.02;{const m=ctx.getTransform(),d=ctx.canvas.width/(ctx.canvas.clientWidth||1),cs=[[x0,y0],[x0+w,y0],[x0,y1],[x0+w,y1]].map(([a,b])=>[(m.a*a+m.c*b+m.e)/d,(m.b*a+m.d*b+m.f)/d]),xs=cs.map(c=>c[0]),ys=cs.map(c=>c[1]);ctx.canvas._lab.push([Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys),g])}ctx.save();ctx.globalAlpha*=0.7;ctx.setLineDash([1.5,2.5]);ctx.strokeStyle=c;ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(x0,y1+2);ctx.lineTo(x0+w,y1+2);ctx.stroke();ctx.restore()}}
   ctx.textAlign='left';ctx.textBaseline='alphabetic'};
 const Ln=(ctx,x1,y1,x2,y2,c,w=1,dash)=>{ctx.beginPath();ctx.setLineDash(dash||[]);ctx.strokeStyle=c;ctx.lineWidth=w;ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.setLineDash([])};
 const Dot=(ctx,x,y,r,fill,stroke,sw=2)=>{ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI);if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=sw;ctx.stroke()}};
@@ -2881,12 +2882,12 @@ details.afl summary{cursor:pointer;font-weight:700;font-size:14px;min-height:28p
 details.afl p{font-size:14px;margin:8px 0}
 @container (max-width:900px){.fig.f3{position:relative;height:min(150vw,820px)}}
 </style>`;
-const FIG3=(a,b,c,cn)=>`<figure class="fig f3"><div class="tb3"><button class="btn" id="fs3" aria-pressed="false">&#10530; Volledige breedte</button><span>Sleep de grijze balkjes om de vakken groter of kleiner te maken · dubbelklik zet terug · &#128269; maakt een vak groot</span></div><div class="vw3" id="vw3">
-<div class="pn3" data-v="d3"><canvas id="cv3" aria-label="${a}"></canvas><button class="zb" aria-label="3D groot maken" aria-pressed="false" title="Groot maken">&#128269;</button></div>
-<div class="sp3 h" id="sph" role="separator" aria-orientation="horizontal" aria-label="Grens tussen 3D en de onderste aanzichten" tabindex="0"></div>
+const FIG3=(a,b,c,cn,an='3D',bn='Zijaanzicht')=>`<figure class="fig f3"><div class="tb3"><button class="btn" id="fs3" aria-pressed="false">&#10530; Volledige breedte</button><span>Sleep de grijze balkjes om de vakken groter of kleiner te maken · dubbelklik zet terug · &#128269; maakt een vak groot</span></div><div class="vw3" id="vw3">
+<div class="pn3" data-v="d3"><canvas id="cv3" aria-label="${a}"></canvas><button class="zb" aria-label="${an} groot maken" aria-pressed="false" title="Groot maken">&#128269;</button></div>
+<div class="sp3 h" id="sph" role="separator" aria-orientation="horizontal" aria-label="Grens tussen ${an} en de onderste aanzichten" tabindex="0"></div>
 <div class="row3" id="row3">
-<div class="pn3" data-v="zij"><canvas id="cvz" aria-label="${b}"></canvas><button class="zb" aria-label="Zijaanzicht groot maken" aria-pressed="false" title="Groot maken">&#128269;</button></div>
-<div class="sp3 v" id="spv" role="separator" aria-orientation="vertical" aria-label="Grens tussen zijaanzicht en ${cn}" tabindex="0"></div>
+<div class="pn3" data-v="zij"><canvas id="cvz" aria-label="${b}"></canvas><button class="zb" aria-label="${bn} groot maken" aria-pressed="false" title="Groot maken">&#128269;</button></div>
+<div class="sp3 v" id="spv" role="separator" aria-orientation="vertical" aria-label="Grens tussen ${bn} en ${cn}" tabindex="0"></div>
 <div class="pn3" data-v="top"><canvas id="cvt" aria-label="${c}"></canvas><button class="zb" aria-label="${cn} groot maken" aria-pressed="false" title="Groot maken">&#128269;</button></div>
 </div></div></figure>`;
 const LAY3=`<div class="lay3" role="group" aria-label="Lagen tonen"><b style="width:100%;font-size:13px">Toon</b>
@@ -2908,7 +2909,7 @@ const P2={
     const up=()=>{d=null};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up)},
   dims(ctx,k,x1,y1,x2,y2,tx,col,off){const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1,nx=-dy/L*off,ny=dx/L*off;Ln(ctx,x1+nx,y1+ny,x2+nx,y2+ny,col,1.2);Ln(ctx,x1+nx*.6,y1+ny*.6,x1+nx*1.4,y1+ny*1.4,col,1.2);Ln(ctx,x2+nx*.6,y2+ny*.6,x2+nx*1.4,y2+ny*1.4,col,1.2);P2.lab(ctx,k,(x1+x2)/2+nx*2.2,(y1+y2)/2+ny*2.2+4,tx,col,'center')}
 };
-/* gedeelde 3D-bol: draaien, zoomen, handle, transparantie */
+/* gedeelde 3D-bol: draaien, zoomen, handle, transparantie. o.glas: doorzichtige bol, voor- of achterkant volgt enkel uit de diepte; o.hog en o.lag: id's van de knoppen die 10° hoger of lager kijken */
 function G3(cv,o){
   const v={l:o.l||20,t:o.t||22,z:1};let s=null,drag=null,hdrag=null,H=null;const pts=new Map();let pinch=0;
   const A={v};
@@ -2917,7 +2918,7 @@ function G3(cv,o){
     ctx.save();ctx.beginPath();ctx.rect(box[0],box[1]+34,box[2],box[3]-34);ctx.clip()};
   A.end=()=>{const {ctx,k,box}=s;if(v.z>1.01)T(ctx,'zoom ×'+nl(v.z,1),box[0]+box[2]-12,box[1]+52,k.mu,{s:12,a:'right'});ctx.restore()};
   A.P=(x,y,z)=>{const ca=Math.cos(s.cl),sa=Math.sin(s.cl),xp=x*ca+y*sa,yp=-x*sa+y*ca,ny=Math.cos(s.ti)*z-Math.sin(s.ti)*xp,dep=Math.sin(s.ti)*z+Math.cos(s.ti)*xp,d2=yp*yp+ny*ny;
-    return [s.gx+s.gr*yp,s.gy-s.gr*ny,(d2>=1||dep>=Math.sqrt(1-d2)-2e-3)?1:-1]};
+    return [s.gx+s.gr*yp,s.gy-s.gr*ny,(o.glas?dep>=0:d2>=1||dep>=Math.sqrt(1-d2)-2e-3)?1:-1]};
   A.S=(f,l,r=1)=>{f*=d2r;l*=d2r;return A.P(r*Math.cos(f)*Math.cos(l),r*Math.cos(f)*Math.sin(l),r*Math.sin(f))};
   A.C=(r,l,z)=>A.P(r*Math.cos(l*d2r),r*Math.sin(l*d2r),z);
   A.path=(p,col,w,dash,back)=>{const {ctx}=s;if(back===2){ctx.beginPath();p.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.setLineDash(dash||[]);ctx.strokeStyle=col;ctx.lineWidth=w;ctx.stroke();ctx.setLineDash([]);return}const seg=f=>{ctx.beginPath();let on=false;p.forEach(q=>{if((q[2]>=0)!==f){on=false;return}on?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);on=true})};
@@ -2956,6 +2957,7 @@ function G3(cv,o){
   cv.addEventListener('wheel',e=>{if(!inG(e))return;e.preventDefault();A.zoom(Math.exp(-e.deltaY*0.0015))},{passive:false});
   const centre=()=>{v.l=o.l||20;v.t=o.t||22;v.z=1;A.redraw()};cv.addEventListener('dblclick',e=>{if(inG(e))centre()});
   if(o.zin)$(o.zin).addEventListener('click',()=>A.zoom(1.4));if(o.zut)$(o.zut).addEventListener('click',()=>A.zoom(1/1.4));if(o.cen)$(o.cen).addEventListener('click',centre);
+  const kijk=d=>{v.t=Math.max(-89,Math.min(89,v.t+d));A.redraw()};if(o.hog)$(o.hog).addEventListener('click',()=>kijk(10));if(o.lag)$(o.lag).addEventListener('click',()=>kijk(-10));
   A.redraw=()=>{};return A;
 }
 const G3BTN=`<div class="btns"><button class="btn" id="zin">+ Inzoomen</button><button class="btn" id="zut">− Uitzoomen</button><button class="btn" id="cen">Bol centreren</button></div>`;
@@ -2963,6 +2965,187 @@ const G3FIG=(aria)=>`<figure class="fig" style="position:relative;height:clamp(7
 function methodBtns(id,list,cur){return `<div class="btns" id="${id}">${list.map(([k,t,sub])=>`<button class="btn${k===cur?' pri':''}" data-m="${k}" style="flex-direction:column;line-height:1.15">${t}${sub?`<small style="display:block;font-size:11px;font-weight:600;opacity:.75">${sub}</small>`:''}</button>`).join('')}</div>`}
 function bindMethods(id,set){$(id).addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;[...$(id).children].forEach(x=>x.classList.toggle('pri',x===b));set(b.dataset.m)})}
 const fmt3=v=>isFinite(v)?nl(v,3):'∞';
+
+/* gedeeld bouwblok voor nieuwe pagina's: lagen, stappen, afspelen en labels met index */
+/* 1. lagen: LAYN([['id','tekst',1], …]) in de html, lagen(['id', …], teken) in init; vraag op met on('id') */
+const LAYN=l=>`<div class="lay3" role="group" aria-label="Lagen tonen"><b style="width:100%;font-size:13px">Toon</b>${l.map(([id,t,aan])=>`<label><input type="checkbox" id="ly-${id}"${aan?' checked':''}> ${t}</label>`).join('')}</div>`;
+const lagen=(ids,cb)=>{const o={};ids.forEach(i=>{o[i]=$('ly-'+i);o[i].addEventListener('change',cb)});return i=>o[i].checked};
+
+/* 2. stappen: STAP('sn',8) in de html, stapper('sn',8,s=>…) in init */
+const STAP=(id,n)=>`<div class="btns" id="${id}" role="group" aria-label="Stappen"><button class="btn" type="button" data-s="-1" aria-label="Vorige stap">&#9664;</button><b style="align-self:center;min-width:96px;text-align:center;font-size:14px" aria-live="polite">stap 1 van ${n}</b><button class="btn pri" type="button" data-s="1">Volgende &#9654;</button></div>`;
+const stapper=(id,n,cb,s=0)=>{const el=$(id),b=el.querySelector('b'),[v,w]=el.querySelectorAll('button'),zet=x=>{s=Math.max(0,Math.min(n-1,x));b.textContent=`stap ${s+1} van ${n}`;v.disabled=s===0;w.disabled=s===n-1;cb(s)};
+  el.addEventListener('click',e=>{const q=e.target.closest('[data-s]');if(q)zet(s+ +q.dataset.s)});zet(s);return {get s(){return s},zet}};
+
+/* 3. afspelen: stap(dt) krijgt seconden en geeft false terug als het gedaan is. Roep stop() aan in de stop van de module. */
+const speler=(knop,stap)=>{let id=0,t0=0;const uit=()=>{cancelAnimationFrame(id);id=0;knop.setAttribute('aria-pressed','false');knop.innerHTML='&#9654; Afspelen'},
+  lus=t=>{const dt=Math.min(.05,(t-t0)/1000);t0=t;if(stap(dt)===false)return uit();id=requestAnimationFrame(lus)};
+  uit();knop.addEventListener('click',()=>{if(id)return uit();t0=performance.now();knop.setAttribute('aria-pressed','true');knop.innerHTML='&#10074;&#10074; Pauze';id=requestAnimationFrame(lus)});return {stop:uit}};
+
+/* 4. label met index in canvas: TI(ctx,'H_A',x,y,kleur,{bg:k.pp}). De woordenlijst zoekt op de hele tekst, dus op /^H_A$/ */
+const TI=(ctx,t,x,y,c,o={})=>{const z=o.s||13,d=String(t).split(/(_[A-Za-z0-9′]+)/).filter(Boolean).map(q=>q[0]==='_'?[q.slice(1),z*.72,z*.26]:[q,z,0]),
+  br=d.map(([q,s])=>{ctx.font=(o.w||600)+' '+s+'px '+FONT;return ctx.measureText(q).width}),w=br.reduce((a,b)=>a+b,0);let p=o.a==='center'?x-w/2:o.a==='right'?x-w:x;
+  if(o.bg){ctx.save();ctx.globalAlpha=.85;ctx.fillStyle=o.bg;ctx.fillRect(p-3,y-z*.85,w+6,z*1.25);ctx.restore()}
+  d.forEach(([q,s,dy],i)=>{T(ctx,q,p,y+dy,c,{...o,s,a:'left',g:i?null:t});p+=br[i]})};
+
+/* rekenkern: zuivere functies voor alle nieuwe pagina's. Reken nergens opnieuw in een module. Laat de twee markeringen staan. */
+/* kern:start */
+const KERN=(()=>{
+const d2r = Math.PI / 180, g2r = Math.PI / 200;
+const mod = (a, m) => ((a % m) + m) % m;
+
+/* ---------- 1. merkwaardige getallen ---------- */
+const SIN0 = { 0: '0', 30: '1/2', 45: '√2/2', 60: '√3/2', 90: '1' };
+const TAN0 = { 0: '0', 30: '√3/3', 45: '1', 60: '√3', 90: null };
+const verwanteHoek = a => { a = mod(a, 360); return a <= 90 ? a : a <= 180 ? 180 - a : a <= 270 ? a - 180 : 360 - a; };
+const kwadrant = a => { a = mod(a, 360); return a % 90 === 0 ? 0 : 1 + Math.floor(a / 90); };
+const getal = { '0': 0, '1/2': .5, '√2/2': Math.SQRT1_2, '√3/2': Math.sqrt(3) / 2, '1': 1, '√3/3': Math.sqrt(3) / 3, '√3': Math.sqrt(3) };
+function merkwaardig(fn, a) {           // fn: sin | cos | tan | cot
+  const r = verwanteHoek(a), x = Math.sign(+Math.cos(a * d2r).toFixed(12)), y = Math.sign(+Math.sin(a * d2r).toFixed(12));
+  const t = fn === 'sin' ? SIN0[r] : fn === 'cos' ? SIN0[90 - r] : fn === 'tan' ? TAN0[r] : TAN0[90 - r];
+  if (t === undefined) throw new Error('geen merkwaardige hoek: ' + a);
+  if (t === null) return { tekst: 'bestaat niet', waarde: NaN };
+  const s = fn === 'sin' ? y : fn === 'cos' ? x : x * y;
+  return { tekst: (s < 0 && t !== '0' ? '−' : '') + t, waarde: s < 0 ? -getal[t] : getal[t] };
+}
+
+/* ---------- 2. discriminant ---------- */
+function bikwadratisch(a, b, c) {       // a·x⁴ + b·x² + c = 0 met t = x²
+  const D = b * b - 4 * a * c, t = D < 0 ? [] : D === 0 ? [-b / (2 * a)] : [(-b + Math.sqrt(D)) / (2 * a), (-b - Math.sqrt(D)) / (2 * a)];
+  const x = []; t.forEach(v => { if (v > 0) x.push(Math.sqrt(v), -Math.sqrt(v)); else if (v === 0) x.push(0); });
+  return { D, t, x: x.sort((p, q) => p - q) };
+}
+
+/* ---------- 3. afgeleide ---------- */
+const T1 = 2.4, T2 = 4.4, T3 = 6.6, KR = 0.08;    // f′(x) = −KR·(x−T1)(x−T2)(x−T3)
+const pr = x => -KR * (x ** 4 / 4 - (T1 + T2 + T3) * x ** 3 / 3 + (T1 * T2 + T1 * T3 + T2 * T3) * x * x / 2 - T1 * T2 * T3 * x);
+const FUNCTIES = {
+  kromme: { f: x => pr(x) - pr(.5) + .3, df: x => -KR * (x - T1) * (x - T2) * (x - T3), van: .5, tot: 8.2 },
+  kwadraat: { f: x => x * x, df: x => 2 * x, van: -3, tot: 3 },
+  derdemacht: { f: x => x ** 3, df: x => 3 * x * x, van: -1.6, tot: 1.6 },
+  sinus: { f: Math.sin, df: Math.cos, van: -Math.PI, tot: 2 * Math.PI }
+};
+const differentiequotient = (f, a, h) => (f(a + h) - f(a)) / h;
+
+/* ---------- 4 en 5. spiegels en lenzen ---------- */
+function beeld(v, f) {
+  const b = !isFinite(f) ? -v : v === f ? Infinity : v * f / (v - f), G = !isFinite(f) ? 1 : -b / v;
+  return { b, G, soort: b === Infinity ? 'op oneindig' : [b > 0 ? 'reëel' : 'virtueel', Math.abs(Math.abs(G) - 1) < 1e-9 ? 'even groot' : Math.abs(G) > 1 ? 'vergroot' : 'verkleind', G < 0 ? 'omgekeerd' : 'rechtopstaand'].join(', ') };
+}
+const treffers = (v, f, y) => ({ evenwijdig: y, doorBrandpunt: -y * f / (v - f), doorO: 0, doorM: -y * 2 * f / (v - 2 * f) });
+
+/* ---------- 6. sterrendag en zonnedag ---------- */
+const JAAR = 365.2422, STERRENDAG_H = 24 * JAAR / (JAAR + 1), HOEK_PER_DAG = 360 / JAAR;
+
+/* ---------- 7 en 8. hemelsfeer ---------- */
+const hemelpunt = (phi, dec, t) => { const f = phi * d2r, d = dec * d2r, u = t * d2r; return [-Math.cos(d) * Math.sin(u), Math.cos(f) * Math.sin(d) - Math.sin(f) * Math.cos(d) * Math.cos(u), Math.sin(f) * Math.sin(d) + Math.cos(f) * Math.cos(d) * Math.cos(u)]; };
+const plaatselijk = (phi, dec, t) => { const [x, y, z] = hemelpunt(phi, dec, t); return { h: Math.asin(z) / d2r, z: 90 - Math.asin(z) / d2r, A: mod(Math.atan2(x, y) / d2r, 360) }; };
+const uitPlaatselijk = (h, A) => [Math.cos(h * d2r) * Math.sin(A * d2r), Math.cos(h * d2r) * Math.cos(A * d2r), Math.sin(h * d2r)];
+const universeel = (phi, h, A) => { const f = phi * d2r, [x, y, z] = uitPlaatselijk(h, A), sd = Math.cos(f) * y + Math.sin(f) * z; return { dec: Math.asin(sd) / d2r, t: mod(Math.atan2(-x, Math.cos(f) * z - Math.sin(f) * y) / d2r, 360) }; };
+
+/* ---------- 9. culminatie van de zon ---------- */
+const EPS = 23.44;                                                   // helling van de aardas
+const zonLengte = N => { const n = 9861 + N, g = (357.529 + .98560028 * n) * d2r, L = 280.46 + .98564736 * n; return mod(L + 1.915 * Math.sin(g) + .02 * Math.sin(2 * g), 360); }; // N = dag van het jaar, 12 u UT, voor 2027; op ongeveer 0,01° juist
+const declinatie = N => Math.asin(Math.sin(EPS * d2r) * Math.sin(zonLengte(N) * d2r)) / d2r;
+const boven = (phi, dec) => 90 - Math.abs(phi - dec);
+const onder = (phi, dec) => Math.abs(phi + dec) - 90;
+const PERIHELIUM = 102.9;                                            // heliocentrische lengte van het perihelium
+const baan = (lengteZon, e = .0167, a = 1) => { const L = lengteZon + 180, nu = (L - PERIHELIUM) * d2r, r = a * (1 - e * e) / (1 + e * Math.cos(nu)); return { r, x: r * Math.cos(L * d2r), y: r * Math.sin(L * d2r) }; };
+
+/* ---------- 10. Helmert ---------- */
+function helmert([X, Y, Z], { tx = 0, ty = 0, tz = 0, rx = 0, ry = 0, rz = 0, ppm = 0 }) { // rotaties in boogseconden, position vector
+  const s = 1 + ppm * 1e-6, k = d2r / 3600, a = rx * k, b = ry * k, c = rz * k;
+  return [tx + s * (X - c * Y + b * Z), ty + s * (c * X + Y - a * Z), tz + s * (-b * X + a * Y + Z)];
+}
+const ELL = { hayford: [6378388, 1 / 297], grs80: [6378137, 1 / 298.257222101] };
+const naarXYZ = ([lat, lon, h = 0], [a, f]) => { const e2 = f * (2 - f), p = lat * d2r, l = lon * d2r, N = a / Math.sqrt(1 - e2 * Math.sin(p) ** 2); return [(N + h) * Math.cos(p) * Math.cos(l), (N + h) * Math.cos(p) * Math.sin(l), (N * (1 - e2) + h) * Math.sin(p)]; };
+const naarBLH = ([X, Y, Z], [a, f]) => { const e2 = f * (2 - f), l = Math.atan2(Y, X), r = Math.hypot(X, Y); let p = Math.atan2(Z, r * (1 - e2)), N, h = 0; for (let i = 0; i < 12; i++) { N = a / Math.sqrt(1 - e2 * Math.sin(p) ** 2); h = r / Math.cos(p) - N; p = Math.atan2(Z, r * (1 - e2 * N / (N + h))); } return [p / d2r, l / d2r, h]; };
+
+/* ---------- 11. loxodroom en orthodroom ---------- */
+const R = 6371;
+const iso = f => Math.log(Math.tan((45 + f / 2) * d2r));              // y/R op Mercator
+const isoInv = q => 2 * Math.atan(Math.exp(q)) / d2r - 90;
+const dLon = (a, b) => mod(b - a + 180, 360) - 180;
+function loxodroom([f1, l1], [f2, l2]) {
+  const dl = dLon(l1, l2) * d2r, dq = iso(f2) - iso(f1), koers = mod(Math.atan2(dl, dq) / d2r, 360);
+  const afstand = Math.abs(f2 - f1) < 1e-9 ? R * Math.cos(f1 * d2r) * Math.abs(dl) : R * Math.abs((f2 - f1) * d2r / Math.cos(koers * d2r));
+  const punt = t => { const q = iso(f1) + dq * t; return [Math.abs(dq) < 1e-12 ? f1 : isoInv(q), mod(l1 + dl * t / d2r + 180, 360) - 180]; };
+  return { koers, afstand, punt };                                           // punt(t): t van 0 tot 1, gelijk verdeeld in y van Mercator
+}
+const vanuit = ([f1, l1], koers, f) => l1 + Math.tan(koers * d2r) * (iso(f) - iso(f1)) / d2r; // lengte λ waar de loxodroom de parallel f snijdt (spiraal)
+function orthodroom([f1, l1], [f2, l2]) {
+  const a = f1 * d2r, b = f2 * d2r, dl = dLon(l1, l2) * d2r, th = Math.acos(Math.sin(a) * Math.sin(b) + Math.cos(a) * Math.cos(b) * Math.cos(dl));
+  const az = (p, q, d) => mod(Math.atan2(Math.sin(d) * Math.cos(q), Math.cos(p) * Math.sin(q) - Math.sin(p) * Math.cos(q) * Math.cos(d)) / d2r, 360);
+  return { hoek: th / d2r, afstand: R * th, vertrek: az(a, b, dl), aankomst: az(b, a, -dl) };   // aankomst: azimut in P₂ gemeten naar P₁, zoals in de cursus
+}
+const PROJECTIES = {                                                  // (φ, λ) in graden naar (x, y) met R = 1
+  mercator: (f, l) => [l * d2r, iso(f)],
+  platecarree: (f, l) => [l * d2r, f * d2r],
+  lambertcilinder: (f, l) => [l * d2r, Math.sin(f * d2r)],
+  centraalcilinder: (f, l) => [l * d2r, Math.tan(f * d2r)],
+  stereografisch: (f, l) => { const r = 2 * Math.tan((90 - f) / 2 * d2r); return [r * Math.sin(l * d2r), -r * Math.cos(l * d2r)]; },
+  gnomisch: (f, l) => { const r = Math.tan((90 - f) * d2r); return [r * Math.sin(l * d2r), -r * Math.cos(l * d2r)]; }
+};
+function hoekOpKaart(xy, f, l, koers) {                               // hoek tussen het beeld van de meridiaan en dat van de loxodroom
+  const e = 1e-4, c = koers * d2r, p = xy(f - e, l), n = xy(f + e, l), q = xy(f - e * Math.cos(c), l - e * Math.sin(c) / Math.cos(f * d2r)), w = xy(f + e * Math.cos(c), l + e * Math.sin(c) / Math.cos(f * d2r));
+  const m = [n[0] - p[0], n[1] - p[1]], d = [w[0] - q[0], w[1] - q[1]];
+  return mod(Math.atan2(m[1] * d[0] - m[0] * d[1], m[0] * d[0] + m[1] * d[1]) / d2r, 360); // wijzerzin vanaf het kaartbeeld van het noorden
+}
+
+/* ---------- 12. familieboom en erfenis ---------- */
+function boom(personen) {
+  const P = personen, ouders = i => [P[i].vader, P[i].moeder].filter(Boolean), kinderen = i => Object.keys(P).filter(k => ouders(k).includes(i));
+  const voor = i => { const d = new Map([[i, [i]]]), rij = [i]; while (rij.length) { const a = rij.shift(); for (const o of ouders(a)) if (!d.has(o)) { d.set(o, [...d.get(a), o]); rij.push(o); } } return d; };
+  // pad via de dichtste gemeenschappelijke stamouder; graad = aantal stappen
+  const pad = (a, b) => { const A = voor(a), B = voor(b); let best = null; for (const [s, pa] of A) if (B.has(s)) { const pb = B.get(s), g = pa.length + pb.length - 2; if (!best || g < best.graad) best = { graad: g, stam: s, op: pa.length - 1, neer: pb.length - 1, via: [...pa, ...pb.slice(0, -1).reverse()] }; } return best; };
+  const siblings = i => Object.keys(P).filter(k => k !== i && ouders(k).length && ouders(k).some(o => ouders(i).includes(o)));
+  return { ouders, kinderen, voor, pad, siblings };
+}
+const br = (t, n = 1) => { const g = (a, b) => b ? g(b, a % b) : a, d = g(Math.abs(t), n) || 1; return [t / d, n / d]; };
+const maal = ([a, b], [c, d]) => br(a * c, b * d), plus = ([a, b], [c, d]) => br(a * d + c * b, b * d);
+function verdeling(personen, erflater, partner) {
+  const P = personen, B = boom(P), leeft = i => P[i].status === 'leeft', uit = {}, geef = (i, b) => { uit[i] = uit[i] ? plus(uit[i], b) : b; };
+  const levendeTak = i => leeft(i) || B.kinderen(i).some(levendeTak);         // heeft deze staak nog een erfgenaam?
+  const staak = (i, b) => { if (leeft(i)) return geef(i, b); const k = B.kinderen(i).filter(levendeTak); k.forEach(x => staak(x, maal(b, [1, k.length]))); };
+  const verdeel = (lijst, b) => { const l = lijst.filter(levendeTak); l.forEach(x => staak(x, maal(b, [1, l.length]))); return l.length; };
+  const lle = partner && P[partner] && leeft(partner) ? partner : null;
+  const kinderen = B.kinderen(erflater), broers = B.siblings(erflater), ouders = B.ouders(erflater).filter(leeft);
+  if (kinderen.some(levendeTak)) { verdeel(kinderen, [1, 1]); return { orde: 1, lle, delen: uit, techniek: 'staken van de afstammelingen' }; }
+  if (broers.some(levendeTak)) { ouders.forEach(o => geef(o, [1, 4])); verdeel(broers, br(4 - ouders.length, 4)); return { orde: 2, lle, delen: uit, techniek: 'ouders elk 1/4, de rest voor broers en zussen' }; }
+  const lijn = o => { if (!o) return { orde: 0, wie: [] }; const lijst = [...B.voor(o)].map(([i, p]) => [i, p.length]).filter(([i]) => leeft(i)); if (lijst.length) { const g = Math.min(...lijst.map(q => q[1])); return { orde: 3, wie: lijst.filter(q => q[1] === g).map(q => q[0]) }; }
+    const ooms = []; for (const [i] of B.voor(o)) for (const k of B.siblings(i)) if (!ooms.includes(k) && B.pad(erflater, k).graad <= 4 && levendeTak(k)) ooms.push(k); if (!ooms.length) return { orde: 0, wie: [] };
+    const g = Math.min(...ooms.map(k => B.pad(erflater, k).graad)); return { orde: 4, wie: ooms.filter(k => B.pad(erflater, k).graad === g) }; };
+  const L = [lijn(P[erflater].vader), lijn(P[erflater].moeder)], vol = L.filter(x => x.orde);
+  if (!vol.length || (lle && vol.every(x => x.orde === 4))) return { orde: vol.length ? 4 : 0, lle, delen: {}, techniek: lle ? 'alles voor de langstlevende' : 'geen erfgenamen tot de vierde graad' };
+  vol.forEach(x => { const b = br(1, vol.length); if (x.orde === 3) x.wie.forEach(i => geef(i, maal(b, [1, x.wie.length]))); else verdeel(x.wie, b); });
+  const orden = vol.map(x => x.orde); return { orde: Math.min(...orden), lle, delen: uit, techniek: 'kloving', buitenCursus: orden.includes(4) };
+}
+const COEF = [[20, 18], [30, 17], [40, 16], [50, 14], [55, 13], [60, 11], [65, 9.5], [70, 8], [75, 6], [80, 4], [Infinity, 2]];
+const vruchtgebruik = (bedrag, leeftijd) => bedrag * .04 * COEF.find(([l]) => leeftijd <= l)[1];
+function bedragen(v, { ev = 0, gv = 0, leeftijd = 0 }) {              // ev = eigen vermogen, gv = totaal gemeenschappelijk vermogen
+  const half = gv / 2, erfenis = ev + half, uit = {};
+  if (!v.lle) { for (const i in v.delen) uit[i] = erfenis * v.delen[i][0] / v.delen[i][1]; return { erfenis, uit }; }
+  const vg = v.orde === 1 ? vruchtgebruik(erfenis, leeftijd) : v.orde === 0 || v.orde === 4 ? 0 : vruchtgebruik(ev, leeftijd);
+  uit[v.lle] = v.orde === 1 ? vg : v.orde === 0 || v.orde === 4 ? erfenis : half + vg;
+  for (const i in v.delen) uit[i] = ((v.orde === 1 ? erfenis : ev) - vg) * v.delen[i][0] / v.delen[i][1];
+  return { erfenis, vg, uit };
+}
+
+/* ---------- 13. waterpassing ---------- */
+const slag = (HA, a, v) => ({ vizierlijn: HA + a, HB: HA + a - v, dh: a - v });
+const uitzetten = (HA, a, Hgewenst) => HA + a - Hgewenst;              // af te lezen waarde op de voorbaak
+function kring(slagen, H0) {                                          // slagen: [achter, voor, lengte in m]
+  let H = H0, cum = 0; const L = slagen.reduce((s, q) => s + q[2], 0), rij = slagen.map(([a, v, l]) => { H = H + a - v; cum += l; return { H, cum }; }), sf = H - H0;
+  return { L, sf, tol: 6 * 2 * Math.sqrt(L / 1000), rij: rij.map(q => ({ ...q, y: sf * q.cum / L, Hv: q.H - sf * q.cum / L })) };
+}
+
+/* ---------- 14. kaarthoek ---------- */
+const kaarthoek = ([xa, ya], [xb, yb], cirkel = 400) => mod(Math.atan2(xb - xa, yb - ya) * cirkel / (2 * Math.PI), cirkel);
+const doorrekenen = (vorig, beta, cirkel = 400) => mod(vorig + beta - cirkel / 2, cirkel);
+const nieuwPunt = ([x, y], hoek, d, cirkel = 400) => [x + d * Math.sin(hoek * 2 * Math.PI / cirkel), y + d * Math.cos(hoek * 2 * Math.PI / cirkel)];
+function veelhoek(start, vorig, metingen, cirkel = 400) { let P = start, g = vorig; return metingen.map(([beta, d]) => { g = doorrekenen(g, beta, cirkel); P = nieuwPunt(P, g, d, cirkel); return { g, P }; }); }
+return {COEF, ELL, EPS, FUNCTIES, HOEK_PER_DAG, JAAR, PERIHELIUM, PROJECTIES, R, STERRENDAG_H, baan, bedragen, beeld, bikwadratisch, boom, boven, d2r, declinatie, differentiequotient, doorrekenen, g2r, getal, helmert, hemelpunt, hoekOpKaart, iso, isoInv, kaarthoek, kring, kwadrant, loxodroom, maal, merkwaardig, mod, naarBLH, naarXYZ, nieuwPunt, onder, orthodroom, plaatselijk, plus, slag, treffers, uitPlaatselijk, uitzetten, universeel, vanuit, veelhoek, verdeling, verwanteHoek, vruchtgebruik, zonLengte};
+})();
+/* kern:einde */
 
 mods.push(
 /* ================= AZIMUTALE PROJECTIES: 3 GEKOPPELDE AANZICHTEN ================= */
@@ -3779,8 +3962,10 @@ const alle=[];vakken.forEach(v=>v.groepen.forEach(([g,its])=>its.forEach(it=>all
 const tel=v=>{let n=0,k=0;v.groepen.forEach(([,its])=>its.forEach(it=>{n++;if(klaar[it.id])k++}));return [k,n]};
 
 let cur=null;
+/* hernoemde pagina's: de oude link stuurt door zodra de nieuwe pagina bestaat */
+const OUD={hemelbol:'hemelsfeer'};
 function show(){
-  const h=location.hash.slice(1);
+  let h=location.hash.slice(1);if(klaar[OUD[h]]){h=OUD[h];history.replaceState(null,'','#'+h)}
   const item=alle.find(x=>x.id===h);
   const vak=item?item.vak:(vakken.find(v=>v.id===h)||vakken[0]);
   $('vakken').innerHTML=vakken.map(v=>{const [k,n]=tel(v);return `<a href="#${v.id}"${v===vak?' aria-current="page"':''}>${v.t}<small>${n?k+'/'+n:''}</small></a>`}).join('');
