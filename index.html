@@ -360,6 +360,19 @@ const GLOS={
  [/^D = /,'Discriminant D','D = b² − 4ac: de oppervlakte van het hele vierkant.'],
  [/^√D/,'Wortel uit D','De zijde van het hele vierkant.'],
  [/^geen [tu]$/,'D < 0','Een vierkant met een negatieve oppervlakte bestaat niet, dus is er geen oplossing.']],
+'afgeleide':[
+[/^A$/,'Punt A','Het punt (a; f(a)) waar je de helling wilt kennen.'],
+ [/^B$/,'Punt B','Het punt (a + h; f(a + h)), een stukje verder op de grafiek.'],
+ [/^h$/,'Stap h','De horizontale afstand van A tot B. Hij wordt nooit 0, enkel kleiner en kleiner.'],
+ [/^a$/,'Plaats a','De x-coördinaat van A.'],
+ [/^a \+ h$/,'Plaats a + h','De x-coördinaat van B.'],
+ [/^koorde AB$/,'Koorde AB','De rechte door A en B. Haar helling is (f(a + h) − f(a)) / h.'],
+ [/^raaklijn/,'Raaklijn in A','De rechte die overblijft als B naar A loopt. Haar helling is f′(a).'],
+ [/^f\(a \+ h\) − f\(a\)$/,'Verschil in hoogte','Hoeveel f(x) verandert over de stap h.'],
+ [/^f′\(a\) = /,'Afgeleide in a','De helling van de raaklijn, hier getekend als hoogte.'],
+ [/^top$/,'Top','f′ gaat van positief naar negatief: f stijgt en daalt daarna.'],
+ [/^dal$/,'Dal','f′ gaat van negatief naar positief: f daalt en stijgt daarna.'],
+ [/^geen top of dal$/,'Geen top of dal','f′ is 0 maar wisselt niet van teken: f blijft stijgen.']],
 'eenheidscirkel':[
  [/^I$/,'Kwadrant I','0–90° (0–100 gon): sin, cos en tan zijn positief.'],
  [/^II$/,'Kwadrant II','90–180° (100–200 gon): sin positief, cos en tan negatief.'],
@@ -796,6 +809,7 @@ const SYMS={
  'regressie':{ŷ:['Voorspelde waarde ŷ','De y-waarde die de regressielijn geeft voor een bepaalde x.'],y:['Afhankelijke variabele y','Wat je wilt voorspellen, hier de prijs.'],x:['Verklarende variabele x','Waarmee je voorspelt, hier de woonoppervlakte.'],a:['Helling a','Hoeveel y verandert als x met 1 toeneemt.'],b:['Intercept b','Het snijpunt met de y-as: de waarde van y als x = 0.'],r:['Correlatiecoëfficiënt r','Sterkte van het lineaire verband, van −1 (perfect dalend) tot 1 (perfect stijgend).'],'r²':['Determinatiecoëfficiënt r²','Het deel van de spreiding in y dat de lijn verklaart, van 0 tot 1.'],RMSE:['Foutenmarge RMSE','Root mean square error: de typische afstand van de punten tot de lijn, in de eenheid van y.'],Σ:LET.som,x̄:LET.xs,ȳ:['Gemiddelde ȳ','Het gemiddelde van alle y-waarden.']},
  'merkwaardige-getallen':{_:'O I II III IV',α:['Hoek α','De hoek vanaf de positieve Cos-as, tegen de wijzers van de klok in.'],sin:['Sinus','De hoogte van het punt op de cirkel.'],cos:['Cosinus','De afstand links of rechts van O.'],tan:['Tangens','sin gedeeld door cos.'],cotan:['Cotangens','cos gedeeld door sin.'],sec:['Secans','1 gedeeld door cos.'],cosec:['Cosecans','1 gedeeld door sin.']},
  'discriminant':{_:'a b c t x u',D:['Discriminant D','b² − 4ac: de oppervlakte van het hele vierkant.']},
+ 'afgeleide':{_:'A B x y a h',f:['Functie f','De functie waarvan je de helling zoekt.']},
  'eenheidscirkel':{π:LET.pi,sin:['Sinus','De verticale coördinaat van het punt op de eenheidscirkel.'],cos:['Cosinus','De horizontale coördinaat van het punt op de eenheidscirkel.'],tan:['Tangens','sin gedeeld door cos: de helling van de straal.']},
  'hemelbol':{φ:['Breedte φ','De geografische breedte van de waarnemer. Even groot als de hoogte van de hemelpool boven de horizon.'],δ:['Declinatie δ','De hoek van een ster boven (+) of onder (−) de hemelequator.'],h:['Hoogte h','De hoek van de ster boven de horizon. 90° is recht boven je.'],A:['Azimut A','De richting van de ster langs de horizon, vanaf het noorden in wijzerzin.'],t:['Uurhoek t','De hoek van de ster ten westen van de meridiaan. Neemt 15° per uur toe.']},
  'breedte-poolster-zon':{φ:LET.phi,δ:['Declinatie δ','De hoek van de zon boven (+) of onder (−) de hemelequator op die dag.'],h:['Gemeten hoogte h','De hoek van de poolster of de middagzon boven de horizon.'],N:['Dagnummer N','De hoeveelste dag van het jaar het is. In de tekening is N het noorden.']},
@@ -3367,6 +3381,80 @@ init(){
   cz.addEventListener('click',e=>{if(!GB)return;const i=Math.floor((e.clientY-cz.getBoundingClientRect().top-GB.y0)/GB.rh);if(i>=0&&i<9)sn.zet(RS[i])});cz.style.cursor='pointer';
   const lay=split3($('vw3'),$('row3'),$('sph'),$('spv'),$('fs3'),'split3-discriminant');sn=stapper('st',8,v=>{s=v;all()});
   return {redraw:all,stop:()=>{cA.stop();cB.stop();cC.stop();lay.stop()}};
+}});
+
+/* ================= AFGELEIDE ================= */
+mods.push({id:'afgeleide',
+html:`<div class="mod">${CSS3}${CSS3S}${FIG3('Grafiek van f met de punten A en B, de koorde en de raaklijn','Uitvergroting rond A met een tabel van differentiequotiënten','Grafiek van de afgeleide','De afgeleide f′','De functie f','Inzoomen op A').replace('fig f3','fig f3 st')}
+<aside class="legend"><h2>De afgeleide als helling</h2>
+<p class="lead">De afgeleide f′(a) zegt hoe snel f(x) verandert in x = a. Je vindt ze als de helling van de raaklijn: laat B naar A lopen tot de koorde de raaklijn wordt.</p>
+<div class="sec">Functie</div>${KZ('fk',[['kromme','kromme'],['kwadraat','x²'],['derdemacht','x³'],['sinus','sin x']],'Functie')}
+<label class="ctl"><span>Plaats a</span><input type="range" id="a" step="0.01"><output id="av"></output></label>
+<label class="ctl"><span>Stap h</span><input type="range" id="h" min="-3" max="0.30103" step="0.01"><output id="hv"></output></label>
+<div class="sec">Laat B naar A lopen: h naar 0</div><div class="btns"><button class="btn" type="button" id="sp"></button></div>
+${LAYN([['kd','koorde en driehoek',1],['rk','raaklijn',1],['hp','hulplijnen',1]])}
+<div class="result" id="fo" aria-live="polite"></div>
+<table class="tbl" style="margin-top:14px"><tbody id="tb"></tbody></table>
+<div class="result" id="rs"></div>
+<details class="afl"><summary>Van koorde naar formule</summary><p>De helling van de koorde is (f(a + h) − f(a)) / h. De afgeleide is de waarde waar die naartoe gaat: f′(a) = lim<sub>h→0</sub> (f(a + h) − f(a)) / h.</p><p><b>Voor x²:</b> ((a + h)² − a²) / h = (2ah + h²) / h = 2a + h. Laat h naar 0 gaan en er blijft 2a over.</p><p><b>Waarom niet gewoon h = 0?</b> Dan staat er 0/0 en dat is geen getal. Je kijkt daarom naar wat er gebeurt als h kleiner en kleiner wordt.</p></details>
+<ol class="steps"><li style="--c:var(--tk-blauw)"><b>A</b>het punt waar je de helling zoekt</li><li style="--c:var(--tk-oranje)"><b>Koorde AB</b>de gemiddelde verandering tussen a en a + h</li><li style="--c:var(--tk-groen)"><b>Raaklijn</b>de verandering in a zelf: f′(a)</li></ol>
+<p class="note"><b>Bediening:</b> sleep A over de grafiek en B naar A toe. De schuif van h is logaritmisch: elke stap naar links maakt h evenveel keer kleiner.<br><b>Beperkingen:</b> h blijft altijd groter dan 0. Elk vak heeft een eigen y-schaal. In de uitvergroting kan de hoogte minder vergroot zijn dan de breedte.<br><b>Bron:</b> syllabus wiskunde, H20.</p></aside></div>`,
+init(){
+  const FN={kromme:{a:1.2,n:'f(x)',af:'',nul:[[2.4,'top'],[4.4,'dal'],[6.6,'top']],y:[0,3.9]},kwadraat:{a:-2,n:'x²',af:'f′(x) = 2x',nul:[[0,'dal']],y:[-1,9.4]},derdemacht:{a:1,n:'x³',af:'f′(x) = 3x²',nul:[[0,'geen top of dal']],y:[-4.4,4.4]},sinus:{a:.6,n:'sin x',af:'f′(x) = cos x',nul:[[-Math.PI/2,'dal'],[Math.PI/2,'top'],[1.5*Math.PI,'dal']],y:[-1.5,1.5]}};
+  let fk='kromme',a=1.2,hw=1,G=null;const ea=$('a'),eh=$('h');
+  const st=()=>{const F=KERN.FUNCTIES[fk],h=Math.max(.001,Math.min(hw,F.tot-a)),m=F.df(a);return {...F,h,m:Math.abs(m)<1e-9?0:m,fa:F.f(a),fb:F.f(a+h),q:KERN.differentiequotient(F.f,a,h),I:FN[fk]}};
+  const zin=(o)=>{const m=o.m;return m>1?['sterk positief','f(x) stijgt snel']:m>0?['licht positief','f(x) stijgt een beetje']:m===0?['nul: raaklijn horizontaal',(o.I.nul.find(q=>Math.abs(q[0]-a)<.006)||['',''])[1]]:m>=-1?['licht negatief','f(x) daalt een beetje']:['sterk negatief','f(x) daalt snel']},hd=h=>nl(h,h<.01?4:h<.1?3:2);
+  const kromme=(ctx,f,x0,x1,X,Y,c,w,n=240)=>{ctx.beginPath();for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n;i?ctx.lineTo(X(x),Y(f(x))):ctx.moveTo(X(x),Y(f(x)))}ctx.strokeStyle=c;ctx.lineWidth=w;ctx.lineJoin='round';ctx.stroke()};
+  const stapg=(r,n)=>{const s=r/n,p=10**Math.floor(Math.log10(s));return [1,2,5,10].map(q=>q*p).find(q=>q>=s)};
+  const assen=(ctx,k,X,Y,v,t,ylo,yhi,L,R,B,Tp,ny)=>{const ox=Math.max(L,Math.min(R,X(0))),oy=Math.max(Tp,Math.min(B,Y(0)));PIJL(ctx,L-6,oy,R+12,oy,k.ink,1.3,8);PIJL(ctx,ox,B+4,ox,Tp-10,k.ink,1.3,8);
+    const sx=stapg(t-v,(R-L)/48),sy=stapg(yhi-ylo,ny),dc=s=>s<1?1:0;for(let i=Math.ceil(v/sx);i*sx<=t+1e-9;i++){const x=i*sx;if(!i)continue;Ln(ctx,X(x),oy-3,X(x),oy+3,k.ink,1);if(oy+16<=B+16)T(ctx,nl(x,dc(sx)),X(x),oy+15,k.mu,{a:'center',s:10.5,g:null})}
+    for(let i=Math.ceil(ylo/sy);i*sy<=yhi+1e-9;i++){const y=i*sy;if(!i)continue;Ln(ctx,ox-3,Y(y),ox+3,Y(y),k.ink,1);T(ctx,nl(y,dc(sy)),ox-6,Y(y)+4,k.mu,{a:'right',s:10.5,g:null})}return [ox,oy]};
+  const lijn=(ctx,X,Y,L,R,Tp,B,x0,y0,m,c,w,ds)=>{ctx.save();ctx.beginPath();ctx.rect(L,Tp,R-L,B-Tp);ctx.clip();const d=1e3;Ln(ctx,X(x0-d),Y(y0-m*d),X(x0+d),Y(y0+m*d),c,w,ds);ctx.restore()};
+  const cv=$('cv3');
+  const cA=setupCanvas(cv,(ctx,W,H)=>{const k=K(),o=st(),sm=W<560;ctx.clearRect(0,0,W,H);P2.title(ctx,k,'De functie f',sm?'sleep A of B':'sleep A over de grafiek en B naar A toe');G=null;if(H<230||W<260)return;
+    const L=44,R=W-26,Tp=66,B=H-30,[ylo,yhi]=o.I.y,v=Math.min(o.van,0),X=x=>L+(x-v)/(o.tot-v)*(R-L),Y=y=>B-(y-ylo)/(yhi-ylo)*(B-Tp),inv=x=>v+(x-L)/(R-L)*(o.tot-v);
+    const [ox,oy]=assen(ctx,k,X,Y,v,o.tot,ylo,yhi,L,R,B,Tp,5);T(ctx,'x',R+12,oy-8,k.ink,{a:'right',s:13,w:700});T(ctx,'y',ox+9,Tp-4,k.ink,{s:13,w:700});
+    const xa=X(a),ya=Y(o.fa),xb=X(a+o.h),yb=Y(o.fb),s=-(Y(1)-Y(0))/(X(1)-X(0));G={X,Y,inv,p:[xa,ya],q:[xb,yb]};
+    if(on('hp')){Ln(ctx,xa,ya,xa,oy,k.mu,1,[3,3]);if(xb-xa>4)Ln(ctx,xb,yb,xb,oy,k.mu,1,[3,3])}
+    kromme(ctx,o.f,o.van,o.tot,X,Y,k.ink,2.6);
+    if(on('rk'))lijn(ctx,X,Y,L-6,R+8,Tp-8,B+6,a,o.fa,o.m,k.tg,2.5);
+    if(on('kd')){lijn(ctx,X,Y,L-6,R+8,Tp-8,B+6,a,o.fa,o.q,k.to,2,[7,5]);Ln(ctx,xa,ya,xb,ya,k.to,1.6);Ln(ctx,xb,ya,xb,yb,k.to,1.6);const op=yb<ya;if(xb-xa>16)P2.lab(ctx,k,(xa+xb)/2,ya+(op?17:-8),'h',k.to,'center');if(Math.abs(yb-ya)>30)P2.lab(ctx,k,xb+8,(ya+yb)/2+4,'f(a + h) − f(a)',k.to,'left')}
+    /* labels van de rechten op een vaste afstand van A en B, binnen het vak */
+    const op=(x0,y0,m,d,l)=>{const g=Math.hypot(1,m*s);let e=l/g;const lim=q=>{const x=x0+d*q,y=y0-d*q*m*s;return x>L+20&&x<R-60&&y>Tp+4&&y<B-8};while(e>4&&!lim(e))e-=4;return [x0+d*e,y0-d*e*m*s]};
+    if(on('rk')){const [x,y]=op(xa,ya,o.m,-1,150);P2.lab(ctx,k,x+(o.m>0?-10:12),y+(o.m>0?-4:-6),'raaklijn',k.tg,o.m>0?'right':'left')}
+    if(on('kd')&&xb-xa>30){const [x,y]=op(xb,yb,o.q,1,90);P2.lab(ctx,k,x+10,y+(o.q>0?14:-6),'koorde AB',k.to,'left')}
+    Dot(ctx,xb,yb,8,k.to,k.pp,2);Dot(ctx,xa,ya,8,k.tb,k.pp,2);const links=o.m>=0;P2.lab(ctx,k,xa+(links?-12:-12),ya+(links?-10:18),'A',k.tb,'right');if(xb-xa>20)P2.lab(ctx,k,xb+(o.q>0?-2:-10),yb+(o.q>0?-13:21),'B',k.to,'right');
+    if(Math.abs(xa-ox)>9)P2.lab(ctx,k,xa,Math.min(oy+30,H-4),'a',k.tb,'center');if(xb-xa>34)P2.lab(ctx,k,xb,Math.min(oy+30,H-4),'a + h',k.to,'center');
+    const z=zin(o),zx=links?Math.min(xa+16,W-190):Math.max(14,xa-190),zo=ya+54<B-20;const zy=zo?ya+(links?52:46):ya-46;[z[0],z[1]].forEach((t,i)=>{if(!t)return;const p='f′(a) '+(i?'':'is ')+t;const u=i?t:p;ctx.font=`${i?600:800} 12.5px ${FONT}`;const w=ctx.measureText(u).width;ctx.globalAlpha=.88;ctx.fillStyle=k.pp;ctx.fillRect(zx-4,zy+i*16-12,w+8,16);ctx.globalAlpha=1;T(ctx,u,zx,zy+i*16,i?k.mu:k.ink,{s:12.5,w:i?600:800,g:null})})});
+  const cB=setupCanvas($('cvz'),(ctx,W,H)=>{const k=K(),o=st();ctx.clearRect(0,0,W,H);P2.title(ctx,k,'Inzoomen op A',W>300?'hoe kleiner h, hoe rechter het stukje grafiek':'hoe kleiner h, hoe rechter');if(H<200||W<240)return;
+    const bw=W*.44,y0=54,bh=H-y0-10,cx=10+bw*.38,cy=y0+bh/2,sx=bw/4/o.h,r=G?Math.abs((G.Y(1)-G.Y(0))/(G.X(1)-G.X(0))):1,sy=Math.min(r*sx,.36*bh/Math.max(1e-12,Math.abs(o.fb-o.fa))),X=x=>cx+(x-a)*sx,Y=y=>cy-(y-o.fa)*sy;
+    VK(ctx,10,y0,bw,bh,k.pp,k.ln,1.2,8);ctx.save();ctx.beginPath();ctx.rect(11,y0+1,bw-2,bh-2);ctx.clip();kromme(ctx,o.f,a-bw/sx,a+bw/sx,X,Y,k.ink,3,120);if(on('rk'))Ln(ctx,X(a-bw/sx),Y(o.fa-o.m*bw/sx),X(a+bw/sx),Y(o.fa+o.m*bw/sx),k.tg,2);if(on('kd'))Ln(ctx,X(a-bw/sx),Y(o.fa-o.q*bw/sx),X(a+bw/sx),Y(o.fa+o.q*bw/sx),k.to,1.6,[6,4]);
+    Dot(ctx,X(a+o.h),Y(o.fb),6,k.to,k.pp,1.5);Dot(ctx,cx,cy,7,k.tb,k.pp,1.5);ctx.restore();P2.lab(ctx,k,cx-11,cy+(o.m>=0?-8:18),'A',k.tb,'right');P2.lab(ctx,k,X(a+o.h)+10,Y(o.fb)+(o.m>=0?14:-6),'B',k.to,'left');
+    if(G)P2.lab(ctx,k,10+bw-8,y0+bh-8,'vergroot ×'+nl(sx/(G.X(1)-G.X(0)),0),k.mu,'right');
+    const x=bw+22,rr=W-12,rh=Math.min(27,(bh-76)/6);T(ctx,'h',x,y0+14,k.to,{s:12.5,w:800});T(ctx,W>360?'(f(a + h) − f(a)) / h':'helling koorde',rr,y0+14,k.ink,{a:'right',s:W<400?10.5:12,w:800,g:null});
+    [1,.5,.1,.01,.001].forEach((h,i)=>{const y=y0+rh*(i+1);Ln(ctx,x-4,y,rr,y,k.ln,1);T(ctx,nl(h,h<.01?3:h<.1?2:h<1?1:0),x,y+rh*.5+7,k.ink,{s:12.5,g:null});T(ctx,nl(KERN.differentiequotient(o.f,a,h),4),rr,y+rh*.5+7,k.ink,{a:'right',s:12.5,g:null})});
+    const by=y0+bh-60;VK(ctx,x-4,by,rr-x+4,58,k.pp,k.tg,2,8);T(ctx,'h gaat naar 0',(x+rr)/2,by+22,k.mu,{a:'center',s:12,g:null});T(ctx,'f′(a) = '+nl(o.m,4),(x+rr)/2,by+44,k.tg,{a:'center',s:W<400?13:15,w:800})});
+  const cC=setupCanvas($('cvt'),(ctx,W,H)=>{const k=K(),o=st();ctx.clearRect(0,0,W,H);P2.title(ctx,k,'De afgeleide f′',W>280?'elke helling van f wordt hier een hoogte':'helling wordt hoogte');if(H<190||W<230)return;
+    const L=40,R=W-24,Tp=72,B=H-34,v=Math.min(o.van,0),ys=[];for(let i=0;i<=80;i++)ys.push(o.df(o.van+(o.tot-o.van)*i/80));const mx=Math.max(...ys),mn=Math.min(...ys,0),e=(mx-mn)*.09,ylo=mn-e,yhi=mx+e,X=x=>L+(x-v)/(o.tot-v)*(R-L),Y=y=>B-(y-ylo)/(yhi-ylo)*(B-Tp);
+    const g=[o.van,...o.I.nul.map(q=>q[0]),o.tot];for(let i=0;i<g.length-1;i++){const p=o.df((g[i]+g[i+1])/2)>0;ctx.beginPath();ctx.moveTo(X(g[i]),Y(0));for(let j=0;j<=40;j++){const x=g[i]+(g[i+1]-g[i])*j/40;ctx.lineTo(X(x),Y(o.df(x)))}ctx.lineTo(X(g[i+1]),Y(0));ctx.closePath();ctx.globalAlpha=.14;ctx.fillStyle=p?k.ok:k.rd;ctx.fill();ctx.globalAlpha=1}
+    const [ox,oy]=assen(ctx,k,X,Y,v,o.tot,ylo,yhi,L,R,B,Tp,4);kromme(ctx,o.df,o.van,o.tot,X,Y,k.tg,2.6);
+    o.I.nul.forEach(([x,t])=>{Dot(ctx,X(x),oy,4.5,k.ink,k.pp,1.5);P2.lab(ctx,k,X(x),oy-(fk==='derdemacht'?-32:11),t,k.ink,'center')});
+    const pos=o.m>=0;Ln(ctx,X(a),oy,X(a),Y(o.m),k.tb,1.3,[3,3]);Dot(ctx,X(a),Y(o.m),7,k.tb,k.pp,2);const rl=X(a)<W*.6;P2.lab(ctx,k,X(a)+(rl?12:-12),Math.max(Tp+4,Math.min(B,Y(o.m)+(pos?-6:14))),'f′(a) = '+nl(o.m,2),k.tb,rl?'left':'right');
+    T(ctx,'f′ > 0: f stijgt',14,H-8,k.ok,{s:12,w:800,g:null});if(mn<-.01)T(ctx,'f′ < 0: f daalt',W-14,H-8,k.rd,{a:'right',s:12,w:800,g:null})});
+  const all=()=>{const F=KERN.FUNCTIES[fk];zet(fk);ea.min=F.van;ea.max=+(F.tot-.05).toFixed(2);ea.value=a;$('av').textContent=nl(a,2);const o=st();eh.value=Math.log10(o.h);$('hv').textContent=hd(o.h);cA.redraw();cB.redraw();cC.redraw();
+    const z=zin(o),p=v=>v<0?`(${nl(v,4)})`:nl(v,4),b=o.fa-o.m*a;
+    $('fo').innerHTML=`Helling van de koorde = (f(a + h) − f(a)) / h = (${nl(o.fb,4)} − ${p(o.fa)}) / ${hd(o.h)} = <b>${nl(o.q,4)}</b><br>Helling van de raaklijn = <b>f′(${nl(a,2)}) = ${nl(o.m,4)}</b>, ${z[0]}${z[1]?`: ${z[1]}`:''}.${fk==='derdemacht'&&o.m===0?'<br>Hier is f′ = 0, maar f stijgt ervoor én erna. <b>f′ = 0 betekent dus niet altijd een top of een dal.</b> Kijk of f′ van teken wisselt.':''}`;
+    $('tb').innerHTML=[['Functie',fk==='kromme'?'een kromme met twee toppen en een dal':'f(x) = '+o.I.n],...(o.I.af?[['Afgeleide functie',o.I.af]]:[]),['f(a)',nl(o.fa,4)],['f(a + h)',nl(o.fb,4)],['Raaklijn in A',`y = ${nl(o.m,4)} · x ${b<0?'−':'+'} ${nl(Math.abs(b),4)}`]].map(r=>`<tr><td>${r[0]}</td><td style="white-space:normal">${r[1]}</td></tr>`).join('');
+    const d=.001,c=(o.f(a+d)-o.f(a-d))/(2*d);$('rs').innerHTML=`Controle langs twee kanten van A: (f(a + 0,001) − f(a − 0,001)) / 0,002 = <b>${nl(c,4)}</b>. Dat hangt niet af van de afgeleide functie en komt uit op dezelfde helling${o.I.af?` als ${o.I.af}`:''}.`};
+  const on=lagen(['kd','rk','hp'],()=>all()),grens=v=>{const F=KERN.FUNCTIES[fk];return Math.max(F.van,Math.min(F.tot-.05,Math.round(v*100)/100))};
+  const zet=kiezer('fk',v=>{sp.stop();fk=v;a=FN[v].a;hw=1;all()});
+  const sp=speler($('sp'),dt=>{const o=st();if(o.h<=.00101){hw=.001;all();return false}hw=Math.max(.001,o.h*Math.exp(-1.15*dt));all()});
+  $('sp').addEventListener('click',()=>{if($('sp').getAttribute('aria-pressed')==='true'&&st().h<=.0011){hw=1;all()}});
+  ea.addEventListener('input',()=>{a=grens(+ea.value);all()});eh.addEventListener('input',()=>{sp.stop();hw=10**+eh.value;all()});
+  const gp=()=>G?(Math.hypot(G.p[0]-G.q[0],G.p[1]-G.q[1])<14?[[...G.p,'a',22]]:[[...G.q,'b',20],[...G.p,'a',22]]):[];
+  P2.drag(cv,gp,(d,x)=>{if(!G)return;const v=G.inv(x);if(d==='a')a=grens(v);else{sp.stop();hw=Math.max(.001,Math.min(2,v-a))}all()});vinger(cv,gp);
+  const lay=split3($('vw3'),$('row3'),$('sph'),$('spv'),$('fs3'),'split3-afgeleide');all();
+  return {redraw:all,stop:()=>{sp.stop();cA.stop();cB.stop();cC.stop();lay.stop()}};
 }});
 
 /* ================= WATERPASSING: VAN ACHTERBAAK NAAR VOORBAAK ================= */
