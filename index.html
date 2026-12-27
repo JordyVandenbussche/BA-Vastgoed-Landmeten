@@ -437,6 +437,22 @@ const GLOS={
  [/^hemel(noord|zuid)pool$/,'Hemelpool','Waar de hemelas de hemelsfeer snijdt. Haar hoogte is gelijk aan de breedte van de plaats.'],
  [/^waarnemer$/,'Waarnemer','Meet de hoeken h, z en A vanaf zijn eigen plaats.'],
  [/^ster$/,'Ster','Gevuld: aan de voorkant of boven de horizon. Open: aan de achterkant of eronder.']],
+'culminatie-zon':[
+[/^zon$/,'Zon','Staat in een brandpunt van de ellips waarop de aarde beweegt.'],
+ [/^bovenculminatie$|^boven: /,'Bovenculminatie','De zon passeert de lokale meridiaan aan de kant van het zenit. Dat is haar hoogste punt: lokale middag.'],
+ [/^onderculminatie$|^onder: /,'Onderculminatie','De zon passeert de lokale meridiaan aan de kant van het nadir. Dat is haar laagste punt: lokale middernacht.'],
+ [/^perihelium/,'Perihelium','Het punt van de baan het dichtst bij de zon, begin januari.'],
+ [/^aphelium/,'Aphelium','Het punt van de baan het verst van de zon, begin juli.'],
+ [/^aardas$/,'Aardas','Helt 23°26′ tegenover de loodlijn op het baanvlak en houdt altijd dezelfde richting.'],
+ [/^evenaar$/,'Evenaar','Staat loodrecht op de aardas.'],
+ [/^zenit$/,'Zenit','De richting recht boven de waarnemer, loodrecht op zijn horizon.'],
+ [/^h$/,'Hoogte h','De hoek tussen de richting van de zon en de horizon. Negatief als de zon onder de horizon staat.'],
+ [/^pool$/,'Hemelnoordpool','Staat φ boven het noordpunt van de horizon.'],
+ [/^(noord|zuid)$/,'Noordpunt en zuidpunt','Waar de lokale meridiaan de horizon snijdt.'],
+ [/^zonlicht$/,'Zonlicht','Komt op de aarde als evenwijdige stralen aan.'],
+ [/^(middag|middernacht)$/,'Lokale middag en middernacht','Bij de bovenculminatie is het lokale middag, bij de onderculminatie lokale middernacht.'],
+ [/^dagbaan/,'Dagbaan','De cirkel die de zon in één dag aan de hemel beschrijft. Van opzij zie je hem als een lijn loodrecht op de hemelas.'],
+ [/^δ = /,'Declinatie δ','De hoek van de zon boven (+) of onder (−) de hemelequator.']],
 'eenheidscirkel':[
  [/^I$/,'Kwadrant I','0–90° (0–100 gon): sin, cos en tan zijn positief.'],
  [/^II$/,'Kwadrant II','90–180° (100–200 gon): sin positief, cos en tan negatief.'],
@@ -879,6 +895,7 @@ const SYMS={
  'sterrendag-zonnedag':{T:['Tijd T','De tijd sinds het begin, toen zon en ster in dezelfde richting stonden.']},
  'hemelsfeer':{φ:['Breedte φ','De geografische breedte van de waarnemer.'],λ:['Lengte λ','De lengte van de plaats, oost positief.'],δ:['Declinatie δ','De hoek van de ster boven (+) of onder (−) de hemelequator.'],α:['Rechte klimming α','De hoek oostwaarts vanaf het lentepunt.'],θ:['Sterrentijd θ','De uurhoek van het lentepunt in Greenwich. Ze groeit 360° per sterrendag.'],GHA:['Greenwich-uurhoek GHA','Westwaarts vanaf Greenwich tot de ster.'],t:['Uurhoek t','Westwaarts vanaf de lokale meridiaan tot de ster.']},
  'plaatselijke-coordinaten':{φ:['Breedte φ','De geografische breedte van de waarnemer.'],h:['Hoogte h','Vanaf de hemelhorizon.'],z:['Zenitafstand z','Vanaf het zenit: 90° − h.'],A:['Azimut A','Vanaf het noordpunt, met de klok mee.'],δ:['Declinatie δ','De hoek van de ster tegenover de hemelequator. Overal dezelfde.'],t:['Uurhoek t','Westwaarts vanaf de lokale meridiaan tot de ster.']},
+ 'culminatie-zon':{_:'N',φ:['Breedte φ','De geografische breedte van de waarnemer.'],δ:['Declinatie δ','De hoek van de zon boven (+) of onder (−) de hemelequator.'],h:['Hoogte h','De hoek van de zon boven de horizon.'],T:['Zonnetijd T','Plaatselijke tijd volgens de zon: 12 u is de bovenculminatie.'],e:['Excentriciteit e','Hoe sterk de ellips van een cirkel afwijkt.']},
  'eenheidscirkel':{π:LET.pi,sin:['Sinus','De verticale coördinaat van het punt op de eenheidscirkel.'],cos:['Cosinus','De horizontale coördinaat van het punt op de eenheidscirkel.'],tan:['Tangens','sin gedeeld door cos: de helling van de straal.']},
  'breedte-poolster-zon':{φ:LET.phi,δ:['Declinatie δ','De hoek van de zon boven (+) of onder (−) de hemelequator op die dag.'],h:['Gemeten hoogte h','De hoek van de poolster of de middagzon boven de horizon.'],N:['Dagnummer N','De hoeveelste dag van het jaar het is. In de tekening is N het noorden.']},
  'lengte-zon':{λ:LET.lam},
@@ -3095,7 +3112,7 @@ const BG=(ctx,x,y,r,a,b,c,o={})=>{const p=-a*d2r,q=-b*d2r,l=b<a;if(o.vul){ctx.be
   if(o.kop&&Math.abs(b-a)*d2r*r>10){const X=x+r*Math.cos(q),Y=y+r*Math.sin(q),h=q+(l?1:-1)*(Math.PI/2-4/r),s=6+(o.w||2);ctx.beginPath();ctx.moveTo(X,Y);[.42,-.42].forEach(d=>ctx.lineTo(X-s*Math.cos(h+d),Y-s*Math.sin(h+d)));ctx.closePath();ctx.fillStyle=c;ctx.fill()}};
 /* 17. labels die elkaar ontwijken: const L=PLAK(ctx,k,[x,y,b,h]); L(x,y,'tekst',kleur,{r:richting in radialen,d:afstand,s:grootte}); L.vrij(x,y,straal) houdt een plek vrij */
 const PLAK=(ctx,k,B)=>{const z=[],L=(x,y,t,c,o={})=>{const s=o.s||12.5,h=s*1.25;ctx.font=(o.w||800)+' '+s+'px '+FONT;const w=ctx.measureText(t).width,r=o.r||0;let best=null;
-    for(const d of [0,10,22,38,56])for(const e of [0,.45,-.45,.9,-.9,1.5,-1.5,2.2,-2.2,3.1]){if(best)break;const f=(o.d||10)+d,C=Math.cos(r+e),S=Math.sin(r+e),X=x+C*f-w/2+C*w/2,Y=y+S*f-h/2+S*h/2,q=[X-3,Y-1,X+w+3,Y+h+1];if(q[0]<B[0]||q[1]<B[1]||q[2]>B[0]+B[2]||q[3]>B[1]+B[3]||z.some(m=>q[0]<m[2]&&q[2]>m[0]&&q[1]<m[3]&&q[3]>m[1]))continue;best=q}
+    for(const d of [0,10,22,38,56,76,100])for(const e of [0,.45,-.45,.9,-.9,1.5,-1.5,2.2,-2.2,3.1]){if(best)break;const f=(o.d||10)+d,C=Math.cos(r+e),S=Math.sin(r+e),X=x+C*f-w/2+C*w/2,Y=y+S*f-h/2+S*h/2,q=[X-3,Y-1,X+w+3,Y+h+1];if(q[0]<B[0]||q[1]<B[1]||q[2]>B[0]+B[2]||q[3]>B[1]+B[3]||z.some(m=>q[0]<m[2]&&q[2]>m[0]&&q[1]<m[3]&&q[3]>m[1]))continue;best=q}
     if(!best){const C=Math.cos(r),S=Math.sin(r),f=o.d||10,X=Math.max(B[0]+3,Math.min(B[0]+B[2]-w-3,x+C*f-w/2+C*w/2)),Y=Math.max(B[1]+1,Math.min(B[1]+B[3]-h-1,y+S*f-h/2+S*h/2));best=[X-3,Y-1,X+w+3,Y+h+1]}
     z.push(best);ctx.globalAlpha=.8;ctx.fillStyle=k.pp;ctx.fillRect(best[0],best[1],best[2]-best[0],best[3]-best[1]);ctx.globalAlpha=1;T(ctx,t,best[0]+3,best[1]+1+h*.78,c,{s,w:o.w||800})};
   L.vrij=(x,y,r)=>z.push([x-r,y-r,x+r,y+r]);return L};
@@ -3875,6 +3892,87 @@ init(){
   P2.drag($('cvz'),hb,(_,x,y)=>{if(!GB)return;h=Math.round(Math.atan2(GB.y-y,Math.max(0,x-GB.x))/d2r*2)/2;naarUni();all()});P2.drag($('cvt'),hc,(_,x,y)=>{if(!GC||Math.hypot(x-GC.x,y-GC.y)<4)return;A=KERN.mod(Math.round(Math.atan2(x-GC.x,GC.y-y)/d2r*2)/2,360);naarUni();all()});vinger($('cvz'),hb);vinger($('cvt'),hc);
   const lay=split3($('vw3'),$('row3'),$('sph'),$('spv'),$('fs3'),'split3-plaatselijk');all();
   return {redraw:all,stop:()=>{cA.stop();cB.stop();cC.stop();lay.stop()}};
+}});
+
+/* ================= CULMINATIE-ZON ================= */
+mods.push({id:'culminatie-zon',
+html:`<div class="mod">${CSS3}${CSS3S}${FIG3('De aarde op haar baan om de zon met boven- en onderculminatie','De aarde van opzij in het zonlicht met de horizon van de waarnemer','De zon aan de hemel in het vlak van de lokale meridiaan','Aan de hemel','De aarde op haar baan','Zonlicht van opzij').replace('fig f3','fig f3 st')}
+<aside class="legend"><h2>Culminatie van de zon</h2>
+<p class="lead">Door de draaiing van de aarde passeert de zon elke dag twee keer jouw lokale meridiaan. Op de middag staat ze het hoogst (bovenculminatie), om middernacht het laagst (onderculminatie). Hoe hoog precies, hangt af van je breedte en van de datum.</p>
+<div class="sec">Datum</div>${KZ('da',[['79','20 maart'],['172','21 juni'],['266','23 september'],['355','21 december']],'Datum')}
+<label class="ctl"><span>Dag</span><input type="range" id="n" min="1" max="365" step="1"><output id="nv"></output></label>
+<label class="ctl"><span>Breedte φ</span><input type="range" id="f" min="-90" max="90" step="0.05"><output id="fv"></output></label>
+<label class="ctl"><span>Zonnetijd T</span><input type="range" id="t" min="0" max="24" step="0.25" value="12"><output id="tv"></output></label>
+<div class="btns"><button class="btn" type="button" id="bru">Brussel</button></div>
+<div class="sec">Afspelen</div>${KZ('wa',[['dag','één dag'],['jaar','één jaar']],'Wat afspelen')}<div class="btns"><button class="btn" type="button" id="sp"></button></div>
+<div class="sec">Baan</div>${KZ('el',[['over','ellips overdreven'],['echt','ware vorm']],'Vorm van de baan')}
+<div class="btns"><button class="btn" type="button" id="zin">+ Inzoomen</button><button class="btn" type="button" id="zut">− Uitzoomen</button><button class="btn" type="button" id="hog">Hoger kijken</button><button class="btn" type="button" id="lag">Lager kijken</button><button class="btn" type="button" id="cen">Beginstand</button></div>
+<div class="result" id="fo" aria-live="polite"></div>
+<table class="tbl" style="margin-top:14px"><tbody id="tb"></tbody></table>
+<div class="result" id="rs"></div>
+<details class="afl"><summary>Waar komen de formules vandaan?</summary><p>De zon staat δ boven de hemelequator. De hemelequator staat op de lokale meridiaan 90° − φ boven het zuidpunt. Samen geeft dat de bovenculminatie: h = 90° − φ + δ.</p><p>Een halve dag later staat de zon aan de andere kant van de hemelas, 90° − δ van de hemelnoordpool. Die staat zelf φ boven het noordpunt. De onderculminatie is dus h = φ − (90° − δ) = φ + δ − 90° (aanvulling).</p><p>Staat de zon ten noorden van het zenit (φ < δ), dan meet je vanaf het noordpunt: h = 90° + φ − δ. Overal op aarde geldt h = 90° − |φ − δ| boven en h = |φ + δ| − 90° onder.</p></details>
+<ol class="steps"><li style="--c:var(--tk-blauw)"><b>Bovenculminatie</b>aan de kant van het zenit: lokale middag</li><li style="--c:var(--tk-paars)"><b>Onderculminatie</b>aan de kant van het nadir: lokale middernacht</li><li style="--c:var(--tk-rood)"><b>Aardas</b>houdt het hele jaar dezelfde richting</li></ol>
+<p class="note"><b>Bediening:</b> sleep de grote aarde langs haar baan, of sleep ernaast om de figuur te draaien.<br><b>Beperkingen:</b> zon, aarde en afstanden staan niet op schaal. De overdreven ellips heeft e = 0,4, in werkelijkheid is e ≈ 1/60. De richting van de aarde en de declinatie komen altijd uit de echte baan. De declinatie geldt om 12 u UT en is op ongeveer 0,01° juist. Op 20 maart en 23 september is ze daarom niet exact 0°. De pagina's <a href="#breedte-poolster-zon">Breedte bepalen</a> en <a href="#lengte-zon">Lengte bepalen</a> gebruiken een ruwere benadering: die wijkt in de herfst tot 1° af. Straalbreking telt niet mee.<br><b>Bron:</b> syllabus GAC, H2, 2.3; 2_2_Astronomie.pptx. De formule voor de onderculminatie is een aanvulling.</p></aside></div>`,
+init(){
+  const EPS=KERN.EPS,AS=[0,Math.sin(EPS*d2r),Math.cos(EPS*d2r)],MND=['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'],DM=[31,28,31,30,31,30,31,31,30,31,30,31],datum=n=>{let m=0;while(n>DM[m])n-=DM[m++];return n+' '+MND[m]};
+  let N=172,f=50.85,T_=12,wat='dag',over=true,G=null;const cv=$('cv3'),mod=KERN.mod;
+  const plek=(n,e)=>{const q=KERN.baan(KERN.zonLengte(n),e);return [q.x,q.y,0]},E=()=>over?.4:.0167;
+  const st=()=>{const de=KERN.declinatie(N);return {de,hb:KERN.boven(f,de),ho:KERN.onder(f,de),H:(T_-12)*15,h:KERN.plaatselijk(f,de,mod((T_-12)*15,360))}};
+  const zet=n=>{N=Math.max(1,Math.min(365,n));all()};
+  GREEP(cv,()=>G?[[G.p[0],G.p[1],'a',G.r*.8]]:[],(_,x,y)=>{if(!G)return;sp.stop();let b=N,m=1e9;for(let n=1;n<=365;n++){const q=G.Q(plek(n,E())),d=Math.hypot(q[0]-x,q[1]-y);if(d<m){m=d;b=n}}zet(b)});
+  const og={l:192.9,t:27,glas:true,ext:1.65,wf:.37,dy:.02,hit:1.2,zin:'zin',zut:'zut',cen:'cen',hog:'hog',lag:'lag'},g=G3(cv,og);
+  /* kleine draaibare bol op een eigen plaats, met dezelfde kijkrichting als de baan */
+  const bol=(x,y,r)=>{const {cl,ti}=g.s,c=Math.cos(cl),s=Math.sin(cl),C=Math.cos(ti),Z=Math.sin(ti);return v=>{const a=v[0]*c+v[1]*s;return [x+r*(-v[0]*s+v[1]*c),y-r*(C*v[2]-Z*a),Z*v[2]+C*a>=0?1:-1]}};
+  const nacht=(ctx,pts)=>{ctx.beginPath();pts.forEach(q=>ctx.lineTo(q[0],q[1]));ctx.closePath();ctx.globalAlpha=.38;ctx.fillStyle='black';ctx.fill();ctx.globalAlpha=1};
+  const aarde=(ctx,k,x,y,r,s,vol)=>{const {cl,ti}=g.s,P=bol(x,y,r),kijk=[Math.cos(ti)*Math.cos(cl),Math.cos(ti)*Math.sin(cl),Math.sin(ti)],re=[-Math.sin(cl),Math.cos(cl),0],op=V3.x(kijk,re);Dot(ctx,x,y,r,k.pp,null);ctx.globalAlpha=.4;Dot(ctx,x,y,r,k.aarde,null);ctx.globalAlpha=1;
+    /* nachtkant: de halve rand die van de zon weg ligt, gesloten langs de zichtbare helft van de dag-nachtlijn */
+    const m=V3.p(s,V3.m(kijk,-V3.d(s,kijk))),L=Math.hypot(...m);if(L<.02){if(V3.d(s,kijk)<0)nacht(ctx,V3.cirkel(re,op).map(P))}else{const d=V3.m(m,-1/L),z=V3.x(kijk,d),w=V3.n(V3.p(kijk,V3.m(s,-V3.d(kijk,s))));nacht(ctx,[...V3.cirkel(z,d,1,0,180,40).map(P),...V3.cirkel(V3.m(z,-1),w,1,0,180,40).map(P)])}
+    Dot(ctx,x,y,r,null,k.aardeR,1.3);const u=V3.n(V3.x(AS,s)),e=V3.x(u,AS),l=vol?1.45:1.5;g.path(V3.cirkel(u,e).map(P),k.tb,vol?1.5:1,null,.35);[1,-1].forEach(t=>{const a=P(V3.m(AS,t)),b=P(V3.m(AS,t*l)),q=a[2]>=0?a:[x,y];if(a[2]>=0)Ln(ctx,a[0],a[1],b[0],b[1],k.tr,vol?2.5:1.8);else{const h=Math.atan2(b[1]-y,b[0]-x),R=Math.hypot(b[0]-x,b[1]-y);if(R>r)Ln(ctx,x+r*Math.cos(h),y+r*Math.sin(h),b[0],b[1],k.tr,vol?2.5:1.8)}});
+    return {P,u,e}};
+  const cA=setupCanvas(cv,(ctx,W,H)=>{const k=K(),o=st(),sm=W<560;ctx.clearRect(0,0,W,H);G=null;P2.title(ctx,k,'De aarde op haar baan om de zon',(over?'ellips sterk overdreven, echt e ≈ 1/60':'ware vorm van de ellips')+(sm?'':' · sleep de aarde of kies een datum'));if(W<250||H<260)return;
+    og.ext=1.45+.95*Math.sin(g.v.t*d2r)**2;g.begin(ctx,k,[0,0,W,H-(sm?30:22)]);const e=E(),pr=KERN.PERIHELIUM*d2r,c=[-e*Math.cos(pr),-e*Math.sin(pr),0],Q=v=>g.P(v[0]-c[0],v[1]-c[1],v[2]),rp=(L)=>{const r=(1-e*e)/(1+e*Math.cos(L*d2r-pr));return [r*Math.cos(L*d2r),r*Math.sin(L*d2r),0]},z=Q([0,0,0]),L=PLAK(ctx,k,[6,48,W-12,H-(sm?84:76)]),zs=g.s.gr/260,R=Math.max(26,Math.min(54,W*.06))*g.v.z**.5,rk=Math.max(9,R*.32),rz=Math.max(16,34*Math.min(1.2,zs*1.15));
+    const el=[];for(let l=0;l<=360;l+=3)el.push(Q(rp(l)));ctx.beginPath();el.forEach(q=>ctx.lineTo(q[0],q[1]));ctx.closePath();ctx.globalAlpha=.05;ctx.fillStyle=k.to;ctx.fill();ctx.globalAlpha=1;g.path(el,k.to,2,null,2);
+    const pe=Q(rp(KERN.PERIHELIUM)),ap=Q(rp(KERN.PERIHELIUM+180));Ln(ctx,pe[0],pe[1],ap[0],ap[1],k.mu,1,[5,4]);[150,330].forEach(l=>{const a=Q(rp(l)),b=Q(rp(l+3));PIJL(ctx,a[0],a[1],b[0],b[1],k.to,1.5,12)});
+    const p3=plek(N,e),p=Q(p3),s=V3.n(V3.m(p3,-1));G={p,r:R,Q};
+    const D=[[79,'20 maart'],[172,'21 juni'],[266,'23 september'],[355,'21 december']].map(([n,t])=>({n,t,v:plek(n,e)})).map(d=>({...d,q:Q(d.v)})),dicht=d=>Math.hypot(d.q[0]-p[0],d.q[1]-p[1])<R+rk+4,diep=v=>(v[0]-c[0])*Math.cos(g.s.cl)+(v[1]-c[1])*Math.sin(g.s.cl);let r=null;
+    const zon=()=>{ctx.globalAlpha=.25;Dot(ctx,z[0],z[1],rz*1.35,'gold',null);ctx.globalAlpha=1;ZON(ctx,k,z[0],z[1],rz);T(ctx,'zon',z[0],z[1]+5,'black',{a:'center',s:13,w:800})};
+    const groot=()=>{const h=Math.hypot(p[0]-z[0],p[1]-z[1]);if(h>rz+R+12){const ux=(p[0]-z[0])/h,uy=(p[1]-z[1])/h;PIJL(ctx,z[0]+ux*rz,z[1]+uy*rz,p[0]-ux*(R+5),p[1]-uy*(R+5),k.to,2,10,[7,5])}
+      r=aarde(ctx,k,p[0],p[1],R,s,1);const cf=Math.cos(f*d2r),sf=Math.sin(f*d2r),pt=h=>V3.p(V3.m(AS,sf),V3.p(V3.m(r.e,cf*Math.cos(h*d2r)),V3.m(V3.x(AS,r.e),cf*Math.sin(h*d2r)))),pa=[];for(let h=0;h<=360;h+=5)pa.push(r.P(pt(h)));g.path(pa,k.tg,2.3,null,.5);r.b=r.P(pt(0));r.o=r.P(pt(180));r.n=r.P(pt(o.H));
+      [[r.o,k.tp],[r.b,k.tb]].forEach(([q,c])=>Dot(ctx,q[0],q[1],6.5,q[2]>=0?c:k.pp,c,2));if(Math.abs(T_-12)>.1&&Math.abs(T_-12)<11.9)Dot(ctx,r.n[0],r.n[1],4.5,r.n[2]>=0?k.ink:k.pp,k.ink,1.6)};
+    [{d:0,f:zon},{d:diep(p3),f:groot},...D.filter(d=>!dicht(d)).map(d=>({d:diep(d.v),f:()=>aarde(ctx,k,d.q[0],d.q[1],rk,V3.n(V3.m(d.v,-1)))}))].sort((a,b)=>a.d-b.d).forEach(q=>q.f());
+    L.vrij(z[0],z[1],rz);L.vrij(p[0],p[1],R*.8);D.forEach(d=>{if(!dicht(d))L.vrij(d.q[0],d.q[1],rk)});
+    const buiten=q=>Math.atan2(q[1]-g.s.gy,q[0]-g.s.gx),links=p[0]>W*.6?Math.PI:0;
+    const wijs=(q,x,t,o_)=>{const u=q[0]+(links?-1:1)*14;L(u,q[1]+x,t,o_,{r:links,d:4,s:sm?11.5:13})};if(!sm||W>330){wijs(r.b,-3,'bovenculminatie',k.tb);wijs(r.o,-R*.55,'onderculminatie',k.tp)}
+    L(p[0],p[1]+R*1.25,datum(N),k.ink,{r:Math.PI/2,d:6,s:14});D.forEach(d=>{if(!dicht(d))L(d.q[0],d.q[1],d.t,k.ink,{r:buiten(d.q),d:rk+10,s:sm?11:12.5})});
+    if(!sm){L(pe[0],pe[1],'perihelium: begin januari',k.mu,{r:buiten(pe)-.5,d:rk+8,s:11.5,w:600});L(ap[0],ap[1],'aphelium: begin juli',k.mu,{r:buiten(ap)+.9,d:R+8,s:11.5,w:600})}
+    g.end();WR(ctx,sm?'De aardas houdt altijd dezelfde richting. Daardoor verandert δ.':'De aardas houdt altijd dezelfde richting. Daardoor verandert de declinatie δ van de zon, en dus haar hoogte.',14,H-(sm?24:12),W-28,k.mu,{s:sm?11:12})});
+  g.redraw=cA.redraw;
+  const cB=setupCanvas($('cvz'),(ctx,W,H)=>{const k=K(),o=st(),de=o.de;ctx.clearRect(0,0,W,H);P2.title(ctx,k,'Zonlicht op de aarde, van opzij',W>300?`${datum(N)}, waarnemer op φ = ${GM(f)}`:datum(N));if(W<230||H<210)return;
+    const x=W*.54,y=H/2+12,R=Math.min(W*.2,H/2-74),D=(a,r)=>[x-r*Math.cos(a*d2r),y-r*Math.sin(a*d2r)],L=PLAK(ctx,k,[4,46,W-8,H-72]);
+    [-1.15,-.58,0,.58,1.15].forEach(q=>PIJL(ctx,12,y+q*R,Math.min(58,x-R-52),y+q*R,k.to,1.6,8));T(ctx,'zonlicht',12,y-1.15*R-9,k.to,{s:12,w:700});Dot(ctx,x,y,R,k.pp,null);ctx.globalAlpha=.4;Dot(ctx,x,y,R,k.aarde,null);ctx.globalAlpha=1;nacht(ctx,Array.from({length:41},(_,i)=>D(90+i*4.5,R)));Dot(ctx,x,y,R,null,k.aardeR,1.4);
+    const pl=90-de;Ln(ctx,...D(pl,R*1.38),...D(pl+180,R*1.25),k.tr,2.3);Ln(ctx,...D(-de,R),...D(180-de,R),k.tb,2);
+    const ab=f-de,ao=180-f-de,pt=(a,h,c)=>{const p=D(a,R),q=[Math.sin(a*d2r),-Math.cos(a*d2r)],n=R*.7,zw=D(a,R+40);Ln(ctx,x,y,...p,k.mu,1,[4,3]);Ln(ctx,p[0]-q[0]*n,p[1]-q[1]*n,p[0]+q[0]*n,p[1]+q[1]*n,k.tg,2.4);PIJL(ctx,...p,...zw,k.to,2,9);PIJL(ctx,p[0],p[1],p[0]-R*.72,p[1],k.to,2,8,h<0?[4,3]:null);
+      /* hoek h tussen de richting van de zon en de horizon */const zen=[-Math.cos(a*d2r),-Math.sin(a*d2r)],d=-zen[0];let t=[-1+d*zen[0],d*zen[1]];const l=Math.hypot(...t);if(l>.02&&Math.abs(h)>3){const A=180,B=mod(Math.atan2(-t[1]/l,t[0]/l)/d2r,360),v=B-A;BG(ctx,p[0],p[1],R*.48,A,A+(v>180?v-360:v),c,{w:2.4});const m=A+v/2;L(p[0]+R*.48*Math.cos(m*d2r),p[1]-R*.48*Math.sin(m*d2r),'h',c,{r:-m*d2r,d:3,s:14})}return [p,zw,a]};
+    const b=pt(ab,o.hb,k.tb),n=pt(ao,o.ho,k.tp);Dot(ctx,...b[0],6,k.tb,k.pp,1.5);Dot(ctx,...n[0],6,k.tp,k.pp,1.5);L.vrij(...b[0],6);L.vrij(...n[0],6);const ri=a=>Math.atan2(-Math.sin(a*d2r),-Math.cos(a*d2r));[b,n].forEach(q=>L(...q[1],'zenit',k.to,{r:ri(q[2]),d:4,s:11.5}));L(...D(pl,R*1.38),'aardas',k.tr,{r:ri(pl),d:4,s:12});
+    L(...n[0],'middernacht',k.tp,{r:ri(n[2])+Math.PI-.5,d:12,s:12});L(...b[0],'middag',k.tb,{r:ri(b[2])+Math.PI+.35,d:12,s:12});L(...D(180-de,R),'evenaar',k.tb,{r:0,d:6,s:11.5});
+    T(ctx,`δ = ${GM(de)}: ${Math.abs(de)<.5?'de aardas helt niet naar de zon of ervan weg':de>0?'de noordpool helt naar de zon':'de noordpool helt weg van de zon'}`,14,H-12,k.mu,{s:W>370?12:10.5})});
+  const cC=setupCanvas($('cvt'),(ctx,W,H)=>{const k=K(),o=st();ctx.clearRect(0,0,W,H);P2.title(ctx,k,Math.abs(f-50.85)<.01?'Dezelfde dag aan de hemel van Brussel':'Dezelfde dag aan de hemel','lokale meridiaan, gezien vanuit het westen');if(W<230||H<210)return;
+    const x=W/2,y=(H-24)/2+22,R=Math.min(W*.27,(H-24)/2-48),D=(a,r=R)=>[x+r*Math.cos(a*d2r),y-r*Math.sin(a*d2r)],L=PLAK(ctx,k,[4,46,W-8,H-72]);ctx.globalAlpha=.08;ctx.beginPath();ctx.arc(x,y,R,0,Math.PI);ctx.fillStyle=k.ink;ctx.fill();ctx.globalAlpha=1;Dot(ctx,x,y,R,null,k.tp,2);
+    const wa=90-f+o.de,wo=270-f-o.de,b=D(wa),n=D(wo),c=(1+Math.cos(o.H*d2r))/2,z=[n[0]+(b[0]-n[0])*c,n[1]+(b[1]-n[1])*c];
+    Ln(ctx,x-R-14,y,x+R+14,y,k.tg,2.4);Ln(ctx,x,y-R-8,x,y+R+6,k.to,1.8);Ln(ctx,...D(180-f,R+13),...D(-f,R+8),k.tr,1.8);Ln(ctx,...b,...n,k.to,2.6);Ln(ctx,x,y,...b,k.tb,1.4);Ln(ctx,x,y,...n,k.tp,1.4);
+    const zui=wa<=90,nz=mod(wo,360),nrd=Math.abs(nz-180)<=90;if(Math.abs(o.hb)>3){BG(ctx,x,y,R*.42,zui?0:180,wa,k.tb,{w:2.5});L(...D((wa+(zui?0:180))/2,R*.42),'h',k.tb,{r:-(wa+(zui?0:180))/2*d2r,d:4,s:15})}if(Math.abs(o.ho)>3){const v=nrd?180:nz>270?360:0;BG(ctx,x,y,R*.55,v,nz,k.tp,{w:2.5})}
+    ZON(ctx,k,...b,8,k.tb);ZON(ctx,k,...n,8,k.tp);if(Math.abs(T_-12)>.1&&Math.abs(T_-12)<11.9)ZON(ctx,k,...z,6.5,k.ink);AARDE(ctx,k,x,y,10);Dot(ctx,x,y-10,4,k.ink,null);Dot(ctx,...D(180-f),4.5,k.tr,null);Dot(ctx,...D(90),4.5,k.to,null);
+    [b,n].forEach(q=>L.vrij(...q,9));L(...b,'boven: '+nl(o.hb,1)+'°',k.tb,{r:-wa*d2r,d:13,s:13});L(...n,'onder: '+nl(o.ho,1)+'°',k.tp,{r:-wo*d2r,d:13,s:13});L(x,y-R,'zenit',k.to,{r:-Math.PI/2,d:8});L(...D(180-f),'pool',k.tr,{r:(f-180)*d2r,d:11,s:12});L(x-R-14,y,'noord',k.tg,{r:Math.PI,d:4,s:12});L(x+R+14,y,'zuid',k.tg,{r:0,d:4,s:12});
+    const m=o.ho>.05?'de zon gaat niet onder':o.hb<-.05?'de zon komt niet op':'dagbaan van de zon ⊥ hemelas';T(ctx,m,14,H-12,o.ho>.05||o.hb<-.05?k.rd:k.to,{s:12,w:700})});
+  const all=()=>{const o=st();zd(String(N));zw(wat);ze(over?'over':'echt');$('n').value=N;$('f').value=f;$('t').value=T_;$('nv').textContent=datum(N).replace(/ (\S{3})\S*/,' $1').replace('maa','mrt');$('fv').textContent=GM(f);$('tv').textContent=`${Math.floor(T_+1e-6)} u ${String(Math.round((T_%1)*60)%60).padStart(2,'0')}`;cA.redraw();cB.redraw();cC.redraw();
+    const F=v=>v<0?`(${GM(v)})`:GM(v);$('fo').innerHTML=`Bovenculminatie: h = ${f>=o.de?`90° − φ + δ = 90° − ${F(f)} + ${F(o.de)}`:`90° + φ − δ = 90° + ${F(f)} − ${F(o.de)}`} = <b>${GM(o.hb)}</b><br>Onderculminatie: h = ${f+o.de>=0?`φ + δ − 90°`:`−φ − δ − 90°`} = <b>${GM(o.ho)}</b>${o.ho>.05?'<br><b>De zon gaat niet onder.</b> Ook om middernacht staat ze boven de horizon.':o.hb<-.05?'<br><b>De zon komt niet op.</b> Ook op de middag blijft ze onder de horizon.':''}`;
+    $('tb').innerHTML=[['Declinatie δ van de zon',GM(o.de)],['Hoogte op de lokale middag',GM(o.hb)],['Hoogte om lokale middernacht',GM(o.ho)],['Hoogte op het gekozen uur',GM(o.h.h)],['Azimut op het gekozen uur',nl(o.h.A,1)+'°']].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+    const s=V3.n(V3.m(plek(N,E()),-1)),u=V3.n(V3.x(AS,s)),e=V3.x(u,AS),v=t=>Math.asin(Math.max(-1,Math.min(1,V3.d(V3.p(V3.m(AS,Math.sin(f*d2r)),V3.m(e,t*Math.cos(f*d2r))),s))))/d2r;$('rs').innerHTML=`Controle uit de 3D-figuur: de hoek tussen het zonlicht en de horizon in de twee getekende punten is <b>${GM(v(1))}</b> en <b>${GM(v(-1))}</b>.`};
+  const zd=kiezer('da',v=>{sp.stop();zet(+v)}),zw=kiezer('wa',v=>{sp.stop();wat=v;all()}),ze=kiezer('el',v=>{over=v==='over';all()});let rest=0;
+  const sp=speler($('sp'),dt=>{if(wat==='dag'){T_=(T_+dt*4)%24;all()}else{rest+=dt*36;const q=Math.floor(rest);if(q){rest-=q;zet((N+q-1)%365+1)}}});
+  $('n').addEventListener('input',()=>{sp.stop();zet(+$('n').value)});$('f').addEventListener('input',()=>{f=+$('f').value;all()});$('t').addEventListener('input',()=>{sp.stop();T_=+$('t').value;all()});$('bru').addEventListener('click',()=>{f=50.85;all()});
+  const lay=split3($('vw3'),$('row3'),$('sph'),$('spv'),$('fs3'),'split3-culminatie');all();
+  return {redraw:all,stop:()=>{sp.stop();cA.stop();cB.stop();cC.stop();lay.stop()}};
 }});
 
 /* ================= WATERPASSING: VAN ACHTERBAAK NAAR VOORBAAK ================= */
@@ -5123,6 +5221,7 @@ const vakken=[
   V('sterrendag-zonnedag','Sterrendag en zonnedag','Waarom de aarde na 360° nog ongeveer 1° verder moet draaien voor de zon weer op haar plaats staat.','syllabus GAC, H2, 2.3.3; 2_1_Astronomie.pptx','Tijd laten lopen, overdrijving instellen',1),
   V('hemelsfeer','De hemelsfeer','Hemelas, hemelequator, zenit, nadir, horizon en lokale meridiaan op één draaibare figuur, met de aarde in het midden.','syllabus GAC, H2, 2.2 en 2.4.1; 2_1_Astronomie.pptx','Breedte, ster en sterrentijd kiezen, zenit slepen',1),
   V('plaatselijke-coordinaten','Plaatselijke coördinaten: hoogte, zenitafstand en azimut','Drie hoeken bij de waarnemer, in 3D, van opzij en van bovenaf. Zie wat er verandert als je van plaats wisselt.','syllabus GAC, H2, 2.4.2','Ster slepen of breedte veranderen',1),
+  V('culminatie-zon','Culminatie van de zon','Boven- en onderculminatie op de aarde, op haar baan en aan de hemel, voor elke datum en breedte.','syllabus GAC, H2, 2.3; 2_2_Astronomie.pptx','Aarde langs haar baan slepen, dag of jaar afspelen',1),
   V('breedte-poolster-zon','Breedte bepalen met poolster en zon','Hoogte van de poolster = breedte; middagzon met declinatie per seizoen.','2_2_Astronomie.pptx','Breedte en datum kiezen',1),
   V('lengte-zon','Lengte bepalen met de zon','Tijdverschil van de culminatie tegenover Greenwich, 15° per uur.','2_2_Astronomie.pptx, 2_3_Astronomie.pdf','Plaats op de wereldbol aanklikken')]],
  ['Cartografie',[
