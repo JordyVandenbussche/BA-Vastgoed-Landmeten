@@ -224,18 +224,6 @@ const add=(p,q)=>[p[0]+q[0],p[1]+q[1],p[2]+q[2]],sub=(p,q)=>[p[0]-q[0],p[1]-q[1]
 function rng(seed){let s=seed>>>0||1;return ()=>{s^=s<<13;s>>>=0;s^=s>>17;s^=s<<5;s>>>=0;return s/4294967296}}
 function gauss(r){let u=0,v=0;while(u===0)u=r();v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
 const GLOS={
-'hemelbol':[
- [/^N$/,'Noordpunt','Het punt van de horizon recht onder de noordelijke hemelpool, waar de meridiaan de horizon snijdt. Azimut A = 0°.'],
- [/^Z$/,'Zuidpunt','Het punt van de horizon tegenover het noordpunt, ook op de meridiaan. Azimut A = 180°.'],
- [/^O$/,'Oostpunt','Snijpunt van horizon en hemelequator aan de kant waar de sterren opkomen. Azimut A = 90°.'],
- [/^W$/,'Westpunt','Snijpunt van horizon en hemelequator aan de kant waar de sterren ondergaan. Azimut A = 270°.'],
- [/^zenit$/,'Zenit','Het punt van de hemelbol recht boven de waarnemer, in het verlengde van het schietlood. Het zenit heeft hoogte h = 90°; het tegenoverliggende punt is het nadir.'],
- [/^hemelpool$/,'Hemelpool','Snijpunt van het verlengde van de aardas met de hemelbol. De sterrenhemel lijkt rond deze as te draaien. Op breedte φ staat de noordelijke hemelpool op hoogte φ boven het noordpunt.'],
- [/^ster$/,'Ster','Een hemellichaam met vaste equatoriale coördinaten: declinatie δ en rechte klimming. Door de draaiing van de aarde lijkt ze elke sterrendag een cirkel rond de hemelpool te beschrijven.'],
- [/^horizon$/,'Horizon','De grootcirkel van de hemelbol loodrecht op het schietlood van de waarnemer. Vanaf de horizon meet je de hoogte h; langs de horizon meet je het azimut A.'],
- [/^hemelequator$/,'Hemelequator','De aardse evenaar geprojecteerd op de hemelbol: de grootcirkel loodrecht op de as door de hemelpolen. Vanaf de hemelequator meet je de declinatie δ.'],
- [/^dagboog/,'Dagboog','De cirkel die een ster in één dag beschrijft, evenwijdig aan de hemelequator op declinatie δ. Het deel boven de horizon is zichtbaar; onder de horizon staat het hier gestippeld.'],
- [/^meridiaan$/,'Meridiaan (hemelmeridiaan)','De grootcirkel door zenit, hemelpolen, noord- en zuidpunt. Een ster culmineert, dus bereikt haar hoogste stand, wanneer ze de meridiaan passeert.']],
 'breedte-poolster-zon':[
  [/^aardas$/,'Aardas','De as waarrond de aarde draait, van de geografische zuidpool naar de noordpool. Ze wijst (bijna) naar de poolster.'],
  [/^evenaar$/,'Evenaar','De grootcirkel op de aarde loodrecht op de aardas. Breedte φ = 0°; de breedte wordt vanaf het evenaarsvlak gemeten.'],
@@ -411,6 +399,30 @@ const GLOS={
  [/^zonnedag$|zonnedag$/,'Zonnedag','De tijd tussen twee doorgangen van de zon: gemiddeld 24 h.'],
  [/^baan$/,'Aardbaan','De baan van de aarde rond de zon, tegenwijzerzin gezien vanaf de noordkant.'],
  [/^3 m 56 s$/,'Verschil','De tijd die de aarde nodig heeft om die extra 0,9856° te draaien.']],
+'hemelsfeer':[
+[/^hemelsfeer$/,'Hemelsfeer','Een denkbeeldige bol met de aarde in het midden, waarop je alle hemellichamen geprojecteerd denkt.'],
+ [/^zenit$/,'Zenit','Het punt van de hemelsfeer recht boven de waarnemer.'],
+ [/^nadir$/,'Nadir','Het punt van de hemelsfeer recht onder de waarnemer, tegenover het zenit.'],
+ [/^verticaal/,'Verticaal','De richting van het schietlood: de lijn door zenit, waarnemer en nadir.'],
+ [/^hemelas$/,'Hemelas','Het verlengde van de aardas. De sterrenhemel lijkt eromheen te draaien.'],
+ [/^hemelnoordpool$/,'Hemelnoordpool','Waar de hemelas aan de noordkant de hemelsfeer snijdt.'],
+ [/^hemelzuidpool$/,'Hemelzuidpool','Waar de hemelas aan de zuidkant de hemelsfeer snijdt.'],
+ [/^hemelequator$/,'Hemelequator','De grootcirkel in het vlak van de evenaar, loodrecht op de hemelas.'],
+ [/^hemelhorizon$/,'Hemelhorizon','De grootcirkel loodrecht op de verticaal, door het middelpunt van de aarde.'],
+ [/^lokale meridiaan$/,'Lokale (astronomische) meridiaan','De grootcirkel door de hemelpolen en het zenit. Hij snijdt de horizon in het noordpunt en het zuidpunt.'],
+ [/^noordpunt$/,'Noordpunt','Waar de lokale meridiaan de horizon snijdt aan de noordkant.'],
+ [/^zuidpunt$/,'Zuidpunt','Waar de lokale meridiaan de horizon snijdt aan de zuidkant.'],
+ [/^(oost|west)punt$/,'Oostpunt en westpunt','Waar de hemelequator de horizon snijdt.'],
+ [/^φ$/,'Breedte φ','De hoek tussen hemelequator en verticaal, even groot als de hoogte van de hemelpool boven de horizon.'],
+ [/^waarnemer$/,'Waarnemer','Staat op de aarde, op de plaats waar de verticaal het oppervlak snijdt.'],
+ [/^aarde$/,'Aarde','Staat in het middelpunt en is hier sterk vergroot.'],
+ [/^ster$/,'Ster','Ligt vast op de hemelsfeer met declinatie δ en rechte klimming α.'],
+ [/^δ$/,'Declinatie δ','De hoek van de ster boven (+) of onder (−) de hemelequator.'],
+ [/^α$/,'Rechte klimming α','De hoek langs de hemelequator, oostwaarts vanaf het lentepunt.'],
+ [/^λ$/,'Lengte λ','De hoek van de meridiaan van Greenwich tot die van de waarnemer, oost positief.'],
+ [/^GHA$/,'Greenwich-uurhoek GHA','De hoek langs de hemelequator, westwaarts vanaf de meridiaan van Greenwich tot de ster.'],
+ [/^Greenwich$/,'Meridiaan van Greenwich','De nulmeridiaan voor de lengte λ en voor GHA.'],
+ [/^lentepunt$/,'Lentepunt','Het punt op de hemelequator waar de zon staat bij het begin van de lente. Beginpunt voor α.']],
 'eenheidscirkel':[
  [/^I$/,'Kwadrant I','0–90° (0–100 gon): sin, cos en tan zijn positief.'],
  [/^II$/,'Kwadrant II','90–180° (100–200 gon): sin positief, cos en tan negatief.'],
@@ -851,8 +863,8 @@ const SYMS={
  'spiegels':{_:'F M O I h n',v:['Voorwerpsafstand v','De afstand van O tot het voorwerp.'],b:['Beeldsafstand b','De afstand van O tot het beeld.'],f:['Brandpuntsafstand f','De helft van de kromtestraal.'],r:['Kromtestraal r','De straal van de bol.'],G:['Vergroting G','Grootte van het beeld gedeeld door die van het voorwerp.']},
  'lenzen':{_:'F O C V B',v:['Voorwerpsafstand v','De afstand van de lens tot het voorwerp.'],b:['Beeldsafstand b','De afstand van de lens tot het beeld.'],f:['Brandpuntsafstand f','De afstand van O tot het brandpunt.'],G:['Vergroting G','−b/v: hoeveel keer groter het beeld is.'],S:['Sterkte S','1/f met f in meter, in dioptrie (dpt).']},
  'sterrendag-zonnedag':{T:['Tijd T','De tijd sinds het begin, toen zon en ster in dezelfde richting stonden.']},
+ 'hemelsfeer':{φ:['Breedte φ','De geografische breedte van de waarnemer.'],λ:['Lengte λ','De lengte van de plaats, oost positief.'],δ:['Declinatie δ','De hoek van de ster boven (+) of onder (−) de hemelequator.'],α:['Rechte klimming α','De hoek oostwaarts vanaf het lentepunt.'],θ:['Sterrentijd θ','De uurhoek van het lentepunt in Greenwich. Ze groeit 360° per sterrendag.'],GHA:['Greenwich-uurhoek GHA','Westwaarts vanaf Greenwich tot de ster.'],t:['Uurhoek t','Westwaarts vanaf de lokale meridiaan tot de ster.']},
  'eenheidscirkel':{π:LET.pi,sin:['Sinus','De verticale coördinaat van het punt op de eenheidscirkel.'],cos:['Cosinus','De horizontale coördinaat van het punt op de eenheidscirkel.'],tan:['Tangens','sin gedeeld door cos: de helling van de straal.']},
- 'hemelbol':{φ:['Breedte φ','De geografische breedte van de waarnemer. Even groot als de hoogte van de hemelpool boven de horizon.'],δ:['Declinatie δ','De hoek van een ster boven (+) of onder (−) de hemelequator.'],h:['Hoogte h','De hoek van de ster boven de horizon. 90° is recht boven je.'],A:['Azimut A','De richting van de ster langs de horizon, vanaf het noorden in wijzerzin.'],t:['Uurhoek t','De hoek van de ster ten westen van de meridiaan. Neemt 15° per uur toe.']},
  'breedte-poolster-zon':{φ:LET.phi,δ:['Declinatie δ','De hoek van de zon boven (+) of onder (−) de hemelequator op die dag.'],h:['Gemeten hoogte h','De hoek van de poolster of de middagzon boven de horizon.'],N:['Dagnummer N','De hoeveelste dag van het jaar het is. In de tekening is N het noorden.']},
  'lengte-zon':{λ:LET.lam},
  'orthodroom-loxodroom':{Δλ:LET.dlam,'φ₁':['Breedte φ₁','De breedte van het vertrekpunt.'],'φ₂':['Breedte φ₂','De breedte van de bestemming.'],A:['Vertrekazimut A','De koers waarmee je vertrekt, vanaf het noorden in wijzerzin.'],R:LET.R},
@@ -1995,56 +2007,6 @@ init(){
     const q=deg<90?'I':deg<180?'II':deg<270?'III':'IV';$('rs').innerHTML=`Kwadrant ${q}: sin ${Math.sin(a)>=0?'+':'−'}, cos ${Math.cos(a)>=0?'+':'−'}, tan ${tn>=0?'+':'−'}`;
   });
   dragger(cv,p=>{const q=[geo.cx+geo.R*Math.cos(a),geo.cy-geo.R*Math.sin(a)];return Math.hypot(p[0]-q[0],p[1]-q[1])<30},p=>{a=Math.atan2(geo.cy-p[1],p[0]-geo.cx);if(a<0)a+=2*Math.PI;c.redraw()});
-  return c;
-}},
-{id:'hemelbol',
-html:`<div class="mod">
-<figure class="fig"><canvas id="cv" aria-label="Hemelbol voor een waarnemer met horizon, hemelequator, hemelpool en een ster"></canvas><figcaption style="text-align:right">Sleep om te draaien</figcaption></figure>
-<aside class="legend">
-<h2>De hemelbol</h2>
-<p class="lead">Voor een waarnemer op breedte φ staat de hemelnoordpool φ boven de noordelijke horizon. Een ster met declinatie δ draait in een dag rond die pool. Universele coördinaten (δ, uurhoek) veranderen per plaats niet; plaatselijke (hoogte h, azimut A) wel.</p>
-<label class="ctl">Breedte φ<input type="range" id="la" min="-90" max="90" step="1" value="51"><output id="lav"></output></label>
-<label class="ctl">Declinatie δ<input type="range" id="de" min="-80" max="80" step="1" value="20"><output id="dev"></output></label>
-<label class="ctl">Uurhoek t<input type="range" id="ha" min="0" max="360" step="5" value="300"><output id="hav"></output></label>
-<ol class="steps">
-<li style="--c:var(--ink)"><b>Universeel</b>declinatie δ en uurhoek t (westwaarts vanaf de meridiaan)</li>
-<li style="--c:var(--blauw)"><b>Plaatselijk</b>hoogte h = <span class="num" id="h"></span> · azimut A = <span class="num" id="A"></span></li>
-<li style="--c:var(--cyaan-t)"><b>Culminatie</b>hoogste stand h = 90° − φ + δ = <span class="num" id="hc"></span></li>
-</ol>
-<div class="result" id="rs"></div>
-<p class="note">sin h = sin φ · sin δ + cos φ · cos δ · cos t. Azimut gemeten vanaf het noorden, wijzerzin. Ster boven de horizon: blauw; eronder: gestippeld.<br><b>Bron:</b> 2_1_Astronomie.pptx (hemelsfeer, universele en plaatselijke coördinaten, culminatie).</p>
-</aside></div>`,
-init(){
-  const st={yaw:-0.9,pitch:0.35},la=slider('la',v=>v+'°'),de=slider('de',v=>v+'°'),ha=slider('ha',v=>v+'°'),cv=$('cv');
-  const c=setupCanvas(cv,(ctx,W,H)=>{
-    const k=K();ctx.clearRect(0,0,W,H);const R=Math.min(W,H)*0.4,cx=W/2,cy=H/2+10,tr=rot3(st.yaw,st.pitch),pr=v=>{const t=tr(v);return [cx+R*t[1],cy-R*t[2],t[0]]};
-    const f=(+la.value)*d2r,dl=(+de.value)*d2r,t=(+ha.value)*d2r;
-    const P=[Math.cos(f),0,Math.sin(f)],Q=[-Math.sin(f),0,Math.cos(f)],Wv=[0,-1,0];
-    const eqv=(tt,dd)=>[0,1,2].map(j=>Math.cos(dd)*Math.cos(tt)*Q[j]+Math.cos(dd)*Math.sin(tt)*Wv[j]+Math.sin(dd)*P[j]);
-    const path=(pts,cl,w,below)=>{let pv=null;pts.forEach(v=>{const p=pr(v);if(pv){const under=below&&(v[2]<0);ctx.globalAlpha=p[2]>0?1:.3;Ln(ctx,pv[0],pv[1],p[0],p[1],cl,w,under?[3,4]:null)}pv=p});ctx.globalAlpha=1};
-    Dot(ctx,cx,cy,R,null,k.ln,1);
-    const hor=[];for(let a=0;a<=360;a+=4)hor.push([Math.cos(a*d2r),Math.sin(a*d2r),0]);
-    ctx.beginPath();hor.forEach((v,i)=>{const p=pr(v);i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])});ctx.closePath();ctx.globalAlpha=.35;ctx.fillStyle=k.p2;ctx.fill();ctx.globalAlpha=1;path(hor,k.ink,2);
-    const mer=[];for(let a=0;a<=360;a+=4)mer.push([Math.cos(a*d2r),0,Math.sin(a*d2r)]);path(mer,k.ln,1);
-    const eq=[];for(let a=0;a<=360;a+=4)eq.push(eqv(a*d2r,0));path(eq,k.ct,2);
-    const dc=[];for(let a=0;a<=360;a+=4)dc.push(eqv(a*d2r,dl));path(dc,k.bk,1.5,true);
-    const pp=pr([0,0,0]),pn=pr(P);Ln(ctx,pp[0],pp[1],pn[0],pn[1],k.mu,1,[4,4]);
-    [[[1,0,0],'N'],[[-1,0,0],'Z'],[[0,1,0],'O'],[[0,-1,0],'W'],[[0,0,1],'zenit']].forEach(([v,l])=>{const p=pr(v);ctx.globalAlpha=p[2]>0?1:.4;T(ctx,l,p[0],p[1]-6,k.ink,{w:800,s:13,a:'center'});ctx.globalAlpha=1});
-    ctx.globalAlpha=pn[2]>0?1:.4;Dot(ctx,pn[0],pn[1],5,k.ink,null);T(ctx,'hemelpool',pn[0]+8,pn[1]+4,k.ink,{s:12});ctx.globalAlpha=1;
-    const sv=eqv(t,dl),sp=pr(sv);Dot(ctx,pp[0],pp[1],3,k.ink,null);
-    const foot=pr([sv[0],sv[1],0]);Ln(ctx,sp[0],sp[1],foot[0],foot[1],k.bk,1.5,[3,3]);
-    ctx.globalAlpha=sp[2]>0?1:.45;Dot(ctx,sp[0],sp[1],7,sv[2]>=0?k.bk:k.pp,k.bk,2);T(ctx,'ster',sp[0]+10,sp[1]-8,k.bk,{w:800,s:13});ctx.globalAlpha=1;
-    const lab=(pts,other,txt,cl,used)=>{const op=other.map(pr);let best=null,bs=-1;pts.forEach(v=>{const p=pr(v);if(p[2]<0.15)return;let d=1e9;op.forEach(q=>{d=Math.min(d,Math.hypot(p[0]-q[0],p[1]-q[1]))});used.forEach(u=>{d=Math.min(d,Math.hypot(p[0]-u[0],p[1]-u[1])*0.8)});if(d>bs){bs=d;best=p}});if(!best)return;
-      const dx=best[0]-cx,dy=best[1]-cy,n=Math.hypot(dx,dy)||1,lx=best[0]+dx/n*14,ly=best[1]+dy/n*14;Dot(ctx,best[0],best[1],3.5,cl,null);
-      ctx.font='800 13px Montserrat,sans-serif';const w=ctx.measureText(txt).width,x=dx<0?lx-w:lx;ctx.globalAlpha=.85;ctx.fillStyle=k.pp;ctx.fillRect(x-3,ly-11,w+6,16);ctx.globalAlpha=1;T(ctx,txt,x,ly+2,cl,{w:800,s:13});used.push([lx,ly])};
-    const used=[pn,sp,...[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1]].map(pr)];lab(hor,eq.concat(mer),'horizon',k.ink,used);lab(eq,hor.concat(mer),'hemelequator',k.ct,used);
-    [['horizon',k.ink,[]],['hemelequator',k.ct,[]],['dagboog van de ster',k.bk,[]],['meridiaan',k.ln,[]]].forEach(([t_,cl],i)=>{Ln(ctx,14,44+i*18,40,44+i*18,cl,i===3?1:2);T(ctx,t_,48,48+i*18,k.ink,{s:12})});
-    const h=Math.asin(sv[2]),A=((Math.atan2(sv[1],sv[0])/d2r)+360)%360,hc=90-(+la.value)+(+de.value);
-    $('h').textContent=dm(h/d2r);$('A').textContent=nl(A,1)+'°';$('hc').textContent=dm(hc>90?180-hc:hc);
-    const circ=(+la.value)>0?(+de.value)>90-(+la.value):(+de.value)<-90-(+la.value),never=(+la.value)>0?(+de.value)<(+la.value)-90:(+de.value)>(+la.value)+90;
-    $('rs').textContent=circ?'Circumpolair: deze ster gaat nooit onder.':never?'Deze ster komt hier nooit boven de horizon.':(h>=0?'De ster staat nu boven de horizon.':'De ster staat nu onder de horizon.');
-  });
-  globeDrag(cv,st,c.redraw);[la,de,ha].forEach(e=>e.addEventListener('input',c.redraw));
   return c;
 }},
 {id:'breedte-poolster-zon',
@@ -3756,6 +3718,88 @@ init(){
   return {redraw:all,stop:()=>{sp.stop();cA.stop();cB.stop();cC.stop();lay.stop()}};
 }});
 
+/* ================= HEMELSFEER ================= */
+mods.push({id:'hemelsfeer',
+html:`<div class="mod">${CSS3}${CSS3S}${FIG3('Draaibare hemelsfeer met een kleine aarde in het midden, hemelas, hemelequator, horizon, zenit en nadir','Doorsnede in het vlak van de lokale meridiaan','Hoeken langs de hemelequator, gezien vanaf de hemelnoordpool','Vanaf de pool','Hemelsfeer in 3D','Doorsnede').replace('fig f3','fig f3 st')}
+<aside class="legend"><h2>De hemelsfeer</h2>
+<p class="lead">De hemelsfeer is een denkbeeldige bol met de aarde in het midden. De hemelas en de hemelequator horen bij de aarde en zijn voor iedereen dezelfde. Het zenit, het nadir en de horizon hangen af van waar je staat.</p>
+<div class="sec">Stand</div>${KZ('sd',[['as','hemelas rechtop'],['ho','horizon waterpas']],'Stand')}
+<div class="sec">Plaats</div>${KZ('pl',[['bru','Brussel'],['eq','evenaar'],['np','noordpool (89°)']],'Plaats')}
+<label class="ctl"><span>Breedte φ</span><input type="range" id="f" min="-89" max="89" step="0.05"><output id="fv"></output></label>
+<label class="ctl"><span>Lengte λ</span><input type="range" id="l" min="-180" max="180" step="0.05"><output id="lv"></output></label>
+<label class="ctl"><span>Declinatie δ</span><input type="range" id="d" min="-85" max="85" step="1" value="25"><output id="dv"></output></label>
+<label class="ctl"><span>Rechte klimming α</span><input type="range" id="a" min="0" max="359" step="1" value="45"><output id="av"></output></label>
+<label class="ctl"><span>Sterrentijd θ</span><input type="range" id="th" min="0" max="360" step="0.5" value="140"><output id="thv"></output></label>
+<div class="sec">Laat de sterrentijd lopen</div><div class="btns"><button class="btn" type="button" id="sp"></button></div>
+<div class="btns"><button class="btn" type="button" id="zin">+ Inzoomen</button><button class="btn" type="button" id="zut">− Uitzoomen</button><button class="btn" type="button" id="hog">Hoger kijken</button><button class="btn" type="button" id="lag">Lager kijken</button><button class="btn" type="button" id="cen">Beginstand</button></div>
+${LAYN([['ve','verticaal',1],['ho','horizon',1],['eq','hemelequator',1],['as','hemelas',1],['me','lokale meridiaan',1],['st','ster',1],['ph','hoeken φ',1],['vc','verticaalcirkel',0]])}
+<div class="result" id="fo" aria-live="polite"></div>
+<table class="tbl" style="margin-top:14px"><tbody id="tb"></tbody></table>
+<div class="result" id="rs"></div>
+<details class="afl"><summary>Waarom is de poolshoogte gelijk aan φ?</summary><p>In de doorsnede staat het zenit φ boven de hemelequator: dat is de breedte van de waarnemer. De horizon staat loodrecht op de verticaal, de hemelas staat loodrecht op de hemelequator. Draai je de hoek tussen hemelequator en verticaal over 90°, dan valt hij samen met de hoek tussen de hemelas en de horizon. Die twee hoeken zijn dus even groot.</p></details>
+<ol class="steps"><li style="--c:var(--tk-rood)"><b>Hemelas</b>het verlengde van de aardas</li><li style="--c:var(--tk-blauw)"><b>Hemelequator</b>het vlak van de evenaar, doorgetrokken tot de hemelsfeer</li><li style="--c:var(--tk-oranje)"><b>Verticaal</b>de richting van het schietlood: zenit boven, nadir onder</li><li style="--c:var(--tk-groen)"><b>Hemelhorizon</b>de grootcirkel loodrecht op de verticaal</li><li style="--c:var(--tk-paars)"><b>Lokale meridiaan</b>de grootcirkel door de polen en het zenit</li><li style="--c:var(--tk-magenta)"><b>Ster</b>δ en α liggen vast, GHA groeit met de tijd</li></ol>
+<p class="note"><b>Bediening:</b> sleep de bol om te draaien, of gebruik de knoppen. Sleep het zenit in de doorsnede om de breedte te wijzigen.<br><b>Beperkingen:</b> de aarde is sterk vergroot. In werkelijkheid is ze een punt tegenover de hemelsfeer: daarom gaat het vlak van de horizon hier door haar middelpunt.<br><b>Verder:</b> <a href="#plaatselijke-coordinaten">plaatselijke coördinaten</a> (h, z en A) staan op een eigen pagina.<br><b>Bron:</b> syllabus GAC, H2, 2.2 en 2.4.1; 2_1_Astronomie.pptx.</p></aside></div>`,
+init(){
+  const PL={bru:[50.85,4.35],eq:[0,4.35],np:[89,4.35]};let f=50.85,la=4.35,stand='as',mix=0,G=null,raf=0;const cv=$('cv3'),mod=KERN.mod,cv2=$('cvz');
+  const st=()=>{const h=f*d2r,de=+$('d').value,al=+$('a').value,th=+$('th').value,gha=mod(th-al,360),t=mod(gha+la,360),D=de*d2r,u=t*d2r;return {de,al,th,gha,t,Z:[Math.cos(h),0,Math.sin(h)],N:[-Math.sin(h),0,Math.cos(h)],S:[Math.cos(D)*Math.cos(u),-Math.cos(D)*Math.sin(u),Math.sin(D)],E:[Math.cos(u),-Math.sin(u),0]}};
+  const g=G3(cv,{l:-62,t:17,glas:true,ext:2.5,wf:.36,dy:.02,zin:'zin',zut:'zut',cen:'cen',hog:'hog',lag:'lag'});
+  const cA=setupCanvas(cv,(ctx,W,H)=>{const k=K(),o=st(),sm=W<560;ctx.clearRect(0,0,W,H);P2.title(ctx,k,'Hemelsfeer in 3D',sm?'sleep om te draaien':'sleep om te draaien · '+(stand==='as'?'hemelas rechtop, zoals in de cursus':'horizon waterpas, zoals je ze buiten ziet'));if(W<240||H<240)return;
+    g.begin(ctx,k,[0,0,W,H]);const psi=(90-f)*d2r*mix,cp=Math.cos(psi),sp_=Math.sin(psi),P=v=>g.P(v[0]*cp-v[2]*sp_,v[1],v[0]*sp_+v[2]*cp),pad=(q,c,w,o_=1,ds)=>g.path(q.map(P),c,w,ds,o_),{gx,gy,gr}=g.s,X=[1,0,0],Y=[0,1,0],U=[0,0,1],{Z,N,S,E}=o,vlak=(q,c,a)=>{ctx.beginPath();q.map(P).forEach(p=>ctx.lineTo(p[0],p[1]));ctx.closePath();ctx.globalAlpha=a;ctx.fillStyle=c;ctx.fill();ctx.globalAlpha=1};
+    Dot(ctx,gx,gy,gr,null,k.ln,1.4);ctx.globalAlpha=.05;Dot(ctx,gx,gy,gr,k.tp,null);ctx.globalAlpha=1;
+    const ch=V3.cirkel(N,Y),ce=V3.cirkel(X,Y);if(on('eq'))vlak(ce,k.tb,.07);if(on('ho'))vlak(ch,k.tg,.1);
+    if(on('me'))pad(V3.cirkel(X,U),k.tp,2.6);if(on('eq'))pad(ce,k.tb,2.4);if(on('ho'))pad(ch,k.tg,2.4);
+    if(on('st')){pad(V3.tussen(U,E),k.mu,1.2);pad(V3.tussen(E,V3.m(U,-1)),k.mu,1);pad(V3.tussen(E,S),k.tm,4.5)}
+    if(on('vc')){const w=V3.n(V3.p(S,V3.m(Z,-V3.d(S,Z))));pad(V3.cirkel(Z,w),k.to,1.6)}
+    const rechte=(v,l,c)=>{const a=P(V3.m(v,-l)),b=P(V3.m(v,l));Ln(ctx,a[0],a[1],b[0],b[1],c,2.6)};if(on('as'))rechte(U,1.2,k.tr);if(on('ve'))rechte(Z,1.24,k.to);
+    const re=.15,Pe=v=>P(V3.m(v,re));AARDE(ctx,k,gx,gy,gr*re);g.path(V3.cirkel(X,Y,re).map(P),k.tb,1.3,null,.25);
+    if(on('as')){const s=P(U)[2]>=0?1:-1,a=Pe(V3.m(U,s)),b=P(V3.m(U,s*.3));Ln(ctx,a[0],a[1],b[0],b[1],k.tr,2.6)}
+    const w0=Pe(Z),voor=P(Z)[2]>=0;if(on('ve')&&voor){const b=P(V3.m(Z,.3));Ln(ctx,w0[0],w0[1],b[0],b[1],k.to,2.6)}
+    const L=PLAK(ctx,k,[6,48,W-12,H-56]),ra=q=>Math.atan2(q[1]-gy,q[0]-gx);
+    Dot(ctx,w0[0],w0[1],4.6,voor?k.ink:k.pp,k.ink,1.4);
+    /* hoeken φ */
+    const af=Math.abs(f),n=f<0?-1:1,NN=V3.m(N,n),UU=V3.m(U,n);
+    if(on('ph')&&af>3){const q=P(X),nn=P(NN);Ln(ctx,gx,gy,q[0],q[1],k.tb,1.2,[4,4]);Ln(ctx,gx,gy,nn[0],nn[1],k.tg,1.2,[4,4]);[[X,Z],[NN,UU]].forEach(([a,b])=>{g.path(V3.tussen(a,b,.5).map(P),k.ink,2,null,2);const m=P(V3.m(V3.n(V3.p(a,b)),.52));L(m[0],m[1],'φ',k.ink,{r:ra(m),d:3,s:15})})}
+    /* punten, dan labels */
+    const pt=[];const punt=(v,c,r,t,s,ex={})=>{const q=P(v);Dot(ctx,q[0],q[1],r,q[2]>=0?c:k.pp,c,2);L.vrij(q[0],q[1],r+1);pt.push([q,t,c,s,ex])};
+    if(on('ve')){punt(Z,k.to,7,'zenit',15);punt(V3.m(Z,-1),k.to,7,'nadir',15)}
+    if(on('as')){punt(U,k.tr,5,'hemelnoordpool',13);punt(V3.m(U,-1),k.tr,5,'hemelzuidpool',13)}
+    if(on('ho')){punt(N,k.tg,5,'noordpunt',12.5);punt(V3.m(N,-1),k.tg,5,'zuidpunt',12.5);punt([0,-1,0],k.tg,4,'westpunt',12);punt([0,1,0],k.tg,4,'oostpunt',12)}
+    if(on('st')){const q=P(S);STER(ctx,q[0],q[1],10,k.tm);L.vrij(q[0],q[1],9);pt.push([q,'ster',k.tm,13,{}]);if(Math.abs(o.de)>8){const m=P(V3.n(V3.p(E,S)));L(m[0],m[1],'δ',k.tm,{r:ra(m)+Math.PI,d:6,s:15})}}
+    pt.forEach(([q,t,c,s])=>L(q[0],q[1],t,c,{r:ra(q),s,d:11}));L(w0[0],w0[1],'waarnemer',k.ink,{r:0,d:9,s:12});
+    const kl=(q,t,c)=>{let b=null,m=-1;q.map(P).forEach(p=>{const e=Math.hypot(p[0]-gx,p[1]-gy)/gr-.25*Math.max(0,(p[0]-gx)/gr);if(p[2]>=0&&e>m){m=e;b=p}});if(b)L(b[0],b[1],t,c,{r:ra(b),d:9,s:12.5})};
+    if(on('eq'))kl(ce,'hemelequator',k.tb);if(on('ho'))kl(ch,'hemelhorizon',k.tg);if(on('me')&&W>700)kl(V3.cirkel(X,U),'lokale meridiaan',k.tp);
+    if(!sm){if(on('ve')){const q=P(V3.m(Z,1.24));L(q[0],q[1],'verticaal',k.to,{r:ra(q),d:5,s:12,w:600})}if(on('as')){const q=P(V3.m(U,1.2));L(q[0],q[1],'hemelas',k.tr,{r:Math.PI,d:6,s:12,w:600})}L(gx,gy+gr*re,'aarde',k.mu,{r:1.2,d:4,s:11.5,w:600})}
+    g.end();
+    if(W>760)[['lokale meridiaan',k.tp],['hemelequator',k.tb],['hemelhorizon',k.tg],['verticaal: zenit – nadir',k.to],['hemelas',k.tr]].forEach(([t,c],i)=>{Ln(ctx,14,74+i*19,36,74+i*19,c,3);T(ctx,t,44,78+i*19,k.ink,{s:11.5})})});
+  g.redraw=cA.redraw;
+  const cB=setupCanvas(cv2,(ctx,W,H)=>{const k=K();ctx.clearRect(0,0,W,H);P2.title(ctx,k,W>450?'Doorsnede in het vlak van de lokale meridiaan':'Doorsnede: lokale meridiaan','gezien vanuit het westen · sleep het zenit');G=null;if(W<220||H<200)return;
+    const x=W/2,y=H/2+20,R=Math.min(W*.29,H/2-52),D=(a,r)=>[x+r*Math.cos(a*d2r),y-r*Math.sin(a*d2r)],as=(a,c,l=R+22)=>Ln(ctx,...D(a,-l),...D(a,l),c,2.2),L=PLAK(ctx,k,[4,46,W-8,H-50]);G={x,y,q:D(f,R)};
+    ctx.globalAlpha=.06;Dot(ctx,x,y,R,k.tp,null);ctx.globalAlpha=1;Dot(ctx,x,y,R,null,k.tp,2.2);as(0,k.tb);as(90,k.tr,R+14);as(90+f,k.tg);as(f,k.to);AARDE(ctx,k,x,y,15);Ln(ctx,x,y-15,x,y+15,k.tr,1.5);Ln(ctx,x-15,y,x+15,y,k.tb,1.5);Dot(ctx,...D(f,15),4,k.ink,null);
+    if(Math.abs(f)>3){const b=f>0?[[0,f],[90,90+f]]:[[f,0],[270+f,270]];b.forEach(([a,c])=>{BG(ctx,x,y,R*.48,a,c,k.ink,{w:1.8,vul:.07});const m=(a+c)/2;L(...D(m,R*.5),'φ',k.ink,{r:-m*d2r,d:3,s:14})})}
+    [[f,k.to,'zenit',6.5],[180+f,k.to,'nadir',6],[90,k.tr,'hemelnoordpool',5],[270,k.tr,'hemelzuidpool',5],[90+f,k.tg,'noordpunt',5],[270+f,k.tg,'zuidpunt',5]].map(q=>{const p=D(q[0],R);Dot(ctx,...p,q[3],q[1],k.pp,1.5);L.vrij(...p,5);return [p,q]}).forEach(([p,q])=>L(...p,q[2],q[1],{r:-q[0]*d2r,d:9,s:12.5}));
+    L(...D(0,R+14),'hemelequator',k.tb,{r:.9,d:5,s:11.5});L(x+12,y+10,'aarde',k.mu,{r:.7,d:4,s:11,w:600})});
+  const cC=setupCanvas($('cvt'),(ctx,W,H)=>{const k=K(),o=st();ctx.clearRect(0,0,W,H);P2.title(ctx,k,W>300?'Gezien vanaf de hemelnoordpool':'Vanaf de hemelnoordpool','hoeken langs de hemelequator');if(W<220||H<200)return;
+    const x=W*.46,y=(H-46)/2+24,R=Math.min(W*.27,(H-46)/2-44),D=(a,r)=>[x+r*Math.cos(a*d2r),y-r*Math.sin(a*d2r)],L=PLAK(ctx,k,[4,46,W-8,H-92]);ctx.globalAlpha=.05;Dot(ctx,x,y,R,k.tb,null);ctx.globalAlpha=1;Dot(ctx,x,y,R,null,k.tb,2.4);
+    const s=(a,c,w,ds)=>Ln(ctx,x,y,...D(a,R+12),c,w,ds);s(0,k.ink,2);s(la,k.tp,2.4);s(-o.th,k.to,1.8,[5,4]);s(-o.gha,k.tm,2.2);Dot(ctx,x,y,4.5,k.tr,null);
+    const r1=R*.72,r2=R*.44,r3=R*.86;BG(ctx,x,y,r1,0,-o.gha,k.tm,{w:2.2,kop:1});BG(ctx,x,y,r2,-o.th,-o.th+o.al,k.to,{w:2.2,kop:1});BG(ctx,x,y,r3,0,la,k.tp,{w:2.2,kop:1});
+    const q=D(-o.gha,R);STER(ctx,...q,9,k.tm);L.vrij(...q,8);
+    L(...D(0,R+12),'Greenwich',k.ink,{r:0,d:5});L(...D(la,R+12),'lokale meridiaan',k.tp,{r:-la*d2r-(Math.abs(la)<25?.8*Math.sign(la||1):0),d:6});L(...q,'ster',k.tm,{r:o.gha*d2r,d:10});L(...D(-o.th,R+12),'lentepunt',k.to,{r:o.th*d2r,d:5});
+    if(o.gha>12)L(...D(-o.gha/2,r1),'GHA',k.tm,{r:o.gha/2*d2r,d:4});if(o.al>12)L(...D(-o.th+o.al/2,r2),'α',k.to,{r:(o.th-o.al/2)*d2r,d:4,s:14});if(Math.abs(la)>12)L(...D(la/2,r3),'λ',k.tp,{r:-la/2*d2r,d:4,s:14});
+    BG(ctx,x,y,R+30,118,150,k.mu,{w:1.5,kop:1});L(...D(134,R+32),'oost',k.mu,{r:-134*d2r,d:3,s:11,w:600});
+    TR(ctx,[['GHA',k.tm],[W>330?': westwaarts vanaf Greenwich tot de ster':': west vanaf Greenwich',k.mu]],14,H-26,{s:11.5});TR(ctx,[['α',k.to],[W>330?': oostwaarts vanaf het lentepunt · ':': oost vanaf lentepunt · ',k.mu],['λ',k.tp],[W>330?': lengte van de plaats':': lengte',k.mu]],14,H-10,{s:W>330?11.5:10.5})});
+  const all=()=>{zs(stand);zp(Object.keys(PL).find(i=>Math.abs(PL[i][0]-f)<.01&&Math.abs(PL[i][1]-la)<.01)||'');const o=st();$('f').value=f;$('l').value=la;$('fv').textContent=GM(f);$('lv').textContent=GM(Math.abs(la))+(la<0?' W':' O');$('dv').textContent=nl(o.de,0)+'°';$('av').textContent=o.al+'°';$('thv').textContent=nl(o.th,1)+'°';cA.redraw();cB.redraw();cC.redraw();
+    const q=KERN.plaatselijk(f,o.de,o.t);$('fo').innerHTML=`Greenwich-uurhoek GHA = θ − α = <b>${nl(o.gha,1)}°</b><br>Uurhoek op jouw plaats t = GHA + λ = <b>${nl(o.t,1)}°</b>${o.t<.05||o.t>359.95?': de ster staat op de lokale meridiaan.':o.t<180?': de ster staat ten westen van de lokale meridiaan.':': de ster staat ten oosten van de lokale meridiaan.'}`;
+    $('tb').innerHTML=[['Hoogte van het zenit boven de hemelequator',GM(f)],[f<0?'Hemelzuidpool boven het zuidpunt':'Hemelnoordpool boven het noordpunt',GM(Math.abs(f))],['Declinatie δ (vast)',nl(o.de,0)+'°'],['Rechte klimming α (vast)',o.al+'°'],['De ster staat nu',q.h>=0?'boven de horizon':'onder de horizon']].map(r=>`<tr><td>${r[0]}</td><td style="white-space:normal">${r[1]}</td></tr>`).join('');
+    const c=Math.acos(Math.max(-1,Math.min(1,o.N[2]*Math.sign(f||1))))/d2r;$('rs').innerHTML=`Controle met vectoren: de hoek tussen de richting naar het ${f<0?'zuidpunt en de hemelzuidpool':'noordpunt en de hemelnoordpool'} is bgcos(cos φ) = <b>${GM(f?c:0)}</b>, even groot als |φ|.${f===0?' Op de evenaar ligt de hemelas dus in de horizon.':Math.abs(f)>88?' Hier vallen zenit en pool bijna samen.':''}`};
+  const on=lagen(['ve','ho','eq','as','me','st','ph','vc'],()=>all());
+  const zs=kiezer('sd',v=>{stand=v;const van=mix,naar=v==='ho'?1:0,t0=performance.now();cancelAnimationFrame(raf);const lus=t=>{const q=Math.min(1,Math.max(0,(t-t0)/600)),e=q*q*(3-2*q);mix=van+(naar-van)*e;cA.redraw();raf=q<1?requestAnimationFrame(lus):0};raf=requestAnimationFrame(lus);zs(v)}),zp=kiezer('pl',v=>{[f,la]=PL[v];all()});
+  const sp=speler($('sp'),dt=>{const e=$('th');e.value=mod(+e.value+dt*30,360);all()});
+  $('f').addEventListener('input',()=>{f=+$('f').value;all()});$('l').addEventListener('input',()=>{la=+$('l').value;all()});['d','a','th'].forEach(i=>$(i).addEventListener('input',()=>{if(i==='th')sp.stop();all()}));
+  const gp=()=>G?[[...G.q,'z',22]]:[];P2.drag(cv2,gp,(_,x,y)=>{if(!G)return;const a=Math.atan2(G.y-y,x-G.x)/d2r;f=Math.max(-89,Math.min(89,Math.round(a)));all()});vinger(cv2,gp);
+  const lay=split3($('vw3'),$('row3'),$('sph'),$('spv'),$('fs3'),'split3-hemelsfeer');all();
+  return {redraw:all,stop:()=>{cancelAnimationFrame(raf);sp.stop();cA.stop();cB.stop();cC.stop();lay.stop()}};
+}});
+
 /* ================= WATERPASSING: VAN ACHTERBAAK NAAR VOORBAAK ================= */
 mods.push({id:'waterpassing-taw',
 html:`<div class="mod">${CSS3}${CSS3S}${FIG3('Eén slag van een waterpassing met de achterbaak op het gekende punt A, het toestel en de voorbaak op punt B, en de maatlijnen H A, h a, h b en H B','Het traject met alle slagen','Kijkerbeeld op de voorbaak met bovendraad, middendraad en onderdraad','Kijkerbeeld','Eén slag','Traject').replace('fig f3','fig f3 st')}
@@ -5000,7 +5044,7 @@ const vakken=[
   V('helmert','Helmert-transformatie (7 parameters)','Translatie, rotatie en schaal tussen twee datums, met een puntwolk die meeverschuift.','1_3_DeAarde.pptx','Elke parameter apart aan- en uitzetten')]],
  ['Astronomie',[
   V('sterrendag-zonnedag','Sterrendag en zonnedag','Waarom de aarde na 360° nog ongeveer 1° verder moet draaien voor de zon weer op haar plaats staat.','syllabus GAC, H2, 2.3.3; 2_1_Astronomie.pptx','Tijd laten lopen, overdrijving instellen',1),
-  V('hemelbol','De hemelbol','Universele (rechte klimming, declinatie) tegenover plaatselijke coördinaten (azimut, hoogte).','2_1_Astronomie.pptx','Breedte van de waarnemer en sterrentijd draaien'),
+  V('hemelsfeer','De hemelsfeer','Hemelas, hemelequator, zenit, nadir, horizon en lokale meridiaan op één draaibare figuur, met de aarde in het midden.','syllabus GAC, H2, 2.2 en 2.4.1; 2_1_Astronomie.pptx','Breedte, ster en sterrentijd kiezen, zenit slepen',1),
   V('breedte-poolster-zon','Breedte bepalen met poolster en zon','Hoogte van de poolster = breedte; middagzon met declinatie per seizoen.','2_2_Astronomie.pptx','Breedte en datum kiezen',1),
   V('lengte-zon','Lengte bepalen met de zon','Tijdverschil van de culminatie tegenover Greenwich, 15° per uur.','2_2_Astronomie.pptx, 2_3_Astronomie.pdf','Plaats op de wereldbol aanklikken')]],
  ['Cartografie',[
