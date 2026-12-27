@@ -268,6 +268,25 @@ const GLOS={
  [/^ψ$/,'Geocentrische breedte ψ','De hoek tussen het equatorvlak en de lijn van het punt naar het middelpunt van de ellipsoïde. Ze is iets kleiner dan φ, behalve aan evenaar en pool.'],
  [/^normaal$/,'Normaal','De lijn loodrecht op het ellipsoïdeoppervlak in het punt. Op een ellipsoïde gaat ze in het algemeen niet door het middelpunt.'],
  [/^P$/,'Punt P','Het punt op de ellipsoïde waarvoor φ en ψ berekend worden.']],
+'kaarthoek-nieuw-punt':[
+ [/^φ_vorig$/,'Vorige kaarthoek','De kaarthoek van de zijde waarlangs je in het station aankomt.'],
+ [/^φ_nieuw$/,'Nieuwe kaarthoek','De kaarthoek van de zijde naar het nieuwe punt: φ_vorig + β min een halve cirkel.'],
+ [/^φ\(/,'Kaarthoek van een zijde','De eerste letter is het vertrekpunt, de tweede het punt waar je naar kijkt.'],
+ [/^φ/,'Kaarthoek φ','De hoek vanaf de Y-as (noord) tot de zijde, in wijzerzin. Elders in de cursus ψ of g.'],
+ [/^N/,'Noordlijn','Evenwijdig met de Y-as. Elke kaarthoek vertrekt van hier.'],
+ [/^β$/,'Gemeten hoek β','Vanaf het achterpunt tot het nieuwe punt, in wijzerzin. Bij de insnijding: de hoek in B.'],
+ [/^α$/,'Gemeten hoek α','De hoek in A tussen de basis AB en de richting naar P.'],
+ [/^(β − (200|180)|(200|180) − β)$/,'Het groene stuk','Wat er na een halve cirkel nog overblijft of te kort is. Enkel dit verandert de kaarthoek.'],
+ [/^(200|180)$/,'Halve cirkel','Van het achterpunt tot het verlengde is het altijd een halve cirkel: 200 gon of 180°.'],
+ [/^vorige zijde$/,'Vorige zijde','De zijde van het vorige station naar dit station.'],
+ [/^verlengde$/,'Verlengde','De vorige zijde doorgetrokken. Het verlengde heeft dezelfde kaarthoek als de vorige zijde.'],
+ [/^d = /,'Afstand d','De horizontale afstand tot het nieuwe punt, in meter.'],
+ [/^ΔX/,'ΔX','Hoeveel het nieuwe punt oostelijker ligt: d · sin φ.'],
+ [/^ΔY/,'ΔY','Hoeveel het nieuwe punt noordelijker ligt: d · cos φ.'],
+ [/^[XY] = /,'Coördinaat','De coördinaat van het station plus het verschil.'],
+ [/^STA_\d/,'Station STA','Een gekend opstelpunt.'],
+ [/^P(_\d)?( \(.*)?$/,'Punt P','Een nieuw punt, bepaald vanuit het station ervoor.'],
+ [/^[AB]( \(.*)?$/,'Gekend punt','Een punt met gekende coördinaten.']],
 'polair-rechthoekig':[
  [/^A$/,'Punt A','Het vertrekpunt: van hieruit meet je de kaarthoek en de afstand.'],
  [/^B$/,'Punt B','Het punt waarvan je de richting en de afstand vanuit A zoekt.'],
@@ -282,7 +301,30 @@ const GLOS={
  [/^ℓAB$/,'Afstand ℓAB','De horizontale afstand tussen A en B: ℓ = √(ΔX² + ΔY²).'],
  [/^ψBA$/,'Kaarthoek ψBA','De omgekeerde richting, van B naar A: 200 gon verschil met ψAB.'],
  [/^ψAB$/,'Kaarthoek ψAB','De hoek van het noorden (Y-as) naar de richting A→B, wijzerzin, in gon van 0 tot 400. De omgekeerde richting is ψBA = ψAB ± 200 gon.']],
+'waterpassing-taw':[
+ [/^H_A$/,'Gekende hoogte H_A','De hoogte van het punt onder de achterbaak, gemeten vanaf het nulpunt.'],
+ [/^h_a$/,'Aflezing h_a op de achterbaak','Zoveel ligt de vizierlijn boven punt A. In de cursustabellen heet deze aflezing A.'],
+ [/^h_b$/,'Aflezing h_b op de voorbaak','Zoveel ligt punt B onder de vizierlijn. In de cursustabellen heet deze aflezing V.'],
+ [/^H_B$/,'Gezochte hoogte H_B','H_A + h_a − h_b. Dit wordt de gekende hoogte van de volgende slag.'],
+ [/^vizierlijnhoogte/,'Vizierlijnhoogte','De hoogte van de horizontale vizierlijn: H_A + h_a. Ze is op beide baken gelijk.'],
+ [/^achterbaak$/,'Achterbaak','De baak op het punt waarvan je de hoogte al kent.'],
+ [/^voorbaak$/,'Voorbaak','De baak op het punt waarvan je de hoogte zoekt.'],
+ [/^TAW-nulpunt/,'TAW-nulpunt','Het nulpunt van de Tweede Algemene Waterpassing, het Belgische hoogtestelsel.'],
+ [/^relatief nulpunt/,'Relatief nulpunt','Zelf gekozen: de dorpel krijgt peil 10,000. Een relatief peil is geen TAW-hoogte.'],
+ [/^hoogte-as onderbroken$/,'Onderbroken as','Tussen het nulpunt en het terrein is een stuk van de hoogte weggelaten.'],
+ [/^(A = )?DG32$/,'DG32','Het hoogtemerk met gekende hoogte 10,981 m TAW.'],
+ [/^([AB] = )?W\d$/,'Wisselpunt','Een tijdelijk punt: eerst voorbaak, daarna achterbaak van de volgende slag.'],
+ [/^([AB] = )?dorpel$/,'Dorpel','Het punt waarvan je de TAW-hoogte zoekt.'],
+ [/^(\d|slag \d)$/,'Slag','Eén opstelling van het toestel, met een achterbaak en een voorbaak.'],
+ [/^BD/,'Bovendraad BD','De bovenste korte draad in de kijker.'],
+ [/^MD/,'Middendraad MD','De draad waarop je de hoogte afleest. MD = (BD + OD) / 2.'],
+ [/^OD/,'Onderdraad OD','De onderste korte draad in de kijker.'],
+ [/^(afstand|100 · )/,'Afstand uit de draden','100 · (BD − OD): de afstand van het toestel tot de baak.'],
+ [/^gewenst/,'Gewenst peil','De hoogte die je op het terrein wilt uitzetten.'],
+ [/^[\d,]+ m (omhoog|omlaag)$/,'Verplaatsing','Zoveel moet het punt hoger of lager om op het gewenste peil te liggen.']],
 'doorgaande-waterpassing':[
+ [/^H \d/,'Berekende hoogte H','De hoogte van dit punt, nog niet vereffend.'],
+ [/^vizier/,'Vizierlijnhoogte','Hoogte van het vorige punt plus de achterwaartse aflezing A. Trek V af en je hebt de hoogte van het volgende punt.'],
  [/^A \d/,'Achterwaartse aflezing (A)','De aflezing op de baak terug naar het punt met de gekende of al berekende hoogte. Δh = A − V.'],
  [/^V \d/,'Voorwaartse aflezing (V)','De aflezing op de baak vooruit naar het volgende punt. Δh = A − V; is A groter dan V, dan stijgt het terrein.'],
  [/^W\d+$/,'Wisselpunt','Een tijdelijk punt (op een baakvoet of spijker) waar de baak blijft staan terwijl het instrument verplaatst: eerst voorwaarts, daarna achterwaarts afgelezen.'],
@@ -296,6 +338,71 @@ const GLOS={
  [/^dB = /,'Afstand dB','De horizontale afstand van het instrument tot baak B. Met dA = dB valt de collimatiefout weg in Δh.'],
  [/^A$/,'Baak A','De achterwaartse baak, op het punt met gekende hoogte.'],
  [/^B$/,'Baak B','De voorwaartse baak, op het punt waarvan je de hoogte zoekt.']],
+'merkwaardige-getallen':[
+[/^Sin-as$/,'Sin-as','De verticale as door O. Hier lees je de sinus af.'],
+ [/^Cos-as$/,'Cos-as','De horizontale as door O. Hier lees je de cosinus af.'],
+ [/^Tan-as$/,'Tan-as','De verticale raaklijn in x = 1. Hier lees je de tangens af op het verlengde van het been.'],
+ [/^Cotan-as$/,'Cotan-as','De horizontale raaklijn in y = 1. Hier lees je de cotangens af op het verlengde van het been.'],
+ [/^sin( .*)?$/,'Sinus','De hoogte van het punt op de cirkel, gemeten op de Sin-as.'],
+ [/^cos( .*)?$/,'Cosinus','De afstand links of rechts van O, gemeten op de Cos-as.'],
+ [/^tan( .*)?$/,'Tangens','sin / cos: het stuk op de Tan-as tot het (verlengde) been.'],
+ [/^cot(an)?( .*)?$/,'Cotangens','cos / sin: het stuk op de Cotan-as tot het (verlengde) been.'],
+ [/^I$/,'Kwadrant I','0–90°: alles is positief.'],
+ [/^II$/,'Kwadrant II','90–180°: enkel de sinus is positief.'],
+ [/^III$/,'Kwadrant III','180–270°: tangens en cotangens zijn positief.'],
+ [/^IV$/,'Kwadrant IV','270–360°: enkel de cosinus is positief.']],
+'discriminant':[
+[/^4a²t²$/,'Vierkant 4a²t²','Een echt vierkant met zijde 2at.'],
+ [/^2abt$/,'Rechthoek 2abt','Zijden 2at en b. Er zijn er twee, samen 4abt.'],
+ [/^b²$/,'De hoek b²','Dit stuk ontbreekt om het vierkant vol te maken.'],
+ [/^2at$/,'Zijde 2at','De zijde van het vierkant 4a²t².'],
+ [/^b$/,'Zijde b','De breedte van de twee rechthoeken.'],
+ [/^D = /,'Discriminant D','D = b² − 4ac: de oppervlakte van het hele vierkant.'],
+ [/^√D/,'Wortel uit D','De zijde van het hele vierkant.'],
+ [/^geen [tu]$/,'D < 0','Een vierkant met een negatieve oppervlakte bestaat niet, dus is er geen oplossing.']],
+'afgeleide':[
+[/^A$/,'Punt A','Het punt (a; f(a)) waar je de helling wilt kennen.'],
+ [/^B$/,'Punt B','Het punt (a + h; f(a + h)), een stukje verder op de grafiek.'],
+ [/^h$/,'Stap h','De horizontale afstand van A tot B. Hij wordt nooit 0, enkel kleiner en kleiner.'],
+ [/^a$/,'Plaats a','De x-coördinaat van A.'],
+ [/^a \+ h$/,'Plaats a + h','De x-coördinaat van B.'],
+ [/^koorde AB$/,'Koorde AB','De rechte door A en B. Haar helling is (f(a + h) − f(a)) / h.'],
+ [/^raaklijn/,'Raaklijn in A','De rechte die overblijft als B naar A loopt. Haar helling is f′(a).'],
+ [/^f\(a \+ h\) − f\(a\)$/,'Verschil in hoogte','Hoeveel f(x) verandert over de stap h.'],
+ [/^f′\(a\) = /,'Afgeleide in a','De helling van de raaklijn, hier getekend als hoogte.'],
+ [/^top$/,'Top','f′ gaat van positief naar negatief: f stijgt en daalt daarna.'],
+ [/^dal$/,'Dal','f′ gaat van negatief naar positief: f daalt en stijgt daarna.'],
+ [/^geen top of dal$/,'Geen top of dal','f′ is 0 maar wisselt niet van teken: f blijft stijgen.']],
+'spiegels':[
+[/^F$/,'Brandpunt F','Stralen evenwijdig met de hoofdas gaan na terugkaatsing door F, of lijken ervan te komen.'],
+ [/^M$/,'Krommingsmiddelpunt M','Het middelpunt van de bol waar de spiegel een stukje van is.'],
+ [/^O$/,'Spiegelmiddelpunt O','Het punt waar de hoofdas de spiegel snijdt.'],
+ [/^h$/,'Hoofdas h','De rechte door M en O.'],
+ [/^I$/,'Invalspunt I','Het punt waar de straal de spiegel raakt.'],
+ [/^î/,'Invalshoek î','De hoek tussen de invallende straal en de normaal.'],
+ [/^t̂/,'Terugkaatsingshoek t̂','De hoek tussen de teruggekaatste straal en de normaal.'],
+ [/^normaal/,'Normaal n','Staat loodrecht op de spiegel. Bij een bolle of holle spiegel is dat de straal IM.'],
+ [/^v = /,'Voorwerpsafstand v','De afstand van O tot het voorwerp.'],
+ [/^b = /,'Beeldsafstand b','De afstand van O tot het beeld. Negatief: het beeld ligt achter de spiegel.'],
+ [/^G = /,'Vergroting G','Hoeveel keer het beeld groter is. Negatief: omgekeerd.'],
+ [/^f = /,'Brandpuntsafstand f','De helft van de kromtestraal: f = r/2.'],
+ [/^r = /,'Kromtestraal r','De straal van de bol waar de spiegel een stukje van is.'],
+ [/^voorwerp$/,'Voorwerp','Wat je voor de spiegel zet.'],
+ [/^beeld$/,'Beeld','Waar de stralen (of hun verlengden) elkaar snijden.'],
+ [/^[123] ·/,'Karakteristieke straal','Een straal waarvan je de weg na terugkaatsing vooraf kent. Twee volstaan, de derde is een controle.']],
+'lenzen':[
+[/^F$/,'Brandpunt F','Aan de beeldzijde bij een bolle lens. Evenwijdige stralen gaan erdoor, of lijken ervan te komen.'],
+ [/^F′$/,'Brandpunt F′','Het andere brandpunt, even ver van O als F.'],
+ [/^O$/,'Optisch middelpunt O','Een straal door O gaat rechtdoor.'],
+ [/^C$/,'Punt C','Waar straal 1 de lens raakt.'],
+ [/^V′?$/,'Voorwerp VV′','V ligt op de hoofdas, V′ is de top.'],
+ [/^B′?$/,'Beeld BB′','B ligt op de hoofdas, B′ is de top: daar snijden de drie stralen (of hun verlengden).'],
+ [/^v = /,'Voorwerpsafstand v','De afstand van de lens tot het voorwerp.'],
+ [/^b = /,'Beeldsafstand b','De afstand van de lens tot het beeld. Positief: reëel. Negatief: virtueel.'],
+ [/^f( = .*)?$/,'Brandpuntsafstand f','De afstand van O tot het brandpunt. Negatief bij een holle lens.'],
+ [/^G = /,'Vergroting G','−b/v. Positief: rechtopstaand. Negatief: omgekeerd.'],
+ [/^2f$/,'Dubbele brandpuntsafstand','Staat het voorwerp hier, dan is het beeld even groot.'],
+ [/^[123] ·/,'Kenmerkende straal','Een straal waarvan je de weg vooraf kent. Twee volstaan, de derde is een controle.']],
 'eenheidscirkel':[
  [/^I$/,'Kwadrant I','0–90° (0–100 gon): sin, cos en tan zijn positief.'],
  [/^II$/,'Kwadrant II','90–180° (100–200 gon): sin positief, cos en tan negatief.'],
@@ -442,12 +549,17 @@ const GLOS={
  [/^gemiddelde$/,'Gemiddelde','Het gemiddelde van alle meetuitkomsten. De afstand tot de ware waarde is de systematische afwijking.'],
  [/^Verdeling/,'Verdeling van de afwijkingen','Histogram van de X-afwijkingen. Een smalle verdeling betekent een hoge precisie; een verschoven verdeling een systematische afwijking.']],
 'polygonatie':[
+ [/^(g = )?[\d,]+$/,'Kaarthoek g','De richting van de volgende zijde, vanaf het noorden in wijzerzin, in gon: vorige g − 200 + α.'],
+ [/^[123]$/,'Polygoonpunt','Een nieuw punt waarvan je de coördinaten berekent uit de gemeten hoeken en afstanden.'],
  [/^O$/,'Oriëntatiepunt O','Een gekend punt waarop je vanuit A de eerste richting meet. Zo ken je de kaarthoek waarmee de polygoon start.'],
  [/^A$/,'Beginpunt A','Het gekende punt waar de polygoon start.'],
  [/^B$/,'Eindpunt B (gekend)','Het gekende punt waar de polygoon aansluit. Met de gekende ligging van B controleer je de meting.'],
  [/^C$/,'Polygoonpunt','Een tussenliggend punt waarvan je de coördinaten berekent uit de gemeten hoeken en afstanden.'],
  [/^B′$/,'Berekend B′','Waar je rekening het eindpunt doet uitkomen. De afstand B′B is de lineaire sluitfout.']],
 'insnijding':[
+ [/^φ\((AB|BA)\)$/,'Kaarthoek van de basis','Uit de coördinaten van A en B, gemeten vanaf het noorden in wijzerzin.'],
+ [/^φ\([AB]P\)$/,'Kaarthoek naar P','De kaarthoek van de basis, plus of min de gemeten hoek, naargelang de kant waar P ligt.'],
+ [/^[αβ]$/,'Gemeten hoek','De hoek tussen de basis AB en de richting naar P.'],
  [/^[AB]$/,'Gekend punt','Een punt met gekende coördinaten. Bij voorwaartse insnijding meet je vanuit dit punt de richting naar P.'],
  [/^C$/,'Gekend punt C','Bij achterwaartse insnijding het derde gekende punt: vanuit P meet je de hoeken tussen A, B en C.'],
  [/^P$/,'Nieuw punt P','Het punt dat je bepaalt uit hoekmetingen alleen. De blauwe wolk toont de spreiding door meetfouten.']],
@@ -704,12 +816,14 @@ const LET={
 const SYMS={
  'bol-sinusregel':{_:'A B C O D E P a b c',h:['Hoogte h','De loodrechte afstand van hoekpunt C tot het vlak OAB.']},
  'vlakke-sinusregel':{_:'A B C P h a b c',x:['Hoek x','Een willekeurige hoek. sin(200 gon − x) = sin x geldt altijd.']},
+ 'kaarthoek-nieuw-punt':{_:'A B P AB BA AP BP PA PB',φ:['Kaarthoek φ','De hoek vanaf het noorden tot de zijde, in wijzerzin. Elders ψ of g.'],β:['Gemeten hoek β','Vanaf het achterpunt tot het nieuwe punt, in wijzerzin.'],α:['Gemeten hoek α','De hoek in A tussen de basis en de richting naar P.'],d:['Afstand d','De horizontale afstand van het station tot het nieuwe punt, in meter.'],ΔX:['Verschil ΔX','d · sin φ: hoeveel het nieuwe punt oostelijker ligt.'],ΔY:['Verschil ΔY','d · cos φ: hoeveel het nieuwe punt noordelijker ligt.'],ψ:LET.psi,g:['Kaarthoek g','Zelfde hoek als φ, zoals de slides van H16 hem noemen.'],X:LET.X,Y:LET.Y},
  'polair-rechthoekig':{_:'A B',ψ:LET.psi,ψBA:['Kaarthoek ψBA','De omgekeerde richting, van B naar A.'],ℓ:['Afstand ℓ','De horizontale afstand tussen A en B, in meter.'],AB:['Van A naar B','De index zegt van welk punt je vertrekt en naar welk punt je kijkt.'],BA:['Van B naar A','De omgekeerde richting van AB: 200 gon verschil.'],ΔX:['Verschil ΔX','XB − XA: hoeveel B oostelijker ligt dan A.'],ΔY:['Verschil ΔY','YB − YA: hoeveel B noordelijker ligt dan A.'],X:LET.X,Y:LET.Y},
  'precisie-nauwkeurigheid':{σ:['Spreiding σ','De standaardafwijking waarmee de metingen gesimuleerd worden: hoe ver ze typisch uit elkaar liggen.'],s:LET.s},
  'polygonatie':{_:'O A B B′',α:['Gemeten hoek α','De hoek die je op een station meet tussen de vorige en de volgende zijde, in gon.'],ℓ:['Afstand ℓ','De gemeten lengte van een zijde, in meter.'],g:['Kaarthoek g','De richting van een zijde vanaf het noorden, in wijzerzin, in gon.'],σ:LET.sig,ψ:LET.psi,BC:['Van B naar C','De richting van het gekende punt B naar het volgende gekende punt.'],f:['Sluitfout f','Berekende min gekende waarde in het eindpunt.'],X:LET.X,Y:LET.Y,i:LET.i},
  'doorgaande-waterpassing':{A:['A: aflezing of beginpunt','In Δh = A − V is A de achterwaartse aflezing. In de punten is A het gekende beginpunt.'],V:['Voorwaartse aflezing V','De aflezing op de baak in de richting waarin je verder gaat.'],B:['Eindpunt B','Het gekende punt waar de waterpassing eindigt.'],Δh:LET.dh,H:['Hoogte H','De hoogte van een punt boven het nulvlak, in meter.'],v:['Correctie v','Wat je bij de berekende hoogte optelt om de sluitfout te verdelen.'],σ:LET.sig,Σ:LET.som,ΣL:['Afgelegde weg ΣL','De som van alle afstanden tot en met dit punt.'],ε:['Sluitfout ε','Het verschil tussen de berekende en de gekende hoogte van het eindpunt.'],L:['Lengte L','De totale lengte van het traject. In de tolerantie in kilometer.'],i:LET.i},
+ 'waterpassing-taw':{A:['A: punt of aflezing','A is het punt met gekende hoogte. In Δh = A − V is A de achterwaartse aflezing.'],V:['Voorwaartse aflezing V','In de cursustabellen de aflezing op de voorbaak, hier h_b.'],B:['Punt B','Het punt waarvan je de hoogte zoekt.'],Δh:LET.dh,H:['Hoogte H','Hoogte van een punt boven het nulpunt. De index zegt welk punt.'],h:['Aflezing h','Wat je op de baak afleest, in meter: h_a achter, h_b voor.']},
  'waterpasinstrument':{A:['A: aflezing of baak','In Δh = A − V is A de achterwaartse aflezing. In dA is A de achterste baak.'],V:['Voorwaartse aflezing V','De aflezing op de voorste baak.'],B:['Baak B','De baak op het tweede punt.'],Δh:LET.dh,α:['Collimatiefout α','De kleine hoek tussen de vizierlijn en de echte horizontale.'],d:['Afstand d','De afstand van het toestel tot een baak, in meter.'],Z:['Hoogte Z','De lokale hoogte van een punt, in meter.']},
- 'insnijding':{_:'A B C P',σ:LET.sig,α:['Hoek α','De gemeten hoek in A, tussen de basis en de richting naar P.'],β:['Hoek β','De gemeten hoek in B, tussen de basis en de richting naar P.'],γ:['Snijhoek γ','De hoek waaronder de twee richtingen elkaar in P snijden. Rond 100 gon is het best.']},
+ 'insnijding':{_:'A B C P AB BA AP BP',φ:['Kaarthoek φ','De richting vanaf het noorden, in wijzerzin, in gon.'],σ:LET.sig,α:['Hoek α','De gemeten hoek in A, tussen de basis en de richting naar P.'],β:['Hoek β','De gemeten hoek in B, tussen de basis en de richting naar P.'],γ:['Snijhoek γ','De hoek waaronder de twee richtingen elkaar in P snijden. Rond 100 gon is het best.']},
  'gelijkvormigheid':{x:['Lokale x','De eerste coördinaat in je eigen, lokale stelsel.'],y:['Lokale y','De tweede coördinaat in je eigen, lokale stelsel.'],X:['X in het doelstelsel','De omgezette coördinaat naar het oosten.'],Y:['Y in het doelstelsel','De omgezette coördinaat naar het noorden.'],s:['Schaal s','Verhouding tussen een afstand in het doelstelsel en dezelfde afstand in het lokale stelsel. Hier dus geen standaardafwijking.'],d:['Afstand d','De afstand tussen de twee paspunten, in het bron- of het doelstelsel.'],α:['Rotatie α','De hoek waarover het lokale stelsel gedraaid wordt.'],Ψ:['Kaarthoek Ψ','De richting tussen de twee paspunten, gemeten in elk stelsel.'],i:LET.i},
  'foutenvoortplanting':{_:'A P',σ:['Standaardafwijking σ','De typische grootte van een toevallige fout. De index zegt waarop: d = afstand, ψ = hoek, l = lengterichting, q = dwarsrichting.'],ψ:LET.psi,d:['Afstand d','De afstand van standplaats A tot het uit te zetten punt P.'],Σ:LET.som,'∂':['Partiële afgeleide ∂','Hoe sterk het resultaat verandert als je alleen die ene grootheid een beetje wijzigt.'],f:['Functie f','De formule waarmee je het resultaat uit de metingen berekent.'],l:['Lengterichting l','De richting van A naar P.'],q:['Dwarsrichting q','De richting loodrecht op de lijn van A naar P.'],x:['Gemeten grootheid x','Een van de metingen in de formule, zoals een afstand of een hoek.'],X:LET.X,Y:LET.Y,i:LET.i},
  'geoide-hoogtes':{_:'h H N'},
@@ -723,6 +837,11 @@ const SYMS={
  'betrouwbaarheidsinterval':{n:LET.n,μ:LET.mu,σ:LET.sig,s:LET.s,x̄:LET.xs,ν:LET.nu,t:['Factor t','Hoeveel standaardfouten je links en rechts van x̄ neemt als je σ met s schat. Hangt af van ν.'],z:['Factor z','Hoeveel standaardfouten je links en rechts van x̄ neemt als σ gekend is: 1,96 bij 95 %.']},
  'hypothesetest':{'H₀':LET.H0,'H₁':['Alternatieve hypothese H₁','Wat je besluit als de data H₀ niet steunen. In je cursus en in de flowchart heet ze Hₐ.'],α:LET.al,β:['Fout van de tweede soort β','De kans dat je H₀ behoudt terwijl er wel een verschil is.'],p:LET.p,'p-waarde':LET.p,μ:LET.mu,'μ₀':LET.mu0,x̄:LET.xs,σ:LET.sig,n:LET.n,z:['Testwaarde z','Hoeveel standaardfouten x̄ van μ₀ ligt, als σ gekend is.']},
  'regressie':{ŷ:['Voorspelde waarde ŷ','De y-waarde die de regressielijn geeft voor een bepaalde x.'],y:['Afhankelijke variabele y','Wat je wilt voorspellen, hier de prijs.'],x:['Verklarende variabele x','Waarmee je voorspelt, hier de woonoppervlakte.'],a:['Helling a','Hoeveel y verandert als x met 1 toeneemt.'],b:['Intercept b','Het snijpunt met de y-as: de waarde van y als x = 0.'],r:['Correlatiecoëfficiënt r','Sterkte van het lineaire verband, van −1 (perfect dalend) tot 1 (perfect stijgend).'],'r²':['Determinatiecoëfficiënt r²','Het deel van de spreiding in y dat de lijn verklaart, van 0 tot 1.'],RMSE:['Foutenmarge RMSE','Root mean square error: de typische afstand van de punten tot de lijn, in de eenheid van y.'],Σ:LET.som,x̄:LET.xs,ȳ:['Gemiddelde ȳ','Het gemiddelde van alle y-waarden.']},
+ 'merkwaardige-getallen':{_:'O I II III IV',α:['Hoek α','De hoek vanaf de positieve Cos-as, tegen de wijzers van de klok in.'],sin:['Sinus','De hoogte van het punt op de cirkel.'],cos:['Cosinus','De afstand links of rechts van O.'],tan:['Tangens','sin gedeeld door cos.'],cotan:['Cotangens','cos gedeeld door sin.'],sec:['Secans','1 gedeeld door cos.'],cosec:['Cosecans','1 gedeeld door sin.']},
+ 'discriminant':{_:'a b c t x u',D:['Discriminant D','b² − 4ac: de oppervlakte van het hele vierkant.']},
+ 'afgeleide':{_:'A B x y a h',f:['Functie f','De functie waarvan je de helling zoekt.']},
+ 'spiegels':{_:'F M O I h n',v:['Voorwerpsafstand v','De afstand van O tot het voorwerp.'],b:['Beeldsafstand b','De afstand van O tot het beeld.'],f:['Brandpuntsafstand f','De helft van de kromtestraal.'],r:['Kromtestraal r','De straal van de bol.'],G:['Vergroting G','Grootte van het beeld gedeeld door die van het voorwerp.']},
+ 'lenzen':{_:'F O C V B',v:['Voorwerpsafstand v','De afstand van de lens tot het voorwerp.'],b:['Beeldsafstand b','De afstand van de lens tot het beeld.'],f:['Brandpuntsafstand f','De afstand van O tot het brandpunt.'],G:['Vergroting G','−b/v: hoeveel keer groter het beeld is.'],S:['Sterkte S','1/f met f in meter, in dioptrie (dpt).']},
  'eenheidscirkel':{π:LET.pi,sin:['Sinus','De verticale coördinaat van het punt op de eenheidscirkel.'],cos:['Cosinus','De horizontale coördinaat van het punt op de eenheidscirkel.'],tan:['Tangens','sin gedeeld door cos: de helling van de straal.']},
  'hemelbol':{φ:['Breedte φ','De geografische breedte van de waarnemer. Even groot als de hoogte van de hemelpool boven de horizon.'],δ:['Declinatie δ','De hoek van een ster boven (+) of onder (−) de hemelequator.'],h:['Hoogte h','De hoek van de ster boven de horizon. 90° is recht boven je.'],A:['Azimut A','De richting van de ster langs de horizon, vanaf het noorden in wijzerzin.'],t:['Uurhoek t','De hoek van de ster ten westen van de meridiaan. Neemt 15° per uur toe.']},
  'breedte-poolster-zon':{φ:LET.phi,δ:['Declinatie δ','De hoek van de zon boven (+) of onder (−) de hemelequator op die dag.'],h:['Gemeten hoogte h','De hoek van de poolster of de middagzon boven de horizon.'],N:['Dagnummer N','De hoeveelste dag van het jaar het is. In de tekening is N het noorden.']},
@@ -754,8 +873,8 @@ function setupCanvas(cv,draw0){
   const gl=GLOS[HUIDIG];if(gl){cv._gl=gl;cv._lab=[];glosHover(cv)}
   const draw=(c,w,h)=>{if(cv._gl)cv._lab=[];draw0(c,w,h)};
   const fit=()=>{const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;H=r.height;if(!W||!H)return;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);draw(ctx,W,H)};
-  const ro=new ResizeObserver(fit);ro.observe(cv);
-  return {redraw:()=>W&&draw(ctx,W,H),stop:()=>ro.disconnect()};
+  const ro=new ResizeObserver(fit),lt=()=>W&&draw(ctx,W,H);ro.observe(cv);document.fonts?.addEventListener('loadingdone',lt); /* hertekent zodra het lettertype binnen is */
+  return {redraw:lt,stop:()=>{ro.disconnect();document.fonts?.removeEventListener('loadingdone',lt)}};
 }
 function glosTip(){let t=$('gtip');if(!t){t=document.createElement('div');t.id='gtip';t.setAttribute('role','tooltip');t.hidden=true;document.body.appendChild(t)}return t}
 function glosHover(cv){
@@ -1053,15 +1172,19 @@ html:`<div class="mod">
 <div class="inp" style="grid-template-columns:1fr 1fr"><label>Grove fout<select id="gt" class="btn" style="text-align:start"><option value="">Geen</option><option value="h">Hoek +0,100 gon</option><option value="l">Afstand +0,100 m</option></select></label><label>Waar<select id="gw" class="btn" style="text-align:start"></select></label></div>
 <div class="btns"><button class="btn pri" id="nw">Nieuwe metingen</button></div>
 <div class="scroll"><table class="tbl"><thead><tr><th>Station</th><th>α (gon)</th><th>ℓ (m)</th><th>g (gon)</th><th>X (m)</th><th>Y (m)</th></tr></thead><tbody id="tb"></tbody></table></div>
+<div class="sec">Kaarthoek in station</div>
+<div class="btns" id="stn" role="group" aria-label="Station kiezen">${['A','1','2','3'].map((n,i)=>`<button class="btn" type="button" data-i="${i}">${n}</button>`).join('')}</div>
+<div class="result" id="gk" aria-live="polite"></div>
 <div class="result" id="rs"></div>
 <p class="note" id="ins"></p>
-<p class="note">Rekenregel: g<sub>i</sub> = g<sub>i−1</sub> − 200 + α<sub>i</sub>, met g<sub>0</sub> de kaarthoek van O naar A; daarna X<sub>i</sub> = X<sub>i−1</sub> + ℓ<sub>i</sub>·sin g<sub>i</sub> en Y<sub>i</sub> = Y<sub>i−1</sub> + ℓ<sub>i</sub>·cos g<sub>i</sub>. De tolerantie en de vereffening van de sluitfout zie je in Meetmethodes 02. Coördinaten zijn voorbeeldwaarden.<br><b>Bron:</b> MM01_16 Polygonatie.</p>
+<p class="note">Rekenregel: g<sub>i</sub> = g<sub>i−1</sub> − 200 + α<sub>i</sub>, met g<sub>0</sub> de kaarthoek van O naar A; daarna X<sub>i</sub> = X<sub>i−1</sub> + ℓ<sub>i</sub>·sin g<sub>i</sub> en Y<sub>i</sub> = Y<sub>i−1</sub> + ℓ<sub>i</sub>·cos g<sub>i</sub>. De tolerantie en de vereffening van de sluitfout zie je in Meetmethodes 02. Coördinaten zijn voorbeeldwaarden. Klik in de tekening op een station om de berekening van g te zien. Stap voor stap: <a href="#kaarthoek-nieuw-punt">Kaarthoek naar een nieuw punt</a>, waar g de naam φ krijgt en α de naam β.<br><b>Bron:</b> MM01_16 Polygonatie.</p>
 </aside></div>`,
 init(){
   const O=[1000,1250],A=[1050,1100],B=[1450,1120],C=[1520,1260],TP=[[1150,1160],[1262,1108],[1358,1172]];
   const S=[A,...TP,B],names=['A','1','2','3','B'],ps=(p,q)=>mod400(Math.atan2(q[0]-p[0],q[1]-p[1])/G);
   const alpha=S.map((s,j)=>{const back=j?S[j-1]:O,next=j<4?S[j+1]:C;return mod400(ps(s,next)-ps(s,back))});
   const len=S.slice(0,4).map((s,j)=>Math.hypot(S[j+1][0]-s[0],S[j+1][1]-s[1]));
+  let kies=1,plek=[];
   let seed=3,Z=[];const gen=()=>{const r=rng(seed);Z=Array.from({length:9},()=>gauss(r))};gen();
   const sa=slider('sa',v=>v.toFixed(1).replace('.',',')+' mgon'),sl=slider('sl',v=>v+' mm'),gt=$('gt'),gw=$('gw');
   const fillW=()=>{gw.innerHTML=gt.value==='l'?['A–1','1–2','2–3','3–B'].map((t,i)=>`<option value="${i}">zijde ${t}</option>`).join(''):names.slice(0,4).map((t,i)=>`<option value="${i}">station ${t}</option>`).join('');gw.disabled=!gt.value};fillW();
@@ -1078,7 +1201,11 @@ init(){
     const P=p=>[ox+(p[0]-x0)*sc,H-oy-(p[1]-y0)*sc];
     const pl=(pts,cl,w,dash)=>{ctx.beginPath();ctx.setLineDash(dash||[]);pts.forEach((p,i)=>{const q=P(p);i?ctx.lineTo(...q):ctx.moveTo(...q)});ctx.strokeStyle=cl;ctx.lineWidth=w;ctx.stroke();ctx.setLineDash([])};
     pl([O,A],k.ink,1.5,[6,4]);pl([B,C],k.ink,1.5,[6,4]);pl(S,k.mu,1,[2,4]);pl(cp,k.bk,3);
-    [[O,'O'],[A,'A'],[B,'B'],[C,'C']].forEach(([p,t])=>{const q=P(p);Tri(ctx,q[0],q[1],9,k.ink);T(ctx,t,q[0],q[1]-14,k.ink,{w:800,s:15,a:'center'})});
+    plek=cp.slice(0,4).map(P);const gr=Math.max(17,Math.min(28,W/26));
+    plek.forEach(([x,y],i)=>{const a=i===kies,gi=rows[i].g,q=gi*G*.3-Math.PI/2;NL(ctx,x,y,gr+12,k.mu);HB(ctx,x,y,gr,0,gi,k.tp,a?4:2);P2.lab(ctx,k,x+(gr+8)*Math.cos(q),y+(gr+8)*Math.sin(q)+2,(a?'g = ':'')+nl(gi,1),k.tp)});
+    {const vg=kies?rows[kies-1].g:ps(O,A),raw=vg-200+am[kies];$('gk').innerHTML=`Station ${names[kies]}: g = vorige g − 200 + α = ${nl(vg,4)} − 200 + ${nl(am[kies],4)}${raw<0?' + 400':raw>=400?' − 400':''} = <b>${nl(rows[kies].g,4)} gon</b>${kies?'':'<br>De vorige g is hier de kaarthoek van O naar A.'}`;
+      $('stn').querySelectorAll('button').forEach((b,i)=>{b.classList.toggle('pri',i===kies);b.setAttribute('aria-pressed',i===kies)})}
+    [[O,'O'],[A,'A'],[B,'B'],[C,'C']].forEach(([p,t])=>{const q=P(p),onder=t==='A';if(onder){Tri(ctx,q[0],q[1],9,k.ink);T(ctx,t,q[0],q[1]+26,k.ink,{w:800,s:15,a:'center'});return}Tri(ctx,q[0],q[1],9,k.ink);T(ctx,t,q[0],q[1]-14,k.ink,{w:800,s:15,a:'center'})});
     cp.slice(1,4).forEach((p,i)=>{const q=P(p);Dot(ctx,q[0],q[1],6,k.bk,k.pp,2);T(ctx,String(i+1),q[0],q[1]+22,k.bk,{w:800,s:14,a:'center'})});
     const qB=P(B),kf=fl>0?Math.min(4000,70/(fl*sc)):0,qE=[qB[0]+fX*sc*kf,qB[1]-fY*sc*kf];
     if(fl>1e-4){Ln(ctx,qB[0],qB[1],qE[0],qE[1],k.rd,3);Dot(ctx,qE[0],qE[1],5,k.rd,null);T(ctx,'B′',qE[0]+8,qE[1]+4,k.rd,{w:800,s:14})}
@@ -1092,6 +1219,8 @@ init(){
     $('ins').innerHTML=ins;
   });
   [sa,sl].forEach(e=>e.addEventListener('input',c.redraw));
+  $('stn').addEventListener('click',e=>{const b=e.target.closest('button');if(b){kies=+b.dataset.i;c.redraw()}});
+  cv.addEventListener('click',e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let w=40;plek.forEach((p,i)=>{const d=Math.hypot(p[0]-x,p[1]-y);if(d<w){w=d;kies=i}});if(w<40)c.redraw()});
   gt.addEventListener('change',()=>{fillW();c.redraw()});gw.addEventListener('change',c.redraw);
   $('nw').addEventListener('click',()=>{seed++;gen();c.redraw()});
   return c;
@@ -1109,7 +1238,7 @@ html:`<div class="mod">
 <div class="btns"><button class="btn pri" id="nw">Nieuwe metingen</button></div>
 <div class="scroll"><table class="tbl"><thead><tr><th>Punt</th><th>A</th><th>V</th><th>Δh</th><th>H ber.</th><th>v</th><th>H vereff.</th></tr></thead><tbody id="tb"></tbody></table></div>
 <div class="result" id="rs"></div>
-<p class="note"><b>Tolerantie:</b> ε ≤ 6·σ·√L, met σ in mm/km en L in km. <b>Vereffening:</b> elk punt krijgt een correctie evenredig met het afgelegde traject: v<sub>i</sub> = −ε·ΣL<sub>i</sub>/L. Let op het teken: met ε = H<sub>B,berekend</sub> − H<sub>B,gekend</sub> is de correctie tegengesteld aan de sluitfout. In de cursus staat "+ε"; dat klopt alleen als je ε als gekend − berekend neemt. Aflezingen zijn op de mm afgerond, dus ook zonder afleesfout kan de afronding al ±1 mm sluitfout geven. Totaal traject 480 m, hoogtes zijn voorbeeldwaarden (TAW).<br><b>Bron:</b> MM01_07 Uitvoering van waterpassingen, 7.1 tot 7.4.</p>
+<p class="note"><b>Tolerantie:</b> ε ≤ 6·σ·√L, met σ in mm/km en L in km. <b>Vereffening:</b> elk punt krijgt een correctie evenredig met het afgelegde traject: v<sub>i</sub> = −ε·ΣL<sub>i</sub>/L. Let op het teken: met ε = H<sub>B,berekend</sub> − H<sub>B,gekend</sub> is de correctie tegengesteld aan de sluitfout. In de cursus staat "+ε"; dat klopt alleen als je ε als gekend − berekend neemt. Aflezingen zijn op de mm afgerond, dus ook zonder afleesfout kan de afronding al ±1 mm sluitfout geven. Totaal traject 480 m, hoogtes zijn voorbeeldwaarden (TAW). Tot 6 opstellingen staan de berekende hoogte H van elk punt en de vizierlijnhoogte (H + A) in de tekening. Hoe één slag werkt zie je in <a href="#waterpassing-taw">Van achterbaak naar voorbaak</a>.<br><b>Bron:</b> MM01_07 Uitvoering van waterpassingen, 7.1 tot 7.4.</p>
 </aside></div>`,
 init(){
   const Lt=480,HA=4.523,zf=x=>HA+(7.812-HA)*x/Lt+0.45*Math.sin(x/Lt*Math.PI*2.3)+0.12*Math.sin(x/Lt*Math.PI*7.1),HB=zf(Lt);
@@ -1133,12 +1262,14 @@ init(){
       Ln(ctx,xm,yg,xm-7,yg+0.1,k.mu,1);Ln(ctx,xm,ye+4,xm-7,yg,k.mu,1.2);Ln(ctx,xm,ye+4,xm+7,yg,k.mu,1.2);
       ctx.fillStyle=k.ink;ctx.fillRect(xm-9,ye-3,18,7);
       Ln(ctx,x1,ye,xm-9,ye,k.cy,1.5,[5,3]);Ln(ctx,xm+9,ye,x2,ye,k.cy,1.5,[5,3]);
-      if(n<=6){T(ctx,'A '+nl(o.a),x1+4,ye-6,k.ct,{s:10,m:1});T(ctx,'V '+nl(o.v),x2-4,ye-6,k.ct,{s:10,m:1,a:'right'})}
+      if(n<=6&&x2-x1>112){T(ctx,'A '+nl(o.a),x1+4,ye-6,k.ct,{s:10,m:1});T(ctx,'V '+nl(o.v),x2-4,ye-6,k.ct,{s:10,m:1,a:'right'})}
+      if(n<=6)T(ctx,(W>620?'vizier ':'')+nl(rd(Hc[i]+o.a)),xm,ye-22,k.tb,{s:11,a:'center',w:700});
       T(ctx,String(i+1),xm,yg+16,k.mu,{s:11,a:'center',w:700});
     });
     xs.forEach((x,i)=>{const px=X(x),pg=Y(zs[i]),top=Y(Math.max(...ops.filter((o,j)=>j===i||j===i-1).map(o=>o.eye))+0.25);
       ctx.fillStyle=k.bk;ctx.fillRect(px-2,top,4,pg-top);
-      if(i===0||i===n){Tri(ctx,px,pg+4,8,k.ink);T(ctx,i?'B':'A',px,H-pb+30,k.ink,{w:800,s:14,a:'center'})}else{Dot(ctx,px,pg,4,k.bk,k.pp,1.5);T(ctx,'W'+i,px,H-pb+30,k.bk,{w:700,s:12,a:'center'})}});
+      if(i===0||i===n){Tri(ctx,px,pg+4,8,k.ink);T(ctx,i?'B':'A',px,H-pb+30,k.ink,{w:800,s:14,a:'center'})}else{Dot(ctx,px,pg,4,k.bk,k.pp,1.5);T(ctx,'W'+i,px,H-pb+30,k.bk,{w:700,s:12,a:'center'})}
+      if(n<=6)T(ctx,(W>620?'H ':'')+nl(Hc[i]),i===0?px-8:i===n?px+8:px,H-pb+15,k.ink,{w:700,s:11,a:i===0?'left':i===n?'right':'center'})});
     let sa=0,sv=0;const pn=i=>i===0?'A':i===n?'B':'W'+i;
     const rows=xs.map((x,i)=>{const a=i<n?ops[i].a:null,v=i>0?ops[i-1].v:null;if(a!=null)sa+=a;if(v!=null)sv+=v;
       return `<tr><td>${pn(i)}</td><td>${a==null?'':nl(a)}</td><td${gf.checked&&i===2?' class="r"':''}>${v==null?'':nl(v)}</td><td>${i?sg(ops[i-1].a-ops[i-1].v):''}</td><td>${nl(Hc[i])}</td><td>${i?sg(vcor[i]*1000,1):''}</td><td>${nl(Hc[i]+vcor[i])}</td></tr>`}).join('');
@@ -1246,14 +1377,18 @@ init(){
     known.forEach(p=>Ln(ctx,...Q(p),...Q(P),k.ln,1.2));
     let cloud=[],info='';
     if(mode==='v'){
+      const fA=KERN.kaarthoek(A,B),fP=KERN.kaarthoek(A,P),gA=KERN.kaarthoek(B,A),gP=KERN.kaarthoek(B,P);
+      [[A,'A',fA,fP,'α'],[B,'B',gA,gP,'β']].forEach(([S,n,f,p,h])=>{const [x,y]=Q(S),z=Math.min(1,W/620),d=((p-f+600)%400)-200,ln=(t,a,r,c)=>{const q=a*Math.PI/200-Math.PI/2,X=x+r*Math.cos(q),Y=y+r*Math.sin(q)+4;P2.lab(ctx,k,X,Y,t,c,Math.cos(q)>.3?'left':Math.cos(q)<-.3?'right':'center')};
+        NL(ctx,x,y,104*z,k.mu);HB(ctx,x,y,62*z,0,f,k.to,3);HB(ctx,x,y,42*z,Math.min(f,f+d),Math.max(f,f+d),k.tb,3,0);HB(ctx,x,y,84*z,0,p,k.tp,4);
+        ln(`φ(${n}${n==='A'?'B':'A'})`,n==='A'?f*.82:f*.42,n==='A'?70*z:50*z,k.to);ln(h,f+d/2,24*z,k.tb);ln(`φ(${n}P)`,p*.5,94*z,k.tp)});
       const gam=Math.abs(oang([A[0]-P[0],A[1]-P[1]],[B[0]-P[0],B[1]-P[1]]))/G;
       for(let i=0;i<300;i++){const a1=ps(A,P)+sg_*Z[2*i],b1=ps(B,P)+sg_*Z[2*i+1];
         const d1=[Math.sin(a1),Math.cos(a1)],d2=[Math.sin(b1),Math.cos(b1)],den=d1[0]*d2[1]-d1[1]*d2[0];if(Math.abs(den)<1e-9)continue;
         const t=((B[0]-A[0])*d2[1]-(B[1]-A[1])*d2[0])/den;cloud.push([A[0]+t*d1[0],A[1]+t*d1[1]])}
       const al=Math.abs(oang([B[0]-A[0],B[1]-A[1]],[P[0]-A[0],P[1]-A[1]]))/G,be=Math.abs(oang([A[0]-B[0],A[1]-B[1]],[P[0]-B[0],P[1]-B[1]]))/G;
-      $('st').innerHTML=`<li style="--c:var(--ink)"><b>Gekend</b>A en B, met de basis AB (kaarthoek en lengte uit coördinaten).</li><li style="--c:var(--blauw)"><b>Gemeten</b>α in A = <span class="num">${nl(al,3)}</span> gon, β in B = <span class="num">${nl(be,3)}</span> gon</li><li style="--c:var(--cyaan-t)"><b>Snijhoek in P</b>γ = 200 − α − β = <span class="num">${nl(gam,3)}</span> gon</li>`;
+      $('st').innerHTML=`<li style="--c:var(--ink)"><b>Gekend</b>A en B, met de basis AB (kaarthoek en lengte uit coördinaten).</li><li style="--c:var(--blauw)"><b>Gemeten</b>α in A = <span class="num">${nl(al,3)}</span> gon, β in B = <span class="num">${nl(be,3)}</span> gon</li><li style="--c:var(--tk-paars)"><b>Kaarthoeken naar P</b>${[['A','B',fA,fP,'α',al],['B','A',gA,gP,'β',be]].map(([n,o,f,p,h,v])=>{const pl=((p-f+400)%400)<200,raw=f+(pl?v:-v);return `φ(${n}P) = φ(${n}${o}) ${pl?'+':'−'} ${h} = ${nl(f,3)} ${pl?'+':'−'} ${nl(v,3)}${raw<0?' + 400':raw>=400?' − 400':''} = <span class="num">${nl(p,3)}</span> gon`}).join('<br>')}</li><li style="--c:var(--cyaan-t)"><b>Snijhoek in P</b>γ = 200 − α − β = <span class="num">${nl(gam,3)}</span> gon</li>`;
       info=gam<40||gam>160?'Slechte snijding: de lijnen snijden schuin, de fout wordt groot in één richting.':'Goede snijding: hoe dichter γ bij 100 gon, hoe ronder en kleiner de wolk.';
-      $('nt').innerHTML='<b>Vuistregel.</b> Houd de snijhoek tussen ongeveer 30 en 170 gon. Sleep P dicht bij de lijn AB of ver weg en kijk hoe de wolk uitrekt.';
+      $('nt').innerHTML='<b>Vuistregel.</b> Houd de snijhoek tussen ongeveer 30 en 170 gon. Sleep P dicht bij de lijn AB of ver weg en kijk hoe de wolk uitrekt.<br><b>Stap voor stap:</b> <a href="#kaarthoek-nieuw-punt">Kaarthoek naar een nieuw punt</a>.';
     } else {
       const [al,be,ga]=resAngles(A,B,C,P);
       for(let i=0;i<300;i++){const q=resect(A,B,C,al+sg_*Z[3*i],be+sg_*Z[3*i+1],ga+sg_*Z[3*i+2]);if(isFinite(q[0])&&Math.hypot(q[0]-P[0],q[1]-P[1])<400)cloud.push(q)}
@@ -1824,12 +1959,12 @@ html:`<div class="mod">
 <p class="lead">Op een cirkel met straal 1 is de cosinus de x-coördinaat en de sinus de y-coördinaat van het punt. De tangens lees je af op de raaklijn in (1, 0). Het teken hangt af van het kwadrant.</p>
 <ol class="steps">
 <li style="--c:var(--ink)"><b>Hoek</b><span class="num" id="dg"></span>° = <span class="num" id="gn"></span> gon = <span class="num" id="rd"></span> rad</li>
-<li style="--c:var(--blauw)"><b>sin</b><span class="num" id="s"></span></li>
-<li style="--c:var(--cyaan-t)"><b>cos</b><span class="num" id="c"></span></li>
-<li style="--c:var(--rood)"><b>tan = sin / cos</b><span class="num" id="t"></span></li>
+<li style="--c:var(--tk-rood)"><b>sin</b><span class="num" id="s"></span></li>
+<li style="--c:var(--tk-blauw)"><b>cos</b><span class="num" id="c"></span></li>
+<li style="--c:var(--tk-groen)"><b>tan = sin / cos</b><span class="num" id="t"></span></li>
 </ol>
 <div class="result" id="rs"></div>
-<p class="note">Omrekenen: 360° = 400 gon = 2π rad, dus 1 gon = 0,9°. Opgelet: hier draait de hoek wiskundig (tegenwijzerzin vanaf de x-as). Een kaarthoek in de landmeetkunde draait wijzerzin vanaf het noorden.<br><b>Bron:</b> Wiskunde/Goniometrie-A0-LS.pdf, 0_Inleiding.pptx.</p>
+<p class="note">Omrekenen: 360° = 400 gon = 2π rad, dus 1 gon = 0,9°. Opgelet: hier draait de hoek wiskundig (tegenwijzerzin vanaf de x-as). Een kaarthoek in de landmeetkunde draait wijzerzin vanaf het noorden. De exacte waarden bij 30°, 45° en 60° vind je bij <a href="#merkwaardige-getallen">Merkwaardige getallen</a>.<br><b>Bron:</b> Wiskunde/Goniometrie-A0-LS.pdf, 0_Inleiding.pptx.</p>
 </aside></div>`,
 init(){
   let a=0.7;const cv=$('cv');let geo;
@@ -1840,11 +1975,11 @@ init(){
     ['I','II','III','IV'].forEach((q,i)=>T(ctx,q,cx+(i===0||i===3?1:-1)*R*0.75,cy+(i<2?-1:1)*R*0.75,k.mu,{s:13,a:'center'}));
     const x=cx+R*Math.cos(a),y=cy-R*Math.sin(a),tn=Math.tan(a);
     ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,R*0.25,0,-a,a>0);ctx.strokeStyle=k.ink;ctx.lineWidth=2;ctx.stroke();
-    Ln(ctx,cx,cy,x,y,k.ink,2);Ln(ctx,x,cy,x,y,k.bk,4);Ln(ctx,cx,cy,x,cy,k.ct,4);
+    Ln(ctx,cx,cy,x,y,k.ink,2);Ln(ctx,x,cy,x,y,k.tr,4);Ln(ctx,cx,cy,x,cy,k.tb,4);
     Ln(ctx,cx+R,cy-R*1.4,cx+R,cy+R*1.4,k.ln,1,[4,4]);
-    if(Math.abs(tn)<1.4){Ln(ctx,cx,cy,cx+R,cy-R*tn,k.rd,1.2,[5,4]);Ln(ctx,cx+R,cy,cx+R,cy-R*tn,k.rd,4)}
-    Dot(ctx,x,y,8,k.bk,k.pp,2);T(ctx,'sin',x+(Math.cos(a)>=0?8:-8),(cy+y)/2,k.bk,{w:800,a:Math.cos(a)>=0?'left':'right'});T(ctx,'cos',(cx+x)/2,cy+(Math.sin(a)>=0?18:-8),k.ct,{w:800,a:'center'});
-    if(Math.abs(tn)<1.4)T(ctx,'tan',cx+R+8,cy-R*tn/2,k.rd,{w:800});
+    if(Math.abs(tn)<1.4){Ln(ctx,cx,cy,cx+R,cy-R*tn,k.tg,1.2,[5,4]);Ln(ctx,cx+R,cy,cx+R,cy-R*tn,k.tg,4)}
+    Dot(ctx,x,y,8,k.bk,k.pp,2);T(ctx,'sin',x+(Math.cos(a)>=0?8:-8),(cy+y)/2,k.tr,{w:800,a:Math.cos(a)>=0?'left':'right'});T(ctx,'cos',(cx+x)/2,cy+(Math.sin(a)>=0?18:-8),k.tb,{w:800,a:'center'});
+    if(Math.abs(tn)<1.4)T(ctx,'tan',cx+R+8,cy-R*tn/2,k.tg,{w:800});
     const deg=((a/d2r)%360+360)%360;
     $('dg').textContent=nl(deg,1);$('gn').textContent=nl(deg/0.9,2);$('rd').textContent=nl(deg*d2r,4);
     $('s').textContent=sg(Math.sin(a),4);$('c').textContent=sg(Math.cos(a),4);$('t').textContent=Math.abs(Math.cos(a))<1e-6?'onbepaald':sg(tn,4);
@@ -2924,9 +3059,45 @@ const speler=(knop,stap)=>{let id=0,t0=0;const uit=()=>{cancelAnimationFrame(id)
 
 /* 4. label met index in canvas: TI(ctx,'H_A',x,y,kleur,{bg:k.pp}). De woordenlijst zoekt op de hele tekst, dus op /^H_A$/ */
 const TI=(ctx,t,x,y,c,o={})=>{const z=o.s||13,d=String(t).split(/(_[A-Za-z0-9′]+)/).filter(Boolean).map(q=>q[0]==='_'?[q.slice(1),z*.72,z*.26]:[q,z,0]),
-  br=d.map(([q,s])=>{ctx.font=(o.w||600)+' '+s+'px '+FONT;return ctx.measureText(q).width}),w=br.reduce((a,b)=>a+b,0);let p=o.a==='center'?x-w/2:o.a==='right'?x-w:x;
+  br=d.map(([q,s])=>{ctx.font=(o.w||600)+' '+s+'px '+FONT;return ctx.measureText(q).width}),w=br.reduce((a,b)=>a+b,0);if(o.meet)return w;let p=o.a==='center'?x-w/2:o.a==='right'?x-w:x;
   if(o.bg){ctx.save();ctx.globalAlpha=.85;ctx.fillStyle=o.bg;ctx.fillRect(p-3,y-z*.85,w+6,z*1.25);ctx.restore()}
-  d.forEach(([q,s,dy],i)=>{T(ctx,q,p,y+dy,c,{...o,s,a:'left',g:i?null:t});p+=br[i]})};
+  d.forEach(([q,s,dy],i)=>{T(ctx,q,p,y+dy,c,{...o,s,a:'left',g:i?null:t});p+=br[i]});return w};
+/* 5. regel in meer kleuren: TR(ctx,[['H_B',blauw],[' = ',inkt]],x,y,{s,w,a,bg}); met meet:1 krijg je enkel de breedte */
+const TR=(ctx,d,x,y,o={})=>{const b=d.map(([t,c])=>TI(ctx,t,0,0,c,{...o,meet:1})),w=b.reduce((p,q)=>p+q,0);if(o.meet)return w;let p=o.a==='center'?x-w/2:o.a==='right'?x-w:x;if(o.bg){ctx.save();ctx.globalAlpha=.85;ctx.fillStyle=o.bg;ctx.fillRect(p-3,y-(o.s||13)*.9,w+6,(o.s||13)*1.35);ctx.restore()}d.forEach(([t,c],i)=>{TI(ctx,t,p,y,c,{...o,a:'left',bg:null});p+=b[i]});return w};
+/* 6. vinger: een aanraking op een greep versleept, elders schuift de pagina gewoon */
+const vinger=(cv,hits)=>{cv.style.touchAction='pan-y';cv.addEventListener('touchstart',e=>{const b=cv.getBoundingClientRect(),x=e.touches[0].clientX-b.left,y=e.touches[0].clientY-b.top;if(hits().some(h=>h&&Math.hypot(x-h[0],y-h[1])<24))e.preventDefault()},{passive:false})};
+/* 7. kaarthoekboog in gon, wijzerzin vanaf het noorden, met pijl: HB(ctx,x,y,straal,van,tot,kleur,dikte) en noordlijn NL(ctx,x,y,lengte,kleur) */
+const HB=(ctx,x,y,r,a,b,c,w=2,kop=1)=>{const q=v=>v*Math.PI/200-Math.PI/2;ctx.beginPath();ctx.arc(x,y,r,q(a),q(b));ctx.strokeStyle=c;ctx.lineWidth=w;ctx.stroke();if(kop&&(b-a)*r>400){const e=q(b),X=x+r*Math.cos(e),Y=y+r*Math.sin(e),h=e+Math.PI/2,s=5+w;ctx.beginPath();ctx.moveTo(X,Y);[.45,-.45].forEach(d=>ctx.lineTo(X-s*Math.cos(h+d),Y-s*Math.sin(h+d)));ctx.closePath();ctx.fillStyle=c;ctx.fill()}};
+const NL=(ctx,x,y,l,c)=>{Ln(ctx,x,y,x,y-l+5,c,1.2);ctx.beginPath();ctx.moveTo(x,y-l);ctx.lineTo(x-4,y-l+8);ctx.lineTo(x+4,y-l+8);ctx.closePath();ctx.fillStyle=c;ctx.fill()};
+/* 8. op een smal scherm staan de drie vakken onder elkaar: geef de figuur ook de klasse st */
+const CSS3S=`<style>@container (max-width:600px){.fig.f3.st{height:auto}.st .vw3{grid-template-rows:430px 330px 330px!important;gap:12px}.st .row3{display:contents}.st .sp3,.st .zb,.st .tb3{display:none}}</style>`;
+
+/* 9. pijl met kop en horizontale of verticale maatlijn met schuine streepjes */
+const PIJL=(ctx,x1,y1,x2,y2,c,w=2,kop=9,dash)=>{const l=Math.hypot(x2-x1,y2-y1);if(l<1)return;const h=Math.atan2(y2-y1,x2-x1),s=Math.min(kop,l);Ln(ctx,x1,y1,x2-s*.7*Math.cos(h),y2-s*.7*Math.sin(h),c,w,dash);ctx.beginPath();ctx.moveTo(x2,y2);[.42,-.42].forEach(d=>ctx.lineTo(x2-s*Math.cos(h+d),y2-s*Math.sin(h+d)));ctx.closePath();ctx.fillStyle=c;ctx.fill()};
+const MAAT=(ctx,x1,y1,x2,y2,c,w=1.4)=>{Ln(ctx,x1,y1,x2,y2,c,w);[[x1,y1],[x2,y2]].forEach(([x,y])=>Ln(ctx,x-4,y+4,x+4,y-4,c,w+.4))};
+/* 10. keuzeknoppen: KZ('id',[['waarde','tekst'],…],'naam') in de html, kiezer('id',cb) in init geeft een functie die de gekozen knop markeert */
+const KZ=(id,l,n)=>`<div class="btns" id="${id}" role="group" aria-label="${n}">${l.map(([v,t])=>`<button class="btn" type="button" data-k="${v}">${t}</button>`).join('')}</div>`;
+const kiezer=(id,cb)=>{const el=$(id);el.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)cb(b.dataset.k)});return v=>el.querySelectorAll('[data-k]').forEach(b=>{const a=b.dataset.k===String(v);b.classList.toggle('pri',a);b.setAttribute('aria-pressed',a)})};
+/* 11. tekst over meer regels: geeft de y van de laatste regel terug */
+const WR=(ctx,t,x,y,b,c,o={})=>{let r='';const h=(o.s||13)*1.3;t.split(' ').forEach(w=>{ctx.font=(o.w||600)+' '+(o.s||13)+'px '+FONT;const n=r?r+' '+w:w;if(r&&ctx.measureText(n).width>b){T(ctx,r,x,y,c,o);y+=h;r=w}else r=n});T(ctx,r,x,y,c,o);return y};
+/* 12. vak met afgeronde hoeken */
+const VK=(ctx,x,y,w,h,f,s,d=1.4,r=6)=>{ctx.beginPath();ctx.roundRect(x,y,w,h,r);if(f){ctx.fillStyle=f;ctx.fill()}if(s){ctx.strokeStyle=s;ctx.lineWidth=d;ctx.stroke()}};
+/* 13. keuzeparen: het foute wordt doorstreept. aan = 1 of 0 */
+const CHIP=(ctx,k,x,y,w,t,aan,h=28)=>{VK(ctx,x,y,w,h,aan?k.tint:k.pp,aan?k.tb:k.ln,aan?2:1);T(ctx,t,x+w/2,y+h/2+4,aan?k.tb:k.mu,{a:'center',s:12,w:aan?800:600});if(!aan)Ln(ctx,x+10,y+h/2,x+w-10,y+h/2,k.mu,1.5)};
+
+/* 14. beeldconstructie voor spiegels en lenzen. x = afstand tot O aan de kant van het voorwerp; ξ = afstand aan de kant waar het licht vertrekt (spiegel: x = ξ, lens: x = −ξ).
+   Geeft de regels terug met wat er niet getekend kan worden. */
+const STRALEN=(ctx,k,{X,Y,v,f,y,lens,xm,ym})=>{const {b,G}=KERN.beeld(v,f),z=KERN.treffers(v,f,y),s=lens?-1:1,mel=[],D=[3,4],virt=isFinite(b)&&b<0;
+  const kop=(x1,y1,x2,y2,c,t)=>{const p=[X(x1),Y(y1)],q=[X(x2),Y(y2)],l=Math.hypot(q[0]-p[0],q[1]-p[1]);if(l<46)return;const m=[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t];PIJL(ctx,m[0]-(q[0]-p[0])/l*9,m[1]-(q[1]-p[1])/l*9,m[0]+(q[0]-p[0])/l*2,m[1]+(q[1]-p[1])/l*2,c,2,11)};
+  const st=(c,yh,m,mik)=>{const L=(a,b,p,q,w=2.2,d)=>Ln(ctx,X(a),Y(b),X(p),Y(q),c,w,d);if(Math.abs(yh)>60*ym)return false;
+    if(mik!==null){if(mik>v)L(mik,0,v,y,1.3,D);else if(mik<0)L(0,yh,mik,0,1.3,D)}
+    L(v,y,0,yh);kop(v,y,0,yh,c,.42);L(0,yh,s*xm,yh+m*xm);{const e=Math.min(xm,Math.abs(m)>1e-9?Math.max(.2*xm,(ym-Math.sign(m)*yh)/Math.abs(m)):xm);if(Math.abs(yh)<ym)kop(0,yh,s*e,yh+m*e,c,lens?.42:.3)}
+    if(virt)L(0,yh,s*b,yh+m*b,1.3,D);return Math.abs(yh)<=ym};
+  if(!st(k.tb,z.evenwijdig,-y/f,null))mel.push('straal 1 valt buiten het vak');
+  if(v===f)mel.push('straal 2 valt weg');else if(!st(k.tg,z.doorBrandpunt,0,f))mel.push(`straal 2 raakt de ${lens?'lens':'spiegel'} buiten het vak`);
+  if(lens)st(k.to,0,-y/v,null);else if(v===2*f)mel.push('straal 3 valt weg: het voorwerp staat in M');else if(!st(k.to,z.doorM,y/(v-2*f),2*f))mel.push('straal 3 raakt de spiegel buiten het vak');
+  return {b,G,mel}};
+const SOORT=s=>s==='op oneindig'?null:s.split(', ');
 
 /* rekenkern: zuivere functies voor alle nieuwe pagina's. Reken nergens opnieuw in een module. Laat de twee markeringen staan. */
 /* kern:start */
@@ -3088,6 +3259,643 @@ return {COEF, ELL, EPS, FUNCTIES, HOEK_PER_DAG, JAAR, PERIHELIUM, PROJECTIES, R,
 })();
 /* kern:einde */
 
+/* ================= MERKWAARDIGE-GETALLEN ================= */
+mods.push({id:'merkwaardige-getallen',
+html:`<div class="mod">${CSS3}${CSS3S}<style>.brk{display:inline-grid;grid-template-rows:auto auto;gap:4px;vertical-align:middle}.brk>div{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;padding:3px 0}.brk>div:first-child{border-bottom:2px solid var(--ink);padding-bottom:7px}.brk .btn,.uitdr>.btn{font-size:12.5px;padding:6px 9px;min-height:40px;line-height:1.25;text-align:center}.brk .btn b,.uitdr>.btn b{display:block}.uitdr{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}</style>${FIG3('Goniometrische cirkel met Sin-as, Cos-as, Tan-as en Cotan-as en de merkwaardige getallen als maatlijnen','Eén functiewaarde stap voor stap uitlezen','Tabel met merkwaardige getallen en de tekens per kwadrant','Waarden en tekens','Goniometrische cirkel','Eén factor uitlezen').replace('fig f3','fig f3 st')}
+<aside class="legend"><h2>Merkwaardige getallen op de goniometrische cirkel</h2>
+<p class="lead">Elk merkwaardig getal is een lengte die je op een as kunt aflezen. Je hebt maar twee vragen nodig: is het stuk kort of lang, en aan welke kant van de as ligt het?</p>
+<div class="sec">Functie</div>${KZ('fn',[['sin','sin'],['cos','cos'],['tan','tan'],['cot','cotan']],'Functie')}
+<label class="ctl"><span>Hoek α</span><input type="range" id="hk" min="0" max="15" step="1"><output id="hkv"></output></label>
+<label class="ctl"><span>Andere hoek (°)</span><input type="number" id="inv" step="15" inputmode="numeric" style="font:inherit;padding:8px;min-width:0;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink)"><output></output></label>
+<p class="note" id="mel" role="status" style="margin:0 0 8px"></p>
+${STAP('st',5)}
+${LAYN([['sin','sin',1],['cos','cos',1],['tan','tan',1],['cot','cotan',1],['hulp','hulplijnen',1]])}
+<div class="result" id="fo" aria-live="polite"></div>
+<div class="sec">Een uitdrukking uitrekenen</div>${KZ('ex',[['0','geen'],['1','voorbeeld 1, α = 60°'],['2','voorbeeld 2, α = 30°']],'Uitdrukking')}
+<div id="ui"></div>
+<div class="result" id="rs"></div>
+<details class="afl"><summary>Waar komen √2/2 en √3/2 vandaan? (aanvulling)</summary><p><b>45°:</b> de twee rechthoekszijden zijn even lang. Dus x² + x² = 1, x² = 1/2 en x = √2/2.</p><p><b>60°:</b> halveer een gelijkzijdige driehoek met zijde 1. De korte zijde is 1/2, de hoogte is √(1 − 1/4) = √3/2.</p><p><b>tan en cotan:</b> deel de twee door elkaar. tan 30° = (1/2) / (√3/2) = 1/√3 = √3/3 en tan 60° = (√3/2) / (1/2) = √3.</p></details>
+<ol class="steps"><li style="--c:var(--ink)"><b>1. Teken het been</b>Trek eerst veelvouden van 360° af.</li><li style="--c:var(--tk-blauw)"><b>2. Ga naar de as</b>sin of cos: loodlijn naar de as. tan of cotan: verleng het been tot de as, zo nodig door O heen.</li><li style="--c:var(--tk-oranje)"><b>3. Kort of lang?</b>Kies tussen de twee kandidaten.</li><li style="--c:var(--tk-rood)"><b>4. Lees het teken af</b>Kijk aan welke kant van de as het stuk ligt.</li><li style="--c:var(--tk-groen)"><b>5. Zet de waarde in een kader</b>sec = 1/cos en cosec = 1/sin.</li></ol>
+<p class="note"><b>Bediening:</b> sleep het been, of gebruik de schuif met de pijltjestoetsen. Klik op een cel in de tabel of op een kwadrant. In een uitdrukking klik je de factoren één voor één aan.<br><b>Beperkingen:</b> enkel de 16 merkwaardige hoeken, dus veelvouden van 30° en 45°.<br><b>Bron:</b> eigen tekening "Merkwaardige getallen"; syllabus wiskunde, H14.</p></aside></div>`,
+init(){
+  const HK=[0,30,45,60,90,120,135,150,180,210,225,240,270,300,315,330],NM={sin:'sin',cos:'cos',tan:'tan',cot:'cotan'},M=KERN.merkwaardig,RM=['I','II','III','IV'],OMG={'1/2':'2','√2/2':'√2','√3/2':'2/√3','1':'1'},KW={'0':'0','1/2':'1/4','√2/2':'1/2','√3/2':'3/4','1':'1'};
+  const los=t=>t.replace('−',''),red=v=>KERN.mod(v,360);
+  /* [tekst, functie, hoek, omgekeerde?] */
+  const EX={1:{t:[['sin(90° − α)','sin',30],['cos(90° + α)','cos',150],['tan(180° − α)','tan',120]],n:[['cot(180° + α)','cot',240],['tan(810° − α)','tan',750],['sec(90° − α)','cos',30,'sec']],
+      uit:'Teller: 1/2 · (−√3/2) · (−√3) = 3/4<br>Noemer: √3/3 · √3/3 · 2/√3 = 2√3/9<br>Deling: 3/4 · 9/(2√3) = <b>9√3/8</b>',extra:'Vereenvoudigd is de uitdrukking sin⁵α / cos²α. Voor α = 60°: (√3/2)⁵ / (1/2)² = (9√3/32) · 4 = 9√3/8. Dat klopt.'},
+    2:{t:[['tan(90° + α)','tan',120],['sin(90° − α)','sin',60],['cot(180° + α)','cot',210]],n:[['cos(90° − α)','cos',60],['cosec(1530° + α)','sin',1560,'cosec']],p:[['sin(−α)','sin',-30]],
+      uit:'Teller: (−√3) · √3/2 · √3 = −3√3/2<br>Noemer: 1/2 · 2/√3 = √3/3<br>Deling: −3√3/2 · √3 = −9/2<br>Plus sin(−α): −9/2 − 1/2 = <b>−5</b>'}};
+  const alle=e=>[...e.t,...e.n,...(e.p||[])];
+  let raw=210,fn='tan',ex=0,fac=-1,gezien=new Set(),stap=4,inv='',G=null,GC=null,sn=null;
+  const kl=(k,f)=>({sin:k.tr,cos:k.tb,tan:k.tg,cot:k.tm})[f];
+  const st=()=>{const a=red(raw),r=KERN.verwanteHoek(a),q=KERN.kwadrant(a),m=M(fn,a),bestaat=!Number.isNaN(m.waarde);return {a,r,q,m,bestaat,x:Math.cos(a*d2r),y:Math.sin(a*d2r),t:los(m.tekst)}};
+  const omg=(t)=>(t[0]==='−'?'−':'')+OMG[los(t)];
+  const stappen=o=>{const kort=fn==='sin'||fn==='cos'?['1/2','√3/2']:['√3/3','√3'],n=NM[fn],draai=Math.floor(raw/360),as={sin:'Sin-as',cos:'Cos-as',tan:'Tan-as',cot:'Cotan-as'}[fn],door=fn==='tan'?o.x<-1e-9:o.y<-1e-9;
+    const s1=(draai?`${nl(raw,0)}° ${draai>0?'−':'+'} ${Math.abs(draai)} · 360° = ${o.a}°. `:'')+(o.q?`${o.a}° ligt in kwadrant ${RM[o.q-1]}.`:`${o.a}° ligt op een as.`);
+    const s2=fn==='sin'||fn==='cos'?`${n}: loodlijn naar de ${as}.`:o.bestaat?`${n}: verleng het been ${door?'door O ':''}tot de ${as}.`:`${n}: het been is evenwijdig met de ${as}. Er is geen snijpunt.`;
+    const s3=!o.bestaat?'Dus geen stuk om af te lezen.':o.t==='0'?'Het stuk heeft lengte 0.':o.r===45?`Bij 45° is er maar één kandidaat: ${o.t}.`:o.t==='1'?'Het punt ligt op de as zelf: 1.':`${kort[0]} of ${kort[1]}? Het ${o.t===kort[0]?'korte':'lange'}: ${o.t}.`;
+    const pos=o.m.waarde>0,s4=!o.bestaat||o.t==='0'?'Geen teken nodig.':(fn==='sin'||fn==='tan'?(pos?'Boven':'Onder')+' de Cos-as':(pos?'Rechts':'Links')+' van de Sin-as')+`: ${pos?'positief':'negatief'}.`;
+    return [s1,s2,s3,s4]};
+  const uitk=o=>{const b=`${NM[fn]} ${nl(raw,0)}° = ${o.m.tekst}`;if(!o.bestaat)return `${NM[fn]} ${nl(raw,0)}° bestaat niet`;return b};
+  /* vak A */
+  const cv=$('cv3');
+  const cA=setupCanvas(cv,(ctx,W,H)=>{const k=K(),o=st(),sm=W<560;ctx.clearRect(0,0,W,H);P2.title(ctx,k,'Goniometrische cirkel',sm?'sleep het been':'sleep het been: het klikt vast op de merkwaardige hoeken');G=null;if(H<240||W<260)return;
+    const U=Math.min((W-20)/(sm?4.05:4.75),(H-66)/3.92),cx=W/2-(sm?.02:.1)*U,cy=54+2.0*U+(H-66-3.92*U)/2,X=x=>cx+x*U,Y=y=>cy-y*U,L=sm?-1.95:-2.1,Rr=sm?2.08:2.45,al=(f,cb)=>{ctx.globalAlpha=f===fn?1:.35;cb();ctx.globalAlpha=1};G={cx,cy,U};const fs=Math.max(10,Math.min(13,U*.115));
+    Ln(ctx,X(L),cy,X(Rr),cy,k.tb,1.8);Ln(ctx,cx,Y(1.95),cx,Y(-1.85),k.tr,1.8);Ln(ctx,X(1),Y(1.95),X(1),Y(-1.85),k.tg,1.8);Ln(ctx,X(L),Y(1),X(Rr),Y(1),k.tm,1.8);
+    Dot(ctx,cx,cy,U,null,k.ink,1.6);const w3=Math.sqrt(3);
+    [[w3,1],[1,1],[1,w3]].forEach(([x,y])=>Ln(ctx,cx,cy,X(x),Y(y),k.ink,1));HK.filter(a=>a>90&&a%90).forEach(a=>Ln(ctx,cx,cy,X(Math.cos(a*d2r)),Y(Math.sin(a*d2r)),k.ln,1));
+    const S=[[.5,'1/2',30],[Math.SQRT1_2,'√2/2',45],[w3/2,'√3/2',60],[1,'1',90]],TT=[[w3/3,'√3/3',30],[1,'1',45],[w3,'√3',60]];
+    if(on('hulp'))S.slice(0,3).forEach(([s])=>{const c=Math.sqrt(1-s*s);if(on('sin'))al('sin',()=>Ln(ctx,X(c),Y(s),cx,Y(s),k.tr,.8));if(on('cos'))al('cos',()=>Ln(ctx,X(c),Y(s),X(c),cy,k.tb,.8))});
+    [[30,.27],[45,.41],[60,.55],[90,.69]].forEach(([a,r])=>{ctx.beginPath();ctx.arc(cx,cy,r*U,-a*d2r,0);ctx.strokeStyle=k.ink;ctx.lineWidth=1;ctx.stroke();Dot(ctx,cx+r*U,cy,2,k.ink);Dot(ctx,X(r*Math.cos(a*d2r)),Y(r*Math.sin(a*d2r)),2,k.ink);if(U>84){const h=(a-(a===90?9:7))*d2r,lx=X(r*Math.cos(h)),ly=Y(r*Math.sin(h));ctx.fillStyle=k.pp;ctx.fillRect(lx-10,ly-6,20,11);T(ctx,a+'°',lx,ly+3,k.ink,{s:9.5,w:700,a:'center'})}});
+    const vert=(t,x,y,c,w)=>{ctx.save();ctx.translate(x,y);ctx.rotate(-Math.PI/2);ctx.font=`${w} ${fs}px ${FONT}`;const b=ctx.measureText(t).width,ga=ctx.globalAlpha;ctx.globalAlpha=1;ctx.fillStyle=k.pp;ctx.fillRect(-b/2-2,-fs*.55,b+4,fs*1.1);ctx.globalAlpha=ga;T(ctx,t,0,fs*.36,c,{a:'center',s:fs,w,g:null});ctx.restore()},hor=(t,x,y,c,w)=>{ctx.font=`${w} ${fs}px ${FONT}`;const b=ctx.measureText(t).width,ga=ctx.globalAlpha;ctx.globalAlpha=1;ctx.fillStyle=k.pp;ctx.fillRect(x-b/2-2,y-fs*.55,b+4,fs*1.1);ctx.globalAlpha=ga;T(ctx,t,x,y+fs*.36,c,{a:'center',s:fs,w,g:null})};
+    const maat=(f,l,p)=>{if(!on(f))return;al(f,()=>l.forEach(([q,t],i)=>{const z=f===fn&&o.t===t,c=kl(k,f),w=z?3.2:1.3,r=z?4:2.6,pos=p(i);if(f==='sin'||f==='tan'){const x=X(pos);if(on('hulp'))Ln(ctx,x,Y(q),X(f==='sin'?0:1),Y(q),c,.7);Ln(ctx,x,cy,x,Y(q),c,w);Dot(ctx,x,cy,r,c);Dot(ctx,x,Y(q),r,c);if(!sm||f===fn)vert(t,x,f==='tan'?Y(q*(i===2?.68:.5)):Y(q*.5),c,z?800:700)}else{const y=Y(pos);if(on('hulp'))Ln(ctx,X(q),y,X(q),Y(f==='cos'?0:1),c,.7);Ln(ctx,cx,y,X(q),y,c,w);Dot(ctx,cx,y,r,c);Dot(ctx,X(q),y,r,c);if(!sm||f===fn)hor(t,X(q*.5),y,c,z?800:700)}}))};
+    maat('sin',S,i=>-(.14+.235*i));maat('cos',S,i=>-(.16+.19*i));maat('tan',TT,i=>1+.2+.24*i);maat('cot',TT,i=>1+.16+.19*i);
+    /* gekozen been */
+    const px=X(o.x),py=Y(o.y),c=kl(k,fn);
+    if(stap>0){if(fn==='sin'){Ln(ctx,px,py,cx,py,c,1.8,[5,4]);Ln(ctx,cx,cy,cx,py,c,5)}else if(fn==='cos'){Ln(ctx,px,py,px,cy,c,1.8,[5,4]);Ln(ctx,cx,cy,px,cy,c,5)}else if(o.bestaat){const v=o.m.waarde,ex=fn==='tan'?[1,v]:[v,1];Ln(ctx,cx,cy,X(ex[0]),Y(ex[1]),k.ink,2,[6,4]);fn==='tan'?Ln(ctx,X(1),cy,X(1),Y(v),c,5):Ln(ctx,cx,Y(1),X(v),Y(1),c,5);Dot(ctx,X(ex[0]),Y(ex[1]),4,c)}}
+    Ln(ctx,cx,cy,px,py,k.ink,3);Dot(ctx,cx,cy,3,k.ink);Dot(ctx,px,py,8,k.tb,k.pp,2);
+    const nx=X(o.x*1.17),ny=Y(o.y*1.15)+4;P2.lab(ctx,k,nx,ny,o.a+'°',k.tb,o.x<-.3?'right':o.x>.3?'left':'center');
+    const as=[['Cos-as',X(L)+2,cy-6,k.tb],['Sin-as',cx+6,Y(-1.8),k.tr],['Tan-as',X(1)+6,Y(-1.8),k.tg],['Cotan-as',X(L)+2,Y(1)-6,k.tm]];as.forEach(([t,x,y,c])=>T(ctx,t,x,y,c,{s:12,w:700}));
+    T(ctx,'1',X(1)+5,cy+13,k.ink,{s:11,w:700});T(ctx,'−1',X(-1)-4,cy+13,k.ink,{s:11,w:700,a:'right'});T(ctx,'0',cx-5,cy+13,k.ink,{s:11,w:700,a:'right'});T(ctx,'1',cx-5,Y(1)-5,k.ink,{s:11,w:700,a:'right'});T(ctx,'−1',cx-5,Y(-1)+13,k.ink,{s:11,w:700,a:'right'});
+    [['I',sm?1.95:2.25,.45],['II',-1.45,.5],['III',-1.45,-.8],['IV',sm?1.6:2.0,-.8]].forEach(([t,x,y],i)=>T(ctx,t,X(x),Y(y),o.q===i+1?k.ink:k.mu,{s:15,w:800,a:'center'}))});
+  /* vak B */
+  const cB=setupCanvas($('cvz'),(ctx,W,H)=>{const k=K(),o=st(),c=kl(k,fn);ctx.clearRect(0,0,W,H);P2.title(ctx,k,'Eén factor uitlezen',`${NM[fn]} ${nl(raw,0)}°`);if(H<200||W<240)return;
+    const bw=W*.46,ry=fn==='tan'&&o.r===60?1.8:1.25,rx=fn==='cot'&&o.r===60?1.8:1.2,U=Math.min((bw-14)/(rx+Math.max(1.12,rx===1.8?1.8:1.2)),(H-90)/(2*ry)),cx=10+U*rx,cy=52+(H-74)/2,X=x=>cx+x*U,Y=y=>cy-y*U,px=X(o.x),py=Y(o.y);
+    Ln(ctx,X(-rx),cy,X(1.2),cy,k.tb,1.3);Ln(ctx,cx,Y(ry),cx,Y(-ry),k.tr,1.3);if(fn==='tan')Ln(ctx,X(1),Y(ry),X(1),Y(-ry),k.tg,1.6);if(fn==='cot')Ln(ctx,X(-rx),Y(1),X(Math.max(1.2,rx)),Y(1),k.tm,1.6);Dot(ctx,cx,cy,U,null,k.ink,1.3);
+    if(o.a){ctx.beginPath();ctx.arc(cx,cy,U*.26,0,-o.a*d2r,true);ctx.strokeStyle=k.ink;ctx.lineWidth=1.4;ctx.stroke()}
+    if(stap>0){if(fn==='sin'){Ln(ctx,px,py,cx,py,c,1.8,[5,4]);Ln(ctx,cx,cy,cx,py,c,5)}else if(fn==='cos'){Ln(ctx,px,py,px,cy,c,1.8,[5,4]);Ln(ctx,cx,cy,px,cy,c,5)}else if(o.bestaat){const v=o.m.waarde,e=fn==='tan'?[1,v]:[v,1];Ln(ctx,cx,cy,X(e[0]),Y(e[1]),k.ink,1.8,[5,4]);fn==='tan'?Ln(ctx,X(1),cy,X(1),Y(v),c,5):Ln(ctx,cx,Y(1),X(v),Y(1),c,5);Dot(ctx,X(e[0]),Y(e[1]),4,c)}}
+    Ln(ctx,cx,cy,px,py,k.ink,2.6);Dot(ctx,px,py,6,k.tb,k.pp,1.5);
+    const x0=W*.5+8,s=stappen(o),fs=W<380?11.5:12.5;let y=68;s.forEach((t,i)=>{if(i>stap)return;const a=i===stap;Dot(ctx,x0+9,y-4,9,a?k.tb:k.tint);T(ctx,String(i+1),x0+9,y,a?k.pp:k.tb,{a:'center',s:11,w:800,g:null});y=WR(ctx,t,x0+25,y,W-x0-33,i===2?c:k.ink,{s:fs,w:i===2?800:600})+fs*1.3+7});
+    if(stap===4){const u=uitk(o),bh=inv&&o.bestaat?54:34,by=Math.min(H-bh-8,Math.max(y-8,H-bh-14));VK(ctx,x0,by,W-x0-10,bh,k.pp,c,2);const m=x0+(W-x0-10)/2;T(ctx,u,m,by+22,c,{a:'center',s:W<380?12:14,w:800});if(inv&&o.bestaat)T(ctx,`${inv} ${nl(raw,0)}° = ${omg(o.m.tekst)}`,m,by+43,k.ink,{a:'center',s:W<380?12:14,w:800})}});
+  /* vak C */
+  const ct=$('cvt');
+  const cC=setupCanvas(ct,(ctx,W,H)=>{const k=K(),o=st(),F=['sin','cos','tan','cot'];ctx.clearRect(0,0,W,H);P2.title(ctx,k,'Waarden en tekens',W>230?'klik op een cel of een kwadrant':'');GC=null;if(H<230||W<230)return;
+    const x0=12,b=W-24,kw=b/5,y0=50,ch=Math.min(74,H*.23),rh=(H-y0-ch-38)/6,R=[0,30,45,60,90];GC={x0,kw,y0,rh,R,F,kx:b/4,ky:H-ch-8,ch};
+    ['α',...F.map(f=>NM[f])].forEach((t,i)=>T(ctx,t,x0+kw*(i+.5),y0+rh*.66,i?kl(k,F[i-1]):k.ink,{a:'center',s:13,w:800}));
+    R.forEach((a,j)=>{const y=y0+rh*(j+1);Ln(ctx,x0,y,x0+b,y,k.ln,1);[a+'°',...F.map(f=>M(f,a).tekst)].forEach((t,i)=>{const z=i&&F[i-1]===fn&&a===o.r;if(z)VK(ctx,x0+kw*i+3,y+2,kw-6,rh-4,k.tint,kl(k,fn),2,5);T(ctx,t==='bestaat niet'?'–':t,x0+kw*(i+.5),y+rh*.5+5,i?kl(k,F[i-1]):k.ink,{a:'center',s:13,w:z?800:600,g:null})})});
+    T(ctx,'Teken per kwadrant',x0,H-ch-15,k.ink,{s:12,w:800});
+    RM.forEach((t,q)=>{const x=x0+q*b/4,y=H-ch-8,w=b/4-6,z=o.q===q+1,a=q*90+45;VK(ctx,x,y,w,ch,z?k.tint:k.pp,z?k.tb:k.ln,z?2:1);T(ctx,t,x+7,y+16,k.mu,{s:12.5,w:800});F.forEach((f,i)=>T(ctx,`${f} ${M(f,a).waarde>0?'+':'−'}`,x+(i%2?w/2+2:7),y+ch*.56+(i>1?ch*.3:0),kl(k,f),{s:Math.min(11.5,w/7.4),w:700}))})});
+  const all=()=>{const o=st();zetfn(fn);zetex(ex);const i=HK.indexOf(o.a);$('hk').value=i;$('hkv').textContent=o.a+'°';if(document.activeElement!==$('inv'))$('inv').value=raw;cA.redraw();cB.redraw();cC.redraw();
+    const c=KW[los(M('cos',o.a).tekst)],s=KW[los(M('sin',o.a).tekst)];
+    $('fo').innerHTML=`<b>${uitk(o)}</b>${inv?`<br><b>${inv} ${nl(raw,0)}° = 1 / ${o.m.tekst} = ${omg(o.m.tekst)}</b>`:''}<br>${stappen(o)[stap>3?3:stap]}`;
+    const t=M('sin',o.a).tekst,u=M('cos',o.a).tekst,h=v=>v[0]==='−'?`(${v})`:v;
+    $('rs').innerHTML=`Controle met Pythagoras: sin² + cos² = ${h(t)}² + ${h(u)}² = ${s} + ${c} = <b>1</b>.`+(o.bestaat&&(fn==='tan'||fn==='cot')?` En ${NM[fn]} = ${fn==='tan'?'sin / cos':'cos / sin'} = ${fn==='tan'?`(${t}) / (${u})`:`(${u}) / (${t})`} = <b>${o.m.tekst}</b>.`:'');
+    const e=EX[ex];if(!e){$('ui').innerHTML='';return}const l=alle(e),kn=(f)=>{const n=l.indexOf(f),v=M(f[1],f[2]).tekst;return `<button class="btn${n===fac?' pri':''}" type="button" data-f="${n}" aria-pressed="${n===fac}">${f[0]}<b>${gezien.has(n)?f[3]?omg(v):v:'?'}</b></button>`},klaar=gezien.size===l.length;
+    $('ui').innerHTML=`<div class="uitdr"><div class="brk"><div>${e.t.map(kn).join('<span>·</span>')}</div><div>${e.n.map(kn).join('<span>·</span>')}</div></div>${e.p?'<b>+</b>'+e.p.map(kn).join(''):''}</div><div class="result">${klaar?e.uit+(e.extra?`<br>${e.extra}`:''):`Klik de factoren aan: nog ${l.length-gezien.size} van ${l.length} te gaan.`}</div>`};
+  const on=lagen(['sin','cos','tan','cot','hulp'],()=>all());
+  const vrij=()=>{inv='';fac=-1;$('mel').textContent=''},zetfn=kiezer('fn',v=>{vrij();fn=v;all()}),zetex=kiezer('ex',v=>{ex=+v;vrij();gezien=new Set();if(ex)factor(0);else all()});
+  const factor=n=>{const f=alle(EX[ex])[n];fac=n;[,fn,raw]=f;inv=f[3]||'';gezien.add(n);$('mel').textContent='';sn.zet(4)};
+  $('ui').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){const n=b.dataset.f;factor(+n);$('ui').querySelector(`[data-f="${n}"]`)?.focus()}});
+  $('hk').addEventListener('input',()=>{vrij();raw=HK[+$('hk').value];all()});
+  $('inv').addEventListener('input',()=>{const v=parseFloat($('inv').value);if(!isFinite(v))return;if(Math.abs(v)>36000||!HK.includes(red(v))){$('mel').textContent=`${$('inv').value}° is geen merkwaardige hoek. Kies een veelvoud van 30° of 45°.`;return}vrij();raw=v;all()});
+  const dicht=(x,y)=>{const h=KERN.mod(Math.atan2(G.cy-y,x-G.cx)/d2r,360);return HK.reduce((p,q)=>{const d=v=>Math.min(Math.abs(v-h),360-Math.abs(v-h));return d(q)<d(p)?q:p})};
+  const gp=()=>{const o=st();return G?[[G.cx+G.U*o.x,G.cy-G.U*o.y,'p',26]]:[]};
+  P2.drag(cv,gp,(d,x,y)=>{if(!G)return;const h=dicht(x,y);if(h!==red(raw)||h!==raw){vrij();raw=h;all()}});vinger(cv,gp);
+  const plek=e=>{const r=ct.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,g=GC;if(!g)return;if(y>=g.ky&&y<g.ky+g.ch){const q=Math.floor((x-g.x0)/g.kx);if(q>=0&&q<4){const r=st().r%90||45;return {a:[r,180-r,180+r,360-r][q],f:fn}}}const i=Math.floor((x-g.x0)/g.kw),j=Math.floor((y-g.y0)/g.rh)-1;if(i>0&&i<5&&j>=0&&j<5)return {a:g.R[j],f:g.F[i-1]}};
+  ct.addEventListener('click',e=>{const p=plek(e);if(p){vrij();raw=p.a;fn=p.f;all()}});ct.addEventListener('pointermove',e=>{if(!ct._overTerm)ct.style.cursor=plek(e)?'pointer':''});
+  const lay=split3($('vw3'),$('row3'),$('sph'),$('spv'),$('fs3'),'split3-merkwaardige-getallen');sn=stapper('st',5,s=>{stap=s;all()},4);
+  return {redraw:all,stop:()=>{cA.stop();cB.stop();cC.stop();lay.stop()}};
+}});
+
+/* ================= DISCRIMINANT ================= */
+mods.push({id:'discriminant',
+html:`<div class="mod">${CSS3}${CSS3S}<style>.abc{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}.abc label{display:flex;gap:6px;align-items:center;font-weight:800;font-size:15px}.abc input{font:inherit;font-weight:600;width:86px;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink)}</style>${FIG3('Vierkant met zijde 2at plus b, opgebouwd uit 4a²t², twee rechthoeken 2abt en de hoek b²','De vergelijking regel per regel','Van de discriminant naar t en naar x','Van D naar t naar x','Het vierkant','De vergelijking').replace('fig f3','fig f3 st')}
+<aside class="legend"><h2>Waar komt de discriminant vandaan?</h2>
+<p class="lead">D = b² − 4ac is de oppervlakte van een vierkant. Je maakt dat vierkant zelf door de ontbrekende hoek b² bij te leggen.</p>
+${STAP('st',8)}
+<div class="result" id="fo" aria-live="polite"></div>
+<div class="sec">Voorbeeld</div>${KZ('vb',[['geen','enkel letters'],['x4','x⁴ − x² − 6 = 0'],['u','u² + 5u + 6 = 0'],['eigen','eigen a, b en c']],'Voorbeeld')}
+<div class="abc" id="abc"><label style="color:var(--tk-oranje)">a <input type="number" step="any" id="ia" value="1"></label><label style="color:var(--tk-blauw)">b <input type="number" step="any" id="ib" value="-5"></label><label style="color:var(--tk-groen)">c <input type="number" step="any" id="ic" value="4"></label></div>
+<p class="note" id="mel" role="status" style="margin:0 0 8px"></p>
+<div class="scroll"><table class="tbl"><tbody id="tb"></tbody></table></div>
+<div class="result" id="rs"></div>
+<details class="afl" open><summary>Drie vragen</summary><p><b>Waarom maal 4a?</b> Maal a maakt van at² een echt vierkant, want a²t² = (at)². De 4 vermijdt breuken in de hoek: zonder die 4 krijg je (b/2)². Het mag omdat rechts 0 staat en a ≠ 0.</p><p><b>Waar is c in het vierkant?</b> Nergens. c is geen vlak: de drie volle vlakken zijn samen −4ac.</p><p><b>Waarom ±?</b> Twee getallen hebben hetzelfde kwadraat D: √D en −√D.</p></details>
+<details class="afl"><summary>De weg van de syllabus: delen door a</summary><p>Deel at² + bt + c = 0 door a. Dan krijg je na het aanvullen (t + b/2a)² = D/4a².</p><p>Deel ook (2at + b)² = D aan beide zijden door 4a². Links staat dan ((2at + b)/2a)² = (t + b/2a)², rechts D/4a². De twee wegen geven dus hetzelfde.</p></details>
+<ol class="steps"><li style="--c:var(--tk-oranje)"><b>a</b>het getal bij t²</li><li style="--c:var(--tk-blauw)"><b>b</b>het getal bij t</li><li style="--c:var(--tk-groen)"><b>c</b>het losse getal</li></ol>
+<p class="note"><b>Bediening:</b> ga met de knoppen door de stappen, of klik op een regel van de vergelijking.<br><b>Beperkingen:</b> de tekening is een schema voor t > 0 en b > 0. Getallen zijn afgerond op 3 decimalen. De regels gelden voor elke b en elke a ≠ 0.<br><b>Bron:</b> syllabus wiskunde, bijzondere vergelijkingen (bikwadratisch). De uitwerking met oppervlakten is een aanvulling.</p></aside></div>`,
+init(){
+  let s=0,vb='x4',GB=null,sn=null;
+  const kr=(v,d=3)=>{let t=nl(v,d);if(t.includes(','))t=t.replace(/0+$/,'').replace(/,$/,'');return t==='−0'?'0':t};
+  const wt=v=>{const r=Math.sqrt(v);return Math.abs(r*1000-Math.round(r*1000))<1e-7?kr(r):'√'+kr(v)},h=v=>v<0?`(${kr(v)})`:kr(v);
+  const kleur=(k,t,d=k.ink)=>t.split(/([abc]²?)/).filter(Boolean).map(q=>[q,{a:k.to,b:k.tb,c:k.tg}[q[0]]||d]);
+  const F=(ctx,k,t,x,y,o)=>TR(ctx,kleur(k,t),x,y,{w:800,...o});
+  const abc=()=>vb==='x4'?[1,-1,-6]:vb==='u'?[1,5,6]:[$('ia'),$('ib'),$('ic')].map(e=>e.value.trim()===''?NaN:+e.value);
+  const st=()=>{if(vb==='geen')return {geen:1};const [a,b,c]=abc();if(![a,b,c].every(v=>isFinite(v)&&Math.abs(v)<=1e4))return {fout:'Vul voor a, b en c een getal in tussen −10 000 en 10 000.'};if(!a)return {fout:'a mag niet 0 zijn. Dan valt de term met t² weg: er is geen vierkant en dus ook geen discriminant.'};return {a,b,c,n:vb==='u'?'u':'t',...KERN.bikwadratisch(a,b,c)}};
+  const UIT=['Stel t = x². Dan staat er een gewone tweedegraadsvergelijking in t.','Vermenigvuldig alles met 4a. Zo wordt de eerste term een echt vierkant, zonder breuken in de volgende stappen.','4a²t² is de oppervlakte van een vierkant met zijde 2at.','4abt zijn twee rechthoeken van 2at bij b. De drie volle vlakken zijn samen −4ac. Rechtsonder ontbreekt een hoek.','De hoek is b bij b. Leg b² bij, links én rechts. De zijde is nu 2at + b.','Het hele vierkant heeft oppervlakte b² − 4ac. Dat getal noem je D.','De zijde is de wortel uit de oppervlakte: 2at + b is √D of −√D. Haal daar t uit.','Ga terug naar x met x² = t. Een positieve t geeft twee x-waarden, t = 0 geeft er één, een negatieve t geen.'];
+  const cA=setupCanvas($('cv3'),(ctx,W,H)=>{const k=K(),br=W>620;ctx.clearRect(0,0,W,H);P2.title(ctx,k,'Het vierkant (2at + b)²',`stap ${s+1} van 8`);if(H<230||W<250)return;
+    const Z=br?Math.min(H-150,W*.5-60):Math.min(W-110,H-235),x=br?86:Math.max(74,(W-Z)/2+14),y=84+(br?Math.max(0,(H-150-Z)/2):0),p=Z*.645,q=Z-p,fz=Math.max(13,Z*.056);
+    const vl=(X,Y,w,h,c,a)=>{ctx.globalAlpha=a;ctx.fillStyle=c;ctx.fillRect(X,Y,w,h);ctx.globalAlpha=1},rk=(X,Y,w,h,c,d,ds)=>{ctx.setLineDash(ds||[]);ctx.strokeStyle=c;ctx.lineWidth=d;ctx.strokeRect(X,Y,w,h);ctx.setLineDash([])};
+    if(s<2){rk(x,y,Z,Z,k.mu,1.4,[6,5]);T(ctx,'hier komt het vierkant',x+Z/2,y+Z/2+4,k.mu,{a:'center',s:12.5})}
+    if(s>=2){vl(x,y,p,p,k.to,.16);rk(x,y,p,p,k.ink,1.6);F(ctx,k,'4a²t²',x+p/2,y+p/2+6,{a:'center',s:fz*1.2});
+      MAAT(ctx,x,y-14,x+p,y-14,k.ink);F(ctx,k,'2at',x+p/2,y-20,{a:'center',s:13});MAAT(ctx,x-18,y+p,x-18,y,k.ink);F(ctx,k,'2at',x-26,y+p/2+4,{a:'right',s:13})}
+    if(s===2)rk(x,y,p,p,k.to,3);
+    if(s>=3){[[x+p,y,q,p],[x,y+p,p,q]].forEach(([X,Y,w,h])=>{vl(X,Y,w,h,k.ct,.16);rk(X,Y,w,h,k.ink,1.4);F(ctx,k,'2abt',X+w/2,Y+h/2+5,{a:'center',s:fz})});MAAT(ctx,x+p,y-14,x+Z,y-14,k.tb);T(ctx,'b',x+p+q/2,y-20,k.tb,{a:'center',s:13,w:800});MAAT(ctx,x-18,y+Z,x-18,y+p,k.tb);T(ctx,'b',x-26,y+p+q/2+4,k.tb,{a:'right',s:13,w:800})}
+    if(s===3){rk(x+p+3,y+p+3,q-6,q-6,k.tb,2,[7,5]);T(ctx,'leeg',x+p+q/2,y+p+q/2+4,k.mu,{a:'center',s:12.5})}
+    if(s>=4){vl(x+p,y+p,q,q,k.tb,.24);rk(x+p,y+p,q,q,k.ink,1.4);if(s===4)rk(x+p+3,y+p+3,q-6,q-6,k.tb,2.4,[7,5]);T(ctx,'b²',x+p+q/2,y+p+q/2+6,k.tb,{a:'center',s:fz*1.1,w:800});
+      const c=s>=6?k.tp:k.ink;MAAT(ctx,x,y+Z+18,x+Z,y+Z+18,c,s>=6?2.6:1.4);TR(ctx,[['zijde = ',k.ink],...kleur(k,'2at + b'),...(s>=6?[[' = √D of −√D',k.tp]]:[])],x+Z/2,y+Z+36,{a:'center',s:13,w:800})}
+    if(s>=5)rk(x,y,Z,Z,s===5?k.tp:k.ink,s===5?4:2);
+    const D=[[['Stel t = x²','a·x⁴ + b·x² + c = 0','at² + bt + c = 0']],[['Alles maal 4a','4a²t² + 4abt + 4ac = 0'],['Waarom 4a?','4a · at² = (2at)²']],[['Een vierkant met zijde 2at','4a²t² = (2at)²']],[['De drie volle vlakken samen','4a²t² + 4abt = −4ac'],['De hoek die ontbreekt','b · b = b²']],[['De drie volle vlakken samen','4a²t² + 4abt = −4ac'],['De hoek erbij','b²'],['Het hele vierkant','b² − 4ac']],[['Het hele vierkant','(2at + b)² = b² − 4ac'],['Dat getal heet','D = b² − 4ac']],[['De zijde','2at + b = ±√D'],['Los op naar t','t = (−b ± √D) / 2a']],[['t > 0: twee x','x = √t of x = −√t'],['t = 0: één x','x = 0'],['t < 0','geen x']]][s];
+    if(br){const X=x+Z+44,w=W-X-14;let Y=Math.max(66,y+Z/2-(D.reduce((n,d)=>n+38+24*(d.length-1),0)+D.length*10+(s>2&&s<6?34:0))/2);D.forEach((d,i)=>{const hh=34+24*(d.length-1);VK(ctx,X,Y,w,hh,k.pp,i===D.length-1?k.tp:k.ln,i===D.length-1?2:1,8);T(ctx,d[0],X+12,Y+20,k.mu,{s:12,g:null});d.slice(1).forEach((t,j)=>{let z=16;while(z>11&&F(ctx,k,t,0,0,{s:z,meet:1})>w-22)z-=.5;t==='geen x'?T(ctx,t,X+12,Y+43+24*j,k.rd,{s:z,w:800}):F(ctx,k,t,X+12,Y+43+24*j,{s:z})});Y+=hh+12});if(s>2&&s<6)WR(ctx,'c is geen vlak in het vierkant: c zit in de som van de drie volle vlakken.',X,Y+12,w,k.mu,{s:12})}
+    else{let Y=H-(D.length*30)-8;D.forEach(d=>{const t=d[d.length-1];T(ctx,d[0],14,Y+18,k.mu,{s:11.5,g:null});t==='geen x'?T(ctx,t,W-14,Y+18,k.rd,{a:'right',s:13,w:800}):F(ctx,k,t,W-14,Y+18,{a:'right',s:13});Y+=30})}});
+  const RG=[['at² + bt + c','0','t = x²'],['4a²t² + 4abt + 4ac','0','· 4a'],['4a²t²','(2at)²','vierkant'],['4a²t² + 4abt','−4ac','c naar rechts'],['4a²t² + 4abt + b²','b² − 4ac','+ b²'],['(2at + b)²','D','D = b² − 4ac'],['2at + b','±√D','als D ≥ 0'],['t','(−b ± √D) / 2a','deel door 2a'],['x','±√t','als t ≥ 0']],RS=[0,1,2,3,4,5,6,6,7];
+  const cz=$('cvz');
+  const cB=setupCanvas(cz,(ctx,W,H)=>{const k=K();ctx.clearRect(0,0,W,H);P2.title(ctx,k,'De vergelijking',W>230?'klik op een regel':'');GB=null;if(H<190||W<240)return;const y0=54,rh=Math.min(31,(H-y0-8)/9),z=W<370?12:13.5,xm=W<370?W*.46:W*.47;GB={y0,rh};
+    RG.forEach(([l,r,b],i)=>{const y=y0+rh*i,a=RS[i]===s,v=RS[i]<=s;if(a)VK(ctx,6,y+1,W-12,rh-2,k.tint,null,0,5);ctx.globalAlpha=v?1:.4;F(ctx,k,l,xm,y+rh*.5+5,{a:'right',s:z});F(ctx,k,'= '+r,xm+6,y+rh*.5+5,{s:z});if(W>370||i!==7)T(ctx,b,W-12,y+rh*.5+4,k.mu,{a:'right',s:11,w:700,g:null});ctx.globalAlpha=1})});
+  const doos=(ctx,k,x,y,w,t,c,h=28)=>{VK(ctx,x-w/2,y,w,h,k.pp,c,1.8,7);let z=13;ctx.font=`800 ${z}px ${FONT}`;while(z>9&&ctx.measureText(t).width>w-8){z-=.5;ctx.font=`800 ${z}px ${FONT}`}T(ctx,t,x,y+h/2+5,c,{a:'center',s:z,w:800})};
+  const cC=setupCanvas($('cvt'),(ctx,W,H)=>{const k=K(),o=st();ctx.clearRect(0,0,W,H);P2.title(ctx,k,o.geen?'Hoeveel oplossingen?':'Van D naar t naar x'.replace('t',o.n||'t'),o.geen?'het teken van D beslist':vb==='u'?'met u = x² + 3x':W>230?'met t = x²':'');if(H<210||W<230)return;
+    if(o.fout){WR(ctx,o.fout,16,80,W-32,k.rd,{s:13,w:700});return}
+    if(o.geen){const hh=(H-66)/3-8;[['D > 0','twee waarden voor t','√D en −√D zijn verschillend.',k.ok],['D = 0','één waarde voor t','√0 en −√0 zijn allebei 0.',k.tb],['D < 0','geen t','Geen vierkant heeft een negatieve oppervlakte.',k.rd]].forEach(([a,b,c,q],i)=>{const y=54+i*(hh+8);VK(ctx,12,y,W-24,hh,k.pp,q,1.8,8);T(ctx,a,24,y+hh/2+5,q,{s:16,w:800,g:null});T(ctx,b,96,y+hh/2-5,k.ink,{s:13,w:800,g:null});WR(ctx,c,96,y+hh/2+12,W-116,k.mu,{s:11.5})});return}
+    const b2=o.b*o.b,D=o.D,lo=Math.min(0,D),hi=Math.max(b2,D,1e-9),neg=lo<0?0:.12,X=v=>24+(W-62)*((v-lo)/(hi-lo)*(1-neg)+neg),y=102,x0=X(0);
+    ctx.globalAlpha=.1;ctx.fillStyle=k.rd;ctx.fillRect(10,y-24,x0-10,48);ctx.globalAlpha=1;PIJL(ctx,10,y,W-8,y,k.ink,1.3,8);Ln(ctx,x0,y-26,x0,y+24,k.ink,1.3);T(ctx,'0',x0,y+38,k.ink,{a:'center',s:11.5,g:null});
+    PIJL(ctx,x0,y-9,X(b2),y-9,k.tb,4,9);PIJL(ctx,X(b2),y+9,X(D),y+9,k.tg,4,10);Ln(ctx,X(b2),y-12,X(b2),y+12,k.mu,1,[2,2]);Ln(ctx,X(D),y-16,X(D),y+22,k.tp,2.6);
+    TR(ctx,[['b²',k.tb],[' = '+kr(b2),k.ink]],12,66,{s:12,w:800});TR(ctx,[...kleur(k,'−4ac'),[' = '+(-4*o.a*o.c>=0?'+':'')+kr(-4*o.a*o.c),k.ink]],W-12,66,{a:'right',s:12,w:800});
+    {const t='D = '+kr(D);ctx.font='800 13px '+FONT;const w=ctx.measureText(t).width/2;let x=Math.max(12+w,Math.min(W-12-w,X(D)));if(Math.abs(x-x0)<w+8)x=x0+(D<0?-1:1)*(w+10);if(x-w<8)x=x0+w+10;T(ctx,t,x,y+39,k.tp,{a:'center',s:13,w:800})}
+    const yb=H-26,r1=y+54,st2=(yb-r1)/3,n=o.t.length;
+    if(!n){doos(ctx,k,W/2,r1+10,Math.min(W-30,240),`D < 0: geen ${o.n}`,k.rd,34);WR(ctx,'Een vierkant met een negatieve oppervlakte bestaat niet. Er is dus geen oplossing in ℝ.',20,r1+72,W-40,k.mu,{s:12});return}
+    doos(ctx,k,W/2,r1,Math.min(130,W*.4),`√D = ${wt(D)}`,k.tp);
+    o.t.forEach((v,i)=>{const x=n===1?W/2:W*(i?.75:.25),ty=r1+st2,xy=r1+2*st2,xs=wortels(o,v),c=xs.length?k.ink:k.rd;Ln(ctx,W/2,r1+28,x,ty,k.ink,1.4);doos(ctx,k,x,ty,Math.min(130,W*.42),`${o.n}${n>1?'₁₂'[i]:''} = ${kr(v)}`,c);
+      if(!xs.length){Ln(ctx,x,ty+28,x,xy,k.rd,1.4,[4,3]);T(ctx,'geen x in ℝ',x,xy+18,k.rd,{a:'center',s:12.5,w:800,g:null})}else xs.forEach((q,j)=>{const m=xs.length,w=Math.min(96,W/(2*2)-6),xx=x+(m>1?(j?1:-1)*(w/2+2):0);Ln(ctx,x,ty+28,xx,xy,k.ink,1.4);doos(ctx,k,xx,xy,w,`x = ${q}`,k.ok)})});
+    T(ctx,o.n==='u'?'x² + 3x = u los je op dezelfde manier op':'t > 0: twee x · t = 0: één x · t < 0: geen x',12,H-8,k.mu,{s:W<370?10.5:11.5,w:700,g:null})});
+  const wortels=(o,v)=>{if(o.n==='u'){const r=KERN.bikwadratisch(1,3,-v);return r.t.map(q=>kr(q))}return v>0?['+'+wt(v),'−'+wt(v)]:v===0?['0']:[]};
+  const all=()=>{const o=st();zet(vb);$('abc').style.display=vb==='eigen'?'':'none';$('mel').textContent=o.fout||'';cA.redraw();cB.redraw();cC.redraw();$('fo').innerHTML=`<b>Stap ${s+1}.</b> ${UIT[s]}`;
+    if(o.geen||o.fout){$('tb').innerHTML='';$('rs').innerHTML=o.fout?o.fout:'Kies een voorbeeld om de letters met getallen te controleren.';return}
+    const {a,b,c,D,t,n}=o,rij=[['D = b² − 4ac',`${h(b)}² − 4 · ${h(a)} · ${h(c)} = ${kr(D)}`]];
+    if(t.length)t.forEach((v,i)=>rij.push([`${n}${t.length>1?'₁₂'[i]:''} = (−b ${t.length>1?'+−'[i]:'±'} √D) / 2a`,`(${kr(-b)} ${i?'−':'+'} ${wt(D)}) / ${h(2*a)} = ${kr(v)}`]));t.forEach(v=>{const w=wortels(o,v);rij.push([n==='u'?`x² + 3x = ${kr(v)}`:`x² = ${kr(v)}`,w.length?w.map(q=>'x = '+q).join(' en '):'geen x in ℝ'])});
+    $('tb').innerHTML=rij.map(r=>`<tr><td style="white-space:normal">${r[0]}</td><td style="white-space:normal">${r[1]}</td></tr>`).join('');
+    $('rs').innerHTML=t.length?'Controle door in te vullen: '+t.map(v=>`${h(a)} · ${h(v)}² + ${h(b)} · ${h(v)} + ${h(c)} = ${kr(a*v*v)} + ${h(b*v)} + ${h(c)} ${Math.abs(v*1000-Math.round(v*1000))<1e-7?'=':'≈'} <b>${kr(Math.round((a*v*v+b*v+c)*1e5)/1e5)}</b>`).join('; ')+'.':`Controle: het laagste of hoogste punt van a${n}² + b${n} + c ligt op −D/4a = ${kr(-D/(4*a))}. Dat is nooit 0 en ligt altijd aan dezelfde kant, dus er is geen oplossing.`};
+  const zet=kiezer('vb',v=>{vb=v;all()});['ia','ib','ic'].forEach(i=>$(i).addEventListener('input',()=>all()));
+  cz.addEventListener('click',e=>{if(!GB)return;const i=Math.floor((e.clientY-cz.getBoundingClientRect().top-GB.y0)/GB.rh);if(i>=0&&i<9)sn.zet(RS[i])});cz.style.cursor='pointer';
+  const lay=split3($('vw3'),$('row3'),$('sph'),$('spv'),$('fs3'),'split3-discriminant');sn=stapper('st',8,v=>{s=v;all()});
+  return {redraw:all,stop:()=>{cA.stop();cB.stop();cC.stop();lay.stop()}};
+}});
+
+/* ================= AFGELEIDE ================= */
+mods.push({id:'afgeleide',
+html:`<div class="mod">${CSS3}${CSS3S}${FIG3('Grafiek van f met de punten A en B, de koorde en de raaklijn','Uitvergroting rond A met een tabel van differentiequotiënten','Grafiek van de afgeleide','De afgeleide f′','De functie f','Inzoomen op A').replace('fig f3','fig f3 st')}
+<aside class="legend"><h2>De afgeleide als helling</h2>
+<p class="lead">De afgeleide f′(a) zegt hoe snel f(x) verandert in x = a. Je vindt ze als de helling van de raaklijn: laat B naar A lopen tot de koorde de raaklijn wordt.</p>
+<div class="sec">Functie</div>${KZ('fk',[['kromme','kromme'],['kwadraat','x²'],['derdemacht','x³'],['sinus','sin x']],'Functie')}
+<label class="ctl"><span>Plaats a</span><input type="range" id="a" step="0.01"><output id="av"></output></label>
+<label class="ctl"><span>Stap h</span><input type="range" id="h" min="-3" max="0.30103" step="0.01"><output id="hv"></output></label>
+<div class="sec">Laat B naar A lopen: h naar 0</div><div class="btns"><button class="btn" type="button" id="sp"></button></div>
+${LAYN([['kd','koorde en driehoek',1],['rk','raaklijn',1],['hp','hulplijnen',1]])}
+<div class="result" id="fo" aria-live="polite"></div>
+<table class="tbl" style="margin-top:14px"><tbody id="tb"></tbody></table>
+<div class="result" id="rs"></div>
+<details class="afl"><summary>Van koorde naar formule</summary><p>De helling van de koorde is (f(a + h) − f(a)) / h. De afgeleide is de waarde waar die naartoe gaat: f′(a) = lim<sub>h→0</sub> (f(a + h) − f(a)) / h.</p><p><b>Voor x²:</b> ((a + h)² − a²) / h = (2ah + h²) / h = 2a + h. Laat h naar 0 gaan en er blijft 2a over.</p><p><b>Waarom niet gewoon h = 0?</b> Dan staat er 0/0 en dat is geen getal. Je kijkt daarom naar wat er gebeurt als h kleiner en kleiner wordt.</p></details>
+<ol class="steps"><li style="--c:var(--tk-blauw)"><b>A</b>het punt waar je de helling zoekt</li><li style="--c:var(--tk-oranje)"><b>Koorde AB</b>de gemiddelde verandering tussen a en a + h</li><li style="--c:var(--tk-groen)"><b>Raaklijn</b>de verandering in a zelf: f′(a)</li></ol>
+<p class="note"><b>Bediening:</b> sleep A over de grafiek en B naar A toe. De schuif van h is logaritmisch: elke stap naar links maakt h evenveel keer kleiner.<br><b>Beperkingen:</b> h blijft altijd groter dan 0. Elk vak heeft een eigen y-schaal. In de uitvergroting kan de hoogte minder vergroot zijn dan de breedte.<br><b>Bron:</b> syllabus wiskunde, H20.</p></aside></div>`,
+init(){
+  const FN={kromme:{a:1.2,n:'f(x)',af:'',nul:[[2.4,'top'],[4.4,'dal'],[6.6,'top']],y:[0,3.9]},kwadraat:{a:-2,n:'x²',af:'f′(x) = 2x',nul:[[0,'dal']],y:[-1,9.4]},derdemacht:{a:1,n:'x³',af:'f′(x) = 3x²',nul:[[0,'geen top of dal']],y:[-4.4,4.4]},sinus:{a:.6,n:'sin x',af:'f′(x) = cos x',nul:[[-Math.PI/2,'dal'],[Math.PI/2,'top'],[1.5*Math.PI,'dal']],y:[-1.5,1.5]}};
+  let fk='kromme',a=1.2,hw=1,G=null;const ea=$('a'),eh=$('h');
+  const st=()=>{const F=KERN.FUNCTIES[fk],h=Math.max(.001,Math.min(hw,F.tot-a)),m=F.df(a);return {...F,h,m:Math.abs(m)<1e-9?0:m,fa:F.f(a),fb:F.f(a+h),q:KERN.differentiequotient(F.f,a,h),I:FN[fk]}};
+  const zin=(o)=>{const m=o.m;return m>1?['sterk positief','f(x) stijgt snel']:m>0?['licht positief','f(x) stijgt een beetje']:m===0?['nul: raaklijn horizontaal',(o.I.nul.find(q=>Math.abs(q[0]-a)<.006)||['',''])[1]]:m>=-1?['licht negatief','f(x) daalt een beetje']:['sterk negatief','f(x) daalt snel']},hd=h=>nl(h,h<.01?4:h<.1?3:2);
+  const kromme=(ctx,f,x0,x1,X,Y,c,w,n=240)=>{ctx.beginPath();for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n;i?ctx.lineTo(X(x),Y(f(x))):ctx.moveTo(X(x),Y(f(x)))}ctx.strokeStyle=c;ctx.lineWidth=w;ctx.lineJoin='round';ctx.stroke()};
+  const stapg=(r,n)=>{const s=r/n,p=10**Math.floor(Math.log10(s));return [1,2,5,10].map(q=>q*p).find(q=>q>=s)};
+  const assen=(ctx,k,X,Y,v,t,ylo,yhi,L,R,B,Tp,ny)=>{const ox=Math.max(L,Math.min(R,X(0))),oy=Math.max(Tp,Math.min(B,Y(0)));PIJL(ctx,L-6,oy,R+12,oy,k.ink,1.3,8);PIJL(ctx,ox,B+4,ox,Tp-10,k.ink,1.3,8);
+    const sx=stapg(t-v,(R-L)/48),sy=stapg(yhi-ylo,ny),dc=s=>s<1?1:0;for(let i=Math.ceil(v/sx);i*sx<=t+1e-9;i++){const x=i*sx;if(!i)continue;Ln(ctx,X(x),oy-3,X(x),oy+3,k.ink,1);if(oy+16<=B+16)T(ctx,nl(x,dc(sx)),X(x),oy+15,k.mu,{a:'center',s:10.5,g:null})}
+    for(let i=Math.ceil(ylo/sy);i*sy<=yhi+1e-9;i++){const y=i*sy;if(!i)continue;Ln(ctx,ox-3,Y(y),ox+3,Y(y),k.ink,1);T(ctx,nl(y,dc(sy)),ox-6,Y(y)+4,k.mu,{a:'right',s:10.5,g:null})}return [ox,oy]};
+  const lijn=(ctx,X,Y,L,R,Tp,B,x0,y0,m,c,w,ds)=>{ctx.save();ctx.beginPath();ctx.rect(L,Tp,R-L,B-Tp);ctx.clip();const d=1e3;Ln(ctx,X(x0-d),Y(y0-m*d),X(x0+d),Y(y0+m*d),c,w,ds);ctx.restore()};
+  const cv=$('cv3');
+  const cA=setupCanvas(cv,(ctx,W,H)=>{const k=K(),o=st(),sm=W<560;ctx.clearRect(0,0,W,H);P2.title(ctx,k,'De functie f',sm?'sleep A of B':'sleep A over de grafiek en B naar A toe');G=null;if(H<230||W<260)return;
+    const L=44,R=W-26,Tp=66,B=H-30,[ylo,yhi]=o.I.y,v=Math.min(o.van,0),X=x=>L+(x-v)/(o.tot-v)*(R-L),Y=y=>B-(y-ylo)/(yhi-ylo)*(B-Tp),inv=x=>v+(x-L)/(R-L)*(o.tot-v);
+    const [ox,oy]=assen(ctx,k,X,Y,v,o.tot,ylo,yhi,L,R,B,Tp,5);T(ctx,'x',R+12,oy-8,k.ink,{a:'right',s:13,w:700});T(ctx,'y',ox+9,Tp-4,k.ink,{s:13,w:700});
+    const xa=X(a),ya=Y(o.fa),xb=X(a+o.h),yb=Y(o.fb),s=-(Y(1)-Y(0))/(X(1)-X(0));G={X,Y,inv,p:[xa,ya],q:[xb,yb]};
+    if(on('hp')){Ln(ctx,xa,ya,xa,oy,k.mu,1,[3,3]);if(xb-xa>4)Ln(ctx,xb,yb,xb,oy,k.mu,1,[3,3])}
+    kromme(ctx,o.f,o.van,o.tot,X,Y,k.ink,2.6);
+    if(on('rk'))lijn(ctx,X,Y,L-6,R+8,Tp-8,B+6,a,o.fa,o.m,k.tg,2.5);
+    if(on('kd')){lijn(ctx,X,Y,L-6,R+8,Tp-8,B+6,a,o.fa,o.q,k.to,2,[7,5]);Ln(ctx,xa,ya,xb,ya,k.to,1.6);Ln(ctx,xb,ya,xb,yb,k.to,1.6);const op=yb<ya;if(xb-xa>16)P2.lab(ctx,k,(xa+xb)/2,ya+(op?17:-8),'h',k.to,'center');if(Math.abs(yb-ya)>30)P2.lab(ctx,k,xb+8,(ya+yb)/2+4,'f(a + h) − f(a)',k.to,'left')}
+    /* labels van de rechten op een vaste afstand van A en B, binnen het vak */
+    const op=(x0,y0,m,d,l)=>{const g=Math.hypot(1,m*s);let e=l/g;const lim=q=>{const x=x0+d*q,y=y0-d*q*m*s;return x>L+20&&x<R-60&&y>Tp+4&&y<B-8};while(e>4&&!lim(e))e-=4;return [x0+d*e,y0-d*e*m*s]};
+    if(on('rk')){const [x,y]=op(xa,ya,o.m,-1,150);P2.lab(ctx,k,x+(o.m>0?-10:12),y+(o.m>0?-4:-6),'raaklijn',k.tg,o.m>0?'right':'left')}
+    if(on('kd')&&xb-xa>30){const [x,y]=op(xb,yb,o.q,1,90);P2.lab(ctx,k,x+10,y+(o.q>0?14:-6),'koorde AB',k.to,'left')}
+    Dot(ctx,xb,yb,8,k.to,k.pp,2);Dot(ctx,xa,ya,8,k.tb,k.pp,2);const links=o.m>=0;P2.lab(ctx,k,xa+(links?-12:-12),ya+(links?-10:18),'A',k.tb,'right');if(xb-xa>20)P2.lab(ctx,k,xb+(o.q>0?-2:-10),yb+(o.q>0?-13:21),'B',k.to,'right');
+    if(Math.abs(xa-ox)>9)P2.lab(ctx,k,xa,Math.min(oy+30,H-4),'a',k.tb,'center');if(xb-xa>34)P2.lab(ctx,k,xb,Math.min(oy+30,H-4),'a + h',k.to,'center');
+    const z=zin(o),zx=links?Math.min(xa+16,W-190):Math.max(14,xa-190),zo=ya+54<B-20;const zy=zo?ya+(links?52:46):ya-46;[z[0],z[1]].forEach((t,i)=>{if(!t)return;const p='f′(a) '+(i?'':'is ')+t;const u=i?t:p;ctx.font=`${i?600:800} 12.5px ${FONT}`;const w=ctx.measureText(u).width;ctx.globalAlpha=.88;ctx.fillStyle=k.pp;ctx.fillRect(zx-4,zy+i*16-12,w+8,16);ctx.globalAlpha=1;T(ctx,u,zx,zy+i*16,i?k.mu:k.ink,{s:12.5,w:i?600:800,g:null})})});
+  const cB=setupCanvas($('cvz'),(ctx,W,H)=>{const k=K(),o=st();ctx.clearRect(0,0,W,H);P2.title(ctx,k,'Inzoomen op A',W>300?'hoe kleiner h, hoe rechter het stukje grafiek':'hoe kleiner h, hoe rechter');if(H<200||W<240)return;
+    const bw=W*.44,y0=54,bh=H-y0-10,cx=10+bw*.38,cy=y0+bh/2,sx=bw/4/o.h,r=G?Math.abs((G.Y(1)-G.Y(0))/(G.X(1)-G.X(0))):1,sy=Math.min(r*sx,.36*bh/Math.max(1e-12,Math.abs(o.fb-o.fa))),X=x=>cx+(x-a)*sx,Y=y=>cy-(y-o.fa)*sy;
+    VK(ctx,10,y0,bw,bh,k.pp,k.ln,1.2,8);ctx.save();ctx.beginPath();ctx.rect(11,y0+1,bw-2,bh-2);ctx.clip();kromme(ctx,o.f,a-bw/sx,a+bw/sx,X,Y,k.ink,3,120);if(on('rk'))Ln(ctx,X(a-bw/sx),Y(o.fa-o.m*bw/sx),X(a+bw/sx),Y(o.fa+o.m*bw/sx),k.tg,2);if(on('kd'))Ln(ctx,X(a-bw/sx),Y(o.fa-o.q*bw/sx),X(a+bw/sx),Y(o.fa+o.q*bw/sx),k.to,1.6,[6,4]);
+    Dot(ctx,X(a+o.h),Y(o.fb),6,k.to,k.pp,1.5);Dot(ctx,cx,cy,7,k.tb,k.pp,1.5);ctx.restore();P2.lab(ctx,k,cx-11,cy+(o.m>=0?-8:18),'A',k.tb,'right');P2.lab(ctx,k,X(a+o.h)+10,Y(o.fb)+(o.m>=0?14:-6),'B',k.to,'left');
+    if(G)P2.lab(ctx,k,10+bw-8,y0+bh-8,'vergroot ×'+nl(sx/(G.X(1)-G.X(0)),0),k.mu,'right');
+    const x=bw+22,rr=W-12,rh=Math.min(27,(bh-76)/6);T(ctx,'h',x,y0+14,k.to,{s:12.5,w:800});T(ctx,W>360?'(f(a + h) − f(a)) / h':'helling koorde',rr,y0+14,k.ink,{a:'right',s:W<400?10.5:12,w:800,g:null});
+    [1,.5,.1,.01,.001].forEach((h,i)=>{const y=y0+rh*(i+1);Ln(ctx,x-4,y,rr,y,k.ln,1);T(ctx,nl(h,h<.01?3:h<.1?2:h<1?1:0),x,y+rh*.5+7,k.ink,{s:12.5,g:null});T(ctx,nl(KERN.differentiequotient(o.f,a,h),4),rr,y+rh*.5+7,k.ink,{a:'right',s:12.5,g:null})});
+    const by=y0+bh-60;VK(ctx,x-4,by,rr-x+4,58,k.pp,k.tg,2,8);T(ctx,'h gaat naar 0',(x+rr)/2,by+22,k.mu,{a:'center',s:12,g:null});T(ctx,'f′(a) = '+nl(o.m,4),(x+rr)/2,by+44,k.tg,{a:'center',s:W<400?13:15,w:800})});
+  const cC=setupCanvas($('cvt'),(ctx,W,H)=>{const k=K(),o=st();ctx.clearRect(0,0,W,H);P2.title(ctx,k,'De afgeleide f′',W>280?'elke helling van f wordt hier een hoogte':'helling wordt hoogte');if(H<190||W<230)return;
+    const L=40,R=W-24,Tp=72,B=H-34,v=Math.min(o.van,0),ys=[];for(let i=0;i<=80;i++)ys.push(o.df(o.van+(o.tot-o.van)*i/80));const mx=Math.max(...ys),mn=Math.min(...ys,0),e=(mx-mn)*.09,ylo=mn-e,yhi=mx+e,X=x=>L+(x-v)/(o.tot-v)*(R-L),Y=y=>B-(y-ylo)/(yhi-ylo)*(B-Tp);
+    const g=[o.van,...o.I.nul.map(q=>q[0]),o.tot];for(let i=0;i<g.length-1;i++){const p=o.df((g[i]+g[i+1])/2)>0;ctx.beginPath();ctx.moveTo(X(g[i]),Y(0));for(let j=0;j<=40;j++){const x=g[i]+(g[i+1]-g[i])*j/40;ctx.lineTo(X(x),Y(o.df(x)))}ctx.lineTo(X(g[i+1]),Y(0));ctx.closePath();ctx.globalAlpha=.14;ctx.fillStyle=p?k.ok:k.rd;ctx.fill();ctx.globalAlpha=1}
+    const [ox,oy]=assen(ctx,k,X,Y,v,o.tot,ylo,yhi,L,R,B,Tp,4);kromme(ctx,o.df,o.van,o.tot,X,Y,k.tg,2.6);
+    o.I.nul.forEach(([x,t])=>{Dot(ctx,X(x),oy,4.5,k.ink,k.pp,1.5);P2.lab(ctx,k,X(x),oy-(fk==='derdemacht'?-32:11),t,k.ink,'center')});
+    const pos=o.m>=0;Ln(ctx,X(a),oy,X(a),Y(o.m),k.tb,1.3,[3,3]);Dot(ctx,X(a),Y(o.m),7,k.tb,k.pp,2);const rl=X(a)<W*.6;P2.lab(ctx,k,X(a)+(rl?12:-12),Math.max(Tp+4,Math.min(B,Y(o.m)+(pos?-6:14))),'f′(a) = '+nl(o.m,2),k.tb,rl?'left':'right');
+    T(ctx,'f′ > 0: f stijgt',14,H-8,k.ok,{s:12,w:800,g:null});if(mn<-.01)T(ctx,'f′ < 0: f daalt',W-14,H-8,k.rd,{a:'right',s:12,w:800,g:null})});
+  const all=()=>{const F=KERN.FUNCTIES[fk];zet(fk);ea.min=F.van;ea.max=+(F.tot-.05).toFixed(2);ea.value=a;$('av').textContent=nl(a,2);const o=st();eh.value=Math.log10(o.h);$('hv').textContent=hd(o.h);cA.redraw();cB.redraw();cC.redraw();
+    const z=zin(o),p=v=>v<0?`(${nl(v,4)})`:nl(v,4),b=o.fa-o.m*a;
+    $('fo').innerHTML=`Helling van de koorde = (f(a + h) − f(a)) / h = (${nl(o.fb,4)} − ${p(o.fa)}) / ${hd(o.h)} = <b>${nl(o.q,4)}</b><br>Helling van de raaklijn = <b>f′(${nl(a,2)}) = ${nl(o.m,4)}</b>, ${z[0]}${z[1]?`: ${z[1]}`:''}.${fk==='derdemacht'&&o.m===0?'<br>Hier is f′ = 0, maar f stijgt ervoor én erna. <b>f′ = 0 betekent dus niet altijd een top of een dal.</b> Kijk of f′ van teken wisselt.':''}`;
+    $('tb').innerHTML=[['Functie',fk==='kromme'?'een kromme met twee toppen en een dal':'f(x) = '+o.I.n],...(o.I.af?[['Afgeleide functie',o.I.af]]:[]),['f(a)',nl(o.fa,4)],['f(a + h)',nl(o.fb,4)],['Raaklijn in A',`y = ${nl(o.m,4)} · x ${b<0?'−':'+'} ${nl(Math.abs(b),4)}`]].map(r=>`<tr><td>${r[0]}</td><td style="white-space:normal">${r[1]}</td></tr>`).join('');
+    const d=.001,c=(o.f(a+d)-o.f(a-d))/(2*d);$('rs').innerHTML=`Controle langs twee kanten van A: (f(a + 0,001) − f(a − 0,001)) / 0,002 = <b>${nl(c,4)}</b>. Dat hangt niet af van de afgeleide functie en komt uit op dezelfde helling${o.I.af?` als ${o.I.af}`:''}.`};
+  const on=lagen(['kd','rk','hp'],()=>all()),grens=v=>{const F=KERN.FUNCTIES[fk];return Math.max(F.van,Math.min(F.tot-.05,Math.round(v*100)/100))};
+  const zet=kiezer('fk',v=>{sp.stop();fk=v;a=FN[v].a;hw=1;all()});
+  const sp=speler($('sp'),dt=>{const o=st();if(o.h<=.00101){hw=.001;all();return false}hw=Math.max(.001,o.h*Math.exp(-1.15*dt));all()});
+  $('sp').addEventListener('click',()=>{if($('sp').getAttribute('aria-pressed')==='true'&&st().h<=.0011){hw=1;all()}});
+  ea.addEventListener('input',()=>{a=grens(+ea.value);all()});eh.addEventListener('input',()=>{sp.stop();hw=10**+eh.value;all()});
+  const gp=()=>G?(Math.hypot(G.p[0]-G.q[0],G.p[1]-G.q[1])<14?[[...G.p,'a',22]]:[[...G.q,'b',20],[...G.p,'a',22]]):[];
+  P2.drag(cv,gp,(d,x)=>{if(!G)return;const v=G.inv(x);if(d==='a')a=grens(v);else{sp.stop();hw=Math.max(.001,Math.min(2,v-a))}all()});vinger(cv,gp);
+  const lay=split3($('vw3'),$('row3'),$('sph'),$('spv'),$('fs3'),'split3-afgeleide');all();
+  return {redraw:all,stop:()=>{sp.stop();cA.stop();cB.stop();cC.stop();lay.stop()}};
+}});
+
+/* ================= SPIEGELS ================= */
+mods.push({id:'spiegels',
+html:`<div class="mod">${CSS3}${CSS3S}${FIG3('Beeldconstructie bij een spiegel met drie karakteristieke stralen','Terugkaatsing in het invalspunt I met normaal, invalshoek en terugkaatsingshoek','Soort beeld met drie keuzeparen en een tabel','Soort beeld','Beeldconstructie','Terugkaatsingswet').replace('fig f3','fig f3 st')}
+<aside class="legend"><h2>Spiegels: een beeld construeren</h2>
+<p class="lead">Teken vanuit de top van het voorwerp stralen waarvan je de terugweg kent. Waar ze elkaar snijden, ligt de top van het beeld. Snijden enkel hun verlengden, dan is het beeld virtueel.</p>
+<div class="sec">Spiegel</div>${KZ('ty',[['hol','hol'],['bol','bol'],['vlak','vlak']],'Soort spiegel')}
+<label class="ctl"><span>Afstand v</span><input type="range" id="v" min="0.2" max="8" step="0.05"><output id="vv"></output></label>
+<label class="ctl" id="fl"><span>Brandpuntsafstand f</span><input type="range" id="f" min="0.8" max="2.4" step="0.05"><output id="fv"></output></label>
+<label class="ctl"><span>Hoogte voorwerp</span><input type="range" id="y" min="0.4" max="1.8" step="0.05"><output id="yv"></output></label>
+<label class="ctl"><span>Invalspunt I</span><input type="range" id="i" min="-35" max="35" step="1"><output id="iv"></output></label>
+<div class="btns" id="sn" role="group" aria-label="Bijzondere plaatsen"><button class="btn" type="button" data-s="3.6">v > r</button><button class="btn" type="button" data-s="2">v = r</button><button class="btn" type="button" data-s="1.5">r > v > f</button><button class="btn" type="button" data-s="1">v = f</button><button class="btn" type="button" data-s="0.5">v < f</button></div>
+${LAYN([['mt','maatlijnen',1]])}
+<div class="result" id="fo" aria-live="polite"></div>
+<table class="tbl" style="margin-top:14px"><tbody id="tb"></tbody></table>
+<div class="result" id="rs"></div>
+<details class="afl"><summary>Berekening van b en G (aanvulling)</summary><p>De cursus geeft voor spiegels geen formule. Dezelfde formule als bij lenzen werkt: 1/f = 1/v + 1/b en G = −b/v. Bij een bolle spiegel is f negatief, bij een vlakke spiegel is f oneindig en wordt b = −v.</p><p><b>Voorbeeld:</b> een kromtestraal van 1,25 m geeft f = r/2 = 62,5 cm.</p></details>
+<ol class="steps" id="stp"></ol>
+<p class="note"><b>Bediening:</b> sleep de top van het voorwerp of het brandpunt F. Sleep in het vak links onderaan het punt I over de spiegel. De schuiven doen hetzelfde.<br><b>Beperkingen:</b> de constructie geldt voor stralen dicht bij de hoofdas. Daarom kaatsen de stralen hier terug op de verticale lijn door O en is de spiegel maar licht gebogen getekend. Hoogte en breedte hebben niet altijd dezelfde schaal.<br><b>Bron:</b> syllabus wiskunde en fysica, H16. De berekening van b en G is een aanvulling.</p></aside></div>`,
+init(){
+  let ty='hol',v=6.4,f=1.7,y=1.3,th=27,G=null,GI=null,vast=null;const E=['v','f','y','i'].map($),r2=q=>Math.round(q*20)/20,cm=q=>nl(q,2)+' cm';
+  const st=()=>{const fs=ty==='hol'?f:ty==='bol'?-f:Infinity;return {fs,...KERN.beeld(v,fs)}};
+  const cv=$('cv3');
+  const cA=setupCanvas(cv,(ctx,W,H)=>{const k=K(),o=st(),sm=W<560,hol=ty==='hol',vlak=ty==='vlak';ctx.clearRect(0,0,W,H);P2.title(ctx,k,`Beeldconstructie bij een ${ty==='vlak'?'vlakke':ty==='hol'?'holle':'bolle'} spiegel`,vlak?'sleep het voorwerp':'sleep het voorwerp of F');G=null;if(H<240||W<260)return;
+    const leg=sm?64:30,y1=H-leg-(vlak?14:52),y0=62,virt=o.b<0;
+    const Z=vast||{ach:hol?(virt?Math.min(7,Math.max(1.2,-o.b+.8)):.9):vlak?v+.8:2*f+.5,voor:Math.max(v+(hol?1.1:.5),hol?2*f+.5:0,isFinite(o.b)&&o.b>0?Math.min(o.b,8)+.6:0)};
+    const u=(W-24)/(Z.ach+Z.voor),d=hol?1:-1,x0=hol?12+Z.ach*u:W-12-Z.ach*u,X=x=>x0+d*x*u,ya=(y0+30+y1)/2,hh=(y1-y0-30)/2-4,top=Math.max(y,isFinite(o.G)?Math.min(Math.abs(o.G)*y,y*2.6):y,vlak||v===2*o.fs?0:Math.min(Math.abs(KERN.treffers(v,o.fs,y).doorM),y*1.6))*1.12,uy=vast?vast.uy:Math.min(u,hh/top),Y=q=>ya-q*uy;G={X,Y,u,uy,Z,x0,d,ya};
+    ctx.save();ctx.beginPath();ctx.rect(2,y0+18,W-4,y1-y0-14);ctx.clip();
+    Ln(ctx,4,ya,W-4,ya,k.ink,1.2,[9,4,2,4]);
+    /* spiegel met arcering achteraan */
+    const bg=q=>vlak?0:d*(hol?1:-1)*10*(q/hh)**2;ctx.beginPath();for(let i=-20;i<=20;i++){const q=i/20*hh;i>-20?ctx.lineTo(x0+bg(q),ya+q):ctx.moveTo(x0+bg(q),ya+q)}ctx.strokeStyle=k.ink;ctx.lineWidth=3.2;ctx.stroke();for(let q=-hh;q<hh;q+=14)Ln(ctx,x0+bg(q)-d*2,ya+q,x0+bg(q)-d*11,ya+q+9,k.mu,1);
+    let mel=[];const xm=Z.voor+1;
+    if(vlak){[[-.55*y,k.tb],[.35*y,k.tg]].forEach(([h,c],i)=>{const m=(h-y)/v;Ln(ctx,X(v),Y(y),x0,Y(h),c,2.2);Ln(ctx,x0,Y(h),X(xm),Y(h+m*xm),c,2.2);Ln(ctx,x0,Y(h),X(-v),Y(y),c,1.3,[3,4]);const p=(a,b,q,w,t)=>{const l=Math.hypot(q-a,w-b);if(l<40)return;const X0=a+(q-a)*t,Y0=b+(w-b)*t;PIJL(ctx,X0-(q-a)/l*9,Y0-(w-b)/l*9,X0,Y0,c,2,11)};p(X(v),Y(y),x0,Y(h),.5);p(x0,Y(h),X(v),Y(h+m*v),.5);
+        if(!i){const A=Math.atan2(Y(y)-Y(h),X(v)-x0),B=Math.atan2(Y(h+m*v)-Y(h),X(v)-x0),R=Math.min(52,Math.abs(X(v)-x0)*.5);Ln(ctx,x0,Y(h),X(Math.min(v,2.6)),Y(h),k.mu,1.3,[5,4]);[[A,'î'],[B,'t̂']].forEach(([a,t])=>{const n=Math.PI;const s=Math.min(a<0?a+2*Math.PI:a,n),e=Math.max(a<0?a+2*Math.PI:a,n);ctx.beginPath();ctx.arc(x0,Y(h),R,s,e);ctx.strokeStyle=k.ink;ctx.lineWidth=2;ctx.stroke();const q=(s+e)/2;T(ctx,t,x0+(R+12)*Math.cos(q),Y(h)+(R+12)*Math.sin(q)+5,k.ink,{a:'center',s:15,w:800})})}})}
+    else mel=STRALEN(ctx,k,{X,Y,v,f:o.fs,y,xm,ym:(hh+6)/uy}).mel;
+    /* voorwerp en beeld */
+    PIJL(ctx,X(v),ya,X(v),Y(y),k.ink,3.4,13);if(isFinite(o.b)&&Math.abs(X(o.b)-W/2)<W/2+4)PIJL(ctx,X(o.b),ya,X(o.b),Y(o.G*y),k.tp,3.4,12,virt?[5,4]:null);
+    const bx=X(o.b),zicht=isFinite(o.b)&&bx>6&&bx<W-6&&Math.abs(o.G*y*uy)<hh+4;if(isFinite(o.b)&&!zicht)mel.unshift('het beeld valt buiten het vak');
+    ctx.restore();const rand=(x,t,al)=>[Math.max(8,Math.min(W-8,x)),t,al];
+    Dot(ctx,X(v),Y(y),8,k.tb,k.pp,2);{const [x]=rand(X(v));P2.lab(ctx,k,x+(hol?-2:2),Y(y)-14,'voorwerp',k.ink,'center')}
+    if(zicht)P2.lab(ctx,k,bx,Y(o.G*y)+(o.G<0?20:-10),'beeld',k.tp,'center');
+    if(!vlak){[[o.fs,'F'],[2*o.fs,'M']].forEach(([x,t])=>{Dot(ctx,X(x),ya,t==='F'?6:4.5,t==='F'?k.rd:k.ink,k.pp,1.5);P2.lab(ctx,k,X(x),ya+(o.G<0?-11:20),t,k.ink,'center')})}
+    Dot(ctx,x0,ya,4.5,k.ink);P2.lab(ctx,k,x0-d*16,ya-9,'O',k.ink,'center');T(ctx,'h',hol?W-10:10,ya-7,k.ink,{s:13,w:700,a:hol?'right':'left'});
+    const mt=(p,q,yy,t,c,on)=>{MAAT(ctx,X(p),yy,X(q),yy,c);const m=(X(p)+X(q))/2;ctx.font='700 12px '+FONT;P2.lab(ctx,k,m,yy+(on?14:-5),t,c,'center')};
+    if(on('mt')){mt(0,v,y0+12,'v = '+cm(v),k.ink);if(zicht)mt(0,o.b,y0+(o.b>0?26:12),'b = '+cm(o.b),k.tp,o.b>0);if(zicht)Ln(ctx,bx,y0+(o.b>0?26:12),bx,Y(Math.max(0,o.G*y))-(o.G>0?24:0),k.tp,.8,[3,3]);if(!vlak){mt(0,o.fs,y1+17,'f = '+cm(Math.abs(o.fs)),k.ink);mt(0,2*o.fs,y1+42,'r = '+cm(2*f),k.ink)}}
+    const R=vlak?[['1 · vrije straal, î = t̂',k.tb],['2 · vrije straal, î = t̂',k.tg]]:hol?[['1 · evenwijdig, terug door F',k.tb],['2 · door F, terug evenwijdig',k.tg],['3 · door M, keert op zichzelf terug',k.to]]:[['1 · evenwijdig, terug alsof uit F',k.tb],['2 · naar F gericht, terug evenwijdig',k.tg],['3 · naar M gericht, keert terug',k.to]];
+    if(sm)R.forEach(([t,c],i)=>T(ctx,t,12,H-leg+18+i*18,c,{s:12,w:800}));else R.forEach(([t,c],i)=>T(ctx,t,12+i*(W-24)/3,H-10,c,{s:W<720?11:12,w:800}));
+    if(o.b===Infinity)mel.unshift('geen beeld: op oneindig, het voorwerp staat in F');if(mel.length){ctx.fillStyle=k.pp;ctx.fillRect(12,31,W-70,14);WR(ctx,mel[0][0].toUpperCase()+mel.join('; ').slice(1)+'.',14,42,W-(sm?66:80),k.rd,{s:sm?11:12,w:700,g:null})}});
+  const ci=$('cvz');
+  const cB=setupCanvas(ci,(ctx,W,H)=>{const k=K();ctx.clearRect(0,0,W,H);P2.title(ctx,k,'Terugkaatsingswet','sleep I over de spiegel');GI=null;if(H<190||W<230)return;
+    const my=48+(H-90)/2,R=Math.min(W*.62,(H-100)/2/Math.sin(36*d2r)*(ty==='bol'?.72:1)),vl=ty==='vlak',d=ty==='bol'?1:-1,xs=ty==='bol'?W*.42:46,mx=xs+R,a=th*d2r,S=q=>vl?[xs,my-R*Math.sin(q)]:[mx-R*Math.cos(q),my-R*Math.sin(q)],I=S(a);GI={my,R,I};
+    ctx.beginPath();for(let q=-38;q<=38;q++){const p=S(q*d2r);q>-38?ctx.lineTo(...p):ctx.moveTo(...p)}ctx.strokeStyle=k.ink;ctx.lineWidth=3;ctx.stroke();for(let q=-36;q<=38;q+=4){const p=S(q*d2r);Ln(ctx,p[0]-d*-2,p[1],p[0]+d*10,p[1]+7,k.mu,1)}
+    Ln(ctx,8,my,W-8,my,k.ink,1.1,[9,4,2,4]);
+    /* invallende richting i, normaal n naar het licht toe */
+    const bron=[W-20,my],i=vl?(q=>[(I[0]-q[0])/Math.hypot(I[0]-q[0],I[1]-q[1]),(I[1]-q[1])/Math.hypot(I[0]-q[0],I[1]-q[1])])(bron):[d,0],nn=vl?[1,0]:[-d*(mx-I[0])/R*1,-d*(my-I[1])/R],dt=i[0]*nn[0]+i[1]*nn[1],t=[i[0]-2*dt*nn[0],i[1]-2*dt*nn[1]],h=Math.acos(Math.min(1,-dt))/d2r,l=W;
+    ctx.save();ctx.beginPath();ctx.rect(4,46,W-8,H-86);ctx.clip();const begin=vl?bron:[I[0]-i[0]*l,I[1]];Ln(ctx,...begin,...I,k.tb,2.4);const e=[I[0]+t[0]*l,I[1]+t[1]*l];Ln(ctx,...I,...e,k.tb,2.4);const np=vl?[I[0]+R*.75,I[1]]:ty==='hol'?[mx,my]:[I[0]+nn[0]*R*.55,I[1]+nn[1]*R*.55];Ln(ctx,...I,...np,k.mu,1.5,[6,4]);if(ty==='bol'){Ln(ctx,...I,mx,my,k.mu,1.2,[3,4]);Ln(ctx,...I,I[0]-t[0]*l,I[1]-t[1]*l,k.tb,1.2,[3,4])}
+    const q0=[I[0]-i[0]*96,I[1]-i[1]*96];PIJL(ctx,q0[0]-i[0]*9,q0[1]-i[1]*9,...q0,k.tb,2,11);PIJL(ctx,I[0]+t[0]*80,I[1]+t[1]*80,I[0]+t[0]*92,I[1]+t[1]*92,k.tb,2,11);ctx.restore();
+    const hn=Math.atan2(nn[1],nn[0]),hi=Math.atan2(-i[1],-i[0]),ht=Math.atan2(t[1],t[0]),bo=(p,q,r,c,tx)=>{let w=q-p;w=Math.atan2(Math.sin(w),Math.cos(w));ctx.beginPath();ctx.arc(...I,r,Math.min(p,p+w),Math.max(p,p+w));ctx.strokeStyle=c;ctx.lineWidth=2.6;ctx.stroke();if(h>3){const m=p+w*(h<12?1.6:.5),s=r+13;T(ctx,tx,I[0]+s*Math.cos(m),I[1]+s*Math.sin(m)+5,c,{a:'center',s:16,w:800})}};bo(hn,hi,56,k.tg,'î');bo(hn,ht,62,k.to,'t̂');
+    if(!vl){Dot(ctx,mx,my,4,k.ink);P2.lab(ctx,k,Math.min(mx,W-12),my+(th>=0?18:-9),'M',k.ink,'center');Dot(ctx,mx-R/2,my,4,k.ink);P2.lab(ctx,k,mx-R/2,my+(th>=0?18:-9),'F',k.ink,'center')}
+    Dot(ctx,...I,8,k.tb,k.pp,2);P2.lab(ctx,k,I[0]+d*16,I[1]-10,'I',k.ink,'center');
+    VK(ctx,8,H-36,W-16,28,k.pp,k.ln,1,6);const g=nl(h,1)+'°';TR(ctx,[['î = '+g,k.tg],['  =  ',k.ink],['t̂ = '+g,k.to],[W>360?'  · vanaf de normaal':'',k.mu]],W/2,H-17,{a:'center',s:12.5,w:800})});
+  const TAB=[['v > r','reëel · verkleind · omgekeerd','hol',o=>v>2*f],['r > v > f','reëel · vergroot · omgekeerd','hol',o=>v<2*f&&v>f],['v = f','geen beeld: op oneindig','hol',o=>v===f],['v < f','virtueel · vergroot · rechtop','hol',o=>v<f],['bol','virtueel · verkleind · rechtop','bol',()=>1],['vlak','virtueel · even groot · rechtop','vlak',()=>1]];
+  const cC=setupCanvas($('cvt'),(ctx,W,H)=>{const k=K(),o=st(),s=SOORT(o.soort)||[];ctx.clearRect(0,0,W,H);P2.title(ctx,k,'Soort beeld','wat niet past, is doorstreept');if(H<220||W<230)return;
+    const w=Math.min(120,(W-120)/2),ch=Math.min(28,H*.085);[['reëel','virtueel'],['vergroot','verkleind'],['omgekeerd','rechtopstaand']].forEach((p,i)=>p.forEach((t,j)=>CHIP(ctx,k,12+j*(w+6),52+i*(ch+5),w,t,s.includes(t),ch)));
+    const x=26+2*w;T(ctx,'b = '+(isFinite(o.b)?cm(o.b):'∞'),x,52+ch*.7,k.tp,{s:12.5,w:800});T(ctx,o.b===Infinity?'':'G = '+nl(o.G,2),x,57+ch*1.7,k.tp,{s:12.5,w:800});T(ctx,s.includes('even groot')?'even groot':ty==='vlak'?'':'f = r / 2',x,62+ch*2.7,k.ink,{s:12.5,w:800});
+    const y0=52+3*(ch+5)+8,rh=(H-y0-8)/6;TAB.forEach(([a,b,t,q],i)=>{const yy=y0+i*rh,z=t===ty&&q(o);if(z)VK(ctx,8,yy+1,W-16,rh-2,k.tint,k.tb,1.8,5);else if(i<5)Ln(ctx,12,yy+rh,W-12,yy+rh,k.ln,1);T(ctx,a,18,yy+rh/2+4,k.ink,{s:12.5,w:800,g:null});T(ctx,b,W<330?96:112,yy+rh/2+4,k.ink,{s:W<370?11:12.5,w:z?800:600,g:null})})});
+  const all=()=>{zet(ty);[v,f,y,th].forEach((q,i)=>E[i].value=q);$('vv').textContent=cm(v);$('fv').textContent=cm(f);$('yv').textContent=cm(y);$('iv').textContent=th+'°';$('fl').style.display=ty==='vlak'?'none':'';$('sn').style.display=ty==='hol'?'':'none';cA.redraw();cB.redraw();cC.redraw();const o=st(),z=KERN.treffers(v,o.fs,y);
+    $('fo').innerHTML=(o.b===Infinity?'<b>Geen beeld: op oneindig.</b> Het voorwerp staat in F, dus de teruggekaatste stralen lopen evenwijdig.':`Het beeld is <b>${o.soort}</b>. Het ligt ${cm(Math.abs(o.b))} ${o.b>0?'voor':'achter'} de spiegel.`)+(ty==='hol'&&v===2*f?'<br>Het voorwerp staat in M: straal 3 valt weg, want hij loopt evenwijdig met de spiegel. De andere twee volstaan.':'');
+    const t=[['Voorwerpsafstand v',cm(v)],...(ty==='vlak'?[]:[['Brandpuntsafstand f',cm(o.fs)],['Kromtestraal r = 2 · |f|',cm(2*f)]]),['Beeldsafstand b',isFinite(o.b)?cm(o.b):'oneindig'],['Vergroting G',isFinite(o.G)?nl(o.G,2):'–'],['Hoogte van het beeld',isFinite(o.G)?cm(Math.abs(o.G*y)):'–']];$('tb').innerHTML=t.map(q=>`<tr><td style="white-space:normal">${q[0]}</td><td>${q[1]}</td></tr>`).join('');
+    $('rs').innerHTML=ty==='vlak'?`Controle: de driehoeken voor en achter de spiegel zijn gelijk, want î = t̂. Dus ligt het beeld even ver achter de spiegel: <b>${cm(v)}</b>.`:o.b===Infinity?`Controle: straal 1 keert terug met helling −y/f = ${nl(-y/f,3)}, straal 3 met helling y/(v − 2f) = ${nl(y/(v-2*f),3)}. Gelijke helling, dus geen snijpunt.`:`Controle uit de tekening: straal 1 vertrekt op hoogte ${cm(y)} door F, straal 2 loopt terug op hoogte ${cm(z.doorBrandpunt)}. Ze snijden op (${nl(y,2)} − ${z.doorBrandpunt<0?`(${nl(z.doorBrandpunt,2)})`:nl(z.doorBrandpunt,2)}) · f / ${nl(y,2)} = <b>${cm((y-z.doorBrandpunt)*o.fs/y)}</b> van O.`;
+    $('stp').innerHTML=(ty==='vlak'?[['tk-blauw','Vrije straal','Meet î vanaf de normaal en zet aan de andere kant t̂ = î af.'],['tk-groen','Tweede vrije straal','Doe hetzelfde in een ander punt.'],['tk-paars','Verlengden','Trek de teruggekaatste stralen door achter de spiegel. Ze snijden in het beeld.']]:ty==='hol'?[['tk-blauw','1 · evenwijdig met de hoofdas','terug door F'],['tk-groen','2 · door F','terug evenwijdig met de hoofdas'],['tk-oranje','3 · door M','keert op zichzelf terug']]:[['tk-blauw','1 · evenwijdig met de hoofdas','terug alsof hij uit F komt'],['tk-groen','2 · naar F gericht','terug evenwijdig met de hoofdas'],['tk-oranje','3 · naar M gericht','keert op zichzelf terug']]).map(q=>`<li style="--c:var(--${q[0]})"><b>${q[1]}</b>${q[2]}</li>`).join('')};
+  const on=lagen(['mt'],()=>all()),zet=kiezer('ty',q=>{ty=q;all()});
+  E[0].addEventListener('input',()=>{v=r2(+E[0].value);all()});E[1].addEventListener('input',()=>{f=r2(+E[1].value);all()});E[2].addEventListener('input',()=>{y=r2(+E[2].value);all()});E[3].addEventListener('input',()=>{th=+E[3].value;all()});
+  $('sn').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){v=r2(f*b.dataset.s);all()}});
+  const gp=()=>G?[[G.X(v),G.Y(y),'v',24],...(ty==='vlak'?[]:[[G.X(ty==='hol'?f:-f),G.ya,'f',18]])]:[],kl=(q,a,b)=>r2(Math.max(a,Math.min(b,q)));
+  P2.drag(cv,gp,(d,x,yy)=>{if(!G)return;vast=vast||{...G.Z,uy:G.uy};const q=(x-G.x0)*G.d/G.u;if(d==='v'){v=kl(q,.2,8);y=kl((G.ya-yy)/G.uy,.4,1.8)}else f=kl(Math.abs(ty==='hol'?Math.max(0,q):Math.min(0,q)),.8,2.4);all()});
+  const los=()=>{if(vast){vast=null;all()}};cv.addEventListener('pointerup',los);cv.addEventListener('pointercancel',los);vinger(cv,gp);
+  const gi=()=>GI?[[...GI.I,'i',26]]:[];P2.drag(ci,gi,(d,x,yy)=>{if(!GI)return;th=Math.round(Math.asin(Math.max(-.5735,Math.min(.5735,(GI.my-yy)/GI.R)))/d2r);all()});vinger(ci,gi);
+  const lay=split3($('vw3'),$('row3'),$('sph'),$('spv'),$('fs3'),'split3-spiegels');all();
+  return {redraw:all,stop:()=>{cA.stop();cB.stop();cC.stop();lay.stop()}};
+}});
+
+/* ================= LENZEN ================= */
+mods.push({id:'lenzen',
+html:`<div class="mod">${CSS3}${CSS3S}${FIG3('Beeldconstructie bij een lens met drie kenmerkende stralen','Voorwerp en beeld naast elkaar op dezelfde schaal, met de ingevulde lensformule','Balk met de zones voor het voorwerp en de tabel met soorten beeld','Waar staat het voorwerp?','Beeldconstructie','Voorwerp en beeld').replace('fig f3','fig f3 st')}
+<aside class="legend"><h2>Lenzen: construeren en rekenen</h2>
+<p class="lead">Teken eerst de drie stralen, reken daarna met de lensformule. De twee moeten hetzelfde beeld geven.</p>
+<div class="sec">Lens</div>${KZ('ty',[['bol','bolle lens'],['hol','holle lens']],'Soort lens')}
+<div class="sec">Voorbeeld</div>${KZ('vb',[['0','v = 50 en f = 30'],['1','v = 37,5 en b = 25'],['2','b = 120 en G = −4'],['3','loep: v = 10 en f = 15']],'Voorbeeld')}
+<label class="ctl"><span>Afstand v</span><input type="range" id="v" min="5" max="120" step="0.5"><output id="vv"></output></label>
+<label class="ctl"><span>Brandpuntsafstand f</span><input type="range" id="f" min="5" max="60" step="0.5"><output id="fv"></output></label>
+<label class="ctl"><span>Hoogte voorwerp</span><input type="range" id="y" min="2" max="25" step="0.5"><output id="yv"></output></label>
+${LAYN([['mt','maatlijnen',1]])}
+<div class="result" id="fo" aria-live="polite"></div>
+<table class="tbl" style="margin-top:14px"><tbody id="tb"></tbody></table>
+<div class="result" id="rs"></div>
+<details class="afl"><summary>Waar komt de lensformule vandaan?</summary><p><b>Straal 3 door O:</b> de driehoeken links en rechts van de lens zijn gelijkvormig. Dus is het beeld b/v keer zo groot als het voorwerp.</p><p><b>Straal 1 door F:</b> de driehoeken aan weerszijden van F zijn ook gelijkvormig. Het beeld is daar (b − f)/f keer zo groot.</p><p>Stel gelijk: b/v = (b − f)/f = b/f − 1. Deel door b: 1/v = 1/f − 1/b, dus <b>1/f = 1/v + 1/b</b>. Het beeld staat omgekeerd, dus G = −b/v = f/(f − v) = (f − b)/f.</p></details>
+<ol class="steps" id="stp"></ol>
+<p class="note"><b>Bediening:</b> sleep de top V′ van het voorwerp of het brandpunt F. De schuiven doen hetzelfde. Een knop bij "Voorbeeld" zet de waarden terug.<br><b>Tekens:</b> b > 0 reëel, b < 0 virtueel. G > 0 rechtopstaand, G < 0 omgekeerd. Bij een holle lens is f negatief.<br><b>Beperkingen:</b> dunne lens: alle breking gebeurt op de verticale lijn door O. Hoogte en breedte hebben niet altijd dezelfde schaal, en de lens wordt zo hoog getekend als de stralen vragen.<br><b>Bron:</b> syllabus wiskunde en fysica, H16; Quark, thema 7.</p></aside></div>`,
+init(){
+  const VB=[['bol',50,30,'Gegeven v en f. Gevraagd b en G.'],['bol',37.5,15,'Gegeven v en b. Uit 1/f = 1/37,5 + 1/25 volgt f = 15,0 cm.'],['bol',30,24,'Uit G = −b/v volgt v = 120/4 = 30 cm. Dan is 1/f = 1/30 + 1/120, dus f = 24 cm.'],['bol',10,15,'Het voorwerp staat tussen F′ en de lens: je kijkt door een loep.']];
+  let ty='bol',v=50,f=30,y=15,vb=0,G=null,vast=null;const E=['v','f','y'].map($),r2=q=>Math.round(q*2)/2,cm=(q,d=1)=>nl(q,d)+' cm';
+  const st=()=>{const fs=ty==='bol'?f:-f;return {fs,...KERN.beeld(v,fs)}};
+  const cv=$('cv3');
+  const cA=setupCanvas(cv,(ctx,W,H)=>{const k=K(),o=st(),sm=W<560,bol=ty==='bol',virt=o.b<0;ctx.clearRect(0,0,W,H);P2.title(ctx,k,`Beeldconstructie bij een ${bol?'bolle':'holle'} lens`,'sleep het voorwerp of F');G=null;if(H<250||W<260)return;
+    const leg=sm?64:28,mt=on('mt')?58:8,y0=62,y1=H-leg-mt,ya=(y0+y1)/2+(o.G<0&&Math.abs(o.G)>1?-Math.min(30,(Math.abs(o.G)-1)*14):0),reel=isFinite(o.b)&&o.b>0;
+    const Z=vast||{L:Math.max(v,f*1.05,virt?Math.min(-o.b,150):0)*1.1+3,R:Math.max(f*1.3,reel?Math.min(o.b,150)*1.12:0,v*.5)};
+    const u=(W-24)/(Z.L+Z.R),x0=12+Z.L*u,X=x=>x0-x*u,op=ya-y0-12,on2=y1-ya-12,yb=isFinite(o.G)?o.G*y:0,past=Math.min(op/Math.max(y,yb)/1.1,yb<0?on2/-yb/1.1:9e9),uy=vast?vast.uy:Math.max(Math.min(u,past),Math.min(u,op/y/1.15)*.28),Y=q=>ya-q*uy;G={X,Y,u,uy,Z,x0,ya};
+    ctx.save();ctx.beginPath();ctx.rect(2,y0-6,W-4,y1-y0+10);ctx.clip();
+    const hh=Math.min(op,on2)+4,lh=Math.min(Math.max(op,on2)+6,Math.max(hh*.72,(Math.max(y,Math.abs(yb))*uy)*1.15)),d=sm?9:13;ctx.beginPath();for(let i=-24;i<=24;i++){const q=i/24,w=bol?d*(1-q*q):3+d*q*q;i>-24?ctx.lineTo(x0+w,ya+q*lh):ctx.moveTo(x0+w,ya+q*lh)}for(let i=24;i>=-24;i--){const q=i/24;ctx.lineTo(x0-(bol?d*(1-q*q):3+d*q*q),ya+q*lh)}ctx.closePath();ctx.globalAlpha=.16;ctx.fillStyle=k.cy;ctx.fill();ctx.globalAlpha=1;ctx.strokeStyle=k.ct;ctx.lineWidth=1.6;ctx.stroke();Ln(ctx,x0,y0-6,x0,y1+4,k.ct,1,[4,4]);
+    Ln(ctx,4,ya,W-4,ya,k.ink,1.2,[9,4,2,4]);
+    const {mel}=STRALEN(ctx,k,{X,Y,v,f:o.fs,y,lens:1,xm:Z.R+2,ym:(Math.max(op,on2)+4)/uy});
+    if(virt)Ln(ctx,X(v),Y(y),X(-o.b),Y(yb),k.to,1.3,[3,4]);
+    PIJL(ctx,X(v),ya,X(v),Y(y),k.ink,3.4,13);const bx=X(-o.b),zicht=isFinite(o.b)&&bx>4&&bx<W-4&&Y(yb)>y0-6&&Y(yb)<y1+4;if(isFinite(o.b))PIJL(ctx,Math.max(-99,Math.min(W+99,bx)),ya,Math.max(-99,Math.min(W+99,bx)),Y(yb),k.tp,3.4,12,virt?[5,4]:null);ctx.restore();
+    if(isFinite(o.b)&&!zicht)mel.unshift('het beeld valt buiten het vak');if(o.b===Infinity)mel.unshift('geen beeld: op oneindig');
+    Dot(ctx,X(v),Y(y),8,k.tb,k.pp,2);P2.lab(ctx,k,X(v)-12,Y(y)-9,'V′',k.ink,'right');P2.lab(ctx,k,X(v)-8,ya+17,'V',k.ink,'right');Dot(ctx,x0,Y(y),3.5,k.tb);P2.lab(ctx,k,x0+(sm?12:18),Y(y)-7,'C',k.ink,'left');
+    if(zicht){P2.lab(ctx,k,bx+(virt?-9:9),ya+(yb<0?-7:17),'B',k.tp,virt?'right':'left');P2.lab(ctx,k,bx+(virt?-9:9),Y(yb)+(yb<0?17:-5),'B′',k.tp,virt?'right':'left')}
+    Dot(ctx,x0,ya,4.5,k.ink);P2.lab(ctx,k,x0+8,ya+18,'O',k.ink,'left');[[-o.fs,'F'],[o.fs,'F′']].forEach(([x,t])=>{Dot(ctx,X(x),ya,t==='F'?6:4.5,t==='F'?k.rd:k.ink,k.pp,1.5);P2.lab(ctx,k,X(x),ya+(t==='F'?-11:20),t,k.ink,'center')});
+    if(on('mt')){const m=(p,q,yy,t,c)=>{MAAT(ctx,X(p),yy,X(q),yy,c);P2.lab(ctx,k,(X(p)+X(q))/2,yy-5,t,c,'center')},r1=y1+22,r2=y1+48;m(v,0,r1,'v = '+cm(v),k.ink);Ln(ctx,X(v),ya+22,X(v),r1,k.mu,.8,[3,3]);if(zicht&&!virt){m(0,-o.b,r1,'b = '+cm(o.b),k.tp);Ln(ctx,bx,Y(yb)+20,bx,r1,k.tp,.8,[3,3])}
+      if(zicht&&virt){m(-o.b,0,r2,'b = '+cm(o.b),k.tp);Ln(ctx,bx,ya+22,bx,r2,k.tp,.8,[3,3]);m(0,-f,r2,'f = '+cm(o.fs),k.ink)}else{m(f,0,r2,'f',k.ink);m(0,-f,r2,'f = '+cm(o.fs),k.ink)}}
+    const R=bol?[['1 · evenwijdig, daarna door F',k.tb],[v<f?'2 · alsof uit F′, dan evenwijdig':'2 · door F′, daarna evenwijdig',k.tg],['3 · door O, niet gebroken',k.to]]:[['1 · evenwijdig, dan alsof uit F',k.tb],['2 · naar F′ gericht, dan evenwijdig',k.tg],['3 · door O, niet gebroken',k.to]];
+    if(sm)R.forEach(([t,c],i)=>T(ctx,t,12,H-leg+18+i*18,c,{s:12,w:800}));else R.forEach(([t,c],i)=>T(ctx,t,12+i*(W-24)/3,H-9,c,{s:W<720?11:12,w:800}));
+    if(mel.length){ctx.fillStyle=k.pp;ctx.fillRect(12,31,W-70,14);WR(ctx,mel[0][0].toUpperCase()+mel.join('; ').slice(1)+'.',14,42,W-(sm?66:80),k.rd,{s:sm?11:12,w:700,g:null})}});
+  const cB=setupCanvas($('cvz'),(ctx,W,H)=>{const k=K(),o=st(),s=SOORT(o.soort);ctx.clearRect(0,0,W,H);P2.title(ctx,k,'Voorwerp en beeld naast elkaar','G = −b / v');if(H<210||W<240)return;
+    const bw=W*.55,n=isFinite(o.G),g=n?o.G:0,boven=Math.max(1,g),onder=Math.max(0,-g),y0=78,yb=H-46,u=(yb-y0)/(boven+onder),ya=y0+boven*u,xv=bw*.3,xb=bw*.7;
+    Ln(ctx,10,ya,bw-4,ya,k.ink,1.2,[9,4,2,4]);PIJL(ctx,xv,ya,xv,ya-u,k.ink,4.5,Math.min(15,u*.5));MAAT(ctx,xv-22,ya,xv-22,ya-u,k.ink);T(ctx,'1',xv-30,ya-u/2+4,k.ink,{a:'right',s:13,w:700,g:null});P2.lab(ctx,k,xv,ya+(g<0?16:16),'voorwerp',k.ink,'center');
+    if(n){PIJL(ctx,xb,ya,xb,ya-g*u,k.tp,4.5,Math.min(15,Math.abs(g)*u*.5),o.b<0?[6,4]:null);MAAT(ctx,xb+20,ya,xb+20,ya-g*u,k.tp);const t=nl(Math.abs(g),Math.abs(g)<.1?3:2);P2.lab(ctx,k,xb+27,ya-g*u/2+4,t,k.tp,'left');P2.lab(ctx,k,xb,ya+(g<0?-8:16),'beeld',k.tp,'center')}
+    T(ctx,'b > 0: reëel · G < 0: omgekeerd',12,H-22,k.mu,{s:11,g:null});T(ctx,'|G| > 1: vergroot',12,H-8,k.mu,{s:11,g:null});
+    const x=bw+14,w=W-x-10,z=W<370?11.5:13,R=[['1/f = 1/v + 1/b',k.ink],[`1/${o.fs<0?`(${nl(o.fs,1)})`:nl(f,1)} = 1/${nl(v,1)} + 1/b`,k.mu],[n?`b = ${cm(o.b)}`:'1/b = 0',k.tp],[n?`G = −${o.b<0?`(${nl(o.b,1)})`:nl(o.b,1)} / ${nl(v,1)}`:'geen beeld:',k.mu],[n?`G = ${nl(o.G,Math.abs(o.G)<1?3:2)}`:'op oneindig',k.tp]];let yy=66;const rh=Math.min(23,(H-70)*.09);R.forEach(([t,c])=>{let q=z;ctx.font=`800 ${q}px ${FONT}`;while(q>8.5&&ctx.measureText(t).width>w){q-=.5;ctx.font=`800 ${q}px ${FONT}`}T(ctx,t,x,yy+4,c,{s:q,w:c===k.mu?600:800});yy+=rh});
+    if(s)s.forEach((t,i)=>CHIP(ctx,k,x,yy+4+i*31,Math.min(w,130),t,1,26))});
+  const TAB=[['v > 2f','reëel · verkleind · omgekeerd','to'],['v = 2f','reëel · even groot · omgekeerd','mu'],['f < v < 2f','reëel · vergroot · omgekeerd','tb'],['v = f','geen beeld: op oneindig','mu'],['v < f','virtueel · vergroot · rechtop','tg'],['holle lens','virtueel · verkleind · rechtop','mu']],rij=()=>ty==='hol'?5:v>2*f?0:v===2*f?1:v>f?2:v===f?3:4;
+  const cC=setupCanvas($('cvt'),(ctx,W,H)=>{const k=K(),a=rij();ctx.clearRect(0,0,W,H);P2.title(ctx,k,'Waar staat het voorwerp?',ty==='hol'?'bij een holle lens maakt het niet uit':'de zones liggen vast door f en 2f');if(H<230||W<230)return;
+    const m=Math.max(v*1.06,2.7*f),x1=W-30,x0=14,X=q=>x1-(x1-x0)*q/m,yy=92;
+    if(ty==='bol')[[2*f,m,k.to],[f,2*f,k.tb],[0,f,k.tg]].forEach(([p,q,c],i)=>{ctx.globalAlpha=.18;ctx.fillStyle=c;ctx.fillRect(X(q),yy-13,X(p)-X(q),26);ctx.globalAlpha=1;const w=X(p)-X(q),t=['v > 2f','f < v < 2f','v < f'][i];ctx.font='700 11px '+FONT;if(ctx.measureText(t).width<w-6)T(ctx,t,(X(p)+X(q))/2,yy+42,c,{a:'center',s:11,w:700,g:null})});
+    Ln(ctx,8,yy,W-10,yy,k.ink,1.3);[[0,'O'],...(ty==='bol'?[[f,'F′'],[2*f,'2f']]:[])].forEach(([q,t])=>{Ln(ctx,X(q),yy-17,X(q),yy+17,k.ink,1.6);T(ctx,t,X(q),yy+29,k.ink,{a:'center',s:12.5,w:800})});PIJL(ctx,X(v),yy,X(v),yy-25,k.ink,3.2,10);Dot(ctx,X(v),yy,6,k.tb,k.pp,1.5);P2.lab(ctx,k,X(v)+9,yy-19,'v = '+nl(v,1),k.ink,'left');
+    const t0=yy+52,rh=(H-t0-8)/6;TAB.forEach(([p,q,c],i)=>{const y=t0+i*rh;if(i===a)VK(ctx,8,y+1,W-16,rh-2,k.tint,k.tb,1.8,5);else if(i<5)Ln(ctx,12,y+rh,W-12,y+rh,k.ln,1);Dot(ctx,22,y+rh/2,4.5,k[c]);T(ctx,p,34,y+rh/2+4,k.ink,{s:12.5,w:800,g:null});T(ctx,q,W<340?112:130,y+rh/2+4,k.ink,{s:W<370?10.5:12.5,w:i===a?800:600,g:null})})});
+  const all=()=>{zty(ty);zvb(vb);[v,f,y].forEach((q,i)=>E[i].value=q);$('vv').textContent=cm(v);$('fv').textContent=cm(ty==='hol'?-f:f);$('yv').textContent=cm(y);cA.redraw();cB.redraw();cC.redraw();const o=st(),n=isFinite(o.b);
+    $('fo').innerHTML=(vb>=0?VB[vb][3]+'<br>':'')+(n?`1/b = 1/f − 1/v, dus b = v · f / (v − f) = <b>${cm(o.b)}</b> en G = −b/v = <b>${nl(o.G,3)}</b>.<br>Het beeld is <b>${o.soort}</b>.`:'Het voorwerp staat in het brandpunt: 1/b = 1/f − 1/v = 0. <b>Geen beeld: op oneindig.</b>');
+    $('tb').innerHTML=[['Voorwerpsafstand v',cm(v,4)],['Brandpuntsafstand f',cm(o.fs,4)],['Beeldsafstand b',n?cm(o.b,4):'oneindig'],['Vergroting G',n?nl(o.G,4):'–'],['Grootte van het voorwerp',cm(y,4)],['Grootte van het beeld',n?cm(Math.abs(o.G)*y,4):'–'],['Sterkte S = 1/f (f in m)',nl(100/o.fs,4)+' dpt']].map(q=>`<tr><td style="white-space:normal">${q[0]}</td><td>${q[1]}</td></tr>`).join('');
+    const h=q=>q<0?`(${nl(q,2)})`:nl(q,2);$('rs').innerHTML=n?`Controle met de twee andere formules: f/(f − v) = ${h(o.fs)} / (${h(o.fs)} − ${nl(v,2)}) = <b>${nl(o.fs/(o.fs-v),3)}</b> en (f − b)/f = (${h(o.fs)} − ${h(o.b)}) / ${h(o.fs)} = <b>${nl((o.fs-o.b)/o.fs,3)}</b>. Beide geven dezelfde G.`:`Controle: straal 1 loopt na de lens met helling −y/f = ${nl(-y/f,3)}, straal 3 met helling −y/v = ${nl(-y/v,3)}. Gelijke helling, dus geen snijpunt.`;
+    $('stp').innerHTML=(ty==='bol'?[['tk-blauw','1 · evenwijdig met de hoofdas','na de lens door F'],['tk-groen',v<f?'2 · alsof uit F′':'2 · door F′','na de lens evenwijdig met de hoofdas'],['tk-oranje','3 · door O','niet gebroken']]:[['tk-blauw','1 · evenwijdig met de hoofdas','na de lens alsof hij uit F komt'],['tk-groen','2 · naar F′ gericht','na de lens evenwijdig met de hoofdas'],['tk-oranje','3 · door O','niet gebroken']]).map(q=>`<li style="--c:var(--${q[0]})"><b>${q[1]}</b>${q[2]}</li>`).join('')};
+  const on=lagen(['mt'],()=>all()),zty=kiezer('ty',q=>{ty=q;vb=-1;all()}),zvb=kiezer('vb',q=>{vb=+q;[ty,v,f]=VB[vb];y=15;if(vb===2)y=10;if(vb===3)y=8;all()});
+  E[0].addEventListener('input',()=>{v=r2(+E[0].value);vb=-1;all()});E[1].addEventListener('input',()=>{f=r2(+E[1].value);vb=-1;all()});E[2].addEventListener('input',()=>{y=r2(+E[2].value);all()});
+  const gp=()=>G?[[G.X(v),G.Y(y),'v',24],[G.X(ty==='bol'?-f:f),G.ya,'f',18]]:[],kl=(q,a,b)=>r2(Math.max(a,Math.min(b,q)));
+  P2.drag(cv,gp,(d,x,yy)=>{if(!G)return;vast=vast||{...G.Z,uy:G.uy};vb=-1;const q=(G.x0-x)/G.u;if(d==='v'){v=kl(q,5,120);y=kl((G.ya-yy)/G.uy,2,25)}else f=kl(ty==='bol'?-q:q,5,60);all()});
+  const los=()=>{if(vast){vast=null;all()}};cv.addEventListener('pointerup',los);cv.addEventListener('pointercancel',los);vinger(cv,gp);
+  const lay=split3($('vw3'),$('row3'),$('sph'),$('spv'),$('fs3'),'split3-lenzen');all();
+  return {redraw:all,stop:()=>{cA.stop();cB.stop();cC.stop();lay.stop()}};
+}});
+
+/* ================= WATERPASSING: VAN ACHTERBAAK NAAR VOORBAAK ================= */
+mods.push({id:'waterpassing-taw',
+html:`<div class="mod">${CSS3}${CSS3S}${FIG3('Eén slag van een waterpassing met de achterbaak op het gekende punt A, het toestel en de voorbaak op punt B, en de maatlijnen H A, h a, h b en H B','Het traject met alle slagen','Kijkerbeeld op de voorbaak met bovendraad, middendraad en onderdraad','Kijkerbeeld','Eén slag','Traject').replace('fig f3','fig f3 st')}
+<aside class="legend"><h2>Van achterbaak naar voorbaak: hoogte in TAW</h2>
+<p class="lead">Op de achterbaak zoek je hoe hoog de vizierlijn ligt. Op de voorbaak trek je van die hoogte af wat je afleest. Zo ga je van een gekende hoogte H<sub>A</sub> naar een nieuwe hoogte H<sub>B</sub>.</p>
+<div class="sec">Voorbeeld</div>
+<div class="btns" id="vb" role="group" aria-label="Voorbeeld"><button class="btn" type="button" data-v="taw">DG32 naar dorpel (m TAW)</button><button class="btn" type="button" data-v="kring">volledige kring (relatief)</button></div>
+<div class="sec">Slag</div>
+<div class="btns" id="sl" role="group" aria-label="Slag kiezen"></div>
+<div class="sec">Wat doe je?</div>
+<div class="btns" id="md" role="group" aria-label="Meten of uitzetten"><button class="btn" type="button" data-m="meten">punt B meten</button><button class="btn" type="button" data-m="uit">een peil uitzetten</button></div>
+<label class="ctl"><span>Toestel: aflezing h<sub>a</sub></span><input type="range" id="ha" min="0.2" max="1.8" step="0.001"><output id="hav"></output></label>
+<label class="ctl"><span>Punt B: aflezing h<sub>b</sub></span><input type="range" id="hb" min="0.2" max="1.8" step="0.001"><output id="hbv"></output></label>
+<label class="ctl">Lengte van de slag<input type="range" id="ln" min="20" max="80" step="1"><output id="lnv"></output></label>
+<label class="ctl" id="gwl">Gewenst peil<input type="range" id="gw" min="9" max="13" step="0.001"><output id="gwv"></output></label>
+${LAYN([['maat','maatlijnen',1],['viz','vizierlijn',1],['draad','boven- en onderdraad',1]])}
+<div class="result" id="fo"></div>
+<div class="scroll" style="margin-top:14px"><table class="tbl"><thead id="th"></thead><tbody id="tb"></tbody></table></div>
+<div class="result" id="rs" aria-live="polite"></div>
+<details class="afl"><summary>Waarom valt de toestelhoogte weg?</summary><p>De vizierlijn is horizontaal en ligt overal even hoog. Op de achterbaak geldt: vizierlijn = H<sub>A</sub> + h<sub>a</sub>. Op de voorbaak geldt: vizierlijn = H<sub>B</sub> + h<sub>b</sub>.</p><p>Stel beide gelijk: H<sub>A</sub> + h<sub>a</sub> = H<sub>B</sub> + h<sub>b</sub>, dus <b>H<sub>B</sub> = H<sub>A</sub> + h<sub>a</sub> − h<sub>b</sub></b>.</p><p>Zet je het toestel 10 cm hoger, dan worden h<sub>a</sub> en h<sub>b</sub> allebei 10 cm groter. Hun verschil blijft hetzelfde. In de cursustabellen heten de aflezingen A en V: Δh = A − V.</p></details>
+<ol class="steps"><li style="--c:var(--tk-groen)"><b>Lees de achterbaak af</b>De baak staat op een punt met gekende hoogte. De aflezing is h<sub>a</sub>.</li><li style="--c:var(--tk-blauw)"><b>Bereken de vizierlijnhoogte</b>H<sub>A</sub> + h<sub>a</sub>.</li><li style="--c:var(--tk-oranje)"><b>Lees de voorbaak af</b>De aflezing is h<sub>b</sub>: zoveel ligt het punt onder de vizierlijn.</li><li style="--c:var(--ink)"><b>Ga verder</b>H<sub>B</sub> wordt H<sub>A</sub> van de volgende slag. De baak blijft staan, het toestel verhuist.</li></ol>
+<p class="note"><b>Bediening:</b> sleep de rode greep om het toestel hoger of lager te zetten, sleep de blauwe stip om punt B te verplaatsen, klik op een slag in het traject. De schuiven doen hetzelfde. Met een knop bij "Voorbeeld" zet je de oefening terug.<br><b>Relatief of TAW:</b> een relatief peil is geen TAW-hoogte. In de kring krijgt de dorpel zelf het peil 10,000. Pas door de aansluiting op DG32 (10,981 m TAW) ken je de TAW-hoogten. De losse terugweg geeft voor de dorpel 10,460 m TAW, de vereffende kring 10,459 m TAW: de terugweg alleen is nog niet vereffend.<br><b>Beperkingen:</b> hoogten sterk overdreven tegenover de afstanden. De boven- en onderdraad zijn berekend uit de halve slaglengte, het zijn geen meetwaarden.<br><b>Bron:</b> MM01_07 Uitvoering van waterpassingen; oefenreeks 5.</p></aside></div>`,
+init(){
+  const DG=10.981,VB={taw:{H0:DG,p:['DG32','W2','W1','dorpel'],s:[[1.402,1.536,56],[1.350,1.170,68],[.884,1.451,60]],e:'m TAW',gw:11},
+   kring:{H0:10,p:['dorpel','W1','W2','DG32','W2','W1','dorpel'],s:[[1.482,.915,62],[1.210,1.388,70],[1.605,1.471,54],[1.402,1.536,56],[1.350,1.170,68],[.884,1.451,60]],e:'relatief',gw:10.5}};
+  const LO=.2,HI=1.8,BL=2,r3=v=>Math.round(v*1000)/1000,z=v=>nl(v,3),kl=(v,a,b)=>Math.max(a,Math.min(b,v));
+  let vb='taw',s=[],act=0,mode='meten',gw=11,vast=null;
+  const ha=$('ha'),hb=$('hb'),ln=$('ln'),ge=$('gw');
+  const st=()=>{const V=VB[vb];let H=V.H0;const L=s.map(([a,b,l],i)=>{const q=KERN.slag(H,a,b),o={HA:H,a,b,l,...q,van:V.p[i],naar:V.p[i+1]};o.HB=r3(q.HB);H=o.HB;return o}),q=L[act];
+    return {V,L,q,e:V.e,uit:mode==='uit',lees:KERN.uitzetten(q.HA,q.a,gw),op:r3(gw-q.HB),half:q.l/400}};
+  const zet=(e,v,t)=>{e.value=v;$(e.id+'v').textContent=t};
+  const greep=()=>{const o=st();zet(ha,o.q.a,z(o.q.a)+' m');zet(hb,o.q.b,z(o.q.b)+' m');zet(ln,o.q.l,o.q.l+' m');ge.min=r3(o.q.HA-1.5);ge.max=r3(o.q.HA+1.5);gw=kl(gw,+ge.min,+ge.max);zet(ge,gw,z(gw)+' '+o.e);$('gwl').style.display=o.uit?'':'none';
+    [['vb','v',vb],['md','m',mode]].forEach(([i,d,w])=>$(i).querySelectorAll('button').forEach(b=>{const a=b.dataset[d]===w;b.classList.toggle('pri',a);b.setAttribute('aria-pressed',a)}));
+    $('sl').querySelectorAll('button').forEach((b,i)=>{b.classList.toggle('pri',i===act);b.setAttribute('aria-pressed',i===act)})};
+  const baak=(ctx,k,x,H,Y,br)=>{const y=Y(H),t=Y(H+BL);ctx.fillStyle=k.pp;ctx.fillRect(x-br/2,t,br,y-t);ctx.fillStyle=k.rd;for(let c=0;c<BL*10;c+=2){const a=Y(H+c/10),b=Y(H+(c+1)/10);ctx.fillRect(x-br/2,b,br,a-b)}ctx.strokeStyle=k.ink;ctx.lineWidth=1.3;ctx.strokeRect(x-br/2,t,br,y-t)};
+  const vlak=(ctx,k,p,yb,x0,x1)=>{ctx.beginPath();ctx.moveTo(x0,yb);p.forEach(q=>ctx.lineTo(...q));ctx.lineTo(x1,yb);ctx.closePath();ctx.fillStyle=k.p2;ctx.fill();ctx.beginPath();p.forEach((q,i)=>i?ctx.lineTo(...q):ctx.moveTo(...q));ctx.strokeStyle=k.ink;ctx.lineWidth=1.7;ctx.stroke()};
+  const glad=f=>f<=0?0:f>=1?1:f*f*(3-2*f);
+  /* vak A: één slag */
+  let G=null;const cv=$('cv3');
+  const cA=setupCanvas(cv,(ctx,W,H)=>{const k=K(),o=st(),q=o.q,sm=W<560;ctx.clearRect(0,0,W,H);P2.title(ctx,k,`Slag ${act+1}: van ${q.van} naar ${q.naar}`,sm?'sleep het toestel of punt B':'sleep het toestel omhoog of omlaag, of sleep punt B');G=null;if(H<230||W<270)return;
+    const y0=H-(sm?64:58),xa=Math.max(96,W*.26),xb=W-xa,xi=W/2,off=sm?32:58,yv=y0-84,lo=vast?vast.lo:Math.min(q.HA,q.HB),hi=vast?vast.hi:Math.max(q.HA,q.HB)+BL,sch=(yv-78)/(hi-lo),Y=h=>yv-(h-lo)*sch,yt=Y(q.vizierlijn),ya=Y(q.HA),yb=Y(q.HB),fs=sm?12.5:14;
+    G={Y,inv:y=>lo+(yv-y)/sch,lo,hi,xi,xb,yh:yt+24,yb};
+    const x0=sm?8:xa-120,x1=W-x0,ter=[];for(let x=x0;x<=x1+.1;x+=(x1-x0)/160){const d=Math.min(1,Math.max(0,Math.min(Math.abs(x-xa),Math.abs(x-xb))-10)/50);ter.push([x,Y(q.HA+(q.HB-q.HA)*glad((x-xa)/(xb-xa)))-7*Math.sin((x-xa)/58)*d])}
+    vlak(ctx,k,ter,y0,x0,x1);Ln(ctx,12,y0,W-12,y0,k.ink,2.4);
+    T(ctx,(vb==='taw'?'TAW-nulpunt':'relatief nulpunt')+': 0,000 m',W-14,y0+16,k.ink,{a:'right',s:12,w:800});if(!sm)T(ctx,'hoogte-as onderbroken',14,y0+16,k.mu,{s:11.5});
+    const gy=ter.reduce((a,p)=>Math.abs(p[0]-xi)<Math.abs(a[0]-xi)?p:a)[1];[-20,0,20].forEach(d=>Ln(ctx,xi+d*.25,yt+8,xi+d,gy,k.ink,2));
+    if(on('viz'))Ln(ctx,xa-off-12,yt,xb+off+12,yt,k.tb,2.2,[9,5]);
+    baak(ctx,k,xa,q.HA,Y,15);baak(ctx,k,xb,q.HB,Y,15);T(ctx,'achterbaak',xa,Y(q.HA+BL)-8,k.ink,{a:'center',s:12.5,w:700});T(ctx,'voorbaak',xb,Y(q.HB+BL)-8,k.ink,{a:'center',s:12.5,w:700});
+    ctx.fillStyle=k.ink;ctx.fillRect(xi-20,yt-8,40,15);ctx.fillRect(xi-29,yt-5,10,9);
+    if(on('viz')){const d=[['vizierlijnhoogte = ',k.tb],['H_A',k.tb],[' + ',k.tb],['h_a',k.tb],[' = '+z(q.vizierlijn)+' '+o.e,k.tb]],w=TR(ctx,d,0,0,{s:13,w:800,meet:1}),boven=yt-20;
+      if(w<xb-xa-90)TR(ctx,d,xi,boven,{s:13,w:800,a:'center',bg:k.pp});else{T(ctx,'vizierlijnhoogte',xi,boven-15,k.tb,{a:'center',s:12,w:800});T(ctx,z(q.vizierlijn)+' '+o.e,xi,boven,k.tb,{a:'center',s:12,w:800})}}
+    const tx=(x,y,t,sub,c,al,k2)=>{TI(ctx,t,x,y,c,{a:al,s:fs,w:800,bg:k2});T(ctx,sub,x,y+16,c,{a:al,s:sm?12:12.5,w:700});};
+    if(on('maat')){const m=(x,h1,h2,c,n,al,d)=>{const nul=h1===null,p=nul?y0:Y(h1),t=Y(h2),mx=x+(al==='right'?-9:9);Ln(ctx,x,p,x,t,c,d||2.4);[p,t].forEach(y=>Ln(ctx,x-5,y+5,x+5,y-5,c,2));
+        if(nul){ctx.fillStyle=k.p2;ctx.fillRect(x-8,y0-25,16,10);ctx.beginPath();[[0,-26],[-6,-23],[6,-17],[0,-14]].forEach(([a,b],i)=>i?ctx.lineTo(x+a,y0+b):ctx.moveTo(x+a,y0+b));ctx.strokeStyle=c;ctx.lineWidth=1.7;ctx.stroke()}
+        const my=nul?(t+y0-26)/2-7:Math.abs(p-t)<44?Math.min(p,t)-24:(p+t)/2-2;tx(mx,my,n,z(nul?h2:h2-h1),c,al);if(nul)T(ctx,o.e,mx,my+30,c,{a:al,s:11,w:600})};
+      [[xa,-1,ya],[xa,-1,yt],[xb,1,yb]].forEach(([x,d,y])=>Ln(ctx,x+d*9,y,x+d*off,y,k.mu,.9,[3,3]));
+      m(xa-off,null,q.HA,k.ink,'H_A','right');m(xa-off,q.HA,q.vizierlijn,k.tg,'h_a','right');m(xb+off,null,q.HB,k.tb,'H_B','left',3.4);m(xb+off,q.HB,q.vizierlijn,k.to,'h_b','left')}
+    if(o.uit){const yg=Y(gw);if(gw>=lo-.45&&gw<=hi){const op=o.op>=0,al=op?-22:(sm?40:18),xt=xb-(sm?14:op?46:62);Ln(ctx,xb-(sm?70:150),yg,xb+off,yg,k.to,2,[3,3]);if(Math.abs(yg-yb)>6){Ln(ctx,xb-16,yb,xb-16,yg,k.to,2.4);const d=op?1:-1;Ln(ctx,xb-16,yg,xb-20,yg+7*d,k.to,2.4);Ln(ctx,xb-16,yg,xb-12,yg+7*d,k.to,2.4)}
+        P2.lab(ctx,k,xt-6,yg+al,'gewenst '+z(gw)+' '+o.e,k.to,'right');P2.lab(ctx,k,xt-6,yg+al+15,o.op?z(Math.abs(o.op))+' m '+(op?'omhoog':'omlaag'):'juist',k.to,'right')}}
+    Dot(ctx,xa,yt,4.5,k.tg,k.pp,1.5);Dot(ctx,xb,yt,4.5,k.to,k.pp,1.5);Dot(ctx,xa,ya,6,k.ink,k.pp);Dot(ctx,xb,yb,7,k.tb,k.pp);
+    const al=sm?['left','right']:['center','center'],dx=sm?6:0;
+    T(ctx,'A = '+q.van,xa-dx,ya+23,k.ink,{a:al[0],s:fs,w:800});if(!sm)T(ctx,act?'uit vorige slag':'gekende hoogte',xa-dx,ya+38,k.mu,{a:al[0],s:11.5});T(ctx,'B = '+q.naar,xb+dx,yb+23,k.tb,{a:al[1],s:fs,w:800});if(!sm)T(ctx,'gezochte hoogte',xb+dx,yb+38,k.mu,{a:al[1],s:11.5});
+    P2.handle(ctx,k,xi,yt+24,1);
+    const f1=[['H_B',k.tb],[' = ',k.ink],['H_A',k.ink],[' + ',k.ink],['h_a',k.tg],[' − ',k.ink],['h_b',k.to]],f2=[[' = '+z(q.HA)+' + ',k.ink],[z(q.a),k.tg],[' − ',k.ink],[z(q.b),k.to],[' = ',k.ink],[z(q.HB)+' '+o.e,k.tb]];
+    if(sm){TR(ctx,f1,W/2,H-27,{s:13,w:800,a:'center'});TR(ctx,f2,W/2,H-9,{s:12.5,w:800,a:'center'})}else TR(ctx,[...f1,...f2],W/2,H-14,{s:14,w:800,a:'center'})});
+  /* vak B: het traject */
+  let XB=null;const cz=$('cvz');
+  const cB=setupCanvas(cz,(ctx,W,H)=>{const k=K(),o=st(),L=o.L,n=L.length;ctx.clearRect(0,0,W,H);P2.title(ctx,k,'Het traject',W>210?'klik op een slag':'');XB=null;if(H<170||W<200)return;
+    const x0=30,d=(W-60)/n,X=i=>x0+i*d,hs=[L[0].HA,...L.map(q=>q.HB)],lo=Math.min(...hs),hi=Math.max(...L.map(q=>q.vizierlijn)),yb=H-56,sch=(yb-44-76)/(hi-lo),Y=h=>yb-44-(h-lo)*sch;XB={x0,d,n};
+    ctx.beginPath();ctx.roundRect(X(act)-(act?4:14),56,d+(act?4:14)+(act===n-1?14:4),H-92,8);ctx.fillStyle=k.tint;ctx.fill();ctx.strokeStyle=k.tb;ctx.lineWidth=1.6;
+    const p=[[8,Y(hs[0])]];for(let i=0;i<n;i++)for(let j=0;j<=10;j++)p.push([X(i)+d*j/10,Y(hs[i]+(hs[i+1]-hs[i])*glad(j/10))]);p.push([W-8,Y(hs[n])]);vlak(ctx,k,p,yb,8,W-8);
+    ctx.beginPath();ctx.roundRect(X(act)-(act?4:14),56,d+(act?4:14)+(act===n-1?14:4),H-92,8);ctx.strokeStyle=k.tb;ctx.lineWidth=1.6;ctx.stroke();
+    L.forEach((q,i)=>{const a=i===act,y=Y(q.vizierlijn),xm=X(i)+d/2,c=a?k.tb:k.mu;Ln(ctx,X(i),y,X(i+1),y,c,a?2:1.3,[5,4]);Ln(ctx,X(i)+4,Y(q.HA),X(i)+4,y,k.tg,a?4:2.2);Ln(ctx,X(i+1)-4,Y(q.HB),X(i+1)-4,y,k.to,a?4:2.2);Ln(ctx,xm,y,xm,Y((q.HA+q.HB)/2),k.ink,1.2);ctx.fillStyle=a?k.tb:k.ink;ctx.fillRect(xm-8,y-4,16,8);
+      T(ctx,z(q.vizierlijn),xm,y-9,c,{a:'center',s:11,w:700});T(ctx,(d>50?'slag ':'')+(i+1),xm,H-42,c,{a:'center',s:11.5,w:a?800:600})});
+    hs.forEach((h,i)=>{const e=i===0||i===n,x=X(i);Dot(ctx,x,Y(h),5,e?k.ink:k.tb,k.pp,1.5);const al=i===0?'left':i===n?'right':'center',xx=i===0?8:i===n?W-8:x;T(ctx,o.V.p[i],xx,Y(h)+18,k.ink,{a:al,s:11.5,w:800});T(ctx,z(h),xx,Y(h)+32,i?k.tb:k.ink,{a:al,s:11.5,w:700})});
+    const t=n>act+1?`H_B van slag ${act+1} is H_A van slag ${act+2}.`:'Laatste slag: H_B is het eindpunt.';T(ctx,`Hoogten: ${o.e}`,W-12,H-9,k.mu,{a:'right',s:11.5});if(W>300)TR(ctx,t.split(/(H_[AB])/).map(q=>[q,k.mu]),12,H-9,{s:11.5})});
+  /* vak C: kijkerbeeld op de voorbaak */
+  const cC=setupCanvas($('cvt'),(ctx,W,H)=>{const k=K(),o=st(),q=o.q,b=q.b;ctx.clearRect(0,0,W,H);P2.title(ctx,k,'Aflezen op de voorbaak',W>230?'kijkerbeeld, slag '+(act+1):'');if(H<170||W<230)return;
+    const R=Math.max(40,Math.min((H-(o.uit?90:70))/2,(W-150)/2)),cx=12+R,cy=52+(H-(o.uit?84:64))/2,u=R/.235,Y=h=>cy-(h-b)*u,bw=R*.8;
+    ctx.save();ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.clip();ctx.fillStyle=k.p2;ctx.fillRect(cx-R,cy-R,2*R,2*R);const yT=Math.max(cy-R,Y(BL)),yO=Math.min(cy+R,Y(0));ctx.fillStyle=k.pp;ctx.fillRect(cx-bw/2,yT,bw,yO-yT);
+    for(let c=Math.max(0,Math.floor((b-.25)*100));c<Math.min(BL*100,(b+.25)*100);c++){const m=c%10,y=Y((c+1)/100);if(m%2===0){ctx.fillStyle=k.rd;ctx.fillRect(m<5?cx-bw/2:cx-bw/6,y,bw/3,u/100)}if(m===0)Ln(ctx,cx-bw/2,Y(c/100),cx+bw/2,Y(c/100),k.ink,1)}
+    for(let d=0;d<BL*10;d++){const y=Y(d/10+.03);if(Math.abs(y-cy)<R)T(ctx,String(d).padStart(2,'0'),cx+bw*.345,y,k.ink,{a:'center',s:Math.min(17,R*.17),w:800,g:null})}
+    [-1,1].forEach(s=>Ln(ctx,cx+s*bw/2,yT,cx+s*bw/2,yO,k.ink,1.2));Ln(ctx,cx,cy-R,cx,cy+R,k.mu,.7);
+    if(o.uit&&Math.abs(o.lees-b)<.235)Ln(ctx,cx-R,Y(o.lees),cx+R,Y(o.lees),k.to,2.4,[6,4]);ctx.restore();Dot(ctx,cx,cy,R,null,k.ink,3);
+    const xt=cx+R+10,rg=(h,n,c,w,lang)=>{const y=Y(h),br=lang?R:bw*.4;Ln(ctx,cx-br,y,cx+br,y,c,w);Ln(ctx,cx+(lang?R:bw*.5),y,xt-3,y,c,1,[3,3]);T(ctx,n+' = '+z(h),xt,y+4,c,{s:12.5,w:800})};
+    const dr=on('draad'),dy=Math.abs(Y(o.half)-Y(0));if(dr){rg(b+o.half,'BD',k.ink,1.6);rg(b-o.half,'OD',k.ink,1.6)}rg(b,'MD',k.tb,2.6,1);
+    TR(ctx,[['h_b',k.to],[', de aflezing',k.to]],xt,cy+19,{s:11.5,w:700});
+    if(dr&&dy>36){const y=Y(b-o.half)+20;if(y<H-(o.uit?44:27))T(ctx,'afstand tot de baak',xt,y,k.mu,{s:11});T(ctx,`100 · (BD − OD) = ${nl(o.half*200,1)} m`,W-10,H-(o.uit?26:9),k.ink,{s:11.5,w:700,a:'right'})}else if(dr)T(ctx,`afstand = 100 · (BD − OD) = ${nl(o.half*200,1)} m`,W-10,H-(o.uit?26:9),k.ink,{s:11.5,w:700,a:'right'});
+    if(o.uit)TR(ctx,o.lees<0||o.lees>BL?[['Dit peil lees je vanaf hier niet op de baak.',k.rd]]:[['uitzetten: lees ',k.ink],[`${z(q.vizierlijn)} − ${z(gw)} = `,k.ink],[z(o.lees),k.to]],W-10,H-9,{s:11.5,w:700,a:'right'})});
+  const nums=()=>{const o=st(),q=o.q,e=o.e,L=o.L,n=L.length,I=t=>t.replace(/_(\w)/g,'<sub>$1</sub>');
+    $('fo').innerHTML=I(`Vizierlijnhoogte = H_A + h_a = ${z(q.HA)} + ${z(q.a)} = <b>${z(q.vizierlijn)} ${e}</b><br>H_B = H_A + h_a − h_b = ${z(q.vizierlijn)} − ${z(q.b)} = <b>${z(q.HB)} ${e}</b><br>Δh = h_a − h_b = ${sg(q.dh)} m`)+(o.uit?`<br><b>Uitzetten op ${z(gw)} ${e}:</b> `+(o.lees<0||o.lees>BL?'dit peil lees je vanuit deze opstelling niet op de baak. Zet het toestel hoger of lager.':`lees ${z(q.vizierlijn)} − ${z(gw)} = <b>${z(o.lees)} m</b>. ${o.op?`Nu lees je ${z(q.b)} m, dus het punt moet <b>${z(Math.abs(o.op))} m ${o.op>0?'omhoog':'omlaag'}</b>.`:'Het punt ligt juist.'}`):'');
+    const A=L.reduce((x,y)=>x+y.a,0),V=L.reduce((x,y)=>x+y.b,0);let extra='';
+    if(vb==='taw'){$('th').innerHTML=I('<tr><th>Slag (m TAW)</th><th>H_A</th><th>h_a</th><th>vizierlijn</th><th>h_b</th><th>H_B</th></tr>');$('tb').innerHTML=L.map((p,i)=>`<tr${i===act?' style="background:var(--blauw-tint)"':''}><td>${p.van} → ${p.naar}</td><td>${z(p.HA)}</td><td>${z(p.a)}</td><td>${z(p.vizierlijn)}</td><td>${z(p.b)}</td><td>${z(p.HB)}</td></tr>`).join('')}
+    else{const kr=KERN.kring(s,o.V.H0),D=r3(kr.rij[2].Hv),mm=kr.sf*1000,ok=Math.abs(mm)<=kr.tol+1e-9,T0=h=>z(DG+r3(h)-D);
+      $('th').innerHTML='<tr><th>Punt</th><th>berekend, relatief</th><th>correctie (mm)</th><th>vereffend, relatief</th><th>m TAW</th></tr>';
+      $('tb').innerHTML=`<tr><td>dorpel (start)</td><td>${z(10)}</td><td></td><td>${z(10)}</td><td>${T0(10)}</td></tr>`+kr.rij.map((p,i)=>`<tr${i===act?' style="background:var(--blauw-tint)"':''}><td>${o.V.p[i+1]}</td><td>${z(p.H)}</td><td>${sg(-p.y*1000,1)}</td><td>${z(p.Hv)}</td><td>${T0(p.Hv)}</td></tr>`).join('');
+      extra=` Sluitfout ${sg(mm,0)} mm, tolerantie 6 · 2 · √${nl(kr.L/1000,3)} = ${nl(kr.tol,1)} mm over ${kr.L} m: ${ok?'binnen de tolerantie, vereffenen mag':'<b>buiten de tolerantie, opnieuw meten</b>'}.`}
+    const d=q.a+.1<=HI&&q.b+.1<=HI?.1:-.1;
+    $('rs').innerHTML=I(`Controle: zet je het toestel 0,100 m ${d>0?'hoger':'lager'}, dan lees je ${z(q.a+d)} en ${z(q.b+d)}. H_B = ${z(q.HA)} + ${z(q.a+d)} − ${z(q.b+d)} = ${z(KERN.slag(q.HA,q.a+d,q.b+d).HB)}, dus hetzelfde. Over alle slagen: ${z(A)} − ${z(V)} = ${sg(A-V)} m, gelijk aan eindpunt min beginpunt (${z(L[n-1].HB)} − ${z(L[0].HA)}).`)+extra};
+  const all=()=>{greep();cA.redraw();cB.redraw();cC.redraw();nums()},on=lagen(['maat','viz','draad'],()=>all());
+  const toestel=v=>{const q=s[act],d=kl(r3(v)-q[0],Math.max(LO-q[0],LO-q[1]),Math.min(HI-q[0],HI-q[1]));q[0]=r3(q[0]+d);q[1]=r3(q[1]+d);all()},puntB=v=>{s[act][1]=r3(kl(v,LO,HI));all()};
+  const slagen=()=>{$('sl').innerHTML=s.map((q,i)=>`<button class="btn" type="button" data-i="${i}">${i+1}: ${VB[vb].p[i]} → ${VB[vb].p[i+1]}</button>`).join('')},laad=v=>{vb=v;s=VB[v].s.map(q=>[...q]);act=0;gw=VB[v].gw;slagen();all()};
+  ha.addEventListener('input',()=>toestel(+ha.value));hb.addEventListener('input',()=>puntB(+hb.value));ln.addEventListener('input',()=>{s[act][2]=+ln.value;all()});ge.addEventListener('input',()=>{gw=r3(+ge.value);all()});
+  $('vb').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)laad(b.dataset.v)});$('md').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b){mode=b.dataset.m;all()}});$('sl').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b){act=+b.dataset.i;all()}});
+  /* tijdens het slepen blijft de schaal vast, zodat het punt onder de vinger blijft */
+  P2.drag(cv,()=>G?[[G.xi,G.yh,'t',24],[G.xb,G.yb,'b',24]]:[],(d,x,y)=>{if(!G)return;vast=vast||{lo:G.lo,hi:G.hi};const q=st().q;if(d==='t')toestel(G.inv(y-24)-q.HA);else puntB(q.vizierlijn-kl(G.inv(y),vast.lo-.2,vast.hi-BL+.15))});
+  const los=()=>{if(vast){vast=null;all()}};cv.addEventListener('pointerup',los);cv.addEventListener('pointercancel',los);vinger(cv,()=>G?[[G.xi,G.yh],[G.xb,G.yb]]:[]);
+  cz.addEventListener('click',e=>{if(!XB)return;const i=Math.floor((e.clientX-cz.getBoundingClientRect().left-XB.x0)/XB.d);act=kl(i,0,XB.n-1);all()});cz.style.cursor='pointer';
+  const lay=split3($('vw3'),$('row3'),$('sph'),$('spv'),$('fs3'),'split3-waterpassing-taw');laad('taw');
+  return {redraw:all,stop:()=>{cA.stop();cB.stop();cC.stop();lay.stop()}};
+}});
+
+/* ================= KAARTHOEK NAAR EEN NIEUW PUNT ================= */
+mods.push({id:'kaarthoek-nieuw-punt',
+html:`<div class="mod">${CSS3}${CSS3S}${FIG3('Het station met de noordlijn, de vorige zijde, het verlengde, de gemeten hoek en de nieuwe kaarthoek','De hele figuur met in elk station de kaarthoek','Van kaarthoek en afstand naar coördinaten','Coördinaten','Station','Hele figuur').replace('fig f3','fig f3 st')}
+<aside class="legend"><h2>Kaarthoek naar een nieuw punt</h2>
+<p class="lead" id="ld"></p>
+<div class="sec">Voorbeeld</div>
+<div class="btns" id="vb" role="group" aria-label="Voorbeeld"><button class="btn" type="button" data-v="open">open veelhoek</button><button class="btn" type="button" data-v="dicht">gesloten veelhoek</button><button class="btn" type="button" data-v="insn">voorwaartse insnijding</button></div>
+<div class="sec">Eenheid</div>
+<div class="btns" id="eh" role="group" aria-label="Eenheid"><button class="btn" type="button" data-e="400">gon</button><button class="btn" type="button" data-e="360">graden</button></div>
+<div class="sec">Station</div>
+<div class="btns" id="sl" role="group" aria-label="Station kiezen"></div>
+${STAP('sn',4)}
+<label class="ctl" id="all_"><span>α in A</span><input type="range" id="al" min="1" max="400" step="0.001"><output id="alv"></output></label>
+<label class="ctl"><span id="ben">β</span><input type="range" id="be" min="0" max="400" step="0.001"><output id="bev"></output></label>
+<label class="ctl" id="dil"><span>afstand d</span><input type="range" id="di" min="10" max="100" step="0.01"><output id="div"></output></label>
+<div class="btns" id="kant"><button class="btn" type="button" id="kn">P aan de andere kant van AB</button></div>
+${LAYN([['vor','vorige zijde en φ vorig',1],['bet','gemeten hoek',1],['stuk','stuk dat je bijtelt of aftrekt',1]])}
+<div class="result" id="fo"></div>
+<div class="scroll" style="margin-top:14px"><table class="tbl"><thead id="th"></thead><tbody id="tb"></tbody></table></div>
+<div class="result" id="rs" aria-live="polite"></div>
+<details class="afl"><summary>Terugrekenen: kaarthoek uit coördinaten</summary><div id="afb"></div></details>
+<ol class="steps" id="stp"></ol>
+<p class="note"><b>Bediening:</b> sleep het nieuwe punt in het station; de gemeten hoek verandert mee. Klik in de hele figuur op een station. Bij de insnijding sleep je P in de hele figuur. De schuiven doen hetzelfde, ook met de pijltjes.<br><b>Notatie:</b> φ zoals in de oefeningen. In de slides van H3 en op de pagina <a href="#polair-rechthoekig">Kaarthoek en afstand</a> heet dezelfde hoek ψ, in de slides van H16 en op de pagina <a href="#polygonatie">Polygonatie</a> g. De kaarthoek meet je vanaf de Y-as (noord), in wijzerzin. β meet je vanaf het achterpunt, ook in wijzerzin. In een hoeknaam is de middelste letter het opstelpunt.<br><b>Insnijding:</b> in de oefening heten A, B en P respectievelijk M, N en A.<br><b>Beperkingen:</b> in het station zijn de lengten niet op schaal, enkel de hoeken. Zonder meetfouten en zonder vereffening.<br><b>Bron:</b> oefenreeks 3 en 4; MM01_03 Uitvoeren van berekeningen; MM01_16 Polygonatie.</p></aside></div>`,
+init(){
+  const VB={open:{c:400,A:[1000,1000],O:[1000,1025],n:['A','P_1','P_2','P_3','P_4'],o:'B',m:[[120.632,43.76],[231.081,65.98],[190.184,51.61],[240.801,30.09]],s:1},
+    dicht:{c:360,A:[3442.05,4732.32],O:[3476.59,4760.96],n:['STA_1','P_1','P_2','P_3','STA_1'],o:'STA_2',m:[[30.404,53.762],[322.319,73.678],[264.398,59.424],[311.035,45.325]],s:1},
+    insn:{c:400,A:[0,0],O:[100,0],al:66.667,be:55.556,s:0}};
+  let vb='open',cir=400,m=[],act=1,stap=3,al=0,be=0,kant=1;const TAU=2*Math.PI,r3=v=>Math.round(v*1000)/1000,z=v=>nl(v,3),c2=v=>nl(v,2),U=()=>cir===400?' gon':'°',md=v=>KERN.mod(v,cir),h2=()=>cir/2,kl=(v,a,b)=>Math.max(a,Math.min(b,v)),kaal=t=>t.replace(/_/g,''),I=t=>t.replace(/_([\wé]+)/g,'<sub>$1</sub>');
+  const eA=$('al'),eB=$('be'),eD=$('di');
+  /* één beschrijving per station: base = kaarthoek waar je van vertrekt, sgn = bijtellen of aftrekken */
+  const st=()=>{const V=VB[vb],insn=vb==='insn',f0=KERN.kaarthoek(V.A,V.O,cir);
+    if(insn){const a=al*TAU/cir,b=be*TAU/cir,AB=Math.hypot(V.O[0]-V.A[0],V.O[1]-V.A[1]),g=Math.PI-a-b,dA=AB*Math.sin(b)/Math.sin(g),dB=AB*Math.sin(a)/Math.sin(g),fB=md(f0+h2()),mk=(S,X,T,base,hoek,sg,hn,d)=>{const raw=base+sg*hoek,fi=md(raw);return {S,X,ach:T,base,rug:base,hoek,sgn:sg,hn,raw,fi,d,P:KERN.nieuwPunt(X,fi,d,cir),Pn:'P',eerst:1,insn:1}};
+      return {V,insn,L:[mk('A',V.A,'B',f0,al,-kant,'α',dA),mk('B',V.O,'A',fB,be,kant,'β',dB)],f0}}
+    const w=KERN.veelhoek(V.A,f0+h2(),m,cir);
+    return {V,insn,f0,L:m.map(([b,d],i)=>{const eerst=i===0,base=eerst?f0:w[i-1].g,raw=eerst?base+b:base+b-h2();return {S:V.n[i],X:i?w[i-1].P:V.A,ach:i?V.n[i-1]:V.o,base,rug:eerst?base:md(base+h2()),hoek:b,sgn:1,hn:'β',raw,fi:w[i].g,d,P:w[i].P,Pn:V.n[i+1],eerst}})}};
+  const basisN=o=>o.eerst?`φ(${o.S}${o.ach})`:'φ_vorig',nieuwN=o=>o.eerst?`φ(${o.S}${o.Pn})`:'φ_nieuw',corr=o=>Math.abs(o.raw-o.fi)<1e-6?'':o.raw<0?` + ${cir}`:` − ${cir}`;
+  /* tekenhulp: kaarthoeken (0 = noord, wijzerzin) */
+  const ri=a=>a*TAU/cir-Math.PI/2,op=(x,y,a,r)=>[x+r*Math.cos(ri(a)),y+r*Math.sin(ri(a))];
+  const boog=(ctx,x,y,r,a,b,c,w,kop)=>{ctx.beginPath();ctx.arc(x,y,r,ri(a),ri(b));ctx.strokeStyle=c;ctx.lineWidth=w;ctx.stroke();if(kop&&(b-a)*TAU/cir*r>10){const e=op(x,y,b,r),q=ri(b)+Math.PI/2,s=5+w;ctx.beginPath();ctx.moveTo(e[0],e[1]);[.45,-.45].forEach(d=>ctx.lineTo(e[0]-s*Math.cos(q+d),e[1]-s*Math.sin(q+d)));ctx.closePath();ctx.fillStyle=c;ctx.fill()}};
+  const sector=(ctx,x,y,r,a,b,c,t)=>{ctx.beginPath();ctx.moveTo(x,y);ctx.arc(x,y,r,ri(a),ri(b));ctx.closePath();ctx.globalAlpha=t;ctx.fillStyle=c;ctx.fill();ctx.globalAlpha=1};
+  const noord=(ctx,x,y,l,c,w,o=0)=>{Ln(ctx,x,y+o,x,y-l+5,c,w);ctx.beginPath();const s=3+w*1.6;ctx.moveTo(x,y-l);ctx.lineTo(x-s,y-l+s*2);ctx.lineTo(x+s,y-l+s*2);ctx.closePath();ctx.fillStyle=c;ctx.fill()};
+  /* labels zoeken een vrije plaats: eerst lijnen en bogen melden, dan de tekst */
+  const plaatser=(ctx,k,W,H,y0,y1)=>{const B=[],raakt=b=>B.reduce((s,q)=>s+(b[0]<q[2]&&b[2]>q[0]&&b[1]<q[3]&&b[3]>q[1]?q[4]:0),0);return {
+    vak:(a,b,c,d,g=9)=>B.push([a,b,c,d,g]),lijn:(p,q,g=1)=>{const n=Math.ceil(Math.hypot(q[0]-p[0],q[1]-p[1])/7);for(let i=0;i<=n;i++){const x=p[0]+(q[0]-p[0])*i/n,y=p[1]+(q[1]-p[1])*i/n;B.push([x-2,y-2,x+2,y+2,g])}},
+    boog:(x,y,r,a,b,g=1)=>{const n=Math.max(1,Math.ceil((b-a)*TAU/cir*r/7));for(let i=0;i<=n;i++){const p=op(x,y,a+(b-a)*i/n,r);B.push([p[0]-3,p[1]-3,p[0]+3,p[1]+3,g])}},
+    zet:(t,pl,c,o={})=>{const s=o.s||12.5,d=Array.isArray(t)?t:[[t,c]],w=TR(ctx,d,0,0,{s,w:800,meet:1});let best=null;pl.forEach(([x,y,a])=>{let l=a==='center'?x-w/2:a==='right'?x-w:x;l=kl(l,5,W-w-5);const yy=kl(y,y0+s,y1-4),b=[l-3,yy-s*.9,l+w+3,yy+s*.4],r=raakt(b);if(!best||r<best.r)best={l,yy,b,r}});TR(ctx,d,best.l,best.yy,{s,w:800,bg:k.pp});B.push([...best.b,9])}}};
+  const rond=(x,y,d)=>[[x+d,y+4,'left'],[x-d,y+4,'right'],[x,y-d-2,'center'],[x,y+d+12,'center'],[x+d,y-d,'left'],[x-d,y-d,'right'],[x+d,y+d+8,'left'],[x-d,y+d+8,'right']];
+  const langs=(x,y,r,a,b,d=14)=>{const p=[];[.5,.38,.62,.26,.74,.14,.86].forEach(f=>[d,-d].forEach(q=>{const [u,v]=op(x,y,a+(b-a)*f,r+q),c=Math.cos(ri(a+(b-a)*f))*Math.sign(q);p.push([u,v+4,c>.35?'left':c<-.35?'right':'center'])}));return p};
+  const stapT=o=>o.insn?[[`kaarthoek van de basis`,`${basisN(o)} = ${z(o.base)}${U()}`],['kijk waar P ligt',o.sgn>0?'in wijzerzin vanaf de basis':'tegen wijzerzin vanaf de basis'],[`meet ${o.hn} vanaf de basis`,`${o.hn} = ${z(o.hoek)}${U()}`],[o.sgn>0?`tel ${o.hn} bij`:`trek ${o.hn} af`,`${nieuwN(o)} = ${basisN(o)} ${o.sgn>0?'+':'−'} ${o.hn}`]]
+    :o.eerst?[['gekende kaarthoek',`${basisN(o)} = ${z(o.base)}${U()}`],['geen verlengde nodig',`${basisN(o)} vertrekt al uit ${o.S}`],[`meet β vanaf ${o.ach}`,`β = ${z(o.hoek)}${U()}`],['tel β volledig bij',`${nieuwN(o)} = ${basisN(o)} + β`]]
+    :[['vorige kaarthoek',`φ_vorig = ${z(o.base)}${U()}`],['trek de vorige zijde door','verlengde: zelfde kaarthoek'],['meet β vanaf het achterpunt',`β = ${z(o.hoek)} (${o.hoek>=h2()?h2()+' te veel':'minder dan '+h2()})`],[o.hoek>=h2()?'tel alleen het groene stuk bij':'trek het groene stuk af',`φ_nieuw = φ_vorig + β − ${h2()}`]];
+  const kleur=k=>[k.to,k.mu,k.tb,k.tp];
+  /* vak A: het station */
+  let G=null;const cv=$('cv3');
+  const cA=setupCanvas(cv,(ctx,W,H)=>{const k=K(),s=st(),o=s.L[act],br=W>=680,H1=H-34;ctx.clearRect(0,0,W,H);P2.title(ctx,k,`Kaarthoek van de nieuwe zijde in station ${kaal(o.S)}`,`stap ${stap+1} van 4`+(stap>1&&!o.insn?` · sleep ${kaal(o.Pn)}`:''));G=null;if(H<230||W<250)return;
+    const lx=W-242,cx=br?(lx-10)/2:W/2,cy=52+(H1-52)/2+4,R=Math.min((H1-60)/2-6,cx-26),L=plaatser(ctx,k,W,H,50,H1),E=on('vor'),pN=op(cx,cy,0,R),pR=op(cx,cy,o.rug,R*(o.eerst?.9:.82)),pV=op(cx,cy,o.base,R*.98),pP=op(cx,cy,o.fi,R*.97),toonP=stap>1;G={cx,cy,p:pP};
+    if(br)L.vak(lx-8,0,W,H);L.vak(W-52,0,W,52);
+    const b1=o.rug,b2=o.rug+o.hoek,sg1=o.sgn>0?[o.rug,b2]:[o.rug-o.hoek,o.rug],dv=o.hoek-h2(),gr=o.eerst?sg1:dv>=0?[o.base,o.base+dv]:[o.base+dv,o.base],rN=R*.86,rO=R*.73,rG=R*.6,rB=R*.42,rH=R*.31;
+    if(stap>2){sector(ctx,cx,cy,rN,0,o.fi,k.tp,.1);if(on('stuk'))sector(ctx,cx,cy,rG,...gr,k.tg,.25)}if(stap>1&&!o.eerst&&on('bet'))sector(ctx,cx,cy,rH,o.rug,o.rug+h2(),k.mu,.14);
+    noord(ctx,cx,cy,R,k.ink,2,R*.2);L.lijn([cx,cy+R*.2],pN);
+    if(E||o.eerst){Ln(ctx,...pR,cx,cy,k.ink,3.4);L.lijn(pR,[cx,cy],2)}
+    if(!o.eerst&&stap>0&&E){Ln(ctx,cx,cy,...pV,k.ink,2,[8,6]);L.lijn([cx,cy],pV)}
+    if(toonP){Ln(ctx,cx,cy,...pP,k.tb,4.2);L.lijn([cx,cy],pP,2)}
+    if(E){if(o.eerst||stap>0){boog(ctx,cx,cy,rO,0,o.base,k.to,4.5,1);L.boog(cx,cy,rO,0,o.base)}
+      if(!o.eerst){noord(ctx,pR[0],pR[1],R*.24,k.mu,1.4);boog(ctx,pR[0],pR[1],R*.14,0,o.base,k.to,3,1);L.boog(...pR,R*.14,0,o.base);L.lijn(pR,[pR[0],pR[1]-R*.24])}}
+    if(toonP&&on('bet')){if(!o.eerst){boog(ctx,cx,cy,rH,o.rug,o.rug+h2(),k.mu,3);L.boog(cx,cy,rH,o.rug,o.rug+h2())}
+      if(o.sgn>0)boog(ctx,cx,cy,rB,b1,b2,k.tb,3.6,1);else{boog(ctx,cx,cy,rB,...sg1,k.tb,3.6)}L.boog(cx,cy,rB,...sg1)}
+    if(stap>2){if(on('stuk')){boog(ctx,cx,cy,rG,...gr,k.tg,5);L.boog(cx,cy,rG,...gr)}boog(ctx,cx,cy,rN,0,o.fi,k.tp,7);L.boog(cx,cy,rN,0,o.fi,2)}
+    if(E||o.eerst)Dot(ctx,...pR,6,k.ink,k.pp);Dot(ctx,cx,cy,7,k.ink,k.pp);if(toonP)Dot(ctx,...pP,8,k.tb,k.pp,2);[pR,pP,[cx,cy]].forEach(p=>L.vak(p[0]-7,p[1]-7,p[0]+7,p[1]+7,3));
+    L.zet('N (Y-as)',[[cx+10,pN[1]+10,'left'],[cx-10,pN[1]+10,'right']],k.ink);
+    if(toonP)L.zet(o.Pn+(br?' (nieuw punt)':''),rond(...pP,13),k.tb,{s:13.5});if(E||o.eerst)L.zet(o.ach+(br&&!o.eerst?' (vorig station)':''),rond(...pR,12),k.ink,{s:13});
+    L.zet(o.S,rond(cx,cy,12),k.ink,{s:14.5});
+    if(stap>2){L.zet(nieuwN(o),langs(cx,cy,rN,0,o.fi,15),k.tp,{s:14});if(on('stuk')&&!o.eerst)L.zet(dv>=0?`β − ${h2()}`:`${h2()} − β`,langs(cx,cy,rG,...gr,14),k.tg)}
+    if(E&&(o.eerst||stap>0))L.zet(basisN(o),langs(cx,cy,rO,0,o.base,13),k.to,{s:13});
+    if(toonP&&on('bet')){L.zet(o.hn,langs(cx,cy,rB,...sg1,13),k.tb,{s:16});if(!o.eerst)L.zet(String(h2()),langs(cx,cy,rH,o.rug,o.rug+h2(),-12),k.mu,{s:12})}
+    if(!o.eerst&&E){const q=op(cx,cy,o.rug,R*.55);L.zet('vorige zijde',[[q[0]+8,q[1]+16,'left'],[q[0]-8,q[1]-10,'right'],[q[0]+8,q[1]-8,'left'],[q[0]-8,q[1]+16,'right']],k.mu,{s:12});if(stap>0)L.zet('verlengde',rond(...pV,8),k.mu,{s:12})}
+    if(br){if(stap>2){TR(ctx,[[nieuwN(o),k.tp]],lx,84,{s:17,w:800});T(ctx,'= '+z(o.fi)+U(),lx,110,k.tp,{s:20,w:800,g:null})}
+      const y0=Math.max(140,cy-50),dy=Math.min(48,(H1-y0-14)/4);stapT(o).forEach(([t,u],i)=>{const y=y0+i*dy,a=i<=stap,c=kleur(k)[i];ctx.globalAlpha=a?1:.35;Dot(ctx,lx+11,y,11,c,null);T(ctx,String(i+1),lx+11,y+4.5,k.pp,{a:'center',s:12.5,w:800,g:null});TI(ctx,t,lx+29,y-1,k.ink,{s:12.5,w:800});TI(ctx,u,lx+29,y+15,c,{s:11.5,w:700});ctx.globalAlpha=1})}
+    if(stap>2){const d=[[nieuwN(o),k.tp],[' = ',k.ink],[z(o.base),k.to],[o.sgn>0?' + ':' − ',k.ink],[z(o.hoek),k.tb],[(o.eerst?'':` − ${h2()}`)+corr(o)+' = ',k.ink],[z(o.fi)+U(),k.tp]];let f=16;while(f>10&&TR(ctx,d,0,0,{s:f,w:800,meet:1})>W-20)f-=.5;TR(ctx,d,W/2,H-13,{s:f,w:800,a:'center'})}
+    else TI(ctx,stapT(o)[stap][0]+': '+(stapT(o)[stap][1]),W/2,H-13,kleur(k)[stap],{s:br?14:11.5,w:800,a:'center'})});
+  /* vak B: de hele figuur */
+  let Q=null;const cz=$('cvz');
+  const cB=setupCanvas(cz,(ctx,W,H)=>{const k=K(),s=st(),V=s.V,L0=s.L,ins=s.insn;ctx.clearRect(0,0,W,H);P2.title(ctx,k,ins?'De insnijding':'De hele veelhoek',W>220?(ins?'sleep P, of klik op A of B':'klik op een station'):'');Q=null;if(H<160||W<190)return;
+    const pt=[V.A,V.O,...L0.map(o=>o.P)],x=pt.map(p=>p[0]),y=pt.map(p=>p[1]),x0=Math.min(...x),x1=Math.max(...x),y0=Math.min(...y),y1=Math.max(...y),w=vast||{x0,x1,y0,y1},ml=44,mr=62,mt=88,mb=36,sc=Math.min((W-ml-mr)/Math.max(1,w.x1-w.x0),(H-mt-mb)/Math.max(1,w.y1-w.y0)),ox=ml+(W-ml-mr-(w.x1-w.x0)*sc)/2,oy=mt+(H-mt-mb-(w.y1-w.y0)*sc)/2,P=p=>[ox+(p[0]-w.x0)*sc,oy+(w.y1-p[1])*sc],L=plaatser(ctx,k,W,H,50,H-20),r=Math.min(22,Math.max(14,W*.055));
+    Q={P,inv:([a,b])=>[w.x0+(a-ox)/sc,w.y1-(b-oy)/sc],w:{x0,x1,y0,y1},st:L0.map(o=>P(o.X)),p:ins?P(L0[0].P):null};L.vak(W-52,0,W,52);
+    const A=P(V.A),O=P(V.O);Ln(ctx,...A,...O,k.ink,1.7,[5,4]);L.lijn(A,O);
+    L0.forEach((o,i)=>{const a=P(o.X),b=P(o.P);Ln(ctx,...a,...b,k.tb,i===act?4:2.4);L.lijn(a,b)});
+    L0.forEach((o,i)=>{const [a,b]=P(o.X),n=i===act;noord(ctx,a,b,r+9,k.mu,1.2);L.lijn([a,b],[a,b-r-9]);sector(ctx,a,b,r,0,o.fi,k.tp,n?.3:.12);boog(ctx,a,b,r,0,o.fi,k.tp,n?3.4:2,1);L.boog(a,b,r,0,o.fi)});
+    const drie=(p,c)=>{ctx.beginPath();ctx.moveTo(p[0],p[1]-7);ctx.lineTo(p[0]+7,p[1]+5);ctx.lineTo(p[0]-7,p[1]+5);ctx.closePath();ctx.fillStyle=c;ctx.fill()};drie(O,k.ink);drie(A,k.ink);
+    (ins?[]:L0.slice(1)).forEach((o,i)=>Dot(ctx,...P(o.X),i+1===act?7:5,i+1===act?k.ink:k.tb,k.pp,1.6));const e=L0[L0.length-1],pe=P(e.P);if(vb!=='dicht'||Math.hypot(pe[0]-A[0],pe[1]-A[1])>4)Dot(ctx,...pe,ins?8:5,k.tb,k.pp,1.8);
+    L0.forEach((o,i)=>{const [a,b]=P(o.X);L.vak(a-6,b-6,a+6,b+6,2);L.zet(o.S,rond(a,b,11),i===act?k.tb:k.ink,{s:13})});if(!ins)L.zet(V.o,rond(...O,11),k.ink,{s:13});if(vb!=='dicht')L.zet(e.Pn,rond(...pe,11),k.tb,{s:13});
+    L0.forEach((o,i)=>{const [a,b]=P(o.X);L.zet(z(o.fi),[...langs(a,b,r,0,o.fi,9),...rond(a,b,r+8)],k.tp,{s:11.5})});
+    if(W>250)T(ctx,`φ in ${cir===400?'gon':'graden'}`,W-10,H-9,k.tp,{a:'right',s:11.5,w:700})});
+  /* vak C: van kaarthoek naar coördinaten */
+  const kw=(dx,dy)=>dx>=0?(dy>=0?1:2):dy<0?3:4,RO=['','I','II','III','IV'];
+  const cC=setupCanvas($('cvt'),(ctx,W,H)=>{const k=K(),o=st().L[act],dx=o.P[0]-o.X[0],dy=o.P[1]-o.X[1],q=kw(dx,dy);ctx.clearRect(0,0,W,H);P2.title(ctx,k,'Van kaarthoek naar coördinaten',W>240?`kwadrant ${RO[q]}: ΔX ${dx>=0?'+':'−'}, ΔY ${dy>=0?'+':'−'}`:'');if(H<190||W<210)return;
+    const twee=W>=390,tk=twee?46:80,y0=66,y1=H-tk-24,lw=66,w=W-2*lw,h=y1-y0-18,sc=Math.min(w/Math.max(8,Math.abs(dx)),h/Math.max(8,Math.abs(dy))),X=W/2-dx*sc/2,Y=(y0+18+y1)/2+dy*sc/2,p=[X+dx*sc,Y-dy*sc],r=Math.min(28,o.d*sc*.45),L=plaatser(ctx,k,W,H,48,H-tk-4);L.vak(W-52,0,W,52);
+    noord(ctx,X,Y,Math.min(44,Y-52),k.ink,1.3);L.lijn([X,Y],[X,Y-40]);sector(ctx,X,Y,r,0,o.fi,k.tp,.15);boog(ctx,X,Y,r,0,o.fi,k.tp,3,1);L.boog(X,Y,r,0,o.fi);
+    Ln(ctx,X,Y,X,p[1],k.to,2.8);Ln(ctx,X,p[1],...p,k.tg,2.8);Ln(ctx,X,Y,...p,k.tb,3.4);L.lijn([X,Y],[X,p[1]]);L.lijn([X,p[1]],p);L.lijn([X,Y],p);Dot(ctx,X,Y,6,k.ink,k.pp);Dot(ctx,...p,7,k.tb,k.pp);L.vak(X-7,Y-7,X+7,Y+7,3);L.vak(p[0]-8,p[1]-8,p[0]+8,p[1]+8,3);
+    L.zet(o.S,rond(X,Y,12),k.ink,{s:13});L.zet(o.Pn,rond(...p,12),k.tb,{s:13});L.zet('φ',langs(X,Y,r,0,o.fi,11),k.tp,{s:14});
+    const mx=(X+p[0])/2,my=(Y+p[1])/2;L.zet(`d = ${c2(o.d)} m`,[[mx+10,my-6,'left'],[mx-10,my-6,'right'],[mx+10,my+14,'left'],[mx-10,my+14,'right']],k.tb,{s:12});L.zet(`ΔX = ${sg(dx,2)}`,[[mx,p[1]+17,'center'],[mx,p[1]-8,'center'],[mx+30,p[1]+17,'center'],[mx-30,p[1]+17,'center']],k.tg,{s:12});L.zet(`ΔY = ${sg(dy,2)}`,[[X-8,my+4,'right'],[X+8,my+4,'left'],[X-8,my+20,'right'],[X+8,my-14,'left']],k.to,{s:12});
+    const t=[[`ΔX = d · sin φ`,k.tg],[`ΔY = d · cos φ`,k.to],[`X = ${c2(o.X[0])} ${dx<0?'−':'+'} ${c2(Math.abs(dx))} = ${c2(o.P[0])}`,k.ink],[`Y = ${c2(o.X[1])} ${dy<0?'−':'+'} ${c2(Math.abs(dy))} = ${c2(o.P[1])}`,k.ink]];
+    t.forEach(([q,c],i)=>T(ctx,q,twee&&i>1?W-12:12,twee?H-28+(i%2)*18:H-62+i*17,c,{s:12,w:800,a:twee&&i>1?'right':'left'}))});
+  const terug=(A,B,n)=>{const dx=B[0]-A[0],dy=B[1]-A[1],q=kw(dx,dy),a=Math.atan(dx/dy)*cir/TAU,f=KERN.kaarthoek(A,B,cir);return Math.abs(dy)<1e-9?`${n}: ΔY = 0, dus φ = ${z(f)}${U()}`:`${n}: arctan(${c2(dx)} / ${c2(dy)})${q===1?'':(q===4?' + '+cir:' + '+h2())+' = '+nl(a,4)+(q===4?' + '+cir:' + '+h2())} = <b>${nl(f,4)}${U()}</b>`};
+  const nums=()=>{const s=st(),o=s.L[act],L=s.L,ins=s.insn,dv=o.hoek-h2(),u=U();
+    $('ld').innerHTML=I(ins?`P meet je vanuit twee gekende punten. In elk punt vertrek je van de kaarthoek van de basis AB en tel je de gemeten hoek bij of af, naargelang de kant waar P ligt.`:`Je kent de kaarthoek van de vorige zijde en je meet β in het station. Trek de vorige zijde in gedachten door: van daar is het nog β − ${h2()} tot de nieuwe zijde.`);
+    $('fo').innerHTML=I(`${nieuwN(o)} = ${basisN(o)} ${o.sgn>0?'+':'−'} ${o.hn}${o.eerst?'':' − '+h2()} = ${z(o.base)} ${o.sgn>0?'+':'−'} ${z(o.hoek)}${o.eerst?'':' − '+h2()}${corr(o)} = <b>${z(o.fi)}${u}</b>`)+(corr(o)?`<br>${z(o.raw)} valt buiten 0 tot ${cir}, daarom${corr(o)}.`:'')+(o.insn?`<br>d uit de sinusregel in driehoek ABP: <b>${c2(o.d)} m</b>.`:o.eerst?I(`<br>Eerste zijde: geen − ${h2()}, want ${basisN(o)} vertrekt al uit ${o.S}.`):dv<0?`<br>β is kleiner dan ${h2()}: het groene stuk (${z(-dv)}) ligt voor het verlengde en gaat eraf.`:`<br>Voorbij het verlengde blijft er ${z(dv)} over: dat tel je bij.`);
+    $('th').innerHTML=I(`<tr><th>Zijde</th><th>${ins?'hoek':'β'} (${cir===400?'gon':'°'})</th><th>φ (${cir===400?'gon':'°'})</th><th>d (m)</th><th>X (m)</th><th>Y (m)</th></tr>`);
+    $('tb').innerHTML=L.map((p,i)=>I(`<tr${i===act?' style="background:var(--blauw-tint)"':''}><td>${p.S} → ${p.Pn}</td><td>${z(p.hoek)}</td><td>${z(p.fi)}</td><td>${nl(p.d,vb==='dicht'?3:2)}</td><td>${c2(p.P[0])}</td><td>${c2(p.P[1])}</td></tr>`)).join('');
+    const e=L[L.length-1];let t='Controle uit de coördinaten. '+terug(o.X,o.P,`${o.S} naar ${o.Pn}`)+'.';
+    if(vb==='dicht'){const fx=e.P[0]-s.V.A[0],fy=e.P[1]-s.V.A[1],f=Math.hypot(fx,fy);t+=`<br>De veelhoek ${f<.005?'sluit op STA_1: het laatste punt valt samen met het eerste.':`sluit niet op STA_1: verschil ${sg(fx,2)} m in X en ${sg(fy,2)} m in Y.`}`}
+    if(ins)t+=`<br>Vanuit A vind je P(${c2(L[0].P[0])}; ${c2(L[0].P[1])}), vanuit B P(${c2(L[1].P[0])}; ${c2(L[1].P[1])}): hetzelfde punt.`;$('rs').innerHTML=I(t);
+    const a=[312.98,123.45],b=[445.76,768.43];$('afb').innerHTML=I(`<p>arctan(ΔX / ΔY) geeft enkel een hoek tussen −${cir/4} en ${cir/4}. Het kwadrant kies je met de tekens:</p><p>ΔY &lt; 0: tel ${h2()} bij. ΔX &lt; 0 en ΔY &gt; 0: tel ${cir} bij. Anders verandert er niets.</p><p>Voorbeeld uit de oefenreeks, punt 1001 (312,98; 123,45) en punt 1002 (445,76; 768,43):</p><p>${terug(a,b,'heen')}</p><p>${terug(b,a,'terug')}</p><p>d = √(ΔX² + ΔY²) = ${c2(Math.hypot(b[0]-a[0],b[1]-a[1]))} m. Heen en terug verschillen ${h2()}${u}.</p>`);
+    const C=['--tk-oranje','--muted','--tk-blauw','--tk-paars'];$('stp').innerHTML=stapT(o).map(([p,q],i)=>I(`<li style="--c:var(${C[i]})${i>stap?';opacity:.45':''}"><b>${i+1}. ${p[0].toUpperCase()+p.slice(1)}</b>${q}</li>`)).join('')};
+  const zet=(e,v,t,mx)=>{if(mx)e.max=mx;e.value=v;$(e.id+'v').textContent=t};
+  const greep=()=>{const s=st(),o=s.L[act],ins=s.insn;$('all_').style.display=$('kant').style.display=ins?'':'none';$('dil').style.display=ins?'none':'';$('ben').innerHTML=I(ins?'β in B':`β in ${o.S}`);
+    if(ins){zet(eA,al,z(al)+U(),r3(cir*.45-be));zet(eB,be,z(be)+U(),r3(cir*.45-al))}else{zet(eB,o.hoek,z(o.hoek)+U(),cir);zet(eD,o.d,nl(o.d,vb==='dicht'?3:2)+' m')}eB.min=ins?1:0;
+    [['vb','v',vb],['eh','e',String(cir)]].forEach(([i,d,w])=>$(i).querySelectorAll('button').forEach(b=>{const a=b.dataset[d]===w;b.classList.toggle('pri',a);b.setAttribute('aria-pressed',a)}));$('sl').querySelectorAll('button').forEach((b,i)=>{b.classList.toggle('pri',i===act);b.setAttribute('aria-pressed',i===act)})};
+  let vast=null,klaar=0;const all=()=>{if(!klaar)return;greep();cA.redraw();cB.redraw();cC.redraw();nums()},on=lagen(['vor','bet','stuk'],()=>all());
+  const laad=v=>{vb=v;const V=VB[v];cir=V.c;kant=1;act=V.s;if(v==='insn'){al=V.al;be=V.be}else m=V.m.map(q=>[...q]);$('sl').innerHTML=(v==='insn'?['A','B']:V.n.slice(0,V.m.length)).map((n,i)=>`<button class="btn" type="button" data-i="${i}">${I(n)}</button>`).join('');all()};
+  const eenheid=c=>{const f=c/cir;cir=c;m.forEach(q=>q[0]*=f);al*=f;be*=f;all()};
+  eB.addEventListener('input',()=>{if(vb==='insn')be=+eB.value;else m[act][0]=+eB.value;all()});eA.addEventListener('input',()=>{al=+eA.value;all()});eD.addEventListener('input',()=>{m[act][1]=+eD.value;all()});
+  [['vb','v',laad],['eh','e',e=>eenheid(+e)],['sl','i',i=>{act=+i;all()}]].forEach(([i,d,f])=>$(i).addEventListener('click',e=>{const b=e.target.closest('button');if(b)f(b.dataset[d])}));$('kn').addEventListener('click',()=>{kant=-kant;all()});
+  const gA=()=>G&&stap>1&&vb!=='insn'?[[...G.p,'p',26]]:[],gB=()=>Q&&Q.p?[[...Q.p,'p',26]]:[];
+  P2.drag(cv,gA,(d,x,y)=>{if(!G)return;const a=(Math.atan2(y-G.cy,x-G.cx)+Math.PI/2)*cir/TAU,o=st().L[act];m[act][0]=r3(md(a-o.rug));all()});vinger(cv,gA);
+  P2.drag(cz,gB,(d,x,y)=>{vast=vast||Q.w;const p=Q.inv([kl(x,20,cz.clientWidth-20),kl(y,56,cz.clientHeight-20)]),V=VB.insn,ab=KERN.kaarthoek(V.A,V.O,cir),n=v=>{v=md(v);return v>h2()?v-cir:v},a=n(KERN.kaarthoek(V.A,p,cir)-ab),b=n(KERN.kaarthoek(V.O,p,cir)-ab-h2()),mi=cir*.02,A=Math.abs(a),B=Math.abs(b);if(A<mi||B<mi||A+B>cir*.45)return;kant=a<0?1:-1;al=r3(A);be=r3(B);all()});vinger(cz,gB);
+  const los=()=>{if(vast){vast=null;all()}};cz.addEventListener('pointerup',los);cz.addEventListener('pointercancel',los);
+  cz.addEventListener('click',e=>{if(!Q)return;const r=cz.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let b=-1,w=40;Q.st.forEach((p,i)=>{const d=Math.hypot(p[0]-x,p[1]-y);if(d<w){w=d;b=i}});if(b>=0&&b!==act){act=b;all()}});
+  stapper('sn',4,s=>{stap=s;all()},3);const lay=split3($('vw3'),$('row3'),$('sph'),$('spv'),$('fs3'),'split3-kaarthoek-nieuw-punt');laad('open');klaar=1;all();
+  return {redraw:all,stop:()=>{cA.stop();cB.stop();cC.stop();lay.stop()}};
+}});
+
 mods.push(
 /* ================= FAMILIEBOOM: GRAAD EN ERFENIS ================= */
 {id:'erfrecht',
@@ -3116,7 +3924,7 @@ html:`<div class="mod">${CSS3}<style>
 #vc li::before{content:counter(n);position:absolute;left:0;top:4px;width:20px;height:20px;line-height:20px;border-radius:50%;background:var(--blauw-tint);color:var(--blauw);text-align:center;font-weight:800}
 .bw{border:2px solid var(--tk-oranje);color:var(--tk-oranje);border-radius:6px;padding:6px 10px;font-weight:700}.bx{border:1.5px solid var(--rood);color:var(--rood);border-radius:6px;padding:5px 10px;margin-bottom:8px;font-weight:700}
 @container (max-width:600px){.fig.f3.fb{height:auto}.fb .vw3{display:grid;grid-template-rows:470px 340px auto!important;gap:12px}.fb .row3{display:contents}.fb .sp3,.fb .zb,.fb .tb3{display:none}#vc{height:auto}.fb .kp{padding-right:14px}}
-</style>${FIG3('','Pad van de erflater naar het gekozen familielid, als ladder via de gemeenschappelijke stam','','Verdeling','Familieboom','Pad en graad').replace('fig f3','fig html f3 fb').replace(/<canvas id="cv3"[^>]*><\/canvas>/,'<div class="kp"><strong>Familieboom</strong>klik op een familielid voor het pad en de graad · klik op † voor leeft of overleden</div><div id="bo"><div id="bi"></div></div><div class="kn"><button class="btn" id="tak" type="button"></button><button class="btn" id="weer" type="button">Alles leeft weer</button></div>').replace(/<canvas id="cvt"[^>]*><\/canvas>/,'<div id="vc"></div>')}
+</style>${FIG3('','Pad van de erflater naar het gekozen familielid, als ladder via de gemeenschappelijke stam','','Verdeling','Familieboom','Pad en graad').replace('fig f3','fig html f3 fb').replace(/<canvas id="cv3"[^>]*><\/canvas>/,'<div class="kp"><strong>Familieboom</strong>klik op een familielid voor het pad en de graad · klik op † voor leeft of overleden</div><div id="bo"><div id="bi"></div></div><div class="kn"><button class="btn" id="tak" type="button"></button><button class="btn" id="weer" type="button">Iedereen leeft weer</button></div>').replace(/<canvas id="cvt"[^>]*><\/canvas>/,'<div id="vc"></div>')}
 <aside class="legend"><h2>Familieboom: graad en erfenis</h2>
 <p class="lead">Klik op een familielid: het pad licht op en toont de graad. Zet mensen op overleden en je ziet meteen hoe de nalatenschap verdeeld wordt.</p>
 <div class="sec">Wie is de erflater?</div>
@@ -4070,10 +4878,17 @@ init(){
 
 const V=(id,t,d,bron,i,ster)=>({id,t,d,bron,i,ster});
 const vakken=[
-{id:'wetenschappelijke-context',t:'Wetenschappelijke context',naam:'Wetenschappelijke context van de landmeetkunde',sub:'Geodesie, astronomie, cartografie en boldriehoeksmeetkunde. Het meest visuele vak: bijna elk hoofdstuk draait om een bol, een ellips of een projectie.',groepen:[
+{id:'wetenschappelijke-context',t:'Wetenschappelijke context',naam:'Wetenschappelijke context van de landmeetkunde',sub:'Geodesie, astronomie, cartografie en boldriehoeksmeetkunde, met de wiskunde en fysica die je daarvoor nodig hebt. Het meest visuele vak: bijna elk hoofdstuk draait om een bol, een ellips of een projectie.',groepen:[
  ['Goniometrie',[
+  V('merkwaardige-getallen','Merkwaardige getallen op de goniometrische cirkel','De exacte waarden van sin, cos, tan en cotan aflezen als maatlijnen, zonder rekenmachine.','syllabus wiskunde, H14','Been slepen, functie kiezen, factor per factor een uitdrukking uitrekenen',1),
   V('eenheidscirkel','Eenheidscirkel: graden, gon en radialen','Sinus, cosinus en tangens aflezen op de cirkel, met de drie hoekeenheden naast elkaar.','Wiskunde/Goniometrie-A0-LS.pdf, 0_Inleiding.pptx','Hoek verslepen, eenheid kiezen'),
   V('vlakke-sinusregel','Sinusregel in het vlak')]],
+ ['Algebra en analyse',[
+  V('discriminant','Waar komt de discriminant vandaan?','In acht stappen van de vergelijking naar het vierkant (2at + b)² en zo naar D = b² − 4ac.','syllabus wiskunde, bijzondere vergelijkingen','Stappen doorlopen, voorbeeld of eigen a, b en c kiezen',1),
+  V('afgeleide','De afgeleide als helling','De raaklijn als grens van de koorde, met uitvergroting en de grafiek van f′ ernaast.','syllabus wiskunde, H20','A en B over de grafiek slepen, h naar 0 laten lopen',1)]],
+ ['Optica',[
+  V('spiegels','Spiegels: een beeld construeren','Vlakke, holle en bolle spiegel met drie karakteristieke stralen en de terugkaatsingswet.','syllabus wiskunde en fysica, H16','Voorwerp en brandpunt slepen, soort beeld aflezen',1),
+  V('lenzen','Lenzen: construeren en rekenen','Drie kenmerkende stralen door een bolle of holle lens, met de lensformule ernaast.','syllabus wiskunde en fysica, H16; Quark, thema 7','Voorwerp en brandpunt slepen, voorbeelden narekenen',1)]],
  ['De aarde',[
   V('omtrek-aarde','Omtrek van de aarde (Eratosthenes en Al-Biruni)','Hoe een schaduwhoek of een dalingshoek vanaf een berg de straal van de aarde verraadt.','1_1_DeAarde.pptx, 1_2_DeAarde.pptx, berekening omtrek aarde.pdf','Berghoogte en dalingshoek instellen'),
   V('ellipsoide','Van bol naar ellipsoïde','Halve assen a en b, afplatting f en excentriciteit; WGS84, GRS80 en Hayford vergeleken.','1_3_DeAarde.pptx','Afplatting overdrijven met een schuif',1),
@@ -4110,6 +4925,8 @@ const vakken=[
   V('theodoliet-fouten','Theodoliet: assen en instrumentele fouten','Collimatie-, kipas- en indexfout, en hoe meten in twee standen ze elimineert.','MM01_08_De Theodoliet.pdf','Elke fout aanzetten, twee standen vergelijken')]],
  ['Waterpassing en polygonatie',[
   V('doorgaande-waterpassing','Doorgaande waterpassing en sluitfout','Opstellingen van A naar B, het hoogteprofiel en de vereffening van de sluitfout.','MM01_07_Uitvoering van Waterpassingen.pdf, waterpasstaat_sjabloon.xlsx','Aantal opstellingen en fout instellen',1),
+  V('waterpassing-taw','Van achterbaak naar voorbaak: hoogte in TAW','Wat elke hoogte betekent, hoe je op de voorbaak aan de TAW-hoogte komt en hoe je een peil uitzet.','MM01_07_Uitvoering van Waterpassingen.pdf, oefenreeks 5','Toestel en punt B slepen, slag kiezen, uitzetten',1),
+  V('kaarthoek-nieuw-punt','Kaarthoek naar een nieuw punt','In vier stappen van de vorige kaarthoek en de gemeten hoek naar de kaarthoek en de coördinaten van een nieuw punt.','MM01_03_Uitvoeren van berekeningen.pdf, MM01_16_Polygonatie.pdf, oefenreeks 3 en 4','Nieuw punt slepen, station kiezen, stap voor stap',1),
   V('polygonatie','Aangesloten polygonatie en sluitfout','Een aangesloten veelhoek doorrekenen van A naar B en grove fouten terugvinden uit de sluitfout.','MM01_16_Polygonatie.pdf','Hoekpunten slepen, fout injecteren',1)]]
 ]},
 {id:'landmeetpraktijk-01',t:'Landmeetpraktijk 01',naam:'Landmeetpraktijk 01',sub:'Het veldwerk: opmeten met meetband en Disto, meetschetsen en de waterpasstaat.',groepen:[
