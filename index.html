@@ -453,6 +453,17 @@ const GLOS={
  [/^(middag|middernacht)$/,'Lokale middag en middernacht','Bij de bovenculminatie is het lokale middag, bij de onderculminatie lokale middernacht.'],
  [/^dagbaan/,'Dagbaan','De cirkel die de zon in één dag aan de hemel beschrijft. Van opzij zie je hem als een lijn loodrecht op de hemelas.'],
  [/^δ = /,'Declinatie δ','De hoek van de zon boven (+) of onder (−) de hemelequator.']],
+'helmert':[
+[/^(Δx|Δy|Δz|3 translaties.*)$/,'Translatie','De verschuiving van het middelpunt van stelsel 1 tegenover dat van stelsel 2, langs één as.'],
+ [/^(R_[XYZ]|3 rotaties.*)$/,'Rotatie','De draaiing van stelsel 1 rond één as, in boogseconden. Hier: positief is tegenwijzerzin, gezien vanaf de positieve kant van de as.'],
+ [/^(μ.*|1 schaalfactor.*)$/,'Schaalfactor μ','Hoeveel groter of kleiner het geheel wordt, in ppm (mm per km).'],
+ [/^P$/,'Punt P','Hetzelfde punt op aarde. Het beweegt niet, enkel zijn coördinaten verschillen per stelsel.'],
+ [/^[XYZ]₁$/,'As van stelsel 1','Het stelsel waarvan je vertrekt: BD72.'],
+ [/^[XYZ]₂$/,'As van stelsel 2','Het stelsel waar je naartoe gaat: ETRS89.'],
+ [/^O₁$/,'Oorsprong O₁','Het middelpunt van de ellipsoïde van stelsel 1.'],
+ [/^O₂$/,'Oorsprong O₂','Het middelpunt van de ellipsoïde van stelsel 2.'],
+ [/^geodetisch →/,'Keten','Je rekent φ en λ om naar X, Y en Z, past de Helmert toe en rekent terug naar φ en λ op de andere ellipsoïde.'],
+ [/^ellipsoïde$/,'Andere ellipsoïde','BD72 gebruikt de ellipsoïde van Hayford, ETRS89 gebruikt GRS80.']],
 'eenheidscirkel':[
  [/^I$/,'Kwadrant I','0–90° (0–100 gon): sin, cos en tan zijn positief.'],
  [/^II$/,'Kwadrant II','90–180° (100–200 gon): sin positief, cos en tan negatief.'],
@@ -643,9 +654,6 @@ const GLOS={
 'orthodroom-loxodroom':[
  [/^Brussel$/,'Vertrekpunt','Brussel, startpunt van beide routes.'],
  [/^New York$/,'Bestemming','New York. De orthodroom is korter, de loxodroom houdt één vaste koers aan.']],
-'helmert':[
- [/^(Oostende|Brugge|Gent|Antwerpen|Brussel|Hasselt|Namen|Luik|Arlon|Bergen)$/,'Voorbeeldpunt','Een punt op GRS80. De pijl toont hoe ver het verschuift door de gekozen Helmert-parameters.'],
- [/^pijl van/,'Schaal van de pijlen','De verplaatsingen zijn klein tegenover België; daarom zijn de pijlen vergroot. Deze legende geeft de schaal.']],
 'gnss-principe':[
  [/^S\d$/,'Satelliet','Zendt een signaal met het tijdstip van verzending. Uit de looptijd volgt een (pseudo-)afstand.'],
  [/^ontvanger$/,'Ontvanger','Meet de looptijden. Omdat zijn klok niet perfect is, zijn alle afstanden met hetzelfde bedrag fout: de klokfout b is een extra onbekende.']],
@@ -896,11 +904,11 @@ const SYMS={
  'hemelsfeer':{φ:['Breedte φ','De geografische breedte van de waarnemer.'],λ:['Lengte λ','De lengte van de plaats, oost positief.'],δ:['Declinatie δ','De hoek van de ster boven (+) of onder (−) de hemelequator.'],α:['Rechte klimming α','De hoek oostwaarts vanaf het lentepunt.'],θ:['Sterrentijd θ','De uurhoek van het lentepunt in Greenwich. Ze groeit 360° per sterrendag.'],GHA:['Greenwich-uurhoek GHA','Westwaarts vanaf Greenwich tot de ster.'],t:['Uurhoek t','Westwaarts vanaf de lokale meridiaan tot de ster.']},
  'plaatselijke-coordinaten':{φ:['Breedte φ','De geografische breedte van de waarnemer.'],h:['Hoogte h','Vanaf de hemelhorizon.'],z:['Zenitafstand z','Vanaf het zenit: 90° − h.'],A:['Azimut A','Vanaf het noordpunt, met de klok mee.'],δ:['Declinatie δ','De hoek van de ster tegenover de hemelequator. Overal dezelfde.'],t:['Uurhoek t','Westwaarts vanaf de lokale meridiaan tot de ster.']},
  'culminatie-zon':{_:'N',φ:['Breedte φ','De geografische breedte van de waarnemer.'],δ:['Declinatie δ','De hoek van de zon boven (+) of onder (−) de hemelequator.'],h:['Hoogte h','De hoek van de zon boven de horizon.'],T:['Zonnetijd T','Plaatselijke tijd volgens de zon: 12 u is de bovenculminatie.'],e:['Excentriciteit e','Hoe sterk de ellips van een cirkel afwijkt.']},
+ 'helmert':{_:'X Y Z P',μ:['Schaalfactor μ','Hoeveel groter of kleiner het geheel wordt, in ppm.'],φ:['Breedte φ','De geodetische breedte.'],λ:['Lengte λ','De geodetische lengte.'],Δ:['Translatie Δ','De verschuiving van het middelpunt.'],R:['Rotatie R','De draaiing van de assen.']},
  'eenheidscirkel':{π:LET.pi,sin:['Sinus','De verticale coördinaat van het punt op de eenheidscirkel.'],cos:['Cosinus','De horizontale coördinaat van het punt op de eenheidscirkel.'],tan:['Tangens','sin gedeeld door cos: de helling van de straal.']},
  'breedte-poolster-zon':{φ:LET.phi,δ:['Declinatie δ','De hoek van de zon boven (+) of onder (−) de hemelequator op die dag.'],h:['Gemeten hoogte h','De hoek van de poolster of de middagzon boven de horizon.'],N:['Dagnummer N','De hoeveelste dag van het jaar het is. In de tekening is N het noorden.']},
  'lengte-zon':{λ:LET.lam},
  'orthodroom-loxodroom':{Δλ:LET.dlam,'φ₁':['Breedte φ₁','De breedte van het vertrekpunt.'],'φ₂':['Breedte φ₂','De breedte van de bestemming.'],A:['Vertrekazimut A','De koers waarmee je vertrekt, vanaf het noorden in wijzerzin.'],R:LET.R},
- 'helmert':{'X′':['Nieuwe coördinaten X′','De drie coördinaten van het punt in het nieuwe datum.'],X:['Oude coördinaten X','De drie coördinaten van het punt in het oude datum.'],T:['Translatie T','De verschuiving van het middelpunt, in drie richtingen, in meter.'],R:['Rotatiematrix R','De kleine draaiing rond de drie assen. Hier dus niet de aardstraal.'],r:['Rotaties r','De drie draaiingshoeken, in boogseconden.'],s:['Schaalverschil s','Hoeveel groter of kleiner het nieuwe stelsel is, in ppm (mm per km).'],ΔOost:['Verschil ΔOost','Verplaatsing van het punt naar het oosten.'],ΔNoord:['Verschil ΔNoord','Verplaatsing van het punt naar het noorden.'],ΔHoogte:['Verschil ΔHoogte','Verandering van de hoogte van het punt.']},
  'gnss-principe':{b:['Klokfout b','De fout van de ontvangerklok, omgerekend naar afstand met de lichtsnelheid.']},
  'belgische-stelsels':{φ:LET.phi,λ:LET.lam,a:['Halve lange as a','De straal van de ellipsoïde aan de evenaar.'],f:['Afplatting f','(a − b)/a: hoe sterk de ellipsoïde aan de polen is ingedrukt.'],X:LET.X,Y:LET.Y,Z:['Hoogte Z','De hoogte van een punt, in België in TAW.']},
  'theodoliet-fouten':{c:['Collimatiefout c','De vizieras staat niet loodrecht op de kantelas.'],i:['Kipasfout i','De kantelas staat niet loodrecht op de staande as.'],δ:['Indexfout δ','De nul van de verticale rand staat niet precies recht naar boven.'],h:['Hoogtehoek h','De hoek van het doel boven of onder de horizontale.'],z:['Zenitafstand z','De verticale hoek vanaf het zenit naar het doel. 100 gon is horizontaal.'],CL:['Cirkel links CL','De aflezing in de eerste kijkerstand.'],CR:['Cirkel rechts CR','De aflezing in de tweede stand, met de kijker doorgeslagen.']},
@@ -2158,44 +2166,6 @@ init(){
     $('rs').innerHTML=`De loxodroom is <span class="num">${nl(dlx-cc*RA,0)}</span> km langer (${nl((dlx/(cc*RA)-1)*100,1)} %).`;
   });
   [pa,pb].forEach(e=>e.addEventListener('change',c.redraw));
-  return c;
-}},
-{id:'helmert',
-html:`<div class="mod">
-<figure class="fig"><canvas id="cv" aria-label="Verschuivingsvectoren van Belgische punten door een Helmert-transformatie"></canvas><figcaption>Pijlen: horizontale verschuiving per punt · lengte vergroot</figcaption></figure>
-<aside class="legend">
-<h2>Helmert-transformatie (7 parameters)</h2>
-<p class="lead">Twee datums verschillen door een verschuiving (3 translaties), een kleine draaiing (3 rotaties) en een schaal. Zet de parameters aan of uit en zie hoe elk ervan de punten verplaatst.</p>
-<div class="btns" id="ps"><button class="btn pri" data-k="t">Translaties</button><button class="btn pri" data-k="r">Rotaties</button><button class="btn pri" data-k="s">Schaal</button></div>
-<label class="ctl">Rotaties ×<input type="range" id="rx" min="1" max="50" step="1" value="1"><output id="rxv"></output></label>
-<ol class="steps">
-<li style="--c:var(--ink)"><b>Model</b>X′ = T + (1 + s) · R · X</li>
-<li style="--c:var(--blauw)"><b>Parameters</b>T = (<span class="num" id="t"></span>) m<br>r = (<span class="num" id="r"></span>)″ · s = <span class="num" id="s"></span> ppm</li>
-</ol>
-<div class="scroll"><table class="tbl"><thead><tr><th>Punt</th><th>ΔOost</th><th>ΔNoord</th><th>ΔHoogte</th></tr></thead><tbody id="tb"></tbody></table></div>
-<p class="note">Parameters in de ordegrootte van de overgang BD72 → ETRS89 (voorbeeldwaarden, niet voor productiewerk). De rotaties zijn klein (boogseconden), maar op 6 400 km van het middelpunt geven ze toch decimeters tot meters. Coördinaten op GRS80.<br><b>Bron:</b> 1_3_DeAarde.pptx (datums en transformaties).</p>
-</aside></div>`,
-init(){
-  const on={t:1,r:1,s:1},rx=slider('rx',v=>'×'+v),cv=$('cv');
-  const P=[['Oostende',51.23,2.92],['Brugge',51.21,3.22],['Gent',51.05,3.72],['Antwerpen',51.22,4.40],['Brussel',50.85,4.35],['Hasselt',50.93,5.34],['Namen',50.47,4.87],['Luik',50.63,5.57],['Arlon',49.68,5.81],['Bergen',50.45,3.95]];
-  const a=6378137,e2=0.00669438,ecef=(f,l)=>{f*=d2r;l*=d2r;const N=a/Math.sqrt(1-e2*Math.sin(f)**2);return [N*Math.cos(f)*Math.cos(l),N*Math.cos(f)*Math.sin(l),N*(1-e2)*Math.sin(f)]};
-  const prm={T:[-106.87,52.30,-103.72],r:[0.336,-0.457,1.842],s:-1.27};
-  const c=setupCanvas(cv,(ctx,W,H)=>{
-    const k=K();ctx.clearRect(0,0,W,H);
-    const sec=Math.PI/180/3600,m=+rx.value,rr=prm.r.map(v=>v*sec*(on.r?m:0)),Tr=on.t?prm.T:[0,0,0],sc=on.s?prm.s*1e-6:0;
-    const R=[[1,-rr[2],rr[1]],[rr[2],1,-rr[0]],[-rr[1],rr[0],1]];
-    const res=P.map(([n,f,l])=>{const X=ecef(f,l),RX=R.map(r=>r[0]*X[0]+r[1]*X[1]+r[2]*X[2]),Xp=RX.map((v,i)=>Tr[i]+(1+sc)*v),d=Xp.map((v,i)=>v-X[i]),F=f*d2r,L=l*d2r;
-      const E=-Math.sin(L)*d[0]+Math.cos(L)*d[1],N=-Math.sin(F)*Math.cos(L)*d[0]-Math.sin(F)*Math.sin(L)*d[1]+Math.cos(F)*d[2],U=Math.cos(F)*Math.cos(L)*d[0]+Math.cos(F)*Math.sin(L)*d[1]+Math.sin(F)*d[2];return {n,f,l,E,N,U}});
-    const x0=2.4,x1=6.5,y0=49.4,y1=51.6,pad=50,s=Math.min((W-2*pad)/((x1-x0)*0.63),(H-2*pad)/(y1-y0)),ox=(W-(x1-x0)*0.63*s)/2,oy=(H-(y1-y0)*s)/2,Q=(f,l)=>[ox+(l-x0)*0.63*s,H-oy-(f-y0)*s];
-    ctx.strokeStyle=k.ln;ctx.strokeRect(ox,oy,(x1-x0)*0.63*s,(y1-y0)*s);
-    const mx=Math.max(...res.map(r=>Math.hypot(r.E,r.N)))||1,ks=70/mx;
-    res.forEach(r=>{const p=Q(r.f,r.l),q=[p[0]+r.E*ks,p[1]-r.N*ks];Ln(ctx,p[0],p[1],q[0],q[1],k.bk,2.5);const an=Math.atan2(q[1]-p[1],q[0]-p[0]);ctx.beginPath();ctx.moveTo(q[0],q[1]);ctx.lineTo(q[0]-8*Math.cos(an-.4),q[1]-8*Math.sin(an-.4));ctx.lineTo(q[0]-8*Math.cos(an+.4),q[1]-8*Math.sin(an+.4));ctx.closePath();ctx.fillStyle=k.bk;ctx.fill();Dot(ctx,p[0],p[1],4,k.ink,null);T(ctx,r.n,p[0]+(r.n==='Oostende'?-6:6),p[1]+(r.n==='Oostende'?4:14),k.mu,{s:11,a:r.n==='Oostende'?'right':'left'})});
-    T(ctx,'pijl van '+nl(mx,1)+' m = 70 px',16,H-14,k.mu,{s:12});
-    $('t').textContent=Tr.map(v=>nl(v,2)).join(' ; ');$('r').textContent=prm.r.map(v=>nl(on.r?v*m:0,3)).join(' ; ');$('s').textContent=nl(on.s?prm.s:0,2);
-    $('tb').innerHTML=res.map(r=>`<tr><td>${r.n}</td><td>${sg(r.E,3)}</td><td>${sg(r.N,3)}</td><td>${sg(r.U,3)}</td></tr>`).join('');
-  });
-  rx.addEventListener('input',c.redraw);
-  $('ps').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;on[b.dataset.k]^=1;b.classList.toggle('pri',!!on[b.dataset.k]);c.redraw()});
   return c;
 }}
 );
@@ -3975,6 +3945,85 @@ init(){
   return {redraw:all,stop:()=>{sp.stop();cA.stop();cB.stop();cC.stop();lay.stop()}};
 }});
 
+/* ================= HELMERT ================= */
+mods.push({id:'helmert',
+html:`<div class="mod">${CSS3}${CSS3S}${FIG3('Twee assenstelsels in 3D met verschuiving, draaiing en schaal','De gekozen parameter van dichtbij','Kaart van België met de verschuiving van BD72 naar ETRS89 in tien plaatsen','Gevolg in België','Twee assenstelsels','Eén parameter').replace('fig f3','fig f3 st')}
+<aside class="legend"><h2>Helmert-transformatie: zeven parameters</h2>
+<p class="lead">Twee datums hebben elk hun eigen middelpunt, assen en schaal. Met zeven getallen leg je het ene stelsel op het andere: drie verschuivingen, drie draaiingen en één schaalfactor.</p>
+<div class="sec">Translaties: het centrum verschuift</div>${KZ('p1',[['tx','Δx'],['ty','Δy'],['tz','Δz']],'Translaties')}
+<div class="sec">Rotaties: de assen draaien</div>${KZ('p2',[['rx','R_X'],['ry','R_Y'],['rz','R_Z']].map(([a,b])=>[a,b.replace(/_(.)/,'<sub>$1</sub>')]),'Rotaties')}
+<div class="sec">Schaalfactor: het geheel wordt groter of kleiner</div>${KZ('p3',[['ppm','μ']],'Schaal')}
+<label class="ctl"><span id="nm"></span><input type="range" id="w"><output id="wv"></output></label>
+<div class="btns"><button class="btn" type="button" id="en">Enkel deze parameter</button><button class="btn" type="button" id="be">Beginstand</button></div>
+<div class="sec">Tekening</div>${KZ('ec',[['over','overdreven'],['echt','echte waarden']],'Waarden in de tekening')}
+<div class="btns"><button class="btn" type="button" id="zin">+ Inzoomen</button><button class="btn" type="button" id="zut">− Uitzoomen</button><button class="btn" type="button" id="hog">Hoger kijken</button><button class="btn" type="button" id="lag">Lager kijken</button><button class="btn" type="button" id="cen">Kijkrichting terug</button></div>
+<div class="result" id="fo" aria-live="polite"></div>
+<div class="scroll"><table class="tbl" style="margin-top:14px"><thead><tr><th>BD72 → ETRS89</th><th>echte waarde</th><th>getekend</th></tr></thead><tbody id="tb"></tbody></table></div>
+<div class="scroll"><table class="tbl" style="margin-top:14px"><thead><tr><th id="tk"></th><th>noord (m)</th><th>oost (m)</th><th>hoogte (m)</th></tr></thead><tbody id="tc"></tbody></table></div>
+<div class="result" id="rs"></div>
+<details class="afl"><summary>De volledige keten</summary><p>Een Helmert-transformatie rekent met cartesische coördinaten. Je hebt dus vijf schakels nodig:</p><p><b>φ, λ op Hayford → X, Y, Z → Helmert → X′, Y′, Z′ → φ′, λ′ op GRS80</b></p><p>De Helmert zelf is X′ = Δ + (1 + μ) · R · X. De laatste stap gebruikt een andere ellipsoïde dan de eerste. Dat alleen al verandert φ en de hoogte, ook als geen enkel punt beweegt.</p></details>
+<ol class="steps"><li style="--c:var(--tk-blauw)"><b>Stelsel 1</b>waar je van vertrekt: BD72</li><li style="--c:var(--ink)"><b>Stelsel 2</b>waar je naartoe gaat: ETRS89</li><li style="--c:var(--tk-magenta)"><b>Punt P</b>beweegt niet, maar krijgt in elk stelsel andere coördinaten</li></ol>
+<p class="note"><b>Bediening:</b> kies een parameter en verander hem met de schuif. Sleep de figuur om te draaien. Klik op een plaats op de kaart voor haar getallen.<br><b>Beperkingen:</b> parameters gelden alleen voor het gebied waarvoor ze bepaald zijn. Deze zijn op ongeveer 0,2 m nauwkeurig en dienen niet voor productiewerk. Ellipsoïdische hoogten zijn geen TAW-hoogten. In het vak "Eén parameter" is de plaats van P op de boog niet op schaal.<br><b>Teken van de rotaties:</b> hier geldt de afspraak "position vector". EPSG publiceert dezelfde transformatie als "coordinate frame", met omgekeerde tekens voor de rotaties.<br><b>Bron:</b> syllabus GAC, H1; 1_3_DeAarde.pptx.</p></aside></div>`,
+init(){
+  const ECHT={tx:-106.8686,ty:52.2978,tz:-103.7239,rx:.3366,ry:-.4570,rz:1.8422,ppm:-1.2747},BEGIN={tx:.35,ty:.4,tz:.45,rx:0,ry:-8,rz:14,ppm:0},NUL={tx:0,ty:0,tz:0,rx:0,ry:0,rz:0,ppm:0},ORD=Object.keys(ECHT);
+  const NM={tx:'Δx',ty:'Δy',tz:'Δz',rx:'R_X',ry:'R_Y',rz:'R_Z',ppm:'μ'},HT=s=>s.replace(/_(.)/,'<sub>$1</sub>'),EH=p=>p==='ppm'?' ppm':p[0]==='t'?' m':'″',gr=p=>p==='ppm'?'s':p[0],AS={x:0,y:1,z:2};
+  const PL=[['Oostende',51.23,2.92],['Brugge',51.21,3.22],['Gent',51.05,3.72],['Antwerpen',51.22,4.4],['Brussel',50.85,4.35],['Hasselt',50.93,5.34],['Namen',50.47,4.87],['Luik',50.63,5.57],['Arlon',49.68,5.81],['Bergen',50.45,3.95]],Py=KERN.ELL.hayford,Pg=KERN.ELL.grs80;
+  /* volledige keten: verschil in noord, oost en hoogte (m), gemeten met de kromtestralen van GRS80 */
+  const keten=(f,l,p,E1=Py,E2=Pg)=>{const q=KERN.naarBLH(KERN.helmert(KERN.naarXYZ([f,l,0],E1),p),E2),[a,g]=E2,e2=g*(2-g),s=Math.sin(f*d2r),w=Math.sqrt(1-e2*s*s);return [(q[0]-f)*d2r*a*(1-e2)/w**3,(q[1]-l)*d2r*a/w*Math.cos(f*d2r),q[2]]},kies=l=>Object.fromEntries(ORD.map(i=>[i,l.includes(i)?ECHT[i]:0]));
+  let P_={...BEGIN},pa='rz',echt=false,pl=4,G=null;const cv=$('cv3'),t2=(p,n)=>{const v=ECHT[p];return sg(v,n??4)};
+  const rot=p=>{const [a,b,c]=[p.rx,p.ry,p.rz].map(v=>v*d2r),[ca,sa,cb,sb,cc,sc]=[Math.cos(a),Math.sin(a),Math.cos(b),Math.sin(b),Math.cos(c),Math.sin(c)];return [[cc*cb,cc*sb*sa-sc*ca,cc*sb*ca+sc*sa],[sc*cb,sc*sb*sa+cc*ca,sc*sb*ca-cc*sa],[-sb,cb*sa,cb*ca]]};
+  const PV=[.55,.95,.95],st=()=>{const p=echt?NUL:P_,M=rot(p),s=1+p.ppm/100,O1=[p.tx,p.ty,p.tz],ax=i=>[M[0][i],M[1][i],M[2][i]],D=PV.map((v,i)=>v-O1[i]);return {p,s,O1,ax,X1:[0,1,2].map(i=>V3.d(ax(i),D)/s)}};
+  const g=G3(cv,{l:38,t:22,glas:true,ext:2.15,wf:.3,dy:.42,hit:1.7,zin:'zin',zut:'zut',cen:'cen',hog:'hog',lag:'lag'});
+  const cA=setupCanvas(cv,(ctx,W,H)=>{const k=K(),o=st(),sm=W<560,act=gr(pa);ctx.clearRect(0,0,W,H);P2.title(ctx,k,'Twee assenstelsels, zeven parameters',echt?'op ware schaal: verschil onzichtbaar':sm?'sterk overdreven · sleep om te draaien':'verschuivingen en hoeken sterk overdreven · sleep om te draaien');if(W<240||H<260)return;
+    g.begin(ctx,k,[0,0,W,H-24]);const P=v=>g.P(...v),lijn=(a,b,c,w,d)=>{const p=P(a),q=P(b);Ln(ctx,p[0],p[1],q[0],q[1],c,w,d)},pijl=(a,b,c,w,h=11)=>{const p=P(a),q=P(b);PIJL(ctx,p[0],p[1],q[0],q[1],c,w,h);return q},L=PLAK(ctx,k,[6,48,W-12,H-80]),O=[0,0,0],e=[[1,0,0],[0,1,0],[0,0,1]],{O1,ax,s}=o,op=(v,l)=>V3.p(O1,V3.m(v,l));
+    const o2=P(O),o1=P(O1),ra=(q,b)=>Math.atan2(q[1]-b[1],q[0]-b[0]);
+    const kub=(b,u,l,c,w,d)=>{const h=(i,j,m)=>V3.p(b,V3.p(V3.p(V3.m(u[0],i*l),V3.m(u[1],j*l)),V3.m(u[2],m*l)));[0,1].forEach(i=>[0,1].forEach(j=>{lijn(h(0,i,j),h(1,i,j),c,w,d);lijn(h(i,0,j),h(i,1,j),c,w,d);lijn(h(i,j,0),h(i,j,1),c,w,d)}))};
+    if(act==='s'||o.p.ppm){kub(O1,e.map((_,i)=>ax(i)),.5,k.mu,1,[4,4]);kub(O1,e.map((_,i)=>ax(i)),.5*s,k.tp,act==='s'?2.2:1.4)}
+    const a2=e.map(v=>pijl(O,V3.m(v,1.5),k.ink,2.3)),a1=e.map((_,i)=>pijl(O1,op(ax(i),1.25*s),k.tb,2.3));
+    if(!echt){const b=[o.p.tx,0,0],c=[o.p.tx,o.p.ty,0],w=q=>pa===q?4:act==='t'?2.6:1.8;[[O,b,'tx'],[b,c,'ty'],[c,O1,'tz']].forEach(([u,v,q])=>{if(Math.abs(o.p[q])<.02)return;lijn(u,v,k.to,w(q),pa===q?null:[6,4]);const m=P(V3.m(V3.p(u,v),.5));L(m[0],m[1],NM[q],k.to,{r:q==='tz'?0:Math.PI/2,d:5,s:13.5})})}
+    if(act==='r'||!sm)[0,1,2].forEach(i=>{const a=ax(i),u=ax((i+1)%3),v=ax((i+2)%3),c=op(a,.72*s),q=['rx','ry','rz'][i],n=o.p[q]<0?-1:1,pt=V3.cirkel(u,v,.17,-150*n,130*n,40).map(z=>P(V3.p(c,z))),w=pa===q?3.4:1.7;ctx.globalAlpha=act==='r'?1:.45;g.path(pt,k.tg,w,null,2);const [z,y]=[pt[36],pt[40]];PIJL(ctx,z[0],z[1],y[0],y[1],k.tg,w,10);ctx.globalAlpha=1;if(act==='r'){const m=pt[20];TI(ctx,NM[q],m[0]+(m[0]<o1[0]?-10:10),m[1]-6,k.tg,{s:14,w:800,bg:k.pp,a:m[0]<o1[0]?'right':'left'})}});
+    const p=P(PV);Ln(ctx,o1[0],o1[1],p[0],p[1],k.tb,1.3,[4,4]);Ln(ctx,o2[0],o2[1],p[0],p[1],k.ink,1.3,[4,4]);Dot(ctx,o2[0],o2[1],5.5,k.ink,k.pp,1.5);Dot(ctx,o1[0],o1[1],5.5,k.tb,k.pp,1.5);Dot(ctx,p[0],p[1],7,k.tm,k.pp,2);[p,o1,o2].forEach(q=>L.vrij(q[0],q[1],6));
+    L(p[0],p[1],'P',k.tm,{r:-.4,d:9,s:15});'XYZ'.split('').forEach((n,i)=>{L(a2[i][0],a2[i][1],n+'₂',k.ink,{r:ra(a2[i],o2)+.5,d:5,s:14});L(a1[i][0],a1[i][1],n+'₁',k.tb,{r:ra(a1[i],o1)-.5,d:5,s:14})});L(o2[0],o2[1],'O₂',k.ink,{r:2.2,d:8,s:12.5});if(Math.hypot(o1[0]-o2[0],o1[1]-o2[1])>14)L(o1[0],o1[1],'O₁',k.tb,{r:-2.4,d:8,s:12.5});
+    g.end();if(W>800)[['t','3 translaties Δx, Δy, Δz','het centrum verschuift',k.to],['r','3 rotaties R_X, R_Y, R_Z','de assen draaien',k.tg],['s','1 schaalfactor μ','het geheel wordt groter of kleiner',k.tp]].forEach(([q,a,b,c],i)=>{const y=60+i*54;VK(ctx,W-246,y,232,46,q===act?k.tint:k.pp,c,q===act?2.8:1.4,7);TI(ctx,a,W-234,y+20,c,{s:12.5,w:800});T(ctx,b,W-234,y+36,k.mu,{s:11.5})});
+    if(W>800){const c=v=>v.map(q=>nl(q,2)).join(' ; ');TR(ctx,[['P in stelsel 1: ',k.tb],['('+c(o.X1)+')',k.tb]],14,H-46,{s:12});TR(ctx,[['P in stelsel 2: ',k.ink],['('+c(PV)+')',k.ink]],14,H-30,{s:12})}
+    T(ctx,sm?'blauw: stelsel 1 (BD72) · zwart: 2 (ETRS89)':'geodetisch → cartesisch → Helmert → cartesisch → geodetisch',14,H-11,k.mu,{s:sm?11:12,w:700});if(W>800)T(ctx,'stelsel 1: BD72 (blauw) · stelsel 2: ETRS89',W-14,H-11,k.mu,{a:'right',s:12})});
+  g.redraw=cA.redraw;
+  const BR=KERN.naarXYZ([50.85,4.35,0],Py);
+  const cB=setupCanvas($('cvz'),(ctx,W,H)=>{const k=K(),act=gr(pa),v=ECHT[pa];ctx.clearRect(0,0,W,H);TI(ctx,'Eén parameter van dichtbij: '+NM[pa],14,26,k.ink,{s:14,w:800});if(W<230||H<210)return;const y0=56,B=H-44,sm=W<360,onder=(t,c)=>WR(ctx,t,14,H-26,W-28,c||k.mu,{s:sm?11:11.5});
+    if(act==='t'){const i=AS[pa[1]],n='XYZ'[i];T(ctx,'elk punt schuift even ver op',14,42,k.mu,{s:12});const ri=i===2?[0,-1]:i===1?[1,0]:[-.78,.62],s=Math.sign(v)*38,cx=W/2,cy=(y0+B)/2-6,dx=Math.min(92,W*.24),dy=Math.min(58,(B-y0)*.32);[-1,0,1].forEach(a=>[-1,0,1].forEach(b=>{const x=cx+a*dx-ri[0]*s/2,y=cy+b*dy-ri[1]*s/2;Dot(ctx,x,y,4,k.tb,null);PIJL(ctx,x,y,x+ri[0]*s,y+ri[1]*s,k.to,2.6,9);Dot(ctx,x+ri[0]*s,y+ri[1]*s,3,k.ink,null)}));
+      TR(ctx,[[NM[pa]+' = '+sg(v,2)+' m',k.to]],W/2,B+2,{a:'center',s:14,w:800});onder(`Evenwijdig met de ${n}-as, overal op aarde evenveel.`)}
+    else if(act==='r'){const i=AS[pa[1]],[a,b]=[[1,2],[2,0],[0,1]][i],n='XYZ',d=Math.hypot(BR[a],BR[b]),h0=Math.atan2(BR[b],BR[a])/d2r,sn=Math.sign(v),de=13*sn,sh=d*v*d2r/3600;T(ctx,`gezien langs de ${n[i]}-as, vanaf de positieve kant`,14,42,k.mu,{s:12});
+      const R=Math.min(W*.42,B-y0-24),x=i===2||h0<60?34:W*.2,y=B-8,D=(h,r=R)=>[x+r*Math.cos(h*d2r),y-r*Math.sin(h*d2r)],L=PLAK(ctx,k,[4,48,W-8,H-86]),h=Math.max(32,Math.min(74,h0));
+      ctx.globalAlpha=.06;ctx.beginPath();ctx.moveTo(x,y);ctx.arc(x,y,R*.82,-Math.PI/2,0);ctx.closePath();ctx.fillStyle=k.tb;ctx.fill();ctx.globalAlpha=1;BG(ctx,x,y,R*.82,0,90,k.aardeR,{w:1.4});PIJL(ctx,x,y,...D(0),k.ink,2.2,10);PIJL(ctx,x,y,...D(90),k.ink,2.2,10);PIJL(ctx,x,y,...D(de),k.tb,1.8,9);PIJL(ctx,x,y,...D(90+de),k.tb,1.8,9);BG(ctx,x,y,R*.45,0,de,k.tg,{w:2.6,kop:1});
+      const p0=D(h-de,R*.82),p=D(h,R*.82);Ln(ctx,x,y,...p0,k.mu,1.1,[4,3]);Ln(ctx,x,y,...p,k.mu,1.1,[4,3]);BG(ctx,x,y,R*.82,h-de,h,k.tm,{w:4,kop:1});Dot(ctx,...p,6.5,k.tm,k.pp,1.5);Dot(ctx,x,y,4.5,k.ink,null);L.vrij(...p,7);
+      L(...D(0),n[a]+'₂',k.ink,{r:.6,d:4,s:13});L(...D(90),n[b]+'₂',k.ink,{r:-.6,d:4,s:13});L(...D(de),n[a]+'₁',k.tb,{r:-de*d2r,d:4,s:13});L(...p,'P',k.tm,{r:-h*d2r,d:8,s:14});L(...D(h-de/2,R*.82),nl(Math.abs(sh),0)+' m',k.tm,{r:-(h-de/2)*d2r,d:12,s:13});
+      const tx=Math.max(x+R+26,W*.6);if(W-tx>130){TI(ctx,NM[pa]+' = '+sg(v,3)+'″',tx,74,k.tg,{s:14,w:800});['P ligt in Brussel,',nl(d/1000,0)+' km van de as.',nl(d/1000,0)+' km · '+nl(Math.abs(v)*d2r/3600*1e6,2)+' · 10⁻⁶'].forEach((t,j)=>T(ctx,t,tx,94+j*17,k.ink,{s:11.5}));T(ctx,'= '+nl(Math.abs(sh),0)+' m',tx,150,k.tm,{s:15,w:800})}else TI(ctx,NM[pa]+' = '+sg(v,3)+'″',W-14,70,k.tg,{s:13,w:800,a:'right'});
+      onder('verschuiving = afstand tot de as × hoek in radialen')}
+    else{const d=Math.hypot(...BR),sh=d*v*1e-6;T(ctx,'alle afstanden tot het middelpunt veranderen mee',14,42,k.mu,{s:12});const R=Math.min(W*.5,B-y0-12),x=34,y=B-8,D=(h,r)=>[x+r*Math.cos(h*d2r),y-r*Math.sin(h*d2r)],r2=R*.8;ctx.globalAlpha=.07;ctx.beginPath();ctx.moveTo(x,y);ctx.arc(x,y,r2,-Math.PI/2,0);ctx.closePath();ctx.fillStyle=k.tp;ctx.fill();ctx.globalAlpha=1;BG(ctx,x,y,R,0,90,k.tb,{w:1.6,dash:[5,4]});BG(ctx,x,y,r2,0,90,k.tp,{w:2.4});[8,30,51,70,86].forEach(h=>PIJL(ctx,...D(h,R),...D(h,r2+2),k.tp,h===51?3:1.6,9));Ln(ctx,x,y,...D(51,r2),k.mu,1,[4,3]);Dot(ctx,x,y,4.5,k.ink,null);Dot(ctx,...D(51,r2),6.5,k.tm,k.pp,1.5);
+      const L=PLAK(ctx,k,[4,48,W-8,H-86]);L(...D(51,r2),'P',k.tm,{r:2,d:8,s:14});const tx=Math.max(x+R+20,W*.6);if(W-tx>130){T(ctx,'μ = '+sg(v,4)+' ppm',tx,74,k.tp,{s:13.5,w:800});['ppm: mm per km.','P ligt '+nl(d/1000,0)+' km','van het middelpunt:'].forEach((t,j)=>T(ctx,t,tx,94+j*17,k.ink,{s:11.5}));T(ctx,sg(sh,1)+' m',tx,150,k.tm,{s:15,w:800})}else T(ctx,'μ = '+sg(v,2)+' ppm: '+sg(sh,1)+' m',W-14,66,k.tp,{s:12.5,w:800,a:'right'});onder('verschuiving = afstand tot het middelpunt × μ')}});
+  const STAP_=[['ellipsoïde',[]],['translaties',['tx','ty','tz']],['rotaties',['rx','ry','rz']],['schaal',['ppm']]],stappen=i=>{let a=[0,0,0],l=[];const uit=STAP_.map(([n,q])=>{l=[...l,...q];const b=keten(PL[i][1],PL[i][2],kies(l)),d=b.map((v,j)=>v-a[j]);a=b;return [n,d]});return {uit,tot:a}};
+  const cC=setupCanvas($('cvt'),(ctx,W,H)=>{const k=K();ctx.clearRect(0,0,W,H);P2.title(ctx,k,'Gevolg in België',W>300?'verschil tussen BD72 en ETRS89, in meter':'BD72 → ETRS89');G=null;if(W<230||H<210)return;
+    const br=W>330,mw=br?W*.6:W-20,x0=10,y0=54,h=H-y0-(br?34:58),la0=2.3,la1=6.6,f0=49.35,f1=51.6,s=Math.min((mw-16)/((la1-la0)*.63),(h-16)/(f1-f0)),X=l=>x0+mw/2+(l-(la0+la1)/2)*.63*s,Y=f=>y0+h/2-(f-(f0+f1)/2)*s;VK(ctx,x0,y0,mw,h,k.p2,k.ln,1.2,7);G={p:[],s:22};const L=PLAK(ctx,k,[x0+2,y0+2,mw-4,h-4]);
+    const pt=PL.map(([n,f,l],i)=>{const d=keten(f,l,ECHT),x=X(l),y=Y(f),u=br?30/107:28/107;PIJL(ctx,x,y,x+d[1]*u,y-d[0]*u,k.tm,i===pl?3.2:2,8);Dot(ctx,x,y,i===pl?6:4,i===pl?k.tb:k.ink,k.pp,1.2);G.p.push([x,y,i]);L.vrij(x+d[1]*u*.5,y-d[0]*u*.5,8);L.vrij(x,y,5);return [n,x,y,i]});pt.sort((a,b)=>(b[3]===pl)-(a[3]===pl)).forEach(([n,x,y,i])=>L(x,y,n,i===pl?k.tb:k.mu,{r:-Math.PI/2,d:5,s:br?11:10,w:i===pl?800:600}));
+    const q=stappen(pl);if(br){const x=x0+mw+12,rr=W-10;T(ctx,PL[pl][0],x,y0+12,k.ink,{s:13,w:800});T(ctx,sg(q.tot[1],1)+' m oost',x,y0+32,k.tm,{s:12.5,w:800});T(ctx,sg(q.tot[0],1)+' m noord',x,y0+50,k.tm,{s:12.5,w:800});T(ctx,sg(q.tot[2],1)+' m hoogte',x,y0+68,k.mu,{s:12.5,w:800});T(ctx,'per stap',x,y0+94,k.ink,{s:11,w:800});T(ctx,'O | N',rr,y0+94,k.mu,{s:11,a:'right'});q.uit.forEach(([n,d],i)=>{const y=y0+111+i*16,z=v=>Math.round(v)?sg(v,0):'0';T(ctx,n,x,y,k.ink,{s:11});T(ctx,`${z(d[1])} | ${z(d[0])}`,rr,y,k.ink,{s:11,w:700,a:'right'})});T(ctx,'Pijlen vergroot. Klik op een plaats.',14,H-12,k.mu,{s:11.5})}
+    else{T(ctx,PL[pl][0]+': '+sg(q.tot[1],1)+' m oost, '+sg(q.tot[0],1)+' m noord',12,H-36,k.tm,{s:11.5,w:800});T(ctx,'Pijlen vergroot. Tik op een plaats.',12,H-16,k.mu,{s:11})}});
+  const LIM={t:[-.7,.7,.05],r:[-30,30,1],s:[-40,40,1]};
+  const all=()=>{[z1,z2,z3].forEach(z=>z(pa));ze(echt?'echt':'over');const q=gr(pa),w=$('w'),[a,b,c]=LIM[q],o=st();w.min=a;w.max=b;w.step=c;w.disabled=echt;w.value=P_[pa];const D=(p,v)=>!v?'0':gr(p)==='t'?sg(v,2):gr(p)==='r'?sg(v,0)+'°':sg(v,0)+' %';$('nm').innerHTML=HT(NM[pa]);$('wv').textContent=echt?t2(pa,2)+EH(pa):D(pa,P_[pa]);cA.redraw();cB.redraw();cC.redraw();
+    const uitl={t:'Het middelpunt van stelsel 1 ligt niet in dat van stelsel 2. Alle punten schuiven evenveel op.',r:'De assen van stelsel 1 staan gedraaid. Hoe verder een punt van de as ligt, hoe meer het verschuift.',s:'Een meter in stelsel 1 is geen meter in stelsel 2. Alles groeit of krimpt vanuit het middelpunt.'}[q];
+    $('fo').innerHTML=`<b>${HT(NM[pa])}</b>: ${uitl}<br>${echt?'<b>Op ware schaal vallen de stelsels samen.</b> Een verschuiving van 158 m is niets naast de aardstraal van 6 371 km. Daarom tekenen we ze overdreven.':`P in stelsel 1: (${o.X1.map(v=>nl(v,2)).join(' ; ')})<br>P in stelsel 2: (${PV.map(v=>nl(v,2)).join(' ; ')})`}`;
+    $('tb').innerHTML=ORD.map(p=>`<tr${p===pa?' style="font-weight:800"':''}><td>${HT(NM[p])}</td><td>${t2(p)}${EH(p)}</td><td>${echt?'op schaal':D(p,P_[p])}</td></tr>`).join('');
+    const S_=stappen(pl),[n,f,l]=PL[pl],r=(t,d,b)=>`<tr${b?' style="font-weight:800"':''}><td>${t}</td>${d.map(v=>`<td>${Math.abs(v)<.05?'0':sg(v,1)}</td>`).join('')}</tr>`,een=p=>keten(f,l,kies([p]),Pg,Pg);
+    $('tk').textContent=n;$('tc').innerHTML=S_.uit.map(([t,d],i)=>r((i?'+ ':'andere ')+t,d)).join('')+r('volledige keten',S_.tot,1)+r(`enkel ${HT(NM[pa])}, zelfde ellipsoïde`,een(pa));
+    /* onafhankelijk: vectorverschil in lokale assen plus het effect van de ellipsoïde */
+    const X=KERN.naarXYZ([f,l,0],Py),Y=KERN.helmert(X,ECHT),d=Y.map((v,i)=>v-X[i]),sf=Math.sin(f*d2r),cf=Math.cos(f*d2r),sl=Math.sin(l*d2r),cl=Math.cos(l*d2r),lo=[-sf*cl*d[0]-sf*sl*d[1]+cf*d[2],-sl*d[0]+cl*d[1],cf*cl*d[0]+cf*sl*d[1]+sf*d[2]],el=S_.uit[0][1],z=v=>sg(v,1);
+    $('rs').innerHTML=`Controle voor ${n} langs een andere weg: de vector X′ − X geeft ${z(lo[0])} m noord, ${z(lo[1])} m oost en ${z(lo[2])} m hoogte. Tel daar het effect van de andere ellipsoïde bij (${z(el[0])} ; 0 ; ${z(el[2])}): samen <b>${z(lo[0]+el[0])} ; ${z(lo[1]+el[1])} ; ${z(lo[2]+el[2])} m</b>.`};
+  const zet=v=>{pa=v;all()},z1=kiezer('p1',zet),z2=kiezer('p2',zet),z3=kiezer('p3',zet),ze=kiezer('ec',v=>{echt=v==='echt';all()});
+  $('w').addEventListener('input',()=>{P_[pa]=+$('w').value;all()});$('en').addEventListener('click',()=>{echt=false;const v=P_[pa]||{t:.5,r:20,s:25}[gr(pa)];P_={...NUL,[pa]:v};all()});$('be').addEventListener('click',()=>{echt=false;P_={...BEGIN};all()});
+  const c2=$('cvt'),bij=e=>{const b=c2.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;return G&&G.p.map(q=>[Math.hypot(q[0]-x,q[1]-y),q[2]]).filter(q=>q[0]<G.s).sort((a,b)=>a[0]-b[0])[0]};c2.addEventListener('click',e=>{const q=bij(e);if(q){pl=q[1];all()}});c2.addEventListener('pointermove',e=>{if(!c2._overTerm)c2.style.cursor=bij(e)?'pointer':''});
+  const lay=split3($('vw3'),$('row3'),$('sph'),$('spv'),$('fs3'),'split3-helmert');all();
+  return {redraw:all,stop:()=>{cA.stop();cB.stop();cC.stop();lay.stop()}};
+}});
+
 /* ================= WATERPASSING: VAN ACHTERBAAK NAAR VOORBAAK ================= */
 mods.push({id:'waterpassing-taw',
 html:`<div class="mod">${CSS3}${CSS3S}${FIG3('Eén slag van een waterpassing met de achterbaak op het gekende punt A, het toestel en de voorbaak op punt B, en de maatlijnen H A, h a, h b en H B','Het traject met alle slagen','Kijkerbeeld op de voorbaak met bovendraad, middendraad en onderdraad','Kijkerbeeld','Eén slag','Traject').replace('fig f3','fig f3 st')}
@@ -5216,7 +5265,7 @@ const vakken=[
   V('omtrek-aarde','Omtrek van de aarde (Eratosthenes en Al-Biruni)','Hoe een schaduwhoek of een dalingshoek vanaf een berg de straal van de aarde verraadt.','1_1_DeAarde.pptx, 1_2_DeAarde.pptx, berekening omtrek aarde.pdf','Berghoogte en dalingshoek instellen'),
   V('ellipsoide','Van bol naar ellipsoïde','Halve assen a en b, afplatting f en excentriciteit; WGS84, GRS80 en Hayford vergeleken.','1_3_DeAarde.pptx','Afplatting overdrijven met een schuif',1),
   V('geoide-hoogtes','Geoïde, ellipsoïde en terrein','Waarom een GNSS-hoogte niet de TAW-hoogte is: h = H + N in een doorsnede.','1_3_DeAarde.pptx','Punt langs het profiel slepen',1),
-  V('helmert','Helmert-transformatie (7 parameters)','Translatie, rotatie en schaal tussen twee datums, met een puntwolk die meeverschuift.','1_3_DeAarde.pptx','Elke parameter apart aan- en uitzetten')]],
+  V('helmert','Helmert-transformatie: zeven parameters','Verschuiven, draaien en schalen van het ene assenstelsel naar het andere, met het gevolg voor tien Belgische plaatsen.','syllabus GAC, H1; 1_3_DeAarde.pptx','Elke parameter apart veranderen, plaats aanklikken',1)]],
  ['Astronomie',[
   V('sterrendag-zonnedag','Sterrendag en zonnedag','Waarom de aarde na 360° nog ongeveer 1° verder moet draaien voor de zon weer op haar plaats staat.','syllabus GAC, H2, 2.3.3; 2_1_Astronomie.pptx','Tijd laten lopen, overdrijving instellen',1),
   V('hemelsfeer','De hemelsfeer','Hemelas, hemelequator, zenit, nadir, horizon en lokale meridiaan op één draaibare figuur, met de aarde in het midden.','syllabus GAC, H2, 2.2 en 2.4.1; 2_1_Astronomie.pptx','Breedte, ster en sterrentijd kiezen, zenit slepen',1),
