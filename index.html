@@ -390,6 +390,19 @@ const GLOS={
  [/^voorwerp$/,'Voorwerp','Wat je voor de spiegel zet.'],
  [/^beeld$/,'Beeld','Waar de stralen (of hun verlengden) elkaar snijden.'],
  [/^[123] ·/,'Karakteristieke straal','Een straal waarvan je de weg na terugkaatsing vooraf kent. Twee volstaan, de derde is een controle.']],
+'lenzen':[
+[/^F$/,'Brandpunt F','Aan de beeldzijde bij een bolle lens. Evenwijdige stralen gaan erdoor, of lijken ervan te komen.'],
+ [/^F′$/,'Brandpunt F′','Het andere brandpunt, even ver van O als F.'],
+ [/^O$/,'Optisch middelpunt O','Een straal door O gaat rechtdoor.'],
+ [/^C$/,'Punt C','Waar straal 1 de lens raakt.'],
+ [/^V′?$/,'Voorwerp VV′','V ligt op de hoofdas, V′ is de top.'],
+ [/^B′?$/,'Beeld BB′','B ligt op de hoofdas, B′ is de top: daar snijden de drie stralen (of hun verlengden).'],
+ [/^v = /,'Voorwerpsafstand v','De afstand van de lens tot het voorwerp.'],
+ [/^b = /,'Beeldsafstand b','De afstand van de lens tot het beeld. Positief: reëel. Negatief: virtueel.'],
+ [/^f( = .*)?$/,'Brandpuntsafstand f','De afstand van O tot het brandpunt. Negatief bij een holle lens.'],
+ [/^G = /,'Vergroting G','−b/v. Positief: rechtopstaand. Negatief: omgekeerd.'],
+ [/^2f$/,'Dubbele brandpuntsafstand','Staat het voorwerp hier, dan is het beeld even groot.'],
+ [/^[123] ·/,'Kenmerkende straal','Een straal waarvan je de weg vooraf kent. Twee volstaan, de derde is een controle.']],
 'eenheidscirkel':[
  [/^I$/,'Kwadrant I','0–90° (0–100 gon): sin, cos en tan zijn positief.'],
  [/^II$/,'Kwadrant II','90–180° (100–200 gon): sin positief, cos en tan negatief.'],
@@ -828,6 +841,7 @@ const SYMS={
  'discriminant':{_:'a b c t x u',D:['Discriminant D','b² − 4ac: de oppervlakte van het hele vierkant.']},
  'afgeleide':{_:'A B x y a h',f:['Functie f','De functie waarvan je de helling zoekt.']},
  'spiegels':{_:'F M O I h n',v:['Voorwerpsafstand v','De afstand van O tot het voorwerp.'],b:['Beeldsafstand b','De afstand van O tot het beeld.'],f:['Brandpuntsafstand f','De helft van de kromtestraal.'],r:['Kromtestraal r','De straal van de bol.'],G:['Vergroting G','Grootte van het beeld gedeeld door die van het voorwerp.']},
+ 'lenzen':{_:'F O C V B',v:['Voorwerpsafstand v','De afstand van de lens tot het voorwerp.'],b:['Beeldsafstand b','De afstand van de lens tot het beeld.'],f:['Brandpuntsafstand f','De afstand van O tot het brandpunt.'],G:['Vergroting G','−b/v: hoeveel keer groter het beeld is.'],S:['Sterkte S','1/f met f in meter, in dioptrie (dpt).']},
  'eenheidscirkel':{π:LET.pi,sin:['Sinus','De verticale coördinaat van het punt op de eenheidscirkel.'],cos:['Cosinus','De horizontale coördinaat van het punt op de eenheidscirkel.'],tan:['Tangens','sin gedeeld door cos: de helling van de straal.']},
  'hemelbol':{φ:['Breedte φ','De geografische breedte van de waarnemer. Even groot als de hoogte van de hemelpool boven de horizon.'],δ:['Declinatie δ','De hoek van een ster boven (+) of onder (−) de hemelequator.'],h:['Hoogte h','De hoek van de ster boven de horizon. 90° is recht boven je.'],A:['Azimut A','De richting van de ster langs de horizon, vanaf het noorden in wijzerzin.'],t:['Uurhoek t','De hoek van de ster ten westen van de meridiaan. Neemt 15° per uur toe.']},
  'breedte-poolster-zon':{φ:LET.phi,δ:['Declinatie δ','De hoek van de zon boven (+) of onder (−) de hemelequator op die dag.'],h:['Gemeten hoogte h','De hoek van de poolster of de middagzon boven de horizon.'],N:['Dagnummer N','De hoeveelste dag van het jaar het is. In de tekening is N het noorden.']},
@@ -3567,6 +3581,74 @@ init(){
   const los=()=>{if(vast){vast=null;all()}};cv.addEventListener('pointerup',los);cv.addEventListener('pointercancel',los);vinger(cv,gp);
   const gi=()=>GI?[[...GI.I,'i',26]]:[];P2.drag(ci,gi,(d,x,yy)=>{if(!GI)return;th=Math.round(Math.asin(Math.max(-.5735,Math.min(.5735,(GI.my-yy)/GI.R)))/d2r);all()});vinger(ci,gi);
   const lay=split3($('vw3'),$('row3'),$('sph'),$('spv'),$('fs3'),'split3-spiegels');all();
+  return {redraw:all,stop:()=>{cA.stop();cB.stop();cC.stop();lay.stop()}};
+}});
+
+/* ================= LENZEN ================= */
+mods.push({id:'lenzen',
+html:`<div class="mod">${CSS3}${CSS3S}${FIG3('Beeldconstructie bij een lens met drie kenmerkende stralen','Voorwerp en beeld naast elkaar op dezelfde schaal, met de ingevulde lensformule','Balk met de zones voor het voorwerp en de tabel met soorten beeld','Waar staat het voorwerp?','Beeldconstructie','Voorwerp en beeld').replace('fig f3','fig f3 st')}
+<aside class="legend"><h2>Lenzen: construeren en rekenen</h2>
+<p class="lead">Teken eerst de drie stralen, reken daarna met de lensformule. De twee moeten hetzelfde beeld geven.</p>
+<div class="sec">Lens</div>${KZ('ty',[['bol','bolle lens'],['hol','holle lens']],'Soort lens')}
+<div class="sec">Voorbeeld</div>${KZ('vb',[['0','v = 50 en f = 30'],['1','v = 37,5 en b = 25'],['2','b = 120 en G = −4'],['3','loep: v = 10 en f = 15']],'Voorbeeld')}
+<label class="ctl"><span>Afstand v</span><input type="range" id="v" min="5" max="120" step="0.5"><output id="vv"></output></label>
+<label class="ctl"><span>Brandpuntsafstand f</span><input type="range" id="f" min="5" max="60" step="0.5"><output id="fv"></output></label>
+<label class="ctl"><span>Hoogte voorwerp</span><input type="range" id="y" min="2" max="25" step="0.5"><output id="yv"></output></label>
+${LAYN([['mt','maatlijnen',1]])}
+<div class="result" id="fo" aria-live="polite"></div>
+<table class="tbl" style="margin-top:14px"><tbody id="tb"></tbody></table>
+<div class="result" id="rs"></div>
+<details class="afl"><summary>Waar komt de lensformule vandaan?</summary><p><b>Straal 3 door O:</b> de driehoeken links en rechts van de lens zijn gelijkvormig. Dus is het beeld b/v keer zo groot als het voorwerp.</p><p><b>Straal 1 door F:</b> de driehoeken aan weerszijden van F zijn ook gelijkvormig. Het beeld is daar (b − f)/f keer zo groot.</p><p>Stel gelijk: b/v = (b − f)/f = b/f − 1. Deel door b: 1/v = 1/f − 1/b, dus <b>1/f = 1/v + 1/b</b>. Het beeld staat omgekeerd, dus G = −b/v = f/(f − v) = (f − b)/f.</p></details>
+<ol class="steps" id="stp"></ol>
+<p class="note"><b>Bediening:</b> sleep de top V′ van het voorwerp of het brandpunt F. De schuiven doen hetzelfde. Een knop bij "Voorbeeld" zet de waarden terug.<br><b>Tekens:</b> b > 0 reëel, b < 0 virtueel. G > 0 rechtopstaand, G < 0 omgekeerd. Bij een holle lens is f negatief.<br><b>Beperkingen:</b> dunne lens: alle breking gebeurt op de verticale lijn door O. Hoogte en breedte hebben niet altijd dezelfde schaal, en de lens wordt zo hoog getekend als de stralen vragen.<br><b>Bron:</b> syllabus wiskunde en fysica, H16; Quark, thema 7.</p></aside></div>`,
+init(){
+  const VB=[['bol',50,30,'Gegeven v en f. Gevraagd b en G.'],['bol',37.5,15,'Gegeven v en b. Uit 1/f = 1/37,5 + 1/25 volgt f = 15,0 cm.'],['bol',30,24,'Uit G = −b/v volgt v = 120/4 = 30 cm. Dan is 1/f = 1/30 + 1/120, dus f = 24 cm.'],['bol',10,15,'Het voorwerp staat tussen F′ en de lens: je kijkt door een loep.']];
+  let ty='bol',v=50,f=30,y=15,vb=0,G=null,vast=null;const E=['v','f','y'].map($),r2=q=>Math.round(q*2)/2,cm=(q,d=1)=>nl(q,d)+' cm';
+  const st=()=>{const fs=ty==='bol'?f:-f;return {fs,...KERN.beeld(v,fs)}};
+  const cv=$('cv3');
+  const cA=setupCanvas(cv,(ctx,W,H)=>{const k=K(),o=st(),sm=W<560,bol=ty==='bol',virt=o.b<0;ctx.clearRect(0,0,W,H);P2.title(ctx,k,`Beeldconstructie bij een ${bol?'bolle':'holle'} lens`,'sleep het voorwerp of F');G=null;if(H<250||W<260)return;
+    const leg=sm?64:28,mt=on('mt')?58:8,y0=62,y1=H-leg-mt,ya=(y0+y1)/2+(o.G<0&&Math.abs(o.G)>1?-Math.min(30,(Math.abs(o.G)-1)*14):0),reel=isFinite(o.b)&&o.b>0;
+    const Z=vast||{L:Math.max(v,f*1.05,virt?Math.min(-o.b,150):0)*1.1+3,R:Math.max(f*1.3,reel?Math.min(o.b,150)*1.12:0,v*.5)};
+    const u=(W-24)/(Z.L+Z.R),x0=12+Z.L*u,X=x=>x0-x*u,op=ya-y0-12,on2=y1-ya-12,yb=isFinite(o.G)?o.G*y:0,past=Math.min(op/Math.max(y,yb)/1.1,yb<0?on2/-yb/1.1:9e9),uy=vast?vast.uy:Math.max(Math.min(u,past),Math.min(u,op/y/1.15)*.28),Y=q=>ya-q*uy;G={X,Y,u,uy,Z,x0,ya};
+    ctx.save();ctx.beginPath();ctx.rect(2,y0-6,W-4,y1-y0+10);ctx.clip();
+    const hh=Math.min(op,on2)+4,lh=Math.min(Math.max(op,on2)+6,Math.max(hh*.72,(Math.max(y,Math.abs(yb))*uy)*1.15)),d=sm?9:13;ctx.beginPath();for(let i=-24;i<=24;i++){const q=i/24,w=bol?d*(1-q*q):3+d*q*q;i>-24?ctx.lineTo(x0+w,ya+q*lh):ctx.moveTo(x0+w,ya+q*lh)}for(let i=24;i>=-24;i--){const q=i/24;ctx.lineTo(x0-(bol?d*(1-q*q):3+d*q*q),ya+q*lh)}ctx.closePath();ctx.globalAlpha=.16;ctx.fillStyle=k.cy;ctx.fill();ctx.globalAlpha=1;ctx.strokeStyle=k.ct;ctx.lineWidth=1.6;ctx.stroke();Ln(ctx,x0,y0-6,x0,y1+4,k.ct,1,[4,4]);
+    Ln(ctx,4,ya,W-4,ya,k.ink,1.2,[9,4,2,4]);
+    const {mel}=STRALEN(ctx,k,{X,Y,v,f:o.fs,y,lens:1,xm:Z.R+2,ym:(Math.max(op,on2)+4)/uy});
+    if(virt)Ln(ctx,X(v),Y(y),X(-o.b),Y(yb),k.to,1.3,[3,4]);
+    PIJL(ctx,X(v),ya,X(v),Y(y),k.ink,3.4,13);const bx=X(-o.b),zicht=isFinite(o.b)&&bx>4&&bx<W-4&&Y(yb)>y0-6&&Y(yb)<y1+4;if(isFinite(o.b))PIJL(ctx,Math.max(-99,Math.min(W+99,bx)),ya,Math.max(-99,Math.min(W+99,bx)),Y(yb),k.tp,3.4,12,virt?[5,4]:null);ctx.restore();
+    if(isFinite(o.b)&&!zicht)mel.unshift('het beeld valt buiten het vak');if(o.b===Infinity)mel.unshift('geen beeld: op oneindig');
+    Dot(ctx,X(v),Y(y),8,k.tb,k.pp,2);P2.lab(ctx,k,X(v)-12,Y(y)-9,'V′',k.ink,'right');P2.lab(ctx,k,X(v)-8,ya+17,'V',k.ink,'right');Dot(ctx,x0,Y(y),3.5,k.tb);P2.lab(ctx,k,x0+(sm?12:18),Y(y)-7,'C',k.ink,'left');
+    if(zicht){P2.lab(ctx,k,bx+(virt?-9:9),ya+(yb<0?-7:17),'B',k.tp,virt?'right':'left');P2.lab(ctx,k,bx+(virt?-9:9),Y(yb)+(yb<0?17:-5),'B′',k.tp,virt?'right':'left')}
+    Dot(ctx,x0,ya,4.5,k.ink);P2.lab(ctx,k,x0+8,ya+18,'O',k.ink,'left');[[-o.fs,'F'],[o.fs,'F′']].forEach(([x,t])=>{Dot(ctx,X(x),ya,t==='F'?6:4.5,t==='F'?k.rd:k.ink,k.pp,1.5);P2.lab(ctx,k,X(x),ya+(t==='F'?-11:20),t,k.ink,'center')});
+    if(on('mt')){const m=(p,q,yy,t,c)=>{MAAT(ctx,X(p),yy,X(q),yy,c);P2.lab(ctx,k,(X(p)+X(q))/2,yy-5,t,c,'center')},r1=y1+22,r2=y1+48;m(v,0,r1,'v = '+cm(v),k.ink);Ln(ctx,X(v),ya+22,X(v),r1,k.mu,.8,[3,3]);if(zicht&&!virt){m(0,-o.b,r1,'b = '+cm(o.b),k.tp);Ln(ctx,bx,Y(yb)+20,bx,r1,k.tp,.8,[3,3])}
+      if(zicht&&virt){m(-o.b,0,r2,'b = '+cm(o.b),k.tp);Ln(ctx,bx,ya+22,bx,r2,k.tp,.8,[3,3]);m(0,-f,r2,'f = '+cm(o.fs),k.ink)}else{m(f,0,r2,'f',k.ink);m(0,-f,r2,'f = '+cm(o.fs),k.ink)}}
+    const R=bol?[['1 · evenwijdig, daarna door F',k.tb],[v<f?'2 · alsof uit F′, dan evenwijdig':'2 · door F′, daarna evenwijdig',k.tg],['3 · door O, niet gebroken',k.to]]:[['1 · evenwijdig, dan alsof uit F',k.tb],['2 · naar F′ gericht, dan evenwijdig',k.tg],['3 · door O, niet gebroken',k.to]];
+    if(sm)R.forEach(([t,c],i)=>T(ctx,t,12,H-leg+18+i*18,c,{s:12,w:800}));else R.forEach(([t,c],i)=>T(ctx,t,12+i*(W-24)/3,H-9,c,{s:W<720?11:12,w:800}));
+    if(mel.length){ctx.fillStyle=k.pp;ctx.fillRect(12,31,W-70,14);WR(ctx,mel[0][0].toUpperCase()+mel.join('; ').slice(1)+'.',14,42,W-(sm?66:80),k.rd,{s:sm?11:12,w:700,g:null})}});
+  const cB=setupCanvas($('cvz'),(ctx,W,H)=>{const k=K(),o=st(),s=SOORT(o.soort);ctx.clearRect(0,0,W,H);P2.title(ctx,k,'Voorwerp en beeld naast elkaar','G = −b / v');if(H<210||W<240)return;
+    const bw=W*.55,n=isFinite(o.G),g=n?o.G:0,boven=Math.max(1,g),onder=Math.max(0,-g),y0=78,yb=H-46,u=(yb-y0)/(boven+onder),ya=y0+boven*u,xv=bw*.3,xb=bw*.7;
+    Ln(ctx,10,ya,bw-4,ya,k.ink,1.2,[9,4,2,4]);PIJL(ctx,xv,ya,xv,ya-u,k.ink,4.5,Math.min(15,u*.5));MAAT(ctx,xv-22,ya,xv-22,ya-u,k.ink);T(ctx,'1',xv-30,ya-u/2+4,k.ink,{a:'right',s:13,w:700,g:null});P2.lab(ctx,k,xv,ya+(g<0?16:16),'voorwerp',k.ink,'center');
+    if(n){PIJL(ctx,xb,ya,xb,ya-g*u,k.tp,4.5,Math.min(15,Math.abs(g)*u*.5),o.b<0?[6,4]:null);MAAT(ctx,xb+20,ya,xb+20,ya-g*u,k.tp);const t=nl(Math.abs(g),Math.abs(g)<.1?3:2);P2.lab(ctx,k,xb+27,ya-g*u/2+4,t,k.tp,'left');P2.lab(ctx,k,xb,ya+(g<0?-8:16),'beeld',k.tp,'center')}
+    T(ctx,'b > 0: reëel · G < 0: omgekeerd',12,H-22,k.mu,{s:11,g:null});T(ctx,'|G| > 1: vergroot',12,H-8,k.mu,{s:11,g:null});
+    const x=bw+14,w=W-x-10,z=W<370?11.5:13,R=[['1/f = 1/v + 1/b',k.ink],[`1/${o.fs<0?`(${nl(o.fs,1)})`:nl(f,1)} = 1/${nl(v,1)} + 1/b`,k.mu],[n?`b = ${cm(o.b)}`:'1/b = 0',k.tp],[n?`G = −${o.b<0?`(${nl(o.b,1)})`:nl(o.b,1)} / ${nl(v,1)}`:'geen beeld:',k.mu],[n?`G = ${nl(o.G,Math.abs(o.G)<1?3:2)}`:'op oneindig',k.tp]];let yy=66;const rh=Math.min(23,(H-70)*.09);R.forEach(([t,c])=>{let q=z;ctx.font=`800 ${q}px ${FONT}`;while(q>8.5&&ctx.measureText(t).width>w){q-=.5;ctx.font=`800 ${q}px ${FONT}`}T(ctx,t,x,yy+4,c,{s:q,w:c===k.mu?600:800});yy+=rh});
+    if(s)s.forEach((t,i)=>CHIP(ctx,k,x,yy+4+i*31,Math.min(w,130),t,1,26))});
+  const TAB=[['v > 2f','reëel · verkleind · omgekeerd','to'],['v = 2f','reëel · even groot · omgekeerd','mu'],['f < v < 2f','reëel · vergroot · omgekeerd','tb'],['v = f','geen beeld: op oneindig','mu'],['v < f','virtueel · vergroot · rechtop','tg'],['holle lens','virtueel · verkleind · rechtop','mu']],rij=()=>ty==='hol'?5:v>2*f?0:v===2*f?1:v>f?2:v===f?3:4;
+  const cC=setupCanvas($('cvt'),(ctx,W,H)=>{const k=K(),a=rij();ctx.clearRect(0,0,W,H);P2.title(ctx,k,'Waar staat het voorwerp?',ty==='hol'?'bij een holle lens maakt het niet uit':'de zones liggen vast door f en 2f');if(H<230||W<230)return;
+    const m=Math.max(v*1.06,2.7*f),x1=W-30,x0=14,X=q=>x1-(x1-x0)*q/m,yy=92;
+    if(ty==='bol')[[2*f,m,k.to],[f,2*f,k.tb],[0,f,k.tg]].forEach(([p,q,c],i)=>{ctx.globalAlpha=.18;ctx.fillStyle=c;ctx.fillRect(X(q),yy-13,X(p)-X(q),26);ctx.globalAlpha=1;const w=X(p)-X(q),t=['v > 2f','f < v < 2f','v < f'][i];ctx.font='700 11px '+FONT;if(ctx.measureText(t).width<w-6)T(ctx,t,(X(p)+X(q))/2,yy+42,c,{a:'center',s:11,w:700,g:null})});
+    Ln(ctx,8,yy,W-10,yy,k.ink,1.3);[[0,'O'],...(ty==='bol'?[[f,'F′'],[2*f,'2f']]:[])].forEach(([q,t])=>{Ln(ctx,X(q),yy-17,X(q),yy+17,k.ink,1.6);T(ctx,t,X(q),yy+29,k.ink,{a:'center',s:12.5,w:800})});PIJL(ctx,X(v),yy,X(v),yy-25,k.ink,3.2,10);Dot(ctx,X(v),yy,6,k.tb,k.pp,1.5);P2.lab(ctx,k,X(v)+9,yy-19,'v = '+nl(v,1),k.ink,'left');
+    const t0=yy+52,rh=(H-t0-8)/6;TAB.forEach(([p,q,c],i)=>{const y=t0+i*rh;if(i===a)VK(ctx,8,y+1,W-16,rh-2,k.tint,k.tb,1.8,5);else if(i<5)Ln(ctx,12,y+rh,W-12,y+rh,k.ln,1);Dot(ctx,22,y+rh/2,4.5,k[c]);T(ctx,p,34,y+rh/2+4,k.ink,{s:12.5,w:800,g:null});T(ctx,q,W<340?112:130,y+rh/2+4,k.ink,{s:W<370?10.5:12.5,w:i===a?800:600,g:null})})});
+  const all=()=>{zty(ty);zvb(vb);[v,f,y].forEach((q,i)=>E[i].value=q);$('vv').textContent=cm(v);$('fv').textContent=cm(ty==='hol'?-f:f);$('yv').textContent=cm(y);cA.redraw();cB.redraw();cC.redraw();const o=st(),n=isFinite(o.b);
+    $('fo').innerHTML=(vb>=0?VB[vb][3]+'<br>':'')+(n?`1/b = 1/f − 1/v, dus b = v · f / (v − f) = <b>${cm(o.b)}</b> en G = −b/v = <b>${nl(o.G,3)}</b>.<br>Het beeld is <b>${o.soort}</b>.`:'Het voorwerp staat in het brandpunt: 1/b = 1/f − 1/v = 0. <b>Geen beeld: op oneindig.</b>');
+    $('tb').innerHTML=[['Voorwerpsafstand v',cm(v,4)],['Brandpuntsafstand f',cm(o.fs,4)],['Beeldsafstand b',n?cm(o.b,4):'oneindig'],['Vergroting G',n?nl(o.G,4):'–'],['Grootte van het voorwerp',cm(y,4)],['Grootte van het beeld',n?cm(Math.abs(o.G)*y,4):'–'],['Sterkte S = 1/f (f in m)',nl(100/o.fs,4)+' dpt']].map(q=>`<tr><td style="white-space:normal">${q[0]}</td><td>${q[1]}</td></tr>`).join('');
+    const h=q=>q<0?`(${nl(q,2)})`:nl(q,2);$('rs').innerHTML=n?`Controle met de twee andere formules: f/(f − v) = ${h(o.fs)} / (${h(o.fs)} − ${nl(v,2)}) = <b>${nl(o.fs/(o.fs-v),3)}</b> en (f − b)/f = (${h(o.fs)} − ${h(o.b)}) / ${h(o.fs)} = <b>${nl((o.fs-o.b)/o.fs,3)}</b>. Beide geven dezelfde G.`:`Controle: straal 1 loopt na de lens met helling −y/f = ${nl(-y/f,3)}, straal 3 met helling −y/v = ${nl(-y/v,3)}. Gelijke helling, dus geen snijpunt.`;
+    $('stp').innerHTML=(ty==='bol'?[['tk-blauw','1 · evenwijdig met de hoofdas','na de lens door F'],['tk-groen',v<f?'2 · alsof uit F′':'2 · door F′','na de lens evenwijdig met de hoofdas'],['tk-oranje','3 · door O','niet gebroken']]:[['tk-blauw','1 · evenwijdig met de hoofdas','na de lens alsof hij uit F komt'],['tk-groen','2 · naar F′ gericht','na de lens evenwijdig met de hoofdas'],['tk-oranje','3 · door O','niet gebroken']]).map(q=>`<li style="--c:var(--${q[0]})"><b>${q[1]}</b>${q[2]}</li>`).join('')};
+  const on=lagen(['mt'],()=>all()),zty=kiezer('ty',q=>{ty=q;vb=-1;all()}),zvb=kiezer('vb',q=>{vb=+q;[ty,v,f]=VB[vb];y=15;if(vb===2)y=10;if(vb===3)y=8;all()});
+  E[0].addEventListener('input',()=>{v=r2(+E[0].value);vb=-1;all()});E[1].addEventListener('input',()=>{f=r2(+E[1].value);vb=-1;all()});E[2].addEventListener('input',()=>{y=r2(+E[2].value);all()});
+  const gp=()=>G?[[G.X(v),G.Y(y),'v',24],[G.X(ty==='bol'?-f:f),G.ya,'f',18]]:[],kl=(q,a,b)=>r2(Math.max(a,Math.min(b,q)));
+  P2.drag(cv,gp,(d,x,yy)=>{if(!G)return;vast=vast||{...G.Z,uy:G.uy};vb=-1;const q=(G.x0-x)/G.u;if(d==='v'){v=kl(q,5,120);y=kl((G.ya-yy)/G.uy,2,25)}else f=kl(ty==='bol'?-q:q,5,60);all()});
+  const los=()=>{if(vast){vast=null;all()}};cv.addEventListener('pointerup',los);cv.addEventListener('pointercancel',los);vinger(cv,gp);
+  const lay=split3($('vw3'),$('row3'),$('sph'),$('spv'),$('fs3'),'split3-lenzen');all();
   return {redraw:all,stop:()=>{cA.stop();cB.stop();cC.stop();lay.stop()}};
 }});
 
