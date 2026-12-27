@@ -351,6 +351,15 @@ const GLOS={
  [/^II$/,'Kwadrant II','90–180°: enkel de sinus is positief.'],
  [/^III$/,'Kwadrant III','180–270°: tangens en cotangens zijn positief.'],
  [/^IV$/,'Kwadrant IV','270–360°: enkel de cosinus is positief.']],
+'discriminant':[
+[/^4a²t²$/,'Vierkant 4a²t²','Een echt vierkant met zijde 2at.'],
+ [/^2abt$/,'Rechthoek 2abt','Zijden 2at en b. Er zijn er twee, samen 4abt.'],
+ [/^b²$/,'De hoek b²','Dit stuk ontbreekt om het vierkant vol te maken.'],
+ [/^2at$/,'Zijde 2at','De zijde van het vierkant 4a²t².'],
+ [/^b$/,'Zijde b','De breedte van de twee rechthoeken.'],
+ [/^D = /,'Discriminant D','D = b² − 4ac: de oppervlakte van het hele vierkant.'],
+ [/^√D/,'Wortel uit D','De zijde van het hele vierkant.'],
+ [/^geen [tu]$/,'D < 0','Een vierkant met een negatieve oppervlakte bestaat niet, dus is er geen oplossing.']],
 'eenheidscirkel':[
  [/^I$/,'Kwadrant I','0–90° (0–100 gon): sin, cos en tan zijn positief.'],
  [/^II$/,'Kwadrant II','90–180° (100–200 gon): sin positief, cos en tan negatief.'],
@@ -786,6 +795,7 @@ const SYMS={
  'hypothesetest':{'H₀':LET.H0,'H₁':['Alternatieve hypothese H₁','Wat je besluit als de data H₀ niet steunen. In je cursus en in de flowchart heet ze Hₐ.'],α:LET.al,β:['Fout van de tweede soort β','De kans dat je H₀ behoudt terwijl er wel een verschil is.'],p:LET.p,'p-waarde':LET.p,μ:LET.mu,'μ₀':LET.mu0,x̄:LET.xs,σ:LET.sig,n:LET.n,z:['Testwaarde z','Hoeveel standaardfouten x̄ van μ₀ ligt, als σ gekend is.']},
  'regressie':{ŷ:['Voorspelde waarde ŷ','De y-waarde die de regressielijn geeft voor een bepaalde x.'],y:['Afhankelijke variabele y','Wat je wilt voorspellen, hier de prijs.'],x:['Verklarende variabele x','Waarmee je voorspelt, hier de woonoppervlakte.'],a:['Helling a','Hoeveel y verandert als x met 1 toeneemt.'],b:['Intercept b','Het snijpunt met de y-as: de waarde van y als x = 0.'],r:['Correlatiecoëfficiënt r','Sterkte van het lineaire verband, van −1 (perfect dalend) tot 1 (perfect stijgend).'],'r²':['Determinatiecoëfficiënt r²','Het deel van de spreiding in y dat de lijn verklaart, van 0 tot 1.'],RMSE:['Foutenmarge RMSE','Root mean square error: de typische afstand van de punten tot de lijn, in de eenheid van y.'],Σ:LET.som,x̄:LET.xs,ȳ:['Gemiddelde ȳ','Het gemiddelde van alle y-waarden.']},
  'merkwaardige-getallen':{_:'O I II III IV',α:['Hoek α','De hoek vanaf de positieve Cos-as, tegen de wijzers van de klok in.'],sin:['Sinus','De hoogte van het punt op de cirkel.'],cos:['Cosinus','De afstand links of rechts van O.'],tan:['Tangens','sin gedeeld door cos.'],cotan:['Cotangens','cos gedeeld door sin.'],sec:['Secans','1 gedeeld door cos.'],cosec:['Cosecans','1 gedeeld door sin.']},
+ 'discriminant':{_:'a b c t x u',D:['Discriminant D','b² − 4ac: de oppervlakte van het hele vierkant.']},
  'eenheidscirkel':{π:LET.pi,sin:['Sinus','De verticale coördinaat van het punt op de eenheidscirkel.'],cos:['Cosinus','De horizontale coördinaat van het punt op de eenheidscirkel.'],tan:['Tangens','sin gedeeld door cos: de helling van de straal.']},
  'hemelbol':{φ:['Breedte φ','De geografische breedte van de waarnemer. Even groot als de hoogte van de hemelpool boven de horizon.'],δ:['Declinatie δ','De hoek van een ster boven (+) of onder (−) de hemelequator.'],h:['Hoogte h','De hoek van de ster boven de horizon. 90° is recht boven je.'],A:['Azimut A','De richting van de ster langs de horizon, vanaf het noorden in wijzerzin.'],t:['Uurhoek t','De hoek van de ster ten westen van de meridiaan. Neemt 15° per uur toe.']},
  'breedte-poolster-zon':{φ:LET.phi,δ:['Declinatie δ','De hoek van de zon boven (+) of onder (−) de hemelequator op die dag.'],h:['Gemeten hoogte h','De hoek van de poolster of de middagzon boven de horizon.'],N:['Dagnummer N','De hoeveelste dag van het jaar het is. In de tekening is N het noorden.']},
@@ -3287,6 +3297,78 @@ init(){
   return {redraw:all,stop:()=>{cA.stop();cB.stop();cC.stop();lay.stop()}};
 }});
 
+/* ================= DISCRIMINANT ================= */
+mods.push({id:'discriminant',
+html:`<div class="mod">${CSS3}${CSS3S}<style>.abc{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}.abc label{display:flex;gap:6px;align-items:center;font-weight:800;font-size:15px}.abc input{font:inherit;font-weight:600;width:86px;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink)}</style>${FIG3('Vierkant met zijde 2at plus b, opgebouwd uit 4a²t², twee rechthoeken 2abt en de hoek b²','De vergelijking regel per regel','Van de discriminant naar t en naar x','Van D naar t naar x','Het vierkant','De vergelijking').replace('fig f3','fig f3 st')}
+<aside class="legend"><h2>Waar komt de discriminant vandaan?</h2>
+<p class="lead">D = b² − 4ac is de oppervlakte van een vierkant. Je maakt dat vierkant zelf door de ontbrekende hoek b² bij te leggen.</p>
+${STAP('st',8)}
+<div class="result" id="fo" aria-live="polite"></div>
+<div class="sec">Voorbeeld</div>${KZ('vb',[['geen','enkel letters'],['x4','x⁴ − x² − 6 = 0'],['u','u² + 5u + 6 = 0'],['eigen','eigen a, b en c']],'Voorbeeld')}
+<div class="abc" id="abc"><label style="color:var(--tk-oranje)">a <input type="number" step="any" id="ia" value="1"></label><label style="color:var(--tk-blauw)">b <input type="number" step="any" id="ib" value="-5"></label><label style="color:var(--tk-groen)">c <input type="number" step="any" id="ic" value="4"></label></div>
+<p class="note" id="mel" role="status" style="margin:0 0 8px"></p>
+<div class="scroll"><table class="tbl"><tbody id="tb"></tbody></table></div>
+<div class="result" id="rs"></div>
+<details class="afl" open><summary>Drie vragen</summary><p><b>Waarom maal 4a?</b> Maal a maakt van at² een echt vierkant, want a²t² = (at)². De 4 vermijdt breuken in de hoek: zonder die 4 krijg je (b/2)². Het mag omdat rechts 0 staat en a ≠ 0.</p><p><b>Waar is c in het vierkant?</b> Nergens. c is geen vlak: de drie volle vlakken zijn samen −4ac.</p><p><b>Waarom ±?</b> Twee getallen hebben hetzelfde kwadraat D: √D en −√D.</p></details>
+<details class="afl"><summary>De weg van de syllabus: delen door a</summary><p>Deel at² + bt + c = 0 door a. Dan krijg je na het aanvullen (t + b/2a)² = D/4a².</p><p>Deel ook (2at + b)² = D aan beide zijden door 4a². Links staat dan ((2at + b)/2a)² = (t + b/2a)², rechts D/4a². De twee wegen geven dus hetzelfde.</p></details>
+<ol class="steps"><li style="--c:var(--tk-oranje)"><b>a</b>het getal bij t²</li><li style="--c:var(--tk-blauw)"><b>b</b>het getal bij t</li><li style="--c:var(--tk-groen)"><b>c</b>het losse getal</li></ol>
+<p class="note"><b>Bediening:</b> ga met de knoppen door de stappen, of klik op een regel van de vergelijking.<br><b>Beperkingen:</b> de tekening is een schema voor t > 0 en b > 0. Getallen zijn afgerond op 3 decimalen. De regels gelden voor elke b en elke a ≠ 0.<br><b>Bron:</b> syllabus wiskunde, bijzondere vergelijkingen (bikwadratisch). De uitwerking met oppervlakten is een aanvulling.</p></aside></div>`,
+init(){
+  let s=0,vb='x4',GB=null,sn=null;
+  const kr=(v,d=3)=>{let t=nl(v,d);if(t.includes(','))t=t.replace(/0+$/,'').replace(/,$/,'');return t==='−0'?'0':t};
+  const wt=v=>{const r=Math.sqrt(v);return Math.abs(r*1000-Math.round(r*1000))<1e-7?kr(r):'√'+kr(v)},h=v=>v<0?`(${kr(v)})`:kr(v);
+  const kleur=(k,t,d=k.ink)=>t.split(/([abc]²?)/).filter(Boolean).map(q=>[q,{a:k.to,b:k.tb,c:k.tg}[q[0]]||d]);
+  const F=(ctx,k,t,x,y,o)=>TR(ctx,kleur(k,t),x,y,{w:800,...o});
+  const abc=()=>vb==='x4'?[1,-1,-6]:vb==='u'?[1,5,6]:[$('ia'),$('ib'),$('ic')].map(e=>e.value.trim()===''?NaN:+e.value);
+  const st=()=>{if(vb==='geen')return {geen:1};const [a,b,c]=abc();if(![a,b,c].every(v=>isFinite(v)&&Math.abs(v)<=1e4))return {fout:'Vul voor a, b en c een getal in tussen −10 000 en 10 000.'};if(!a)return {fout:'a mag niet 0 zijn. Dan valt de term met t² weg: er is geen vierkant en dus ook geen discriminant.'};return {a,b,c,n:vb==='u'?'u':'t',...KERN.bikwadratisch(a,b,c)}};
+  const UIT=['Stel t = x². Dan staat er een gewone tweedegraadsvergelijking in t.','Vermenigvuldig alles met 4a. Zo wordt de eerste term een echt vierkant, zonder breuken in de volgende stappen.','4a²t² is de oppervlakte van een vierkant met zijde 2at.','4abt zijn twee rechthoeken van 2at bij b. De drie volle vlakken zijn samen −4ac. Rechtsonder ontbreekt een hoek.','De hoek is b bij b. Leg b² bij, links én rechts. De zijde is nu 2at + b.','Het hele vierkant heeft oppervlakte b² − 4ac. Dat getal noem je D.','De zijde is de wortel uit de oppervlakte: 2at + b is √D of −√D. Haal daar t uit.','Ga terug naar x met x² = t. Een positieve t geeft twee x-waarden, t = 0 geeft er één, een negatieve t geen.'];
+  const cA=setupCanvas($('cv3'),(ctx,W,H)=>{const k=K(),br=W>620;ctx.clearRect(0,0,W,H);P2.title(ctx,k,'Het vierkant (2at + b)²',`stap ${s+1} van 8`);if(H<230||W<250)return;
+    const Z=br?Math.min(H-150,W*.5-60):Math.min(W-110,H-235),x=br?86:Math.max(74,(W-Z)/2+14),y=84+(br?Math.max(0,(H-150-Z)/2):0),p=Z*.645,q=Z-p,fz=Math.max(13,Z*.056);
+    const vl=(X,Y,w,h,c,a)=>{ctx.globalAlpha=a;ctx.fillStyle=c;ctx.fillRect(X,Y,w,h);ctx.globalAlpha=1},rk=(X,Y,w,h,c,d,ds)=>{ctx.setLineDash(ds||[]);ctx.strokeStyle=c;ctx.lineWidth=d;ctx.strokeRect(X,Y,w,h);ctx.setLineDash([])};
+    if(s<2){rk(x,y,Z,Z,k.mu,1.4,[6,5]);T(ctx,'hier komt het vierkant',x+Z/2,y+Z/2+4,k.mu,{a:'center',s:12.5})}
+    if(s>=2){vl(x,y,p,p,k.to,.16);rk(x,y,p,p,k.ink,1.6);F(ctx,k,'4a²t²',x+p/2,y+p/2+6,{a:'center',s:fz*1.2});
+      MAAT(ctx,x,y-14,x+p,y-14,k.ink);F(ctx,k,'2at',x+p/2,y-20,{a:'center',s:13});MAAT(ctx,x-18,y+p,x-18,y,k.ink);F(ctx,k,'2at',x-26,y+p/2+4,{a:'right',s:13})}
+    if(s===2)rk(x,y,p,p,k.to,3);
+    if(s>=3){[[x+p,y,q,p],[x,y+p,p,q]].forEach(([X,Y,w,h])=>{vl(X,Y,w,h,k.ct,.16);rk(X,Y,w,h,k.ink,1.4);F(ctx,k,'2abt',X+w/2,Y+h/2+5,{a:'center',s:fz})});MAAT(ctx,x+p,y-14,x+Z,y-14,k.tb);T(ctx,'b',x+p+q/2,y-20,k.tb,{a:'center',s:13,w:800});MAAT(ctx,x-18,y+Z,x-18,y+p,k.tb);T(ctx,'b',x-26,y+p+q/2+4,k.tb,{a:'right',s:13,w:800})}
+    if(s===3){rk(x+p+3,y+p+3,q-6,q-6,k.tb,2,[7,5]);T(ctx,'leeg',x+p+q/2,y+p+q/2+4,k.mu,{a:'center',s:12.5})}
+    if(s>=4){vl(x+p,y+p,q,q,k.tb,.24);rk(x+p,y+p,q,q,k.ink,1.4);if(s===4)rk(x+p+3,y+p+3,q-6,q-6,k.tb,2.4,[7,5]);T(ctx,'b²',x+p+q/2,y+p+q/2+6,k.tb,{a:'center',s:fz*1.1,w:800});
+      const c=s>=6?k.tp:k.ink;MAAT(ctx,x,y+Z+18,x+Z,y+Z+18,c,s>=6?2.6:1.4);TR(ctx,[['zijde = ',k.ink],...kleur(k,'2at + b'),...(s>=6?[[' = √D of −√D',k.tp]]:[])],x+Z/2,y+Z+36,{a:'center',s:13,w:800})}
+    if(s>=5)rk(x,y,Z,Z,s===5?k.tp:k.ink,s===5?4:2);
+    const D=[[['Stel t = x²','a·x⁴ + b·x² + c = 0','at² + bt + c = 0']],[['Alles maal 4a','4a²t² + 4abt + 4ac = 0'],['Waarom 4a?','4a · at² = (2at)²']],[['Een vierkant met zijde 2at','4a²t² = (2at)²']],[['De drie volle vlakken samen','4a²t² + 4abt = −4ac'],['De hoek die ontbreekt','b · b = b²']],[['De drie volle vlakken samen','4a²t² + 4abt = −4ac'],['De hoek erbij','b²'],['Het hele vierkant','b² − 4ac']],[['Het hele vierkant','(2at + b)² = b² − 4ac'],['Dat getal heet','D = b² − 4ac']],[['De zijde','2at + b = ±√D'],['Los op naar t','t = (−b ± √D) / 2a']],[['t > 0: twee x','x = √t of x = −√t'],['t = 0: één x','x = 0'],['t < 0','geen x']]][s];
+    if(br){const X=x+Z+44,w=W-X-14;let Y=Math.max(66,y+Z/2-(D.reduce((n,d)=>n+38+24*(d.length-1),0)+D.length*10+(s>2&&s<6?34:0))/2);D.forEach((d,i)=>{const hh=34+24*(d.length-1);VK(ctx,X,Y,w,hh,k.pp,i===D.length-1?k.tp:k.ln,i===D.length-1?2:1,8);T(ctx,d[0],X+12,Y+20,k.mu,{s:12,g:null});d.slice(1).forEach((t,j)=>{let z=16;while(z>11&&F(ctx,k,t,0,0,{s:z,meet:1})>w-22)z-=.5;t==='geen x'?T(ctx,t,X+12,Y+43+24*j,k.rd,{s:z,w:800}):F(ctx,k,t,X+12,Y+43+24*j,{s:z})});Y+=hh+12});if(s>2&&s<6)WR(ctx,'c is geen vlak in het vierkant: c zit in de som van de drie volle vlakken.',X,Y+12,w,k.mu,{s:12})}
+    else{let Y=H-(D.length*30)-8;D.forEach(d=>{const t=d[d.length-1];T(ctx,d[0],14,Y+18,k.mu,{s:11.5,g:null});t==='geen x'?T(ctx,t,W-14,Y+18,k.rd,{a:'right',s:13,w:800}):F(ctx,k,t,W-14,Y+18,{a:'right',s:13});Y+=30})}});
+  const RG=[['at² + bt + c','0','t = x²'],['4a²t² + 4abt + 4ac','0','· 4a'],['4a²t²','(2at)²','vierkant'],['4a²t² + 4abt','−4ac','c naar rechts'],['4a²t² + 4abt + b²','b² − 4ac','+ b²'],['(2at + b)²','D','D = b² − 4ac'],['2at + b','±√D','als D ≥ 0'],['t','(−b ± √D) / 2a','deel door 2a'],['x','±√t','als t ≥ 0']],RS=[0,1,2,3,4,5,6,6,7];
+  const cz=$('cvz');
+  const cB=setupCanvas(cz,(ctx,W,H)=>{const k=K();ctx.clearRect(0,0,W,H);P2.title(ctx,k,'De vergelijking',W>230?'klik op een regel':'');GB=null;if(H<190||W<240)return;const y0=54,rh=Math.min(31,(H-y0-8)/9),z=W<370?12:13.5,xm=W<370?W*.46:W*.47;GB={y0,rh};
+    RG.forEach(([l,r,b],i)=>{const y=y0+rh*i,a=RS[i]===s,v=RS[i]<=s;if(a)VK(ctx,6,y+1,W-12,rh-2,k.tint,null,0,5);ctx.globalAlpha=v?1:.4;F(ctx,k,l,xm,y+rh*.5+5,{a:'right',s:z});F(ctx,k,'= '+r,xm+6,y+rh*.5+5,{s:z});if(W>370||i!==7)T(ctx,b,W-12,y+rh*.5+4,k.mu,{a:'right',s:11,w:700,g:null});ctx.globalAlpha=1})});
+  const doos=(ctx,k,x,y,w,t,c,h=28)=>{VK(ctx,x-w/2,y,w,h,k.pp,c,1.8,7);let z=13;ctx.font=`800 ${z}px ${FONT}`;while(z>9&&ctx.measureText(t).width>w-8){z-=.5;ctx.font=`800 ${z}px ${FONT}`}T(ctx,t,x,y+h/2+5,c,{a:'center',s:z,w:800})};
+  const cC=setupCanvas($('cvt'),(ctx,W,H)=>{const k=K(),o=st();ctx.clearRect(0,0,W,H);P2.title(ctx,k,o.geen?'Hoeveel oplossingen?':'Van D naar t naar x'.replace('t',o.n||'t'),o.geen?'het teken van D beslist':vb==='u'?'met u = x² + 3x':W>230?'met t = x²':'');if(H<210||W<230)return;
+    if(o.fout){WR(ctx,o.fout,16,80,W-32,k.rd,{s:13,w:700});return}
+    if(o.geen){const hh=(H-66)/3-8;[['D > 0','twee waarden voor t','√D en −√D zijn verschillend.',k.ok],['D = 0','één waarde voor t','√0 en −√0 zijn allebei 0.',k.tb],['D < 0','geen t','Geen vierkant heeft een negatieve oppervlakte.',k.rd]].forEach(([a,b,c,q],i)=>{const y=54+i*(hh+8);VK(ctx,12,y,W-24,hh,k.pp,q,1.8,8);T(ctx,a,24,y+hh/2+5,q,{s:16,w:800,g:null});T(ctx,b,96,y+hh/2-5,k.ink,{s:13,w:800,g:null});WR(ctx,c,96,y+hh/2+12,W-116,k.mu,{s:11.5})});return}
+    const b2=o.b*o.b,D=o.D,lo=Math.min(0,D),hi=Math.max(b2,D,1e-9),neg=lo<0?0:.12,X=v=>24+(W-62)*((v-lo)/(hi-lo)*(1-neg)+neg),y=102,x0=X(0);
+    ctx.globalAlpha=.1;ctx.fillStyle=k.rd;ctx.fillRect(10,y-24,x0-10,48);ctx.globalAlpha=1;PIJL(ctx,10,y,W-8,y,k.ink,1.3,8);Ln(ctx,x0,y-26,x0,y+24,k.ink,1.3);T(ctx,'0',x0,y+38,k.ink,{a:'center',s:11.5,g:null});
+    PIJL(ctx,x0,y-9,X(b2),y-9,k.tb,4,9);PIJL(ctx,X(b2),y+9,X(D),y+9,k.tg,4,10);Ln(ctx,X(b2),y-12,X(b2),y+12,k.mu,1,[2,2]);Ln(ctx,X(D),y-16,X(D),y+22,k.tp,2.6);
+    TR(ctx,[['b²',k.tb],[' = '+kr(b2),k.ink]],12,66,{s:12,w:800});TR(ctx,[...kleur(k,'−4ac'),[' = '+(-4*o.a*o.c>=0?'+':'')+kr(-4*o.a*o.c),k.ink]],W-12,66,{a:'right',s:12,w:800});
+    {const t='D = '+kr(D);ctx.font='800 13px '+FONT;const w=ctx.measureText(t).width/2;let x=Math.max(12+w,Math.min(W-12-w,X(D)));if(Math.abs(x-x0)<w+8)x=x0+(D<0?-1:1)*(w+10);if(x-w<8)x=x0+w+10;T(ctx,t,x,y+39,k.tp,{a:'center',s:13,w:800})}
+    const yb=H-26,r1=y+54,st2=(yb-r1)/3,n=o.t.length;
+    if(!n){doos(ctx,k,W/2,r1+10,Math.min(W-30,240),`D < 0: geen ${o.n}`,k.rd,34);WR(ctx,'Een vierkant met een negatieve oppervlakte bestaat niet. Er is dus geen oplossing in ℝ.',20,r1+72,W-40,k.mu,{s:12});return}
+    doos(ctx,k,W/2,r1,Math.min(130,W*.4),`√D = ${wt(D)}`,k.tp);
+    o.t.forEach((v,i)=>{const x=n===1?W/2:W*(i?.75:.25),ty=r1+st2,xy=r1+2*st2,xs=wortels(o,v),c=xs.length?k.ink:k.rd;Ln(ctx,W/2,r1+28,x,ty,k.ink,1.4);doos(ctx,k,x,ty,Math.min(130,W*.42),`${o.n}${n>1?'₁₂'[i]:''} = ${kr(v)}`,c);
+      if(!xs.length){Ln(ctx,x,ty+28,x,xy,k.rd,1.4,[4,3]);T(ctx,'geen x in ℝ',x,xy+18,k.rd,{a:'center',s:12.5,w:800,g:null})}else xs.forEach((q,j)=>{const m=xs.length,w=Math.min(96,W/(2*2)-6),xx=x+(m>1?(j?1:-1)*(w/2+2):0);Ln(ctx,x,ty+28,xx,xy,k.ink,1.4);doos(ctx,k,xx,xy,w,`x = ${q}`,k.ok)})});
+    T(ctx,o.n==='u'?'x² + 3x = u los je op dezelfde manier op':'t > 0: twee x · t = 0: één x · t < 0: geen x',12,H-8,k.mu,{s:W<370?10.5:11.5,w:700,g:null})});
+  const wortels=(o,v)=>{if(o.n==='u'){const r=KERN.bikwadratisch(1,3,-v);return r.t.map(q=>kr(q))}return v>0?['+'+wt(v),'−'+wt(v)]:v===0?['0']:[]};
+  const all=()=>{const o=st();zet(vb);$('abc').style.display=vb==='eigen'?'':'none';$('mel').textContent=o.fout||'';cA.redraw();cB.redraw();cC.redraw();$('fo').innerHTML=`<b>Stap ${s+1}.</b> ${UIT[s]}`;
+    if(o.geen||o.fout){$('tb').innerHTML='';$('rs').innerHTML=o.fout?o.fout:'Kies een voorbeeld om de letters met getallen te controleren.';return}
+    const {a,b,c,D,t,n}=o,rij=[['D = b² − 4ac',`${h(b)}² − 4 · ${h(a)} · ${h(c)} = ${kr(D)}`]];
+    if(t.length)t.forEach((v,i)=>rij.push([`${n}${t.length>1?'₁₂'[i]:''} = (−b ${t.length>1?'+−'[i]:'±'} √D) / 2a`,`(${kr(-b)} ${i?'−':'+'} ${wt(D)}) / ${h(2*a)} = ${kr(v)}`]));t.forEach(v=>{const w=wortels(o,v);rij.push([n==='u'?`x² + 3x = ${kr(v)}`:`x² = ${kr(v)}`,w.length?w.map(q=>'x = '+q).join(' en '):'geen x in ℝ'])});
+    $('tb').innerHTML=rij.map(r=>`<tr><td style="white-space:normal">${r[0]}</td><td style="white-space:normal">${r[1]}</td></tr>`).join('');
+    $('rs').innerHTML=t.length?'Controle door in te vullen: '+t.map(v=>`${h(a)} · ${h(v)}² + ${h(b)} · ${h(v)} + ${h(c)} = ${kr(a*v*v)} + ${h(b*v)} + ${h(c)} ${Math.abs(v*1000-Math.round(v*1000))<1e-7?'=':'≈'} <b>${kr(Math.round((a*v*v+b*v+c)*1e5)/1e5)}</b>`).join('; ')+'.':`Controle: het laagste of hoogste punt van a${n}² + b${n} + c ligt op −D/4a = ${kr(-D/(4*a))}. Dat is nooit 0 en ligt altijd aan dezelfde kant, dus er is geen oplossing.`};
+  const zet=kiezer('vb',v=>{vb=v;all()});['ia','ib','ic'].forEach(i=>$(i).addEventListener('input',()=>all()));
+  cz.addEventListener('click',e=>{if(!GB)return;const i=Math.floor((e.clientY-cz.getBoundingClientRect().top-GB.y0)/GB.rh);if(i>=0&&i<9)sn.zet(RS[i])});cz.style.cursor='pointer';
+  const lay=split3($('vw3'),$('row3'),$('sph'),$('spv'),$('fs3'),'split3-discriminant');sn=stapper('st',8,v=>{s=v;all()});
+  return {redraw:all,stop:()=>{cA.stop();cB.stop();cC.stop();lay.stop()}};
+}});
+
 /* ================= WATERPASSING: VAN ACHTERBAAK NAAR VOORBAAK ================= */
 mods.push({id:'waterpassing-taw',
 html:`<div class="mod">${CSS3}${CSS3S}${FIG3('Eén slag van een waterpassing met de achterbaak op het gekende punt A, het toestel en de voorbaak op punt B, en de maatlijnen H A, h a, h b en H B','Het traject met alle slagen','Kijkerbeeld op de voorbaak met bovendraad, middendraad en onderdraad','Kijkerbeeld','Eén slag','Traject').replace('fig f3','fig f3 st')}
@@ -4518,6 +4600,9 @@ const vakken=[
   V('merkwaardige-getallen','Merkwaardige getallen op de goniometrische cirkel','De exacte waarden van sin, cos, tan en cotan aflezen als maatlijnen, zonder rekenmachine.','syllabus wiskunde, H14','Been slepen, functie kiezen, factor per factor een uitdrukking uitrekenen',1),
   V('eenheidscirkel','Eenheidscirkel: graden, gon en radialen','Sinus, cosinus en tangens aflezen op de cirkel, met de drie hoekeenheden naast elkaar.','Wiskunde/Goniometrie-A0-LS.pdf, 0_Inleiding.pptx','Hoek verslepen, eenheid kiezen'),
   V('vlakke-sinusregel','Sinusregel in het vlak')]],
+ ['Algebra en analyse',[
+  V('discriminant','Waar komt de discriminant vandaan?','In acht stappen van de vergelijking naar het vierkant (2at + b)² en zo naar D = b² − 4ac.','syllabus wiskunde, bijzondere vergelijkingen','Stappen doorlopen, voorbeeld of eigen a, b en c kiezen',1),
+  V('afgeleide','De afgeleide als helling','De raaklijn als grens van de koorde, met uitvergroting en de grafiek van f′ ernaast.','syllabus wiskunde, H20','A en B over de grafiek slepen, h naar 0 laten lopen',1)]],
  ['De aarde',[
   V('omtrek-aarde','Omtrek van de aarde (Eratosthenes en Al-Biruni)','Hoe een schaduwhoek of een dalingshoek vanaf een berg de straal van de aarde verraadt.','1_1_DeAarde.pptx, 1_2_DeAarde.pptx, berekening omtrek aarde.pdf','Berghoogte en dalingshoek instellen'),
   V('ellipsoide','Van bol naar ellipsoïde','Halve assen a en b, afplatting f en excentriciteit; WGS84, GRS80 en Hayford vergeleken.','1_3_DeAarde.pptx','Afplatting overdrijven met een schuif',1),
