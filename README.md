@@ -20,6 +20,7 @@ De map `huisstijl/` bevat de huisstijl *Ba Vastgoed Landmeten*: HOGENT als basis
 - De bedieningskolom rechts (knoppen, formules, tabel) staat standaard open. Met "Losmaken" klapt ze in tot een strip aan de rechterrand die openschuift als je erover gaat.
 - De projectiepagina's (cilindrisch, azimutaal, kegel) tonen drie gekoppelde aanzichten: 3D, zijaanzicht en kaart. Wat je in één aanzicht versleept, beweegt mee in de andere. De grijze balkjes tussen de vakken zijn versleepbaar (dubbelklik zet terug), het vergrootglas maakt een vak groot en "Volledige breedte" verbergt beide zijbalken.
 - De waterpassing (`#waterpassing-taw`) toont één slag, het traject en het kijkerbeeld. Sleep het toestel: de hoogte van punt B blijft gelijk.
+- De kaarthoek (`#kaarthoek-nieuw-punt`) toont in vier stappen hoe je van de vorige kaarthoek naar die van een nieuw punt gaat, in gon of graden.
 - De familieboom (`#erfrecht`) is klikbaar: een kaart toont het pad en de graad, † zet iemand op overleden. Met Tab, de pijltjes en Enter werkt ze ook zonder muis.
 
 ## Structuur
