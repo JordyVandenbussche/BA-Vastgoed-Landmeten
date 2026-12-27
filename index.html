@@ -338,6 +338,19 @@ const GLOS={
  [/^dB = /,'Afstand dB','De horizontale afstand van het instrument tot baak B. Met dA = dB valt de collimatiefout weg in Δh.'],
  [/^A$/,'Baak A','De achterwaartse baak, op het punt met gekende hoogte.'],
  [/^B$/,'Baak B','De voorwaartse baak, op het punt waarvan je de hoogte zoekt.']],
+'merkwaardige-getallen':[
+[/^Sin-as$/,'Sin-as','De verticale as door O. Hier lees je de sinus af.'],
+ [/^Cos-as$/,'Cos-as','De horizontale as door O. Hier lees je de cosinus af.'],
+ [/^Tan-as$/,'Tan-as','De verticale raaklijn in x = 1. Hier lees je de tangens af op het verlengde van het been.'],
+ [/^Cotan-as$/,'Cotan-as','De horizontale raaklijn in y = 1. Hier lees je de cotangens af op het verlengde van het been.'],
+ [/^sin( .*)?$/,'Sinus','De hoogte van het punt op de cirkel, gemeten op de Sin-as.'],
+ [/^cos( .*)?$/,'Cosinus','De afstand links of rechts van O, gemeten op de Cos-as.'],
+ [/^tan( .*)?$/,'Tangens','sin / cos: het stuk op de Tan-as tot het (verlengde) been.'],
+ [/^cot(an)?( .*)?$/,'Cotangens','cos / sin: het stuk op de Cotan-as tot het (verlengde) been.'],
+ [/^I$/,'Kwadrant I','0–90°: alles is positief.'],
+ [/^II$/,'Kwadrant II','90–180°: enkel de sinus is positief.'],
+ [/^III$/,'Kwadrant III','180–270°: tangens en cotangens zijn positief.'],
+ [/^IV$/,'Kwadrant IV','270–360°: enkel de cosinus is positief.']],
 'eenheidscirkel':[
  [/^I$/,'Kwadrant I','0–90° (0–100 gon): sin, cos en tan zijn positief.'],
  [/^II$/,'Kwadrant II','90–180° (100–200 gon): sin positief, cos en tan negatief.'],
@@ -772,6 +785,7 @@ const SYMS={
  'betrouwbaarheidsinterval':{n:LET.n,μ:LET.mu,σ:LET.sig,s:LET.s,x̄:LET.xs,ν:LET.nu,t:['Factor t','Hoeveel standaardfouten je links en rechts van x̄ neemt als je σ met s schat. Hangt af van ν.'],z:['Factor z','Hoeveel standaardfouten je links en rechts van x̄ neemt als σ gekend is: 1,96 bij 95 %.']},
  'hypothesetest':{'H₀':LET.H0,'H₁':['Alternatieve hypothese H₁','Wat je besluit als de data H₀ niet steunen. In je cursus en in de flowchart heet ze Hₐ.'],α:LET.al,β:['Fout van de tweede soort β','De kans dat je H₀ behoudt terwijl er wel een verschil is.'],p:LET.p,'p-waarde':LET.p,μ:LET.mu,'μ₀':LET.mu0,x̄:LET.xs,σ:LET.sig,n:LET.n,z:['Testwaarde z','Hoeveel standaardfouten x̄ van μ₀ ligt, als σ gekend is.']},
  'regressie':{ŷ:['Voorspelde waarde ŷ','De y-waarde die de regressielijn geeft voor een bepaalde x.'],y:['Afhankelijke variabele y','Wat je wilt voorspellen, hier de prijs.'],x:['Verklarende variabele x','Waarmee je voorspelt, hier de woonoppervlakte.'],a:['Helling a','Hoeveel y verandert als x met 1 toeneemt.'],b:['Intercept b','Het snijpunt met de y-as: de waarde van y als x = 0.'],r:['Correlatiecoëfficiënt r','Sterkte van het lineaire verband, van −1 (perfect dalend) tot 1 (perfect stijgend).'],'r²':['Determinatiecoëfficiënt r²','Het deel van de spreiding in y dat de lijn verklaart, van 0 tot 1.'],RMSE:['Foutenmarge RMSE','Root mean square error: de typische afstand van de punten tot de lijn, in de eenheid van y.'],Σ:LET.som,x̄:LET.xs,ȳ:['Gemiddelde ȳ','Het gemiddelde van alle y-waarden.']},
+ 'merkwaardige-getallen':{_:'O I II III IV',α:['Hoek α','De hoek vanaf de positieve Cos-as, tegen de wijzers van de klok in.'],sin:['Sinus','De hoogte van het punt op de cirkel.'],cos:['Cosinus','De afstand links of rechts van O.'],tan:['Tangens','sin gedeeld door cos.'],cotan:['Cotangens','cos gedeeld door sin.'],sec:['Secans','1 gedeeld door cos.'],cosec:['Cosecans','1 gedeeld door sin.']},
  'eenheidscirkel':{π:LET.pi,sin:['Sinus','De verticale coördinaat van het punt op de eenheidscirkel.'],cos:['Cosinus','De horizontale coördinaat van het punt op de eenheidscirkel.'],tan:['Tangens','sin gedeeld door cos: de helling van de straal.']},
  'hemelbol':{φ:['Breedte φ','De geografische breedte van de waarnemer. Even groot als de hoogte van de hemelpool boven de horizon.'],δ:['Declinatie δ','De hoek van een ster boven (+) of onder (−) de hemelequator.'],h:['Hoogte h','De hoek van de ster boven de horizon. 90° is recht boven je.'],A:['Azimut A','De richting van de ster langs de horizon, vanaf het noorden in wijzerzin.'],t:['Uurhoek t','De hoek van de ster ten westen van de meridiaan. Neemt 15° per uur toe.']},
  'breedte-poolster-zon':{φ:LET.phi,δ:['Declinatie δ','De hoek van de zon boven (+) of onder (−) de hemelequator op die dag.'],h:['Gemeten hoogte h','De hoek van de poolster of de middagzon boven de horizon.'],N:['Dagnummer N','De hoeveelste dag van het jaar het is. In de tekening is N het noorden.']},
@@ -3002,6 +3016,19 @@ const NL=(ctx,x,y,l,c)=>{Ln(ctx,x,y,x,y-l+5,c,1.2);ctx.beginPath();ctx.moveTo(x,
 /* 8. op een smal scherm staan de drie vakken onder elkaar: geef de figuur ook de klasse st */
 const CSS3S=`<style>@container (max-width:600px){.fig.f3.st{height:auto}.st .vw3{grid-template-rows:430px 330px 330px!important;gap:12px}.st .row3{display:contents}.st .sp3,.st .zb,.st .tb3{display:none}}</style>`;
 
+/* 9. pijl met kop en horizontale of verticale maatlijn met schuine streepjes */
+const PIJL=(ctx,x1,y1,x2,y2,c,w=2,kop=9,dash)=>{const l=Math.hypot(x2-x1,y2-y1);if(l<1)return;const h=Math.atan2(y2-y1,x2-x1),s=Math.min(kop,l);Ln(ctx,x1,y1,x2-s*.7*Math.cos(h),y2-s*.7*Math.sin(h),c,w,dash);ctx.beginPath();ctx.moveTo(x2,y2);[.42,-.42].forEach(d=>ctx.lineTo(x2-s*Math.cos(h+d),y2-s*Math.sin(h+d)));ctx.closePath();ctx.fillStyle=c;ctx.fill()};
+const MAAT=(ctx,x1,y1,x2,y2,c,w=1.4)=>{Ln(ctx,x1,y1,x2,y2,c,w);[[x1,y1],[x2,y2]].forEach(([x,y])=>Ln(ctx,x-4,y+4,x+4,y-4,c,w+.4))};
+/* 10. keuzeknoppen: KZ('id',[['waarde','tekst'],…],'naam') in de html, kiezer('id',cb) in init geeft een functie die de gekozen knop markeert */
+const KZ=(id,l,n)=>`<div class="btns" id="${id}" role="group" aria-label="${n}">${l.map(([v,t])=>`<button class="btn" type="button" data-k="${v}">${t}</button>`).join('')}</div>`;
+const kiezer=(id,cb)=>{const el=$(id);el.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)cb(b.dataset.k)});return v=>el.querySelectorAll('[data-k]').forEach(b=>{const a=b.dataset.k===String(v);b.classList.toggle('pri',a);b.setAttribute('aria-pressed',a)})};
+/* 11. tekst over meer regels: geeft de y van de laatste regel terug */
+const WR=(ctx,t,x,y,b,c,o={})=>{let r='';const h=(o.s||13)*1.3;t.split(' ').forEach(w=>{ctx.font=(o.w||600)+' '+(o.s||13)+'px '+FONT;const n=r?r+' '+w:w;if(r&&ctx.measureText(n).width>b){T(ctx,r,x,y,c,o);y+=h;r=w}else r=n});T(ctx,r,x,y,c,o);return y};
+/* 12. vak met afgeronde hoeken */
+const VK=(ctx,x,y,w,h,f,s,d=1.4,r=6)=>{ctx.beginPath();ctx.roundRect(x,y,w,h,r);if(f){ctx.fillStyle=f;ctx.fill()}if(s){ctx.strokeStyle=s;ctx.lineWidth=d;ctx.stroke()}};
+/* 13. keuzeparen: het foute wordt doorstreept. aan = 1 of 0 */
+const CHIP=(ctx,k,x,y,w,t,aan,h=28)=>{VK(ctx,x,y,w,h,aan?k.tint:k.pp,aan?k.tb:k.ln,aan?2:1);T(ctx,t,x+w/2,y+h/2+4,aan?k.tb:k.mu,{a:'center',s:12,w:aan?800:600});if(!aan)Ln(ctx,x+10,y+h/2,x+w-10,y+h/2,k.mu,1.5)};
+
 /* rekenkern: zuivere functies voor alle nieuwe pagina's. Reken nergens opnieuw in een module. Laat de twee markeringen staan. */
 /* kern:start */
 const KERN=(()=>{
@@ -3161,6 +3188,104 @@ function veelhoek(start, vorig, metingen, cirkel = 400) { let P = start, g = vor
 return {COEF, ELL, EPS, FUNCTIES, HOEK_PER_DAG, JAAR, PERIHELIUM, PROJECTIES, R, STERRENDAG_H, baan, bedragen, beeld, bikwadratisch, boom, boven, d2r, declinatie, differentiequotient, doorrekenen, g2r, getal, helmert, hemelpunt, hoekOpKaart, iso, isoInv, kaarthoek, kring, kwadrant, loxodroom, maal, merkwaardig, mod, naarBLH, naarXYZ, nieuwPunt, onder, orthodroom, plaatselijk, plus, slag, treffers, uitPlaatselijk, uitzetten, universeel, vanuit, veelhoek, verdeling, verwanteHoek, vruchtgebruik, zonLengte};
 })();
 /* kern:einde */
+
+/* ================= MERKWAARDIGE-GETALLEN ================= */
+mods.push({id:'merkwaardige-getallen',
+html:`<div class="mod">${CSS3}${CSS3S}<style>.brk{display:inline-grid;grid-template-rows:auto auto;gap:4px;vertical-align:middle}.brk>div{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;padding:3px 0}.brk>div:first-child{border-bottom:2px solid var(--ink);padding-bottom:7px}.brk .btn,.uitdr>.btn{font-size:12.5px;padding:6px 9px;min-height:40px;line-height:1.25;text-align:center}.brk .btn b,.uitdr>.btn b{display:block}.uitdr{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}</style>${FIG3('Goniometrische cirkel met Sin-as, Cos-as, Tan-as en Cotan-as en de merkwaardige getallen als maatlijnen','Eén functiewaarde stap voor stap uitlezen','Tabel met merkwaardige getallen en de tekens per kwadrant','Waarden en tekens','Goniometrische cirkel','Eén factor uitlezen').replace('fig f3','fig f3 st')}
+<aside class="legend"><h2>Merkwaardige getallen op de goniometrische cirkel</h2>
+<p class="lead">Elk merkwaardig getal is een lengte die je op een as kunt aflezen. Je hebt maar twee vragen nodig: is het stuk kort of lang, en aan welke kant van de as ligt het?</p>
+<div class="sec">Functie</div>${KZ('fn',[['sin','sin'],['cos','cos'],['tan','tan'],['cot','cotan']],'Functie')}
+<label class="ctl"><span>Hoek α</span><input type="range" id="hk" min="0" max="15" step="1"><output id="hkv"></output></label>
+<label class="ctl"><span>Andere hoek (°)</span><input type="number" id="inv" step="15" inputmode="numeric" style="font:inherit;padding:8px;min-width:0;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink)"><output></output></label>
+<p class="note" id="mel" role="status" style="margin:0 0 8px"></p>
+${STAP('st',5)}
+${LAYN([['sin','sin',1],['cos','cos',1],['tan','tan',1],['cot','cotan',1],['hulp','hulplijnen',1]])}
+<div class="result" id="fo" aria-live="polite"></div>
+<div class="sec">Een uitdrukking uitrekenen</div>${KZ('ex',[['0','geen'],['1','voorbeeld 1, α = 60°'],['2','voorbeeld 2, α = 30°']],'Uitdrukking')}
+<div id="ui"></div>
+<div class="result" id="rs"></div>
+<details class="afl"><summary>Waar komen √2/2 en √3/2 vandaan? (aanvulling)</summary><p><b>45°:</b> de twee rechthoekszijden zijn even lang. Dus x² + x² = 1, x² = 1/2 en x = √2/2.</p><p><b>60°:</b> halveer een gelijkzijdige driehoek met zijde 1. De korte zijde is 1/2, de hoogte is √(1 − 1/4) = √3/2.</p><p><b>tan en cotan:</b> deel de twee door elkaar. tan 30° = (1/2) / (√3/2) = 1/√3 = √3/3 en tan 60° = (√3/2) / (1/2) = √3.</p></details>
+<ol class="steps"><li style="--c:var(--ink)"><b>1. Teken het been</b>Trek eerst veelvouden van 360° af.</li><li style="--c:var(--tk-blauw)"><b>2. Ga naar de as</b>sin of cos: loodlijn naar de as. tan of cotan: verleng het been tot de as, zo nodig door O heen.</li><li style="--c:var(--tk-oranje)"><b>3. Kort of lang?</b>Kies tussen de twee kandidaten.</li><li style="--c:var(--tk-rood)"><b>4. Lees het teken af</b>Kijk aan welke kant van de as het stuk ligt.</li><li style="--c:var(--tk-groen)"><b>5. Zet de waarde in een kader</b>sec = 1/cos en cosec = 1/sin.</li></ol>
+<p class="note"><b>Bediening:</b> sleep het been, of gebruik de schuif met de pijltjestoetsen. Klik op een cel in de tabel of op een kwadrant. In een uitdrukking klik je de factoren één voor één aan.<br><b>Beperkingen:</b> enkel de 16 merkwaardige hoeken, dus veelvouden van 30° en 45°.<br><b>Bron:</b> eigen tekening "Merkwaardige getallen"; syllabus wiskunde, H14.</p></aside></div>`,
+init(){
+  const HK=[0,30,45,60,90,120,135,150,180,210,225,240,270,300,315,330],NM={sin:'sin',cos:'cos',tan:'tan',cot:'cotan'},M=KERN.merkwaardig,RM=['I','II','III','IV'],OMG={'1/2':'2','√2/2':'√2','√3/2':'2/√3','1':'1'},KW={'0':'0','1/2':'1/4','√2/2':'1/2','√3/2':'3/4','1':'1'};
+  const los=t=>t.replace('−',''),red=v=>KERN.mod(v,360);
+  /* [tekst, functie, hoek, omgekeerde?] */
+  const EX={1:{t:[['sin(90° − α)','sin',30],['cos(90° + α)','cos',150],['tan(180° − α)','tan',120]],n:[['cot(180° + α)','cot',240],['tan(810° − α)','tan',750],['sec(90° − α)','cos',30,'sec']],
+      uit:'Teller: 1/2 · (−√3/2) · (−√3) = 3/4<br>Noemer: √3/3 · √3/3 · 2/√3 = 2√3/9<br>Deling: 3/4 · 9/(2√3) = <b>9√3/8</b>',extra:'Vereenvoudigd is de uitdrukking sin⁵α / cos²α. Voor α = 60°: (√3/2)⁵ / (1/2)² = (9√3/32) · 4 = 9√3/8. Dat klopt.'},
+    2:{t:[['tan(90° + α)','tan',120],['sin(90° − α)','sin',60],['cot(180° + α)','cot',210]],n:[['cos(90° − α)','cos',60],['cosec(1530° + α)','sin',1560,'cosec']],p:[['sin(−α)','sin',-30]],
+      uit:'Teller: (−√3) · √3/2 · √3 = −3√3/2<br>Noemer: 1/2 · 2/√3 = √3/3<br>Deling: −3√3/2 · √3 = −9/2<br>Plus sin(−α): −9/2 − 1/2 = <b>−5</b>'}};
+  const alle=e=>[...e.t,...e.n,...(e.p||[])];
+  let raw=210,fn='tan',ex=0,fac=-1,gezien=new Set(),stap=4,inv='',G=null,GC=null,sn=null;
+  const kl=(k,f)=>({sin:k.tr,cos:k.tb,tan:k.tg,cot:k.tm})[f];
+  const st=()=>{const a=red(raw),r=KERN.verwanteHoek(a),q=KERN.kwadrant(a),m=M(fn,a),bestaat=!Number.isNaN(m.waarde);return {a,r,q,m,bestaat,x:Math.cos(a*d2r),y:Math.sin(a*d2r),t:los(m.tekst)}};
+  const omg=(t)=>(t[0]==='−'?'−':'')+OMG[los(t)];
+  const stappen=o=>{const kort=fn==='sin'||fn==='cos'?['1/2','√3/2']:['√3/3','√3'],n=NM[fn],draai=Math.floor(raw/360),as={sin:'Sin-as',cos:'Cos-as',tan:'Tan-as',cot:'Cotan-as'}[fn],door=fn==='tan'?o.x<-1e-9:o.y<-1e-9;
+    const s1=(draai?`${nl(raw,0)}° ${draai>0?'−':'+'} ${Math.abs(draai)} · 360° = ${o.a}°. `:'')+(o.q?`${o.a}° ligt in kwadrant ${RM[o.q-1]}.`:`${o.a}° ligt op een as.`);
+    const s2=fn==='sin'||fn==='cos'?`${n}: loodlijn naar de ${as}.`:o.bestaat?`${n}: verleng het been ${door?'door O ':''}tot de ${as}.`:`${n}: het been is evenwijdig met de ${as}. Er is geen snijpunt.`;
+    const s3=!o.bestaat?'Dus geen stuk om af te lezen.':o.t==='0'?'Het stuk heeft lengte 0.':o.r===45?`Bij 45° is er maar één kandidaat: ${o.t}.`:o.t==='1'?'Het punt ligt op de as zelf: 1.':`${kort[0]} of ${kort[1]}? Het ${o.t===kort[0]?'korte':'lange'}: ${o.t}.`;
+    const pos=o.m.waarde>0,s4=!o.bestaat||o.t==='0'?'Geen teken nodig.':(fn==='sin'||fn==='tan'?(pos?'Boven':'Onder')+' de Cos-as':(pos?'Rechts':'Links')+' van de Sin-as')+`: ${pos?'positief':'negatief'}.`;
+    return [s1,s2,s3,s4]};
+  const uitk=o=>{const b=`${NM[fn]} ${nl(raw,0)}° = ${o.m.tekst}`;if(!o.bestaat)return `${NM[fn]} ${nl(raw,0)}° bestaat niet`;return b};
+  /* vak A */
+  const cv=$('cv3');
+  const cA=setupCanvas(cv,(ctx,W,H)=>{const k=K(),o=st(),sm=W<560;ctx.clearRect(0,0,W,H);P2.title(ctx,k,'Goniometrische cirkel',sm?'sleep het been':'sleep het been: het klikt vast op de merkwaardige hoeken');G=null;if(H<240||W<260)return;
+    const U=Math.min((W-20)/(sm?4.05:4.75),(H-66)/3.92),cx=W/2-(sm?.02:.1)*U,cy=54+2.0*U+(H-66-3.92*U)/2,X=x=>cx+x*U,Y=y=>cy-y*U,L=sm?-1.95:-2.1,Rr=sm?2.08:2.45,al=(f,cb)=>{ctx.globalAlpha=f===fn?1:.35;cb();ctx.globalAlpha=1};G={cx,cy,U};const fs=Math.max(10,Math.min(13,U*.115));
+    Ln(ctx,X(L),cy,X(Rr),cy,k.tb,1.8);Ln(ctx,cx,Y(1.95),cx,Y(-1.85),k.tr,1.8);Ln(ctx,X(1),Y(1.95),X(1),Y(-1.85),k.tg,1.8);Ln(ctx,X(L),Y(1),X(Rr),Y(1),k.tm,1.8);
+    Dot(ctx,cx,cy,U,null,k.ink,1.6);const w3=Math.sqrt(3);
+    [[w3,1],[1,1],[1,w3]].forEach(([x,y])=>Ln(ctx,cx,cy,X(x),Y(y),k.ink,1));HK.filter(a=>a>90&&a%90).forEach(a=>Ln(ctx,cx,cy,X(Math.cos(a*d2r)),Y(Math.sin(a*d2r)),k.ln,1));
+    const S=[[.5,'1/2',30],[Math.SQRT1_2,'√2/2',45],[w3/2,'√3/2',60],[1,'1',90]],TT=[[w3/3,'√3/3',30],[1,'1',45],[w3,'√3',60]];
+    if(on('hulp'))S.slice(0,3).forEach(([s])=>{const c=Math.sqrt(1-s*s);if(on('sin'))al('sin',()=>Ln(ctx,X(c),Y(s),cx,Y(s),k.tr,.8));if(on('cos'))al('cos',()=>Ln(ctx,X(c),Y(s),X(c),cy,k.tb,.8))});
+    [[30,.27],[45,.41],[60,.55],[90,.69]].forEach(([a,r])=>{ctx.beginPath();ctx.arc(cx,cy,r*U,-a*d2r,0);ctx.strokeStyle=k.ink;ctx.lineWidth=1;ctx.stroke();Dot(ctx,cx+r*U,cy,2,k.ink);Dot(ctx,X(r*Math.cos(a*d2r)),Y(r*Math.sin(a*d2r)),2,k.ink);if(U>84){const h=(a-(a===90?9:7))*d2r,lx=X(r*Math.cos(h)),ly=Y(r*Math.sin(h));ctx.fillStyle=k.pp;ctx.fillRect(lx-10,ly-6,20,11);T(ctx,a+'°',lx,ly+3,k.ink,{s:9.5,w:700,a:'center'})}});
+    const vert=(t,x,y,c,w)=>{ctx.save();ctx.translate(x,y);ctx.rotate(-Math.PI/2);ctx.font=`${w} ${fs}px ${FONT}`;const b=ctx.measureText(t).width,ga=ctx.globalAlpha;ctx.globalAlpha=1;ctx.fillStyle=k.pp;ctx.fillRect(-b/2-2,-fs*.55,b+4,fs*1.1);ctx.globalAlpha=ga;T(ctx,t,0,fs*.36,c,{a:'center',s:fs,w,g:null});ctx.restore()},hor=(t,x,y,c,w)=>{ctx.font=`${w} ${fs}px ${FONT}`;const b=ctx.measureText(t).width,ga=ctx.globalAlpha;ctx.globalAlpha=1;ctx.fillStyle=k.pp;ctx.fillRect(x-b/2-2,y-fs*.55,b+4,fs*1.1);ctx.globalAlpha=ga;T(ctx,t,x,y+fs*.36,c,{a:'center',s:fs,w,g:null})};
+    const maat=(f,l,p)=>{if(!on(f))return;al(f,()=>l.forEach(([q,t],i)=>{const z=f===fn&&o.t===t,c=kl(k,f),w=z?3.2:1.3,r=z?4:2.6,pos=p(i);if(f==='sin'||f==='tan'){const x=X(pos);if(on('hulp'))Ln(ctx,x,Y(q),X(f==='sin'?0:1),Y(q),c,.7);Ln(ctx,x,cy,x,Y(q),c,w);Dot(ctx,x,cy,r,c);Dot(ctx,x,Y(q),r,c);if(!sm||f===fn)vert(t,x,f==='tan'?Y(q*(i===2?.68:.5)):Y(q*.5),c,z?800:700)}else{const y=Y(pos);if(on('hulp'))Ln(ctx,X(q),y,X(q),Y(f==='cos'?0:1),c,.7);Ln(ctx,cx,y,X(q),y,c,w);Dot(ctx,cx,y,r,c);Dot(ctx,X(q),y,r,c);if(!sm||f===fn)hor(t,X(q*.5),y,c,z?800:700)}}))};
+    maat('sin',S,i=>-(.14+.235*i));maat('cos',S,i=>-(.16+.19*i));maat('tan',TT,i=>1+.2+.24*i);maat('cot',TT,i=>1+.16+.19*i);
+    /* gekozen been */
+    const px=X(o.x),py=Y(o.y),c=kl(k,fn);
+    if(stap>0){if(fn==='sin'){Ln(ctx,px,py,cx,py,c,1.8,[5,4]);Ln(ctx,cx,cy,cx,py,c,5)}else if(fn==='cos'){Ln(ctx,px,py,px,cy,c,1.8,[5,4]);Ln(ctx,cx,cy,px,cy,c,5)}else if(o.bestaat){const v=o.m.waarde,ex=fn==='tan'?[1,v]:[v,1];Ln(ctx,cx,cy,X(ex[0]),Y(ex[1]),k.ink,2,[6,4]);fn==='tan'?Ln(ctx,X(1),cy,X(1),Y(v),c,5):Ln(ctx,cx,Y(1),X(v),Y(1),c,5);Dot(ctx,X(ex[0]),Y(ex[1]),4,c)}}
+    Ln(ctx,cx,cy,px,py,k.ink,3);Dot(ctx,cx,cy,3,k.ink);Dot(ctx,px,py,8,k.tb,k.pp,2);
+    const nx=X(o.x*1.17),ny=Y(o.y*1.15)+4;P2.lab(ctx,k,nx,ny,o.a+'°',k.tb,o.x<-.3?'right':o.x>.3?'left':'center');
+    const as=[['Cos-as',X(L)+2,cy-6,k.tb],['Sin-as',cx+6,Y(-1.8),k.tr],['Tan-as',X(1)+6,Y(-1.8),k.tg],['Cotan-as',X(L)+2,Y(1)-6,k.tm]];as.forEach(([t,x,y,c])=>T(ctx,t,x,y,c,{s:12,w:700}));
+    T(ctx,'1',X(1)+5,cy+13,k.ink,{s:11,w:700});T(ctx,'−1',X(-1)-4,cy+13,k.ink,{s:11,w:700,a:'right'});T(ctx,'0',cx-5,cy+13,k.ink,{s:11,w:700,a:'right'});T(ctx,'1',cx-5,Y(1)-5,k.ink,{s:11,w:700,a:'right'});T(ctx,'−1',cx-5,Y(-1)+13,k.ink,{s:11,w:700,a:'right'});
+    [['I',sm?1.95:2.25,.45],['II',-1.45,.5],['III',-1.45,-.8],['IV',sm?1.6:2.0,-.8]].forEach(([t,x,y],i)=>T(ctx,t,X(x),Y(y),o.q===i+1?k.ink:k.mu,{s:15,w:800,a:'center'}))});
+  /* vak B */
+  const cB=setupCanvas($('cvz'),(ctx,W,H)=>{const k=K(),o=st(),c=kl(k,fn);ctx.clearRect(0,0,W,H);P2.title(ctx,k,'Eén factor uitlezen',`${NM[fn]} ${nl(raw,0)}°`);if(H<200||W<240)return;
+    const bw=W*.46,ry=fn==='tan'&&o.r===60?1.8:1.25,rx=fn==='cot'&&o.r===60?1.8:1.2,U=Math.min((bw-14)/(rx+Math.max(1.12,rx===1.8?1.8:1.2)),(H-90)/(2*ry)),cx=10+U*rx,cy=52+(H-74)/2,X=x=>cx+x*U,Y=y=>cy-y*U,px=X(o.x),py=Y(o.y);
+    Ln(ctx,X(-rx),cy,X(1.2),cy,k.tb,1.3);Ln(ctx,cx,Y(ry),cx,Y(-ry),k.tr,1.3);if(fn==='tan')Ln(ctx,X(1),Y(ry),X(1),Y(-ry),k.tg,1.6);if(fn==='cot')Ln(ctx,X(-rx),Y(1),X(Math.max(1.2,rx)),Y(1),k.tm,1.6);Dot(ctx,cx,cy,U,null,k.ink,1.3);
+    if(o.a){ctx.beginPath();ctx.arc(cx,cy,U*.26,0,-o.a*d2r,true);ctx.strokeStyle=k.ink;ctx.lineWidth=1.4;ctx.stroke()}
+    if(stap>0){if(fn==='sin'){Ln(ctx,px,py,cx,py,c,1.8,[5,4]);Ln(ctx,cx,cy,cx,py,c,5)}else if(fn==='cos'){Ln(ctx,px,py,px,cy,c,1.8,[5,4]);Ln(ctx,cx,cy,px,cy,c,5)}else if(o.bestaat){const v=o.m.waarde,e=fn==='tan'?[1,v]:[v,1];Ln(ctx,cx,cy,X(e[0]),Y(e[1]),k.ink,1.8,[5,4]);fn==='tan'?Ln(ctx,X(1),cy,X(1),Y(v),c,5):Ln(ctx,cx,Y(1),X(v),Y(1),c,5);Dot(ctx,X(e[0]),Y(e[1]),4,c)}}
+    Ln(ctx,cx,cy,px,py,k.ink,2.6);Dot(ctx,px,py,6,k.tb,k.pp,1.5);
+    const x0=W*.5+8,s=stappen(o),fs=W<380?11.5:12.5;let y=68;s.forEach((t,i)=>{if(i>stap)return;const a=i===stap;Dot(ctx,x0+9,y-4,9,a?k.tb:k.tint);T(ctx,String(i+1),x0+9,y,a?k.pp:k.tb,{a:'center',s:11,w:800,g:null});y=WR(ctx,t,x0+25,y,W-x0-33,i===2?c:k.ink,{s:fs,w:i===2?800:600})+fs*1.3+7});
+    if(stap===4){const u=uitk(o),bh=inv&&o.bestaat?54:34,by=Math.min(H-bh-8,Math.max(y-8,H-bh-14));VK(ctx,x0,by,W-x0-10,bh,k.pp,c,2);const m=x0+(W-x0-10)/2;T(ctx,u,m,by+22,c,{a:'center',s:W<380?12:14,w:800});if(inv&&o.bestaat)T(ctx,`${inv} ${nl(raw,0)}° = ${omg(o.m.tekst)}`,m,by+43,k.ink,{a:'center',s:W<380?12:14,w:800})}});
+  /* vak C */
+  const ct=$('cvt');
+  const cC=setupCanvas(ct,(ctx,W,H)=>{const k=K(),o=st(),F=['sin','cos','tan','cot'];ctx.clearRect(0,0,W,H);P2.title(ctx,k,'Waarden en tekens',W>230?'klik op een cel of een kwadrant':'');GC=null;if(H<230||W<230)return;
+    const x0=12,b=W-24,kw=b/5,y0=50,ch=Math.min(74,H*.23),rh=(H-y0-ch-38)/6,R=[0,30,45,60,90];GC={x0,kw,y0,rh,R,F,kx:b/4,ky:H-ch-8,ch};
+    ['α',...F.map(f=>NM[f])].forEach((t,i)=>T(ctx,t,x0+kw*(i+.5),y0+rh*.66,i?kl(k,F[i-1]):k.ink,{a:'center',s:13,w:800}));
+    R.forEach((a,j)=>{const y=y0+rh*(j+1);Ln(ctx,x0,y,x0+b,y,k.ln,1);[a+'°',...F.map(f=>M(f,a).tekst)].forEach((t,i)=>{const z=i&&F[i-1]===fn&&a===o.r;if(z)VK(ctx,x0+kw*i+3,y+2,kw-6,rh-4,k.tint,kl(k,fn),2,5);T(ctx,t==='bestaat niet'?'–':t,x0+kw*(i+.5),y+rh*.5+5,i?kl(k,F[i-1]):k.ink,{a:'center',s:13,w:z?800:600,g:null})})});
+    T(ctx,'Teken per kwadrant',x0,H-ch-15,k.ink,{s:12,w:800});
+    RM.forEach((t,q)=>{const x=x0+q*b/4,y=H-ch-8,w=b/4-6,z=o.q===q+1,a=q*90+45;VK(ctx,x,y,w,ch,z?k.tint:k.pp,z?k.tb:k.ln,z?2:1);T(ctx,t,x+7,y+16,k.mu,{s:12.5,w:800});F.forEach((f,i)=>T(ctx,`${f} ${M(f,a).waarde>0?'+':'−'}`,x+(i%2?w/2+2:7),y+ch*.56+(i>1?ch*.3:0),kl(k,f),{s:Math.min(11.5,w/7.4),w:700}))})});
+  const all=()=>{const o=st();zetfn(fn);zetex(ex);const i=HK.indexOf(o.a);$('hk').value=i;$('hkv').textContent=o.a+'°';if(document.activeElement!==$('inv'))$('inv').value=raw;cA.redraw();cB.redraw();cC.redraw();
+    const c=KW[los(M('cos',o.a).tekst)],s=KW[los(M('sin',o.a).tekst)];
+    $('fo').innerHTML=`<b>${uitk(o)}</b>${inv?`<br><b>${inv} ${nl(raw,0)}° = 1 / ${o.m.tekst} = ${omg(o.m.tekst)}</b>`:''}<br>${stappen(o)[stap>3?3:stap]}`;
+    const t=M('sin',o.a).tekst,u=M('cos',o.a).tekst,h=v=>v[0]==='−'?`(${v})`:v;
+    $('rs').innerHTML=`Controle met Pythagoras: sin² + cos² = ${h(t)}² + ${h(u)}² = ${s} + ${c} = <b>1</b>.`+(o.bestaat&&(fn==='tan'||fn==='cot')?` En ${NM[fn]} = ${fn==='tan'?'sin / cos':'cos / sin'} = ${fn==='tan'?`(${t}) / (${u})`:`(${u}) / (${t})`} = <b>${o.m.tekst}</b>.`:'');
+    const e=EX[ex];if(!e){$('ui').innerHTML='';return}const l=alle(e),kn=(f)=>{const n=l.indexOf(f),v=M(f[1],f[2]).tekst;return `<button class="btn${n===fac?' pri':''}" type="button" data-f="${n}" aria-pressed="${n===fac}">${f[0]}<b>${gezien.has(n)?f[3]?omg(v):v:'?'}</b></button>`},klaar=gezien.size===l.length;
+    $('ui').innerHTML=`<div class="uitdr"><div class="brk"><div>${e.t.map(kn).join('<span>·</span>')}</div><div>${e.n.map(kn).join('<span>·</span>')}</div></div>${e.p?'<b>+</b>'+e.p.map(kn).join(''):''}</div><div class="result">${klaar?e.uit+(e.extra?`<br>${e.extra}`:''):`Klik de factoren aan: nog ${l.length-gezien.size} van ${l.length} te gaan.`}</div>`};
+  const on=lagen(['sin','cos','tan','cot','hulp'],()=>all());
+  const vrij=()=>{inv='';fac=-1;$('mel').textContent=''},zetfn=kiezer('fn',v=>{vrij();fn=v;all()}),zetex=kiezer('ex',v=>{ex=+v;vrij();gezien=new Set();if(ex)factor(0);else all()});
+  const factor=n=>{const f=alle(EX[ex])[n];fac=n;[,fn,raw]=f;inv=f[3]||'';gezien.add(n);$('mel').textContent='';sn.zet(4)};
+  $('ui').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){const n=b.dataset.f;factor(+n);$('ui').querySelector(`[data-f="${n}"]`)?.focus()}});
+  $('hk').addEventListener('input',()=>{vrij();raw=HK[+$('hk').value];all()});
+  $('inv').addEventListener('input',()=>{const v=parseFloat($('inv').value);if(!isFinite(v))return;if(Math.abs(v)>36000||!HK.includes(red(v))){$('mel').textContent=`${$('inv').value}° is geen merkwaardige hoek. Kies een veelvoud van 30° of 45°.`;return}vrij();raw=v;all()});
+  const dicht=(x,y)=>{const h=KERN.mod(Math.atan2(G.cy-y,x-G.cx)/d2r,360);return HK.reduce((p,q)=>{const d=v=>Math.min(Math.abs(v-h),360-Math.abs(v-h));return d(q)<d(p)?q:p})};
+  const gp=()=>{const o=st();return G?[[G.cx+G.U*o.x,G.cy-G.U*o.y,'p',26]]:[]};
+  P2.drag(cv,gp,(d,x,y)=>{if(!G)return;const h=dicht(x,y);if(h!==red(raw)||h!==raw){vrij();raw=h;all()}});vinger(cv,gp);
+  const plek=e=>{const r=ct.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,g=GC;if(!g)return;if(y>=g.ky&&y<g.ky+g.ch){const q=Math.floor((x-g.x0)/g.kx);if(q>=0&&q<4){const r=st().r%90||45;return {a:[r,180-r,180+r,360-r][q],f:fn}}}const i=Math.floor((x-g.x0)/g.kw),j=Math.floor((y-g.y0)/g.rh)-1;if(i>0&&i<5&&j>=0&&j<5)return {a:g.R[j],f:g.F[i-1]}};
+  ct.addEventListener('click',e=>{const p=plek(e);if(p){vrij();raw=p.a;fn=p.f;all()}});ct.addEventListener('pointermove',e=>{if(!ct._overTerm)ct.style.cursor=plek(e)?'pointer':''});
+  const lay=split3($('vw3'),$('row3'),$('sph'),$('spv'),$('fs3'),'split3-merkwaardige-getallen');sn=stapper('st',5,s=>{stap=s;all()},4);
+  return {redraw:all,stop:()=>{cA.stop();cB.stop();cC.stop();lay.stop()}};
+}});
 
 /* ================= WATERPASSING: VAN ACHTERBAAK NAAR VOORBAAK ================= */
 mods.push({id:'waterpassing-taw',
@@ -4390,6 +4515,7 @@ const V=(id,t,d,bron,i,ster)=>({id,t,d,bron,i,ster});
 const vakken=[
 {id:'wetenschappelijke-context',t:'Wetenschappelijke context',naam:'Wetenschappelijke context van de landmeetkunde',sub:'Geodesie, astronomie, cartografie en boldriehoeksmeetkunde. Het meest visuele vak: bijna elk hoofdstuk draait om een bol, een ellips of een projectie.',groepen:[
  ['Goniometrie',[
+  V('merkwaardige-getallen','Merkwaardige getallen op de goniometrische cirkel','De exacte waarden van sin, cos, tan en cotan aflezen als maatlijnen, zonder rekenmachine.','syllabus wiskunde, H14','Been slepen, functie kiezen, factor per factor een uitdrukking uitrekenen',1),
   V('eenheidscirkel','Eenheidscirkel: graden, gon en radialen','Sinus, cosinus en tangens aflezen op de cirkel, met de drie hoekeenheden naast elkaar.','Wiskunde/Goniometrie-A0-LS.pdf, 0_Inleiding.pptx','Hoek verslepen, eenheid kiezen'),
   V('vlakke-sinusregel','Sinusregel in het vlak')]],
  ['De aarde',[
