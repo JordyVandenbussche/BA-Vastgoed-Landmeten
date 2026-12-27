@@ -373,6 +373,23 @@ const GLOS={
  [/^top$/,'Top','f′ gaat van positief naar negatief: f stijgt en daalt daarna.'],
  [/^dal$/,'Dal','f′ gaat van negatief naar positief: f daalt en stijgt daarna.'],
  [/^geen top of dal$/,'Geen top of dal','f′ is 0 maar wisselt niet van teken: f blijft stijgen.']],
+'spiegels':[
+[/^F$/,'Brandpunt F','Stralen evenwijdig met de hoofdas gaan na terugkaatsing door F, of lijken ervan te komen.'],
+ [/^M$/,'Krommingsmiddelpunt M','Het middelpunt van de bol waar de spiegel een stukje van is.'],
+ [/^O$/,'Spiegelmiddelpunt O','Het punt waar de hoofdas de spiegel snijdt.'],
+ [/^h$/,'Hoofdas h','De rechte door M en O.'],
+ [/^I$/,'Invalspunt I','Het punt waar de straal de spiegel raakt.'],
+ [/^î/,'Invalshoek î','De hoek tussen de invallende straal en de normaal.'],
+ [/^t̂/,'Terugkaatsingshoek t̂','De hoek tussen de teruggekaatste straal en de normaal.'],
+ [/^normaal/,'Normaal n','Staat loodrecht op de spiegel. Bij een bolle of holle spiegel is dat de straal IM.'],
+ [/^v = /,'Voorwerpsafstand v','De afstand van O tot het voorwerp.'],
+ [/^b = /,'Beeldsafstand b','De afstand van O tot het beeld. Negatief: het beeld ligt achter de spiegel.'],
+ [/^G = /,'Vergroting G','Hoeveel keer het beeld groter is. Negatief: omgekeerd.'],
+ [/^f = /,'Brandpuntsafstand f','De helft van de kromtestraal: f = r/2.'],
+ [/^r = /,'Kromtestraal r','De straal van de bol waar de spiegel een stukje van is.'],
+ [/^voorwerp$/,'Voorwerp','Wat je voor de spiegel zet.'],
+ [/^beeld$/,'Beeld','Waar de stralen (of hun verlengden) elkaar snijden.'],
+ [/^[123] ·/,'Karakteristieke straal','Een straal waarvan je de weg na terugkaatsing vooraf kent. Twee volstaan, de derde is een controle.']],
 'eenheidscirkel':[
  [/^I$/,'Kwadrant I','0–90° (0–100 gon): sin, cos en tan zijn positief.'],
  [/^II$/,'Kwadrant II','90–180° (100–200 gon): sin positief, cos en tan negatief.'],
@@ -810,6 +827,7 @@ const SYMS={
  'merkwaardige-getallen':{_:'O I II III IV',α:['Hoek α','De hoek vanaf de positieve Cos-as, tegen de wijzers van de klok in.'],sin:['Sinus','De hoogte van het punt op de cirkel.'],cos:['Cosinus','De afstand links of rechts van O.'],tan:['Tangens','sin gedeeld door cos.'],cotan:['Cotangens','cos gedeeld door sin.'],sec:['Secans','1 gedeeld door cos.'],cosec:['Cosecans','1 gedeeld door sin.']},
  'discriminant':{_:'a b c t x u',D:['Discriminant D','b² − 4ac: de oppervlakte van het hele vierkant.']},
  'afgeleide':{_:'A B x y a h',f:['Functie f','De functie waarvan je de helling zoekt.']},
+ 'spiegels':{_:'F M O I h n',v:['Voorwerpsafstand v','De afstand van O tot het voorwerp.'],b:['Beeldsafstand b','De afstand van O tot het beeld.'],f:['Brandpuntsafstand f','De helft van de kromtestraal.'],r:['Kromtestraal r','De straal van de bol.'],G:['Vergroting G','Grootte van het beeld gedeeld door die van het voorwerp.']},
  'eenheidscirkel':{π:LET.pi,sin:['Sinus','De verticale coördinaat van het punt op de eenheidscirkel.'],cos:['Cosinus','De horizontale coördinaat van het punt op de eenheidscirkel.'],tan:['Tangens','sin gedeeld door cos: de helling van de straal.']},
  'hemelbol':{φ:['Breedte φ','De geografische breedte van de waarnemer. Even groot als de hoogte van de hemelpool boven de horizon.'],δ:['Declinatie δ','De hoek van een ster boven (+) of onder (−) de hemelequator.'],h:['Hoogte h','De hoek van de ster boven de horizon. 90° is recht boven je.'],A:['Azimut A','De richting van de ster langs de horizon, vanaf het noorden in wijzerzin.'],t:['Uurhoek t','De hoek van de ster ten westen van de meridiaan. Neemt 15° per uur toe.']},
  'breedte-poolster-zon':{φ:LET.phi,δ:['Declinatie δ','De hoek van de zon boven (+) of onder (−) de hemelequator op die dag.'],h:['Gemeten hoogte h','De hoek van de poolster of de middagzon boven de horizon.'],N:['Dagnummer N','De hoeveelste dag van het jaar het is. In de tekening is N het noorden.']},
@@ -3053,6 +3071,20 @@ const VK=(ctx,x,y,w,h,f,s,d=1.4,r=6)=>{ctx.beginPath();ctx.roundRect(x,y,w,h,r);
 /* 13. keuzeparen: het foute wordt doorstreept. aan = 1 of 0 */
 const CHIP=(ctx,k,x,y,w,t,aan,h=28)=>{VK(ctx,x,y,w,h,aan?k.tint:k.pp,aan?k.tb:k.ln,aan?2:1);T(ctx,t,x+w/2,y+h/2+4,aan?k.tb:k.mu,{a:'center',s:12,w:aan?800:600});if(!aan)Ln(ctx,x+10,y+h/2,x+w-10,y+h/2,k.mu,1.5)};
 
+/* 14. beeldconstructie voor spiegels en lenzen. x = afstand tot O aan de kant van het voorwerp; ξ = afstand aan de kant waar het licht vertrekt (spiegel: x = ξ, lens: x = −ξ).
+   Geeft de regels terug met wat er niet getekend kan worden. */
+const STRALEN=(ctx,k,{X,Y,v,f,y,lens,xm,ym})=>{const {b,G}=KERN.beeld(v,f),z=KERN.treffers(v,f,y),s=lens?-1:1,mel=[],D=[3,4],virt=isFinite(b)&&b<0;
+  const kop=(x1,y1,x2,y2,c,t)=>{const p=[X(x1),Y(y1)],q=[X(x2),Y(y2)],l=Math.hypot(q[0]-p[0],q[1]-p[1]);if(l<46)return;const m=[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t];PIJL(ctx,m[0]-(q[0]-p[0])/l*9,m[1]-(q[1]-p[1])/l*9,m[0]+(q[0]-p[0])/l*2,m[1]+(q[1]-p[1])/l*2,c,2,11)};
+  const st=(c,yh,m,mik)=>{const L=(a,b,p,q,w=2.2,d)=>Ln(ctx,X(a),Y(b),X(p),Y(q),c,w,d);if(Math.abs(yh)>60*ym)return false;
+    if(mik!==null){if(mik>v)L(mik,0,v,y,1.3,D);else if(mik<0)L(0,yh,mik,0,1.3,D)}
+    L(v,y,0,yh);kop(v,y,0,yh,c,.42);L(0,yh,s*xm,yh+m*xm);{const e=Math.min(xm,Math.abs(m)>1e-9?Math.max(.2*xm,(ym-Math.sign(m)*yh)/Math.abs(m)):xm);if(Math.abs(yh)<ym)kop(0,yh,s*e,yh+m*e,c,lens?.42:.3)}
+    if(virt)L(0,yh,s*b,yh+m*b,1.3,D);return Math.abs(yh)<=ym};
+  if(!st(k.tb,z.evenwijdig,-y/f,null))mel.push('straal 1 valt buiten het vak');
+  if(v===f)mel.push('straal 2 valt weg');else if(!st(k.tg,z.doorBrandpunt,0,f))mel.push(`straal 2 raakt de ${lens?'lens':'spiegel'} buiten het vak`);
+  if(lens)st(k.to,0,-y/v,null);else if(v===2*f)mel.push('straal 3 valt weg: het voorwerp staat in M');else if(!st(k.to,z.doorM,y/(v-2*f),2*f))mel.push('straal 3 raakt de spiegel buiten het vak');
+  return {b,G,mel}};
+const SOORT=s=>s==='op oneindig'?null:s.split(', ');
+
 /* rekenkern: zuivere functies voor alle nieuwe pagina's. Reken nergens opnieuw in een module. Laat de twee markeringen staan. */
 /* kern:start */
 const KERN=(()=>{
@@ -3455,6 +3487,87 @@ init(){
   P2.drag(cv,gp,(d,x)=>{if(!G)return;const v=G.inv(x);if(d==='a')a=grens(v);else{sp.stop();hw=Math.max(.001,Math.min(2,v-a))}all()});vinger(cv,gp);
   const lay=split3($('vw3'),$('row3'),$('sph'),$('spv'),$('fs3'),'split3-afgeleide');all();
   return {redraw:all,stop:()=>{sp.stop();cA.stop();cB.stop();cC.stop();lay.stop()}};
+}});
+
+/* ================= SPIEGELS ================= */
+mods.push({id:'spiegels',
+html:`<div class="mod">${CSS3}${CSS3S}${FIG3('Beeldconstructie bij een spiegel met drie karakteristieke stralen','Terugkaatsing in het invalspunt I met normaal, invalshoek en terugkaatsingshoek','Soort beeld met drie keuzeparen en een tabel','Soort beeld','Beeldconstructie','Terugkaatsingswet').replace('fig f3','fig f3 st')}
+<aside class="legend"><h2>Spiegels: een beeld construeren</h2>
+<p class="lead">Teken vanuit de top van het voorwerp stralen waarvan je de terugweg kent. Waar ze elkaar snijden, ligt de top van het beeld. Snijden enkel hun verlengden, dan is het beeld virtueel.</p>
+<div class="sec">Spiegel</div>${KZ('ty',[['hol','hol'],['bol','bol'],['vlak','vlak']],'Soort spiegel')}
+<label class="ctl"><span>Afstand v</span><input type="range" id="v" min="0.2" max="8" step="0.05"><output id="vv"></output></label>
+<label class="ctl" id="fl"><span>Brandpuntsafstand f</span><input type="range" id="f" min="0.8" max="2.4" step="0.05"><output id="fv"></output></label>
+<label class="ctl"><span>Hoogte voorwerp</span><input type="range" id="y" min="0.4" max="1.8" step="0.05"><output id="yv"></output></label>
+<label class="ctl"><span>Invalspunt I</span><input type="range" id="i" min="-35" max="35" step="1"><output id="iv"></output></label>
+<div class="btns" id="sn" role="group" aria-label="Bijzondere plaatsen"><button class="btn" type="button" data-s="3.6">v > r</button><button class="btn" type="button" data-s="2">v = r</button><button class="btn" type="button" data-s="1.5">r > v > f</button><button class="btn" type="button" data-s="1">v = f</button><button class="btn" type="button" data-s="0.5">v < f</button></div>
+${LAYN([['mt','maatlijnen',1]])}
+<div class="result" id="fo" aria-live="polite"></div>
+<table class="tbl" style="margin-top:14px"><tbody id="tb"></tbody></table>
+<div class="result" id="rs"></div>
+<details class="afl"><summary>Berekening van b en G (aanvulling)</summary><p>De cursus geeft voor spiegels geen formule. Dezelfde formule als bij lenzen werkt: 1/f = 1/v + 1/b en G = −b/v. Bij een bolle spiegel is f negatief, bij een vlakke spiegel is f oneindig en wordt b = −v.</p><p><b>Voorbeeld:</b> een kromtestraal van 1,25 m geeft f = r/2 = 62,5 cm.</p></details>
+<ol class="steps" id="stp"></ol>
+<p class="note"><b>Bediening:</b> sleep de top van het voorwerp of het brandpunt F. Sleep in het vak links onderaan het punt I over de spiegel. De schuiven doen hetzelfde.<br><b>Beperkingen:</b> de constructie geldt voor stralen dicht bij de hoofdas. Daarom kaatsen de stralen hier terug op de verticale lijn door O en is de spiegel maar licht gebogen getekend. Hoogte en breedte hebben niet altijd dezelfde schaal.<br><b>Bron:</b> syllabus wiskunde en fysica, H16. De berekening van b en G is een aanvulling.</p></aside></div>`,
+init(){
+  let ty='hol',v=6.4,f=1.7,y=1.3,th=27,G=null,GI=null,vast=null;const E=['v','f','y','i'].map($),r2=q=>Math.round(q*20)/20,cm=q=>nl(q,2)+' cm';
+  const st=()=>{const fs=ty==='hol'?f:ty==='bol'?-f:Infinity;return {fs,...KERN.beeld(v,fs)}};
+  const cv=$('cv3');
+  const cA=setupCanvas(cv,(ctx,W,H)=>{const k=K(),o=st(),sm=W<560,hol=ty==='hol',vlak=ty==='vlak';ctx.clearRect(0,0,W,H);P2.title(ctx,k,`Beeldconstructie bij een ${ty==='vlak'?'vlakke':ty==='hol'?'holle':'bolle'} spiegel`,vlak?'sleep het voorwerp':'sleep het voorwerp of F');G=null;if(H<240||W<260)return;
+    const leg=sm?64:30,y1=H-leg-(vlak?14:52),y0=62,virt=o.b<0;
+    const Z=vast||{ach:hol?(virt?Math.min(7,Math.max(1.2,-o.b+.8)):.9):vlak?v+.8:2*f+.5,voor:Math.max(v+(hol?1.1:.5),hol?2*f+.5:0,isFinite(o.b)&&o.b>0?Math.min(o.b,8)+.6:0)};
+    const u=(W-24)/(Z.ach+Z.voor),d=hol?1:-1,x0=hol?12+Z.ach*u:W-12-Z.ach*u,X=x=>x0+d*x*u,ya=(y0+30+y1)/2,hh=(y1-y0-30)/2-4,top=Math.max(y,isFinite(o.G)?Math.min(Math.abs(o.G)*y,y*2.6):y)*1.12,uy=vast?vast.uy:Math.min(u,hh/top),Y=q=>ya-q*uy;G={X,Y,u,uy,Z,x0,d,ya};
+    ctx.save();ctx.beginPath();ctx.rect(2,y0+18,W-4,y1-y0-14);ctx.clip();
+    Ln(ctx,4,ya,W-4,ya,k.ink,1.2,[9,4,2,4]);
+    /* spiegel met arcering achteraan */
+    const bg=q=>vlak?0:d*(hol?1:-1)*10*(q/hh)**2;ctx.beginPath();for(let i=-20;i<=20;i++){const q=i/20*hh;i>-20?ctx.lineTo(x0+bg(q),ya+q):ctx.moveTo(x0+bg(q),ya+q)}ctx.strokeStyle=k.ink;ctx.lineWidth=3.2;ctx.stroke();for(let q=-hh;q<hh;q+=14)Ln(ctx,x0+bg(q)-d*2,ya+q,x0+bg(q)-d*11,ya+q+9,k.mu,1);
+    let mel=[];const xm=Z.voor+1;
+    if(vlak){[[-.55*y,k.tb],[.35*y,k.tg]].forEach(([h,c],i)=>{const m=(h-y)/v;Ln(ctx,X(v),Y(y),x0,Y(h),c,2.2);Ln(ctx,x0,Y(h),X(xm),Y(h+m*xm),c,2.2);Ln(ctx,x0,Y(h),X(-v),Y(y),c,1.3,[3,4]);const p=(a,b,q,w,t)=>{const l=Math.hypot(q-a,w-b);if(l<40)return;const X0=a+(q-a)*t,Y0=b+(w-b)*t;PIJL(ctx,X0-(q-a)/l*9,Y0-(w-b)/l*9,X0,Y0,c,2,11)};p(X(v),Y(y),x0,Y(h),.5);p(x0,Y(h),X(v),Y(h+m*v),.5);
+        if(!i){const A=Math.atan2(Y(y)-Y(h),X(v)-x0),B=Math.atan2(Y(h+m*v)-Y(h),X(v)-x0),R=Math.min(52,Math.abs(X(v)-x0)*.5);Ln(ctx,x0,Y(h),X(Math.min(v,2.6)),Y(h),k.mu,1.3,[5,4]);[[A,'î'],[B,'t̂']].forEach(([a,t])=>{const n=Math.PI;const s=Math.min(a<0?a+2*Math.PI:a,n),e=Math.max(a<0?a+2*Math.PI:a,n);ctx.beginPath();ctx.arc(x0,Y(h),R,s,e);ctx.strokeStyle=k.ink;ctx.lineWidth=2;ctx.stroke();const q=(s+e)/2;T(ctx,t,x0+(R+12)*Math.cos(q),Y(h)+(R+12)*Math.sin(q)+5,k.ink,{a:'center',s:15,w:800})})}})}
+    else mel=STRALEN(ctx,k,{X,Y,v,f:o.fs,y,xm,ym:hh/uy}).mel;
+    /* voorwerp en beeld */
+    PIJL(ctx,X(v),ya,X(v),Y(y),k.ink,3.4,13);if(isFinite(o.b)&&Math.abs(X(o.b)-W/2)<W/2+4)PIJL(ctx,X(o.b),ya,X(o.b),Y(o.G*y),k.tp,3.4,12,virt?[5,4]:null);
+    const bx=X(o.b),zicht=isFinite(o.b)&&bx>6&&bx<W-6&&Math.abs(o.G*y*uy)<hh+4;if(isFinite(o.b)&&!zicht)mel.unshift('het beeld valt buiten het vak');
+    ctx.restore();const rand=(x,t,al)=>[Math.max(8,Math.min(W-8,x)),t,al];
+    Dot(ctx,X(v),Y(y),8,k.tb,k.pp,2);{const [x]=rand(X(v));P2.lab(ctx,k,x+(hol?-2:2),Y(y)-14,'voorwerp',k.ink,'center')}
+    if(zicht)P2.lab(ctx,k,bx,Y(o.G*y)+(o.G<0?20:-10),'beeld',k.tp,'center');
+    if(!vlak){[[o.fs,'F'],[2*o.fs,'M']].forEach(([x,t])=>{Dot(ctx,X(x),ya,t==='F'?6:4.5,t==='F'?k.rd:k.ink,k.pp,1.5);P2.lab(ctx,k,X(x),ya+(o.G<0?-11:20),t,k.ink,'center')})}
+    Dot(ctx,x0,ya,4.5,k.ink);P2.lab(ctx,k,x0-d*16,ya-9,'O',k.ink,'center');T(ctx,'h',hol?W-10:10,ya-7,k.ink,{s:13,w:700,a:hol?'right':'left'});
+    const mt=(p,q,yy,t,c,on)=>{MAAT(ctx,X(p),yy,X(q),yy,c);const m=(X(p)+X(q))/2;ctx.font='700 12px '+FONT;P2.lab(ctx,k,m,yy+(on?14:-5),t,c,'center')};
+    if(on('mt')){mt(0,v,y0+12,'v = '+cm(v),k.ink);if(zicht)mt(0,o.b,y0+(o.b>0?26:12),'b = '+cm(o.b),k.tp,o.b>0);if(zicht)Ln(ctx,bx,y0+(o.b>0?26:12),bx,Y(Math.max(0,o.G*y))-(o.G>0?24:0),k.tp,.8,[3,3]);if(!vlak){mt(0,o.fs,y1+17,'f = '+cm(Math.abs(o.fs)),k.ink);mt(0,2*o.fs,y1+42,'r = '+cm(2*f),k.ink)}}
+    const R=vlak?[['1 · vrije straal, î = t̂',k.tb],['2 · vrije straal, î = t̂',k.tg]]:hol?[['1 · evenwijdig, terug door F',k.tb],['2 · door F, terug evenwijdig',k.tg],['3 · door M, keert op zichzelf terug',k.to]]:[['1 · evenwijdig, terug alsof uit F',k.tb],['2 · naar F gericht, terug evenwijdig',k.tg],['3 · naar M gericht, keert terug',k.to]];
+    if(sm)R.forEach(([t,c],i)=>T(ctx,t,12,H-leg+18+i*18,c,{s:12,w:800}));else R.forEach(([t,c],i)=>T(ctx,t,12+i*(W-24)/3,H-10,c,{s:W<720?11:12,w:800}));
+    if(o.b===Infinity)mel.unshift('geen beeld: op oneindig, het voorwerp staat in F');if(mel.length){ctx.fillStyle=k.pp;ctx.fillRect(12,31,W-70,14);WR(ctx,mel[0][0].toUpperCase()+mel.join('; ').slice(1)+'.',14,42,W-(sm?66:80),k.rd,{s:sm?11:12,w:700,g:null})}});
+  const ci=$('cvz');
+  const cB=setupCanvas(ci,(ctx,W,H)=>{const k=K();ctx.clearRect(0,0,W,H);P2.title(ctx,k,'Terugkaatsingswet','sleep I over de spiegel');GI=null;if(H<190||W<230)return;
+    const my=48+(H-90)/2,R=Math.min(W*.62,(H-100)/2/Math.sin(36*d2r)*(ty==='bol'?.72:1)),vl=ty==='vlak',d=ty==='bol'?1:-1,xs=ty==='bol'?W*.42:46,mx=xs+R,a=th*d2r,S=q=>vl?[xs,my-R*Math.sin(q)]:[mx-R*Math.cos(q),my-R*Math.sin(q)],I=S(a);GI={my,R,I};
+    ctx.beginPath();for(let q=-38;q<=38;q++){const p=S(q*d2r);q>-38?ctx.lineTo(...p):ctx.moveTo(...p)}ctx.strokeStyle=k.ink;ctx.lineWidth=3;ctx.stroke();for(let q=-36;q<=38;q+=4){const p=S(q*d2r);Ln(ctx,p[0]-d*-2,p[1],p[0]+d*10,p[1]+7,k.mu,1)}
+    Ln(ctx,8,my,W-8,my,k.ink,1.1,[9,4,2,4]);
+    /* invallende richting i, normaal n naar het licht toe */
+    const bron=[W-20,my],i=vl?(q=>[(I[0]-q[0])/Math.hypot(I[0]-q[0],I[1]-q[1]),(I[1]-q[1])/Math.hypot(I[0]-q[0],I[1]-q[1])])(bron):[d,0],nn=vl?[1,0]:[-d*(mx-I[0])/R*1,-d*(my-I[1])/R],dt=i[0]*nn[0]+i[1]*nn[1],t=[i[0]-2*dt*nn[0],i[1]-2*dt*nn[1]],h=Math.acos(Math.min(1,-dt))/d2r,l=W;
+    ctx.save();ctx.beginPath();ctx.rect(4,46,W-8,H-86);ctx.clip();const begin=vl?bron:[I[0]-i[0]*l,I[1]];Ln(ctx,...begin,...I,k.tb,2.4);const e=[I[0]+t[0]*l,I[1]+t[1]*l];Ln(ctx,...I,...e,k.tb,2.4);const np=vl?[I[0]+R*.75,I[1]]:ty==='hol'?[mx,my]:[I[0]+nn[0]*R*.55,I[1]+nn[1]*R*.55];Ln(ctx,...I,...np,k.mu,1.5,[6,4]);if(ty==='bol'){Ln(ctx,...I,mx,my,k.mu,1.2,[3,4]);Ln(ctx,...I,I[0]-t[0]*l,I[1]-t[1]*l,k.tb,1.2,[3,4])}
+    const q0=[I[0]-i[0]*96,I[1]-i[1]*96];PIJL(ctx,q0[0]-i[0]*9,q0[1]-i[1]*9,...q0,k.tb,2,11);PIJL(ctx,I[0]+t[0]*80,I[1]+t[1]*80,I[0]+t[0]*92,I[1]+t[1]*92,k.tb,2,11);ctx.restore();
+    const hn=Math.atan2(nn[1],nn[0]),hi=Math.atan2(-i[1],-i[0]),ht=Math.atan2(t[1],t[0]),bo=(p,q,r,c,tx)=>{let w=q-p;w=Math.atan2(Math.sin(w),Math.cos(w));ctx.beginPath();ctx.arc(...I,r,Math.min(p,p+w),Math.max(p,p+w));ctx.strokeStyle=c;ctx.lineWidth=2.6;ctx.stroke();if(h>3){const m=p+w*(h<12?1.6:.5),s=r+13;T(ctx,tx,I[0]+s*Math.cos(m),I[1]+s*Math.sin(m)+5,c,{a:'center',s:16,w:800})}};bo(hn,hi,56,k.tg,'î');bo(hn,ht,62,k.to,'t̂');
+    if(!vl){Dot(ctx,mx,my,4,k.ink);P2.lab(ctx,k,Math.min(mx,W-12),my+(th>=0?18:-9),'M',k.ink,'center');Dot(ctx,mx-R/2,my,4,k.ink);P2.lab(ctx,k,mx-R/2,my+(th>=0?18:-9),'F',k.ink,'center')}
+    Dot(ctx,...I,8,k.tb,k.pp,2);P2.lab(ctx,k,I[0]+d*16,I[1]-10,'I',k.ink,'center');
+    VK(ctx,8,H-36,W-16,28,k.pp,k.ln,1,6);const g=nl(h,1)+'°';TR(ctx,[['î = '+g,k.tg],['  =  ',k.ink],['t̂ = '+g,k.to],[W>360?'  · vanaf de normaal':'',k.mu]],W/2,H-17,{a:'center',s:12.5,w:800})});
+  const TAB=[['v > r','reëel · verkleind · omgekeerd','hol',o=>v>2*f],['r > v > f','reëel · vergroot · omgekeerd','hol',o=>v<2*f&&v>f],['v = f','geen beeld: op oneindig','hol',o=>v===f],['v < f','virtueel · vergroot · rechtop','hol',o=>v<f],['bol','virtueel · verkleind · rechtop','bol',()=>1],['vlak','virtueel · even groot · rechtop','vlak',()=>1]];
+  const cC=setupCanvas($('cvt'),(ctx,W,H)=>{const k=K(),o=st(),s=SOORT(o.soort)||[];ctx.clearRect(0,0,W,H);P2.title(ctx,k,'Soort beeld','wat niet past, is doorstreept');if(H<220||W<230)return;
+    const w=Math.min(120,(W-120)/2),ch=Math.min(28,H*.085);[['reëel','virtueel'],['vergroot','verkleind'],['omgekeerd','rechtopstaand']].forEach((p,i)=>p.forEach((t,j)=>CHIP(ctx,k,12+j*(w+6),52+i*(ch+5),w,t,s.includes(t),ch)));
+    const x=26+2*w;T(ctx,'b = '+(isFinite(o.b)?cm(o.b):'∞'),x,52+ch*.7,k.tp,{s:12.5,w:800});T(ctx,o.b===Infinity?'':'G = '+nl(o.G,2),x,57+ch*1.7,k.tp,{s:12.5,w:800});T(ctx,s.includes('even groot')?'even groot':ty==='vlak'?'':'f = r / 2',x,62+ch*2.7,k.ink,{s:12.5,w:800});
+    const y0=52+3*(ch+5)+8,rh=(H-y0-8)/6;TAB.forEach(([a,b,t,q],i)=>{const yy=y0+i*rh,z=t===ty&&q(o);if(z)VK(ctx,8,yy+1,W-16,rh-2,k.tint,k.tb,1.8,5);else if(i<5)Ln(ctx,12,yy+rh,W-12,yy+rh,k.ln,1);T(ctx,a,18,yy+rh/2+4,k.ink,{s:12.5,w:800,g:null});T(ctx,b,W<330?96:112,yy+rh/2+4,k.ink,{s:W<370?11:12.5,w:z?800:600,g:null})})});
+  const all=()=>{zet(ty);[v,f,y,th].forEach((q,i)=>E[i].value=q);$('vv').textContent=cm(v);$('fv').textContent=cm(f);$('yv').textContent=cm(y);$('iv').textContent=th+'°';$('fl').style.display=ty==='vlak'?'none':'';$('sn').style.display=ty==='hol'?'':'none';cA.redraw();cB.redraw();cC.redraw();const o=st(),z=KERN.treffers(v,o.fs,y);
+    $('fo').innerHTML=(o.b===Infinity?'<b>Geen beeld: op oneindig.</b> Het voorwerp staat in F, dus de teruggekaatste stralen lopen evenwijdig.':`Het beeld is <b>${o.soort}</b>. Het ligt ${cm(Math.abs(o.b))} ${o.b>0?'voor':'achter'} de spiegel.`)+(ty==='hol'&&v===2*f?'<br>Het voorwerp staat in M: straal 3 valt weg, want hij loopt evenwijdig met de spiegel. De andere twee volstaan.':'');
+    const t=[['Voorwerpsafstand v',cm(v)],...(ty==='vlak'?[]:[['Brandpuntsafstand f',cm(o.fs)],['Kromtestraal r = 2 · |f|',cm(2*f)]]),['Beeldsafstand b',isFinite(o.b)?cm(o.b):'oneindig'],['Vergroting G',isFinite(o.G)?nl(o.G,2):'–'],['Hoogte van het beeld',isFinite(o.G)?cm(Math.abs(o.G*y)):'–']];$('tb').innerHTML=t.map(q=>`<tr><td style="white-space:normal">${q[0]}</td><td>${q[1]}</td></tr>`).join('');
+    $('rs').innerHTML=ty==='vlak'?`Controle: de driehoeken voor en achter de spiegel zijn gelijk, want î = t̂. Dus ligt het beeld even ver achter de spiegel: <b>${cm(v)}</b>.`:o.b===Infinity?`Controle: straal 1 keert terug met helling −y/f = ${nl(-y/f,3)}, straal 3 met helling y/(v − 2f) = ${nl(y/(v-2*f),3)}. Gelijke helling, dus geen snijpunt.`:`Controle uit de tekening: straal 1 vertrekt op hoogte ${cm(y)} door F, straal 2 loopt terug op hoogte ${cm(z.doorBrandpunt)}. Ze snijden op (${nl(y,2)} − ${z.doorBrandpunt<0?`(${nl(z.doorBrandpunt,2)})`:nl(z.doorBrandpunt,2)}) · f / ${nl(y,2)} = <b>${cm((y-z.doorBrandpunt)*o.fs/y)}</b> van O.`;
+    $('stp').innerHTML=(ty==='vlak'?[['tk-blauw','Vrije straal','Meet î vanaf de normaal en zet aan de andere kant t̂ = î af.'],['tk-groen','Tweede vrije straal','Doe hetzelfde in een ander punt.'],['tk-paars','Verlengden','Trek de teruggekaatste stralen door achter de spiegel. Ze snijden in het beeld.']]:ty==='hol'?[['tk-blauw','1 · evenwijdig met de hoofdas','terug door F'],['tk-groen','2 · door F','terug evenwijdig met de hoofdas'],['tk-oranje','3 · door M','keert op zichzelf terug']]:[['tk-blauw','1 · evenwijdig met de hoofdas','terug alsof hij uit F komt'],['tk-groen','2 · naar F gericht','terug evenwijdig met de hoofdas'],['tk-oranje','3 · naar M gericht','keert op zichzelf terug']]).map(q=>`<li style="--c:var(--${q[0]})"><b>${q[1]}</b>${q[2]}</li>`).join('')};
+  const on=lagen(['mt'],()=>all()),zet=kiezer('ty',q=>{ty=q;all()});
+  E[0].addEventListener('input',()=>{v=r2(+E[0].value);all()});E[1].addEventListener('input',()=>{f=r2(+E[1].value);all()});E[2].addEventListener('input',()=>{y=r2(+E[2].value);all()});E[3].addEventListener('input',()=>{th=+E[3].value;all()});
+  $('sn').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){v=r2(f*b.dataset.s);all()}});
+  const gp=()=>G?[[G.X(v),G.Y(y),'v',24],...(ty==='vlak'?[]:[[G.X(ty==='hol'?f:-f),G.ya,'f',18]])]:[],kl=(q,a,b)=>r2(Math.max(a,Math.min(b,q)));
+  P2.drag(cv,gp,(d,x,yy)=>{if(!G)return;vast=vast||{...G.Z,uy:G.uy};const q=(x-G.x0)*G.d/G.u;if(d==='v'){v=kl(q,.2,8);y=kl((G.ya-yy)/G.uy,.4,1.8)}else f=kl(Math.abs(ty==='hol'?Math.max(0,q):Math.min(0,q)),.8,2.4);all()});
+  const los=()=>{if(vast){vast=null;all()}};cv.addEventListener('pointerup',los);cv.addEventListener('pointercancel',los);vinger(cv,gp);
+  const gi=()=>GI?[[...GI.I,'i',26]]:[];P2.drag(ci,gi,(d,x,yy)=>{if(!GI)return;th=Math.round(Math.asin(Math.max(-.5735,Math.min(.5735,(GI.my-yy)/GI.R)))/d2r);all()});vinger(ci,gi);
+  const lay=split3($('vw3'),$('row3'),$('sph'),$('spv'),$('fs3'),'split3-spiegels');all();
+  return {redraw:all,stop:()=>{cA.stop();cB.stop();cC.stop();lay.stop()}};
 }});
 
 /* ================= WATERPASSING: VAN ACHTERBAAK NAAR VOORBAAK ================= */
@@ -4691,6 +4804,9 @@ const vakken=[
  ['Algebra en analyse',[
   V('discriminant','Waar komt de discriminant vandaan?','In acht stappen van de vergelijking naar het vierkant (2at + b)² en zo naar D = b² − 4ac.','syllabus wiskunde, bijzondere vergelijkingen','Stappen doorlopen, voorbeeld of eigen a, b en c kiezen',1),
   V('afgeleide','De afgeleide als helling','De raaklijn als grens van de koorde, met uitvergroting en de grafiek van f′ ernaast.','syllabus wiskunde, H20','A en B over de grafiek slepen, h naar 0 laten lopen',1)]],
+ ['Optica',[
+  V('spiegels','Spiegels: een beeld construeren','Vlakke, holle en bolle spiegel met drie karakteristieke stralen en de terugkaatsingswet.','syllabus wiskunde en fysica, H16','Voorwerp en brandpunt slepen, soort beeld aflezen',1),
+  V('lenzen','Lenzen: construeren en rekenen','Drie kenmerkende stralen door een bolle of holle lens, met de lensformule ernaast.','syllabus wiskunde en fysica, H16; Quark, thema 7','Voorwerp en brandpunt slepen, voorbeelden narekenen',1)]],
  ['De aarde',[
   V('omtrek-aarde','Omtrek van de aarde (Eratosthenes en Al-Biruni)','Hoe een schaduwhoek of een dalingshoek vanaf een berg de straal van de aarde verraadt.','1_1_DeAarde.pptx, 1_2_DeAarde.pptx, berekening omtrek aarde.pdf','Berghoogte en dalingshoek instellen'),
   V('ellipsoide','Van bol naar ellipsoïde','Halve assen a en b, afplatting f en excentriciteit; WGS84, GRS80 en Hayford vergeleken.','1_3_DeAarde.pptx','Afplatting overdrijven met een schuif',1),
