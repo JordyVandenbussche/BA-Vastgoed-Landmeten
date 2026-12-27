@@ -1959,12 +1959,12 @@ html:`<div class="mod">
 <p class="lead">Op een cirkel met straal 1 is de cosinus de x-coördinaat en de sinus de y-coördinaat van het punt. De tangens lees je af op de raaklijn in (1, 0). Het teken hangt af van het kwadrant.</p>
 <ol class="steps">
 <li style="--c:var(--ink)"><b>Hoek</b><span class="num" id="dg"></span>° = <span class="num" id="gn"></span> gon = <span class="num" id="rd"></span> rad</li>
-<li style="--c:var(--blauw)"><b>sin</b><span class="num" id="s"></span></li>
-<li style="--c:var(--cyaan-t)"><b>cos</b><span class="num" id="c"></span></li>
-<li style="--c:var(--rood)"><b>tan = sin / cos</b><span class="num" id="t"></span></li>
+<li style="--c:var(--tk-rood)"><b>sin</b><span class="num" id="s"></span></li>
+<li style="--c:var(--tk-blauw)"><b>cos</b><span class="num" id="c"></span></li>
+<li style="--c:var(--tk-groen)"><b>tan = sin / cos</b><span class="num" id="t"></span></li>
 </ol>
 <div class="result" id="rs"></div>
-<p class="note">Omrekenen: 360° = 400 gon = 2π rad, dus 1 gon = 0,9°. Opgelet: hier draait de hoek wiskundig (tegenwijzerzin vanaf de x-as). Een kaarthoek in de landmeetkunde draait wijzerzin vanaf het noorden.<br><b>Bron:</b> Wiskunde/Goniometrie-A0-LS.pdf, 0_Inleiding.pptx.</p>
+<p class="note">Omrekenen: 360° = 400 gon = 2π rad, dus 1 gon = 0,9°. Opgelet: hier draait de hoek wiskundig (tegenwijzerzin vanaf de x-as). Een kaarthoek in de landmeetkunde draait wijzerzin vanaf het noorden. De exacte waarden bij 30°, 45° en 60° vind je bij <a href="#merkwaardige-getallen">Merkwaardige getallen</a>.<br><b>Bron:</b> Wiskunde/Goniometrie-A0-LS.pdf, 0_Inleiding.pptx.</p>
 </aside></div>`,
 init(){
   let a=0.7;const cv=$('cv');let geo;
@@ -1975,11 +1975,11 @@ init(){
     ['I','II','III','IV'].forEach((q,i)=>T(ctx,q,cx+(i===0||i===3?1:-1)*R*0.75,cy+(i<2?-1:1)*R*0.75,k.mu,{s:13,a:'center'}));
     const x=cx+R*Math.cos(a),y=cy-R*Math.sin(a),tn=Math.tan(a);
     ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,R*0.25,0,-a,a>0);ctx.strokeStyle=k.ink;ctx.lineWidth=2;ctx.stroke();
-    Ln(ctx,cx,cy,x,y,k.ink,2);Ln(ctx,x,cy,x,y,k.bk,4);Ln(ctx,cx,cy,x,cy,k.ct,4);
+    Ln(ctx,cx,cy,x,y,k.ink,2);Ln(ctx,x,cy,x,y,k.tr,4);Ln(ctx,cx,cy,x,cy,k.tb,4);
     Ln(ctx,cx+R,cy-R*1.4,cx+R,cy+R*1.4,k.ln,1,[4,4]);
-    if(Math.abs(tn)<1.4){Ln(ctx,cx,cy,cx+R,cy-R*tn,k.rd,1.2,[5,4]);Ln(ctx,cx+R,cy,cx+R,cy-R*tn,k.rd,4)}
-    Dot(ctx,x,y,8,k.bk,k.pp,2);T(ctx,'sin',x+(Math.cos(a)>=0?8:-8),(cy+y)/2,k.bk,{w:800,a:Math.cos(a)>=0?'left':'right'});T(ctx,'cos',(cx+x)/2,cy+(Math.sin(a)>=0?18:-8),k.ct,{w:800,a:'center'});
-    if(Math.abs(tn)<1.4)T(ctx,'tan',cx+R+8,cy-R*tn/2,k.rd,{w:800});
+    if(Math.abs(tn)<1.4){Ln(ctx,cx,cy,cx+R,cy-R*tn,k.tg,1.2,[5,4]);Ln(ctx,cx+R,cy,cx+R,cy-R*tn,k.tg,4)}
+    Dot(ctx,x,y,8,k.bk,k.pp,2);T(ctx,'sin',x+(Math.cos(a)>=0?8:-8),(cy+y)/2,k.tr,{w:800,a:Math.cos(a)>=0?'left':'right'});T(ctx,'cos',(cx+x)/2,cy+(Math.sin(a)>=0?18:-8),k.tb,{w:800,a:'center'});
+    if(Math.abs(tn)<1.4)T(ctx,'tan',cx+R+8,cy-R*tn/2,k.tg,{w:800});
     const deg=((a/d2r)%360+360)%360;
     $('dg').textContent=nl(deg,1);$('gn').textContent=nl(deg/0.9,2);$('rd').textContent=nl(deg*d2r,4);
     $('s').textContent=sg(Math.sin(a),4);$('c').textContent=sg(Math.cos(a),4);$('t').textContent=Math.abs(Math.cos(a))<1e-6?'onbepaald':sg(tn,4);
@@ -4878,7 +4878,7 @@ init(){
 
 const V=(id,t,d,bron,i,ster)=>({id,t,d,bron,i,ster});
 const vakken=[
-{id:'wetenschappelijke-context',t:'Wetenschappelijke context',naam:'Wetenschappelijke context van de landmeetkunde',sub:'Geodesie, astronomie, cartografie en boldriehoeksmeetkunde. Het meest visuele vak: bijna elk hoofdstuk draait om een bol, een ellips of een projectie.',groepen:[
+{id:'wetenschappelijke-context',t:'Wetenschappelijke context',naam:'Wetenschappelijke context van de landmeetkunde',sub:'Geodesie, astronomie, cartografie en boldriehoeksmeetkunde, met de wiskunde en fysica die je daarvoor nodig hebt. Het meest visuele vak: bijna elk hoofdstuk draait om een bol, een ellips of een projectie.',groepen:[
  ['Goniometrie',[
   V('merkwaardige-getallen','Merkwaardige getallen op de goniometrische cirkel','De exacte waarden van sin, cos, tan en cotan aflezen als maatlijnen, zonder rekenmachine.','syllabus wiskunde, H14','Been slepen, functie kiezen, factor per factor een uitdrukking uitrekenen',1),
   V('eenheidscirkel','Eenheidscirkel: graden, gon en radialen','Sinus, cosinus en tangens aflezen op de cirkel, met de drie hoekeenheden naast elkaar.','Wiskunde/Goniometrie-A0-LS.pdf, 0_Inleiding.pptx','Hoek verslepen, eenheid kiezen'),
