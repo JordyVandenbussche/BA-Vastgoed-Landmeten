@@ -323,6 +323,8 @@ const GLOS={
  [/^gewenst/,'Gewenst peil','De hoogte die je op het terrein wilt uitzetten.'],
  [/^[\d,]+ m (omhoog|omlaag)$/,'Verplaatsing','Zoveel moet het punt hoger of lager om op het gewenste peil te liggen.']],
 'doorgaande-waterpassing':[
+ [/^H \d/,'Berekende hoogte H','De hoogte van dit punt, nog niet vereffend.'],
+ [/^vizier/,'Vizierlijnhoogte','Hoogte van het vorige punt plus de achterwaartse aflezing A. Trek V af en je hebt de hoogte van het volgende punt.'],
  [/^A \d/,'Achterwaartse aflezing (A)','De aflezing op de baak terug naar het punt met de gekende of al berekende hoogte. Δh = A − V.'],
  [/^V \d/,'Voorwaartse aflezing (V)','De aflezing op de baak vooruit naar het volgende punt. Δh = A − V; is A groter dan V, dan stijgt het terrein.'],
  [/^W\d+$/,'Wisselpunt','Een tijdelijk punt (op een baakvoet of spijker) waar de baak blijft staan terwijl het instrument verplaatst: eerst voorwaarts, daarna achterwaarts afgelezen.'],
@@ -482,12 +484,17 @@ const GLOS={
  [/^gemiddelde$/,'Gemiddelde','Het gemiddelde van alle meetuitkomsten. De afstand tot de ware waarde is de systematische afwijking.'],
  [/^Verdeling/,'Verdeling van de afwijkingen','Histogram van de X-afwijkingen. Een smalle verdeling betekent een hoge precisie; een verschoven verdeling een systematische afwijking.']],
 'polygonatie':[
+ [/^(g = )?[\d,]+$/,'Kaarthoek g','De richting van de volgende zijde, vanaf het noorden in wijzerzin, in gon: vorige g − 200 + α.'],
+ [/^[123]$/,'Polygoonpunt','Een nieuw punt waarvan je de coördinaten berekent uit de gemeten hoeken en afstanden.'],
  [/^O$/,'Oriëntatiepunt O','Een gekend punt waarop je vanuit A de eerste richting meet. Zo ken je de kaarthoek waarmee de polygoon start.'],
  [/^A$/,'Beginpunt A','Het gekende punt waar de polygoon start.'],
  [/^B$/,'Eindpunt B (gekend)','Het gekende punt waar de polygoon aansluit. Met de gekende ligging van B controleer je de meting.'],
  [/^C$/,'Polygoonpunt','Een tussenliggend punt waarvan je de coördinaten berekent uit de gemeten hoeken en afstanden.'],
  [/^B′$/,'Berekend B′','Waar je rekening het eindpunt doet uitkomen. De afstand B′B is de lineaire sluitfout.']],
 'insnijding':[
+ [/^φ\((AB|BA)\)$/,'Kaarthoek van de basis','Uit de coördinaten van A en B, gemeten vanaf het noorden in wijzerzin.'],
+ [/^φ\([AB]P\)$/,'Kaarthoek naar P','De kaarthoek van de basis, plus of min de gemeten hoek, naargelang de kant waar P ligt.'],
+ [/^[αβ]$/,'Gemeten hoek','De hoek tussen de basis AB en de richting naar P.'],
  [/^[AB]$/,'Gekend punt','Een punt met gekende coördinaten. Bij voorwaartse insnijding meet je vanuit dit punt de richting naar P.'],
  [/^C$/,'Gekend punt C','Bij achterwaartse insnijding het derde gekende punt: vanuit P meet je de hoeken tussen A, B en C.'],
  [/^P$/,'Nieuw punt P','Het punt dat je bepaalt uit hoekmetingen alleen. De blauwe wolk toont de spreiding door meetfouten.']],
@@ -751,7 +758,7 @@ const SYMS={
  'doorgaande-waterpassing':{A:['A: aflezing of beginpunt','In Δh = A − V is A de achterwaartse aflezing. In de punten is A het gekende beginpunt.'],V:['Voorwaartse aflezing V','De aflezing op de baak in de richting waarin je verder gaat.'],B:['Eindpunt B','Het gekende punt waar de waterpassing eindigt.'],Δh:LET.dh,H:['Hoogte H','De hoogte van een punt boven het nulvlak, in meter.'],v:['Correctie v','Wat je bij de berekende hoogte optelt om de sluitfout te verdelen.'],σ:LET.sig,Σ:LET.som,ΣL:['Afgelegde weg ΣL','De som van alle afstanden tot en met dit punt.'],ε:['Sluitfout ε','Het verschil tussen de berekende en de gekende hoogte van het eindpunt.'],L:['Lengte L','De totale lengte van het traject. In de tolerantie in kilometer.'],i:LET.i},
  'waterpassing-taw':{A:['A: punt of aflezing','A is het punt met gekende hoogte. In Δh = A − V is A de achterwaartse aflezing.'],V:['Voorwaartse aflezing V','In de cursustabellen de aflezing op de voorbaak, hier h_b.'],B:['Punt B','Het punt waarvan je de hoogte zoekt.'],Δh:LET.dh,H:['Hoogte H','Hoogte van een punt boven het nulpunt. De index zegt welk punt.'],h:['Aflezing h','Wat je op de baak afleest, in meter: h_a achter, h_b voor.']},
  'waterpasinstrument':{A:['A: aflezing of baak','In Δh = A − V is A de achterwaartse aflezing. In dA is A de achterste baak.'],V:['Voorwaartse aflezing V','De aflezing op de voorste baak.'],B:['Baak B','De baak op het tweede punt.'],Δh:LET.dh,α:['Collimatiefout α','De kleine hoek tussen de vizierlijn en de echte horizontale.'],d:['Afstand d','De afstand van het toestel tot een baak, in meter.'],Z:['Hoogte Z','De lokale hoogte van een punt, in meter.']},
- 'insnijding':{_:'A B C P',σ:LET.sig,α:['Hoek α','De gemeten hoek in A, tussen de basis en de richting naar P.'],β:['Hoek β','De gemeten hoek in B, tussen de basis en de richting naar P.'],γ:['Snijhoek γ','De hoek waaronder de twee richtingen elkaar in P snijden. Rond 100 gon is het best.']},
+ 'insnijding':{_:'A B C P AB BA AP BP',φ:['Kaarthoek φ','De richting vanaf het noorden, in wijzerzin, in gon.'],σ:LET.sig,α:['Hoek α','De gemeten hoek in A, tussen de basis en de richting naar P.'],β:['Hoek β','De gemeten hoek in B, tussen de basis en de richting naar P.'],γ:['Snijhoek γ','De hoek waaronder de twee richtingen elkaar in P snijden. Rond 100 gon is het best.']},
  'gelijkvormigheid':{x:['Lokale x','De eerste coördinaat in je eigen, lokale stelsel.'],y:['Lokale y','De tweede coördinaat in je eigen, lokale stelsel.'],X:['X in het doelstelsel','De omgezette coördinaat naar het oosten.'],Y:['Y in het doelstelsel','De omgezette coördinaat naar het noorden.'],s:['Schaal s','Verhouding tussen een afstand in het doelstelsel en dezelfde afstand in het lokale stelsel. Hier dus geen standaardafwijking.'],d:['Afstand d','De afstand tussen de twee paspunten, in het bron- of het doelstelsel.'],α:['Rotatie α','De hoek waarover het lokale stelsel gedraaid wordt.'],Ψ:['Kaarthoek Ψ','De richting tussen de twee paspunten, gemeten in elk stelsel.'],i:LET.i},
  'foutenvoortplanting':{_:'A P',σ:['Standaardafwijking σ','De typische grootte van een toevallige fout. De index zegt waarop: d = afstand, ψ = hoek, l = lengterichting, q = dwarsrichting.'],ψ:LET.psi,d:['Afstand d','De afstand van standplaats A tot het uit te zetten punt P.'],Σ:LET.som,'∂':['Partiële afgeleide ∂','Hoe sterk het resultaat verandert als je alleen die ene grootheid een beetje wijzigt.'],f:['Functie f','De formule waarmee je het resultaat uit de metingen berekent.'],l:['Lengterichting l','De richting van A naar P.'],q:['Dwarsrichting q','De richting loodrecht op de lijn van A naar P.'],x:['Gemeten grootheid x','Een van de metingen in de formule, zoals een afstand of een hoek.'],X:LET.X,Y:LET.Y,i:LET.i},
  'geoide-hoogtes':{_:'h H N'},
@@ -1095,15 +1102,19 @@ html:`<div class="mod">
 <div class="inp" style="grid-template-columns:1fr 1fr"><label>Grove fout<select id="gt" class="btn" style="text-align:start"><option value="">Geen</option><option value="h">Hoek +0,100 gon</option><option value="l">Afstand +0,100 m</option></select></label><label>Waar<select id="gw" class="btn" style="text-align:start"></select></label></div>
 <div class="btns"><button class="btn pri" id="nw">Nieuwe metingen</button></div>
 <div class="scroll"><table class="tbl"><thead><tr><th>Station</th><th>α (gon)</th><th>ℓ (m)</th><th>g (gon)</th><th>X (m)</th><th>Y (m)</th></tr></thead><tbody id="tb"></tbody></table></div>
+<div class="sec">Kaarthoek in station</div>
+<div class="btns" id="stn" role="group" aria-label="Station kiezen">${['A','1','2','3'].map((n,i)=>`<button class="btn" type="button" data-i="${i}">${n}</button>`).join('')}</div>
+<div class="result" id="gk" aria-live="polite"></div>
 <div class="result" id="rs"></div>
 <p class="note" id="ins"></p>
-<p class="note">Rekenregel: g<sub>i</sub> = g<sub>i−1</sub> − 200 + α<sub>i</sub>, met g<sub>0</sub> de kaarthoek van O naar A; daarna X<sub>i</sub> = X<sub>i−1</sub> + ℓ<sub>i</sub>·sin g<sub>i</sub> en Y<sub>i</sub> = Y<sub>i−1</sub> + ℓ<sub>i</sub>·cos g<sub>i</sub>. De tolerantie en de vereffening van de sluitfout zie je in Meetmethodes 02. Coördinaten zijn voorbeeldwaarden.<br><b>Bron:</b> MM01_16 Polygonatie.</p>
+<p class="note">Rekenregel: g<sub>i</sub> = g<sub>i−1</sub> − 200 + α<sub>i</sub>, met g<sub>0</sub> de kaarthoek van O naar A; daarna X<sub>i</sub> = X<sub>i−1</sub> + ℓ<sub>i</sub>·sin g<sub>i</sub> en Y<sub>i</sub> = Y<sub>i−1</sub> + ℓ<sub>i</sub>·cos g<sub>i</sub>. De tolerantie en de vereffening van de sluitfout zie je in Meetmethodes 02. Coördinaten zijn voorbeeldwaarden. Klik in de tekening op een station om de berekening van g te zien. Stap voor stap: <a href="#kaarthoek-nieuw-punt">Kaarthoek naar een nieuw punt</a>, waar g de naam φ krijgt en α de naam β.<br><b>Bron:</b> MM01_16 Polygonatie.</p>
 </aside></div>`,
 init(){
   const O=[1000,1250],A=[1050,1100],B=[1450,1120],C=[1520,1260],TP=[[1150,1160],[1262,1108],[1358,1172]];
   const S=[A,...TP,B],names=['A','1','2','3','B'],ps=(p,q)=>mod400(Math.atan2(q[0]-p[0],q[1]-p[1])/G);
   const alpha=S.map((s,j)=>{const back=j?S[j-1]:O,next=j<4?S[j+1]:C;return mod400(ps(s,next)-ps(s,back))});
   const len=S.slice(0,4).map((s,j)=>Math.hypot(S[j+1][0]-s[0],S[j+1][1]-s[1]));
+  let kies=1,plek=[];
   let seed=3,Z=[];const gen=()=>{const r=rng(seed);Z=Array.from({length:9},()=>gauss(r))};gen();
   const sa=slider('sa',v=>v.toFixed(1).replace('.',',')+' mgon'),sl=slider('sl',v=>v+' mm'),gt=$('gt'),gw=$('gw');
   const fillW=()=>{gw.innerHTML=gt.value==='l'?['A–1','1–2','2–3','3–B'].map((t,i)=>`<option value="${i}">zijde ${t}</option>`).join(''):names.slice(0,4).map((t,i)=>`<option value="${i}">station ${t}</option>`).join('');gw.disabled=!gt.value};fillW();
@@ -1120,7 +1131,11 @@ init(){
     const P=p=>[ox+(p[0]-x0)*sc,H-oy-(p[1]-y0)*sc];
     const pl=(pts,cl,w,dash)=>{ctx.beginPath();ctx.setLineDash(dash||[]);pts.forEach((p,i)=>{const q=P(p);i?ctx.lineTo(...q):ctx.moveTo(...q)});ctx.strokeStyle=cl;ctx.lineWidth=w;ctx.stroke();ctx.setLineDash([])};
     pl([O,A],k.ink,1.5,[6,4]);pl([B,C],k.ink,1.5,[6,4]);pl(S,k.mu,1,[2,4]);pl(cp,k.bk,3);
-    [[O,'O'],[A,'A'],[B,'B'],[C,'C']].forEach(([p,t])=>{const q=P(p);Tri(ctx,q[0],q[1],9,k.ink);T(ctx,t,q[0],q[1]-14,k.ink,{w:800,s:15,a:'center'})});
+    plek=cp.slice(0,4).map(P);const gr=Math.max(17,Math.min(28,W/26));
+    plek.forEach(([x,y],i)=>{const a=i===kies,gi=rows[i].g,q=gi*G*.3-Math.PI/2;NL(ctx,x,y,gr+12,k.mu);HB(ctx,x,y,gr,0,gi,k.tp,a?4:2);P2.lab(ctx,k,x+(gr+8)*Math.cos(q),y+(gr+8)*Math.sin(q)+2,(a?'g = ':'')+nl(gi,1),k.tp)});
+    {const vg=kies?rows[kies-1].g:ps(O,A),raw=vg-200+am[kies];$('gk').innerHTML=`Station ${names[kies]}: g = vorige g − 200 + α = ${nl(vg,4)} − 200 + ${nl(am[kies],4)}${raw<0?' + 400':raw>=400?' − 400':''} = <b>${nl(rows[kies].g,4)} gon</b>${kies?'':'<br>De vorige g is hier de kaarthoek van O naar A.'}`;
+      $('stn').querySelectorAll('button').forEach((b,i)=>{b.classList.toggle('pri',i===kies);b.setAttribute('aria-pressed',i===kies)})}
+    [[O,'O'],[A,'A'],[B,'B'],[C,'C']].forEach(([p,t])=>{const q=P(p),onder=t==='A';if(onder){Tri(ctx,q[0],q[1],9,k.ink);T(ctx,t,q[0],q[1]+26,k.ink,{w:800,s:15,a:'center'});return}Tri(ctx,q[0],q[1],9,k.ink);T(ctx,t,q[0],q[1]-14,k.ink,{w:800,s:15,a:'center'})});
     cp.slice(1,4).forEach((p,i)=>{const q=P(p);Dot(ctx,q[0],q[1],6,k.bk,k.pp,2);T(ctx,String(i+1),q[0],q[1]+22,k.bk,{w:800,s:14,a:'center'})});
     const qB=P(B),kf=fl>0?Math.min(4000,70/(fl*sc)):0,qE=[qB[0]+fX*sc*kf,qB[1]-fY*sc*kf];
     if(fl>1e-4){Ln(ctx,qB[0],qB[1],qE[0],qE[1],k.rd,3);Dot(ctx,qE[0],qE[1],5,k.rd,null);T(ctx,'B′',qE[0]+8,qE[1]+4,k.rd,{w:800,s:14})}
@@ -1134,6 +1149,8 @@ init(){
     $('ins').innerHTML=ins;
   });
   [sa,sl].forEach(e=>e.addEventListener('input',c.redraw));
+  $('stn').addEventListener('click',e=>{const b=e.target.closest('button');if(b){kies=+b.dataset.i;c.redraw()}});
+  cv.addEventListener('click',e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let w=40;plek.forEach((p,i)=>{const d=Math.hypot(p[0]-x,p[1]-y);if(d<w){w=d;kies=i}});if(w<40)c.redraw()});
   gt.addEventListener('change',()=>{fillW();c.redraw()});gw.addEventListener('change',c.redraw);
   $('nw').addEventListener('click',()=>{seed++;gen();c.redraw()});
   return c;
@@ -1151,7 +1168,7 @@ html:`<div class="mod">
 <div class="btns"><button class="btn pri" id="nw">Nieuwe metingen</button></div>
 <div class="scroll"><table class="tbl"><thead><tr><th>Punt</th><th>A</th><th>V</th><th>Δh</th><th>H ber.</th><th>v</th><th>H vereff.</th></tr></thead><tbody id="tb"></tbody></table></div>
 <div class="result" id="rs"></div>
-<p class="note"><b>Tolerantie:</b> ε ≤ 6·σ·√L, met σ in mm/km en L in km. <b>Vereffening:</b> elk punt krijgt een correctie evenredig met het afgelegde traject: v<sub>i</sub> = −ε·ΣL<sub>i</sub>/L. Let op het teken: met ε = H<sub>B,berekend</sub> − H<sub>B,gekend</sub> is de correctie tegengesteld aan de sluitfout. In de cursus staat "+ε"; dat klopt alleen als je ε als gekend − berekend neemt. Aflezingen zijn op de mm afgerond, dus ook zonder afleesfout kan de afronding al ±1 mm sluitfout geven. Totaal traject 480 m, hoogtes zijn voorbeeldwaarden (TAW).<br><b>Bron:</b> MM01_07 Uitvoering van waterpassingen, 7.1 tot 7.4.</p>
+<p class="note"><b>Tolerantie:</b> ε ≤ 6·σ·√L, met σ in mm/km en L in km. <b>Vereffening:</b> elk punt krijgt een correctie evenredig met het afgelegde traject: v<sub>i</sub> = −ε·ΣL<sub>i</sub>/L. Let op het teken: met ε = H<sub>B,berekend</sub> − H<sub>B,gekend</sub> is de correctie tegengesteld aan de sluitfout. In de cursus staat "+ε"; dat klopt alleen als je ε als gekend − berekend neemt. Aflezingen zijn op de mm afgerond, dus ook zonder afleesfout kan de afronding al ±1 mm sluitfout geven. Totaal traject 480 m, hoogtes zijn voorbeeldwaarden (TAW). Tot 6 opstellingen staan de berekende hoogte H van elk punt en de vizierlijnhoogte (H + A) in de tekening. Hoe één slag werkt zie je in <a href="#waterpassing-taw">Van achterbaak naar voorbaak</a>.<br><b>Bron:</b> MM01_07 Uitvoering van waterpassingen, 7.1 tot 7.4.</p>
 </aside></div>`,
 init(){
   const Lt=480,HA=4.523,zf=x=>HA+(7.812-HA)*x/Lt+0.45*Math.sin(x/Lt*Math.PI*2.3)+0.12*Math.sin(x/Lt*Math.PI*7.1),HB=zf(Lt);
@@ -1175,12 +1192,14 @@ init(){
       Ln(ctx,xm,yg,xm-7,yg+0.1,k.mu,1);Ln(ctx,xm,ye+4,xm-7,yg,k.mu,1.2);Ln(ctx,xm,ye+4,xm+7,yg,k.mu,1.2);
       ctx.fillStyle=k.ink;ctx.fillRect(xm-9,ye-3,18,7);
       Ln(ctx,x1,ye,xm-9,ye,k.cy,1.5,[5,3]);Ln(ctx,xm+9,ye,x2,ye,k.cy,1.5,[5,3]);
-      if(n<=6){T(ctx,'A '+nl(o.a),x1+4,ye-6,k.ct,{s:10,m:1});T(ctx,'V '+nl(o.v),x2-4,ye-6,k.ct,{s:10,m:1,a:'right'})}
+      if(n<=6&&x2-x1>112){T(ctx,'A '+nl(o.a),x1+4,ye-6,k.ct,{s:10,m:1});T(ctx,'V '+nl(o.v),x2-4,ye-6,k.ct,{s:10,m:1,a:'right'})}
+      if(n<=6)T(ctx,(W>620?'vizier ':'')+nl(rd(Hc[i]+o.a)),xm,ye-22,k.tb,{s:11,a:'center',w:700});
       T(ctx,String(i+1),xm,yg+16,k.mu,{s:11,a:'center',w:700});
     });
     xs.forEach((x,i)=>{const px=X(x),pg=Y(zs[i]),top=Y(Math.max(...ops.filter((o,j)=>j===i||j===i-1).map(o=>o.eye))+0.25);
       ctx.fillStyle=k.bk;ctx.fillRect(px-2,top,4,pg-top);
-      if(i===0||i===n){Tri(ctx,px,pg+4,8,k.ink);T(ctx,i?'B':'A',px,H-pb+30,k.ink,{w:800,s:14,a:'center'})}else{Dot(ctx,px,pg,4,k.bk,k.pp,1.5);T(ctx,'W'+i,px,H-pb+30,k.bk,{w:700,s:12,a:'center'})}});
+      if(i===0||i===n){Tri(ctx,px,pg+4,8,k.ink);T(ctx,i?'B':'A',px,H-pb+30,k.ink,{w:800,s:14,a:'center'})}else{Dot(ctx,px,pg,4,k.bk,k.pp,1.5);T(ctx,'W'+i,px,H-pb+30,k.bk,{w:700,s:12,a:'center'})}
+      if(n<=6)T(ctx,(W>620?'H ':'')+nl(Hc[i]),i===0?px-8:i===n?px+8:px,H-pb+15,k.ink,{w:700,s:11,a:i===0?'left':i===n?'right':'center'})});
     let sa=0,sv=0;const pn=i=>i===0?'A':i===n?'B':'W'+i;
     const rows=xs.map((x,i)=>{const a=i<n?ops[i].a:null,v=i>0?ops[i-1].v:null;if(a!=null)sa+=a;if(v!=null)sv+=v;
       return `<tr><td>${pn(i)}</td><td>${a==null?'':nl(a)}</td><td${gf.checked&&i===2?' class="r"':''}>${v==null?'':nl(v)}</td><td>${i?sg(ops[i-1].a-ops[i-1].v):''}</td><td>${nl(Hc[i])}</td><td>${i?sg(vcor[i]*1000,1):''}</td><td>${nl(Hc[i]+vcor[i])}</td></tr>`}).join('');
@@ -1288,14 +1307,18 @@ init(){
     known.forEach(p=>Ln(ctx,...Q(p),...Q(P),k.ln,1.2));
     let cloud=[],info='';
     if(mode==='v'){
+      const fA=KERN.kaarthoek(A,B),fP=KERN.kaarthoek(A,P),gA=KERN.kaarthoek(B,A),gP=KERN.kaarthoek(B,P);
+      [[A,'A',fA,fP,'α'],[B,'B',gA,gP,'β']].forEach(([S,n,f,p,h])=>{const [x,y]=Q(S),z=Math.min(1,W/620),d=((p-f+600)%400)-200,ln=(t,a,r,c)=>{const q=a*Math.PI/200-Math.PI/2,X=x+r*Math.cos(q),Y=y+r*Math.sin(q)+4;P2.lab(ctx,k,X,Y,t,c,Math.cos(q)>.3?'left':Math.cos(q)<-.3?'right':'center')};
+        NL(ctx,x,y,104*z,k.mu);HB(ctx,x,y,62*z,0,f,k.to,3);HB(ctx,x,y,42*z,Math.min(f,f+d),Math.max(f,f+d),k.tb,3,0);HB(ctx,x,y,84*z,0,p,k.tp,4);
+        ln(`φ(${n}${n==='A'?'B':'A'})`,n==='A'?f*.82:f*.42,n==='A'?70*z:50*z,k.to);ln(h,f+d/2,24*z,k.tb);ln(`φ(${n}P)`,p*.5,94*z,k.tp)});
       const gam=Math.abs(oang([A[0]-P[0],A[1]-P[1]],[B[0]-P[0],B[1]-P[1]]))/G;
       for(let i=0;i<300;i++){const a1=ps(A,P)+sg_*Z[2*i],b1=ps(B,P)+sg_*Z[2*i+1];
         const d1=[Math.sin(a1),Math.cos(a1)],d2=[Math.sin(b1),Math.cos(b1)],den=d1[0]*d2[1]-d1[1]*d2[0];if(Math.abs(den)<1e-9)continue;
         const t=((B[0]-A[0])*d2[1]-(B[1]-A[1])*d2[0])/den;cloud.push([A[0]+t*d1[0],A[1]+t*d1[1]])}
       const al=Math.abs(oang([B[0]-A[0],B[1]-A[1]],[P[0]-A[0],P[1]-A[1]]))/G,be=Math.abs(oang([A[0]-B[0],A[1]-B[1]],[P[0]-B[0],P[1]-B[1]]))/G;
-      $('st').innerHTML=`<li style="--c:var(--ink)"><b>Gekend</b>A en B, met de basis AB (kaarthoek en lengte uit coördinaten).</li><li style="--c:var(--blauw)"><b>Gemeten</b>α in A = <span class="num">${nl(al,3)}</span> gon, β in B = <span class="num">${nl(be,3)}</span> gon</li><li style="--c:var(--cyaan-t)"><b>Snijhoek in P</b>γ = 200 − α − β = <span class="num">${nl(gam,3)}</span> gon</li>`;
+      $('st').innerHTML=`<li style="--c:var(--ink)"><b>Gekend</b>A en B, met de basis AB (kaarthoek en lengte uit coördinaten).</li><li style="--c:var(--blauw)"><b>Gemeten</b>α in A = <span class="num">${nl(al,3)}</span> gon, β in B = <span class="num">${nl(be,3)}</span> gon</li><li style="--c:var(--tk-paars)"><b>Kaarthoeken naar P</b>${[['A','B',fA,fP,'α',al],['B','A',gA,gP,'β',be]].map(([n,o,f,p,h,v])=>{const pl=((p-f+400)%400)<200,raw=f+(pl?v:-v);return `φ(${n}P) = φ(${n}${o}) ${pl?'+':'−'} ${h} = ${nl(f,3)} ${pl?'+':'−'} ${nl(v,3)}${raw<0?' + 400':raw>=400?' − 400':''} = <span class="num">${nl(p,3)}</span> gon`}).join('<br>')}</li><li style="--c:var(--cyaan-t)"><b>Snijhoek in P</b>γ = 200 − α − β = <span class="num">${nl(gam,3)}</span> gon</li>`;
       info=gam<40||gam>160?'Slechte snijding: de lijnen snijden schuin, de fout wordt groot in één richting.':'Goede snijding: hoe dichter γ bij 100 gon, hoe ronder en kleiner de wolk.';
-      $('nt').innerHTML='<b>Vuistregel.</b> Houd de snijhoek tussen ongeveer 30 en 170 gon. Sleep P dicht bij de lijn AB of ver weg en kijk hoe de wolk uitrekt.';
+      $('nt').innerHTML='<b>Vuistregel.</b> Houd de snijhoek tussen ongeveer 30 en 170 gon. Sleep P dicht bij de lijn AB of ver weg en kijk hoe de wolk uitrekt.<br><b>Stap voor stap:</b> <a href="#kaarthoek-nieuw-punt">Kaarthoek naar een nieuw punt</a>.';
     } else {
       const [al,be,ga]=resAngles(A,B,C,P);
       for(let i=0;i<300;i++){const q=resect(A,B,C,al+sg_*Z[3*i],be+sg_*Z[3*i+1],ga+sg_*Z[3*i+2]);if(isFinite(q[0])&&Math.hypot(q[0]-P[0],q[1]-P[1])<400)cloud.push(q)}
@@ -2973,7 +2996,10 @@ const TI=(ctx,t,x,y,c,o={})=>{const z=o.s||13,d=String(t).split(/(_[A-Za-z0-9′
 const TR=(ctx,d,x,y,o={})=>{const b=d.map(([t,c])=>TI(ctx,t,0,0,c,{...o,meet:1})),w=b.reduce((p,q)=>p+q,0);if(o.meet)return w;let p=o.a==='center'?x-w/2:o.a==='right'?x-w:x;if(o.bg){ctx.save();ctx.globalAlpha=.85;ctx.fillStyle=o.bg;ctx.fillRect(p-3,y-(o.s||13)*.9,w+6,(o.s||13)*1.35);ctx.restore()}d.forEach(([t,c],i)=>{TI(ctx,t,p,y,c,{...o,a:'left',bg:null});p+=b[i]});return w};
 /* 6. vinger: een aanraking op een greep versleept, elders schuift de pagina gewoon */
 const vinger=(cv,hits)=>{cv.style.touchAction='pan-y';cv.addEventListener('touchstart',e=>{const b=cv.getBoundingClientRect(),x=e.touches[0].clientX-b.left,y=e.touches[0].clientY-b.top;if(hits().some(h=>h&&Math.hypot(x-h[0],y-h[1])<24))e.preventDefault()},{passive:false})};
-/* 7. op een smal scherm staan de drie vakken onder elkaar: geef de figuur ook de klasse st */
+/* 7. kaarthoekboog in gon, wijzerzin vanaf het noorden, met pijl: HB(ctx,x,y,straal,van,tot,kleur,dikte) en noordlijn NL(ctx,x,y,lengte,kleur) */
+const HB=(ctx,x,y,r,a,b,c,w=2,kop=1)=>{const q=v=>v*Math.PI/200-Math.PI/2;ctx.beginPath();ctx.arc(x,y,r,q(a),q(b));ctx.strokeStyle=c;ctx.lineWidth=w;ctx.stroke();if(kop&&(b-a)*r>400){const e=q(b),X=x+r*Math.cos(e),Y=y+r*Math.sin(e),h=e+Math.PI/2,s=5+w;ctx.beginPath();ctx.moveTo(X,Y);[.45,-.45].forEach(d=>ctx.lineTo(X-s*Math.cos(h+d),Y-s*Math.sin(h+d)));ctx.closePath();ctx.fillStyle=c;ctx.fill()}};
+const NL=(ctx,x,y,l,c)=>{Ln(ctx,x,y,x,y-l+5,c,1.2);ctx.beginPath();ctx.moveTo(x,y-l);ctx.lineTo(x-4,y-l+8);ctx.lineTo(x+4,y-l+8);ctx.closePath();ctx.fillStyle=c;ctx.fill()};
+/* 8. op een smal scherm staan de drie vakken onder elkaar: geef de figuur ook de klasse st */
 const CSS3S=`<style>@container (max-width:600px){.fig.f3.st{height:auto}.st .vw3{grid-template-rows:430px 330px 330px!important;gap:12px}.st .row3{display:contents}.st .sp3,.st .zb,.st .tb3{display:none}}</style>`;
 
 /* rekenkern: zuivere functies voor alle nieuwe pagina's. Reken nergens opnieuw in een module. Laat de twee markeringen staan. */
