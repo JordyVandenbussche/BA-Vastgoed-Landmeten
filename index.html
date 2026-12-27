@@ -403,6 +403,14 @@ const GLOS={
  [/^G = /,'Vergroting G','−b/v. Positief: rechtopstaand. Negatief: omgekeerd.'],
  [/^2f$/,'Dubbele brandpuntsafstand','Staat het voorwerp hier, dan is het beeld even groot.'],
  [/^[123] ·/,'Kenmerkende straal','Een straal waarvan je de weg vooraf kent. Twee volstaan, de derde is een controle.']],
+'sterrendag-zonnedag':[
+[/^zon$/,'Zon','Dichtbij: haar richting verandert merkbaar terwijl de aarde rond haar draait.'],
+ [/^evenwijdig sterrenlicht$/,'Sterrenlicht','Een ster staat zo ver weg dat haar licht overal op de baan uit dezelfde richting komt.'],
+ [/^≈ 1°$/,'Hoek van ongeveer 1°','360° / 365,2422 = 0,9856°. Zoveel schuift de aarde per dag op, en zoveel moet ze extra draaien.'],
+ [/^sterrendag$|sterrendag$/,'Sterrendag','De tijd tussen twee doorgangen van dezelfde ster: 23 h 56 m 04 s. De aarde draait dan precies 360°.'],
+ [/^zonnedag$|zonnedag$/,'Zonnedag','De tijd tussen twee doorgangen van de zon: gemiddeld 24 h.'],
+ [/^baan$/,'Aardbaan','De baan van de aarde rond de zon, tegenwijzerzin gezien vanaf de noordkant.'],
+ [/^3 m 56 s$/,'Verschil','De tijd die de aarde nodig heeft om die extra 0,9856° te draaien.']],
 'eenheidscirkel':[
  [/^I$/,'Kwadrant I','0–90° (0–100 gon): sin, cos en tan zijn positief.'],
  [/^II$/,'Kwadrant II','90–180° (100–200 gon): sin positief, cos en tan negatief.'],
@@ -842,6 +850,7 @@ const SYMS={
  'afgeleide':{_:'A B x y a h',f:['Functie f','De functie waarvan je de helling zoekt.']},
  'spiegels':{_:'F M O I h n',v:['Voorwerpsafstand v','De afstand van O tot het voorwerp.'],b:['Beeldsafstand b','De afstand van O tot het beeld.'],f:['Brandpuntsafstand f','De helft van de kromtestraal.'],r:['Kromtestraal r','De straal van de bol.'],G:['Vergroting G','Grootte van het beeld gedeeld door die van het voorwerp.']},
  'lenzen':{_:'F O C V B',v:['Voorwerpsafstand v','De afstand van de lens tot het voorwerp.'],b:['Beeldsafstand b','De afstand van de lens tot het beeld.'],f:['Brandpuntsafstand f','De afstand van O tot het brandpunt.'],G:['Vergroting G','−b/v: hoeveel keer groter het beeld is.'],S:['Sterkte S','1/f met f in meter, in dioptrie (dpt).']},
+ 'sterrendag-zonnedag':{T:['Tijd T','De tijd sinds het begin, toen zon en ster in dezelfde richting stonden.']},
  'eenheidscirkel':{π:LET.pi,sin:['Sinus','De verticale coördinaat van het punt op de eenheidscirkel.'],cos:['Cosinus','De horizontale coördinaat van het punt op de eenheidscirkel.'],tan:['Tangens','sin gedeeld door cos: de helling van de straal.']},
  'hemelbol':{φ:['Breedte φ','De geografische breedte van de waarnemer. Even groot als de hoogte van de hemelpool boven de horizon.'],δ:['Declinatie δ','De hoek van een ster boven (+) of onder (−) de hemelequator.'],h:['Hoogte h','De hoek van de ster boven de horizon. 90° is recht boven je.'],A:['Azimut A','De richting van de ster langs de horizon, vanaf het noorden in wijzerzin.'],t:['Uurhoek t','De hoek van de ster ten westen van de meridiaan. Neemt 15° per uur toe.']},
  'breedte-poolster-zon':{φ:LET.phi,δ:['Declinatie δ','De hoek van de zon boven (+) of onder (−) de hemelequator op die dag.'],h:['Gemeten hoogte h','De hoek van de poolster of de middagzon boven de horizon.'],N:['Dagnummer N','De hoeveelste dag van het jaar het is. In de tekening is N het noorden.']},
@@ -3099,6 +3108,33 @@ const STRALEN=(ctx,k,{X,Y,v,f,y,lens,xm,ym})=>{const {b,G}=KERN.beeld(v,f),z=KER
   return {b,G,mel}};
 const SOORT=s=>s==='op oneindig'?null:s.split(', ');
 
+/* 15. vectoren in 3D: V3.cirkel geeft punten op de cirkel door u en w, V3.tussen de kortste boog van a naar b */
+const V3={m:(a,s)=>a.map(q=>q*s),p:(a,b)=>a.map((q,i)=>q+b[i]),d:(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],x:(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],n:a=>{const l=Math.hypot(...a)||1;return a.map(q=>q/l)},
+  cirkel:(u,w,r=1,van=0,tot=360,st=120)=>Array.from({length:st+1},(_,i)=>{const h=(van+(tot-van)*i/st)*d2r;return u.map((q,j)=>r*(Math.cos(h)*q+Math.sin(h)*w[j]))}),
+  tussen:(a,b,r=1,st=40)=>{const h=Math.acos(Math.max(-1,Math.min(1,V3.d(a,b)))),s=Math.sin(h);return Array.from({length:st+1},(_,i)=>{const t=i/st;return s<1e-6?V3.m(a,r):a.map((q,j)=>r*(Math.sin((1-t)*h)*q+Math.sin(t*h)*b[j])/s)})}};
+/* 16. boog in graden, tegenwijzerzin vanaf rechts, met pijlkop en gevulde sector: BG(ctx,x,y,straal,van,tot,kleur,{w,kop,vul,dash}) */
+const BG=(ctx,x,y,r,a,b,c,o={})=>{const p=-a*d2r,q=-b*d2r,l=b<a;if(o.vul){ctx.beginPath();ctx.moveTo(x,y);ctx.arc(x,y,r,p,q,!l);ctx.closePath();ctx.globalAlpha=o.vul;ctx.fillStyle=c;ctx.fill();ctx.globalAlpha=1}
+  ctx.beginPath();ctx.arc(x,y,r,p,q,!l);ctx.setLineDash(o.dash||[]);ctx.strokeStyle=c;ctx.lineWidth=o.w||2;ctx.stroke();ctx.setLineDash([]);
+  if(o.kop&&Math.abs(b-a)*d2r*r>10){const X=x+r*Math.cos(q),Y=y+r*Math.sin(q),h=q+(l?1:-1)*(Math.PI/2-4/r),s=6+(o.w||2);ctx.beginPath();ctx.moveTo(X,Y);[.42,-.42].forEach(d=>ctx.lineTo(X-s*Math.cos(h+d),Y-s*Math.sin(h+d)));ctx.closePath();ctx.fillStyle=c;ctx.fill()}};
+/* 17. labels die elkaar ontwijken: const L=PLAK(ctx,k,[x,y,b,h]); L(x,y,'tekst',kleur,{r:richting in radialen,d:afstand,s:grootte}); L.vrij(x,y,straal) houdt een plek vrij */
+const PLAK=(ctx,k,B)=>{const z=[],L=(x,y,t,c,o={})=>{const s=o.s||12.5,h=s*1.25;ctx.font=(o.w||800)+' '+s+'px '+FONT;const w=ctx.measureText(t).width,r=o.r||0;let best=null;
+    for(const d of [0,10,22,38,56])for(const e of [0,.45,-.45,.9,-.9,1.5,-1.5,2.2,-2.2,3.1]){if(best)break;const f=(o.d||10)+d,C=Math.cos(r+e),S=Math.sin(r+e),X=x+C*f-w/2+C*w/2,Y=y+S*f-h/2+S*h/2,q=[X-3,Y-1,X+w+3,Y+h+1];if(q[0]<B[0]||q[1]<B[1]||q[2]>B[0]+B[2]||q[3]>B[1]+B[3]||z.some(m=>q[0]<m[2]&&q[2]>m[0]&&q[1]<m[3]&&q[3]>m[1]))continue;best=q}
+    if(!best){const C=Math.cos(r),S=Math.sin(r),f=o.d||10,X=Math.max(B[0]+3,Math.min(B[0]+B[2]-w-3,x+C*f-w/2+C*w/2)),Y=Math.max(B[1]+1,Math.min(B[1]+B[3]-h-1,y+S*f-h/2+S*h/2));best=[X-3,Y-1,X+w+3,Y+h+1]}
+    z.push(best);ctx.globalAlpha=.8;ctx.fillStyle=k.pp;ctx.fillRect(best[0],best[1],best[2]-best[0],best[3]-best[1]);ctx.globalAlpha=1;T(ctx,t,best[0]+3,best[1]+1+h*.78,c,{s,w:o.w||800})};
+  L.vrij=(x,y,r)=>z.push([x-r,y-r,x+r,y+r]);return L};
+/* 18. ster met vijf punten, zon en kleine aarde */
+const STER=(ctx,x,y,r,c)=>{ctx.beginPath();for(let i=0;i<10;i++){const h=-Math.PI/2+i*Math.PI/5,q=i%2?r*.42:r;ctx.lineTo(x+q*Math.cos(h),y+q*Math.sin(h))}ctx.closePath();ctx.fillStyle=c;ctx.fill()};
+const ZON=(ctx,k,x,y,r,rand)=>{Dot(ctx,x,y,r,k.pp,null);ctx.globalAlpha=.8;Dot(ctx,x,y,r,'gold',null);ctx.globalAlpha=1;Dot(ctx,x,y,r,null,rand||k.to,r>14?1.8:2.2)};
+const AARDE=(ctx,k,x,y,r)=>{Dot(ctx,x,y,r,k.pp,null);ctx.globalAlpha=.4;Dot(ctx,x,y,r,k.aarde,null);ctx.globalAlpha=1;Dot(ctx,x,y,r,null,k.aardeR,1.4)};
+/* 19. greep op een draaibare 3D-figuur: roep dit aan vóór G3, zodat slepen op de greep de figuur niet draait */
+const GREEP=(cv,hits,move)=>{let d=null;const pos=e=>{const b=cv.getBoundingClientRect();return [e.clientX-b.left,e.clientY-b.top]},raak=(x,y)=>hits().find(h=>Math.hypot(x-h[0],y-h[1])<(h[3]||20));
+  cv.addEventListener('pointerdown',e=>{const h=raak(...pos(e));if(h){d=h[2];cv.setPointerCapture(e.pointerId);e.preventDefault();e.stopImmediatePropagation()}},true);
+  cv.addEventListener('pointermove',e=>{const [x,y]=pos(e);if(d){move(d,x,y);e.stopImmediatePropagation()}else if(raak(x,y)&&!cv._overTerm){cv.style.cursor='grab';e.stopImmediatePropagation()}});
+  const up=()=>{d=null};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);vinger(cv,hits)};
+/* 20. graden en hele minuten, tijd in uren als h m s */
+const GM=v=>{const m=Math.round(Math.abs(v)*60);return (v<0&&m?'−':'')+Math.floor(m/60)+'°'+String(m%60).padStart(2,'0')+'′'};
+const HMS=u=>{const s=Math.round(u*3600);return `${Math.floor(s/3600)} h ${String(Math.floor(s/60)%60).padStart(2,'0')} m ${String(s%60).padStart(2,'0')} s`};
+
 /* rekenkern: zuivere functies voor alle nieuwe pagina's. Reken nergens opnieuw in een module. Laat de twee markeringen staan. */
 /* kern:start */
 const KERN=(()=>{
@@ -3650,6 +3686,74 @@ init(){
   const los=()=>{if(vast){vast=null;all()}};cv.addEventListener('pointerup',los);cv.addEventListener('pointercancel',los);vinger(cv,gp);
   const lay=split3($('vw3'),$('row3'),$('sph'),$('spv'),$('fs3'),'split3-lenzen');all();
   return {redraw:all,stop:()=>{cA.stop();cB.stop();cC.stop();lay.stop()}};
+}});
+
+/* ================= STERRENDAG-ZONNEDAG ================= */
+mods.push({id:'sterrendag-zonnedag',
+html:`<div class="mod">${CSS3}${CSS3S}${FIG3('Bovenaanzicht van de aarde op haar baan met de richting naar de zon en naar een ster','Drie momenten: begin, na een sterrendag en na een zonnedag','Berekening van het verschil met een tijdlijn van 23 h 50 m tot 24 h','De rekensom','Bovenaanzicht','Drie momenten').replace('fig f3','fig f3 st')}
+<aside class="legend"><h2>Sterrendag en zonnedag</h2>
+<p class="lead">Na één volle draai van 360° wijst de aarde opnieuw naar dezelfde ster. De zon staat dan nog niet op haar plaats, want de aarde schoof intussen ongeveer 1° op langs haar baan. Ze moet dus nog 1° verder draaien.</p>
+${STAP('sn',4)}
+<div class="result" id="fo" aria-live="polite"></div>
+<label class="ctl"><span>Tijd T</span><input type="range" id="t" min="0" max="86400" step="60"><output id="tv"></output></label>
+<label class="ctl"><span>Overdrijving</span><input type="range" id="e" min="1" max="20" step="1" value="20"><output id="ev"></output></label>
+<div class="btns"><button class="btn" type="button" id="sp"></button></div>
+${LAYN([['ho','hoeken van ≈ 1°',1],['li','sterrenlicht',1],['be','beginstand',1]])}
+<table class="tbl" style="margin-top:14px"><tbody id="tb"></tbody></table>
+<div class="result" id="rs"></div>
+<details class="afl"><summary>Waarom zijn de twee hoeken gelijk?</summary><p>Een ster staat zo ver weg dat haar licht overal evenwijdig aankomt. De richting naar de ster is dus voor en na de verplaatsing dezelfde. De lijn van de zon naar de aarde snijdt die twee evenwijdige lijnen. De hoek bij de zon (hoe ver de aarde opschoof) en de hoek bij de aarde (hoe ver ze nog moet draaien) zijn dan verwisselende binnenhoeken, en die zijn even groot.</p></details>
+<ol class="steps"><li style="--c:var(--tk-oranje)"><b>Sterrendag</b>opnieuw naar dezelfde ster: 23 h 56 m 04 s</li><li style="--c:var(--tk-groen)"><b>Zonnedag</b>opnieuw naar de zon: 24 h 00 m 00 s</li><li style="--c:var(--rood)"><b>Verschil</b>≈ 1° draaien: 3 m 56 s</li></ol>
+<p class="note"><b>Bediening:</b> doorloop de stappen, speel de dag af of sleep de aarde langs haar baan.<br><b>Beperkingen:</b> zon, aarde en afstand staan niet op schaal. De overdrijving vergroot enkel de getekende hoek op de baan, niet de getallen. 24 h is de middelbare zonnedag. De ware zonnedag varieert door de helling van de aardas en de wisselende baansnelheid. Het verschil tussen zonnewijzer en klok loopt op tot ongeveer +14 en −16 minuten (Equation of Time).<br><b>Bron:</b> syllabus GAC, H2, 2.3.3; 2_1_Astronomie.pptx.</p></aside></div>`,
+init(){
+  const TS=KERN.STERRENDAG_H,HD=KERN.HOEK_PER_DAG;let t=0,jaar=false,G=null;const et=$('t'),ee=$('e'),cv=$('cv3');
+  const st=()=>{const E=+ee.value,d1=E*HD,d=d1*t/24,rot=t<=TS?360*t/TS:360+d1*(t-TS)/(24-TS);return {E,d1,d,rot,ster:t>=TS-1e-6,zon:t>=24-1e-6}};
+  GREEP(cv,()=>G?[[...G.p,'a',G.r+6]]:[],(_,x,y)=>{if(!G)return;sp.stop();const h=Math.atan2(y-G.sy,G.sx-x)/d2r;t=Math.max(0,Math.min(24,h/(+ee.value*HD)*24));jaar=false;all()});
+  const cA=setupCanvas(cv,(ctx,W,H)=>{const k=K(),o=st(),sm=W<560;ctx.clearRect(0,0,W,H);G=null;
+    P2.title(ctx,k,jaar?'Een heel jaar van bovenaf':'Bovenaanzicht vanaf de noordkant',jaar?'twaalf posities op de baan':o.E===1?'hoek op de baan op ware grootte':`hoek op de baan ×${o.E} overdreven`);if(W<250||H<260)return;const L=PLAK(ctx,k,[6,48,W-12,H-54]);
+    if(jaar){const x=W/2,y=H/2+12,R=Math.min(W/2-50,H/2-62),r=sm?9:13;Dot(ctx,x,y,R,null,k.mu,1.2);BG(ctx,x,y,R*.6,200,250,k.ink,{w:2,kop:1});L(x+R*.6*Math.cos(225*d2r),y+R*.6*Math.sin(135*d2r),'1 jaar',k.ink,{r:-.8,d:6,s:12});ZON(ctx,k,x,y,sm?22:30);T(ctx,'zon',x,y+5,'black',{a:'center',s:13,w:800});
+      for(let i=0;i<12;i++){const h=(180+i*30)*d2r,X=x+R*Math.cos(h),Y=y-R*Math.sin(h);AARDE(ctx,k,X,Y,r);PIJL(ctx,X,Y,X+r+20,Y,k.to,2,7);PIJL(ctx,X,Y,X-(r+18)*Math.cos(h),Y+(r+18)*Math.sin(h),k.tg,2.4,7)}
+      T(ctx,'oranje: naar de ster',14,H-28,k.to,{s:12,w:700});T(ctx,'groen: naar de zon, draait in een jaar één keer rond',14,H-11,k.tg,{s:sm?11:12,w:700});return}
+    const r=Math.max(17,Math.min(36,W*.043)),sr=sm?26:46,sx=W-(sm?52:178),Rb=sx-(sm?46:150),sy=Math.min(H*.36,H-90-Rb*Math.sin(20*HD*d2r)),P=a=>[sx-Rb*Math.cos(a*d2r),sy+Rb*Math.sin(a*d2r)],p0=P(0),p=P(o.d);G={p,r,sx,sy};
+    ctx.beginPath();for(let a=-8;a<=30;a++){const q=P(a);if(q[1]<H-34&&q[1]>52)ctx.lineTo(...q)}ctx.setLineDash([6,5]);ctx.strokeStyle=k.mu;ctx.lineWidth=1.3;ctx.stroke();ctx.setLineDash([]);
+    if(on('li')){const n=sm?[70]:[88,120,H*.56,H*.64,H*.8,H*.86];n.forEach(y=>PIJL(ctx,W-12,y,W-(sm?70:66),y,k.to,1.3,7));T(ctx,'evenwijdig sterrenlicht',W-12,sm?60:76,k.to,{a:'right',s:11.5,w:700})}
+    const verder=Math.hypot(p[0]-p0[0],p[1]-p0[1]);
+    ZON(ctx,k,sx,sy,sr);
+    if(on('be')||verder<1){Ln(ctx,p0[0],p0[1],sx-sr,sy,k.ink,1.5);if(verder>2){AARDE(ctx,k,...p0,r);PIJL(ctx,p0[0]+r,p0[1],p0[0]+r+26,p0[1],k.tb,2.4,9);Dot(ctx,p0[0]+r,p0[1],4,k.tb,null)}}
+    const u=o.d*d2r,ex=sx-sr*Math.cos(u),ey=sy+sr*Math.sin(u);Ln(ctx,p[0],p[1],ex,ey,o.zon?k.tg:k.mu,o.zon?2.2:1.2,o.zon?null:[4,4]);
+    if(o.ster)PIJL(ctx,p[0],p[1],W-(sm?14:84),p[1],k.to,1.7,9,[6,4]);
+    if(on('ho')&&o.ster){const ra=Math.min(128,Rb*.3),rz=Math.min(sr+72,Rb*.4);BG(ctx,p[0],p[1],ra,0,o.d,k.rd,{w:2.4,vul:.15,kop:1});BG(ctx,sx,sy,rz,180,180+o.d,k.rd,{w:2.4,vul:.15});
+      const m=o.d/2*d2r;L(p[0]+ra*Math.cos(m),p[1]-ra*Math.sin(m),'≈ 1°',k.rd,{r:-m,d:7,s:14});L(sx-rz*Math.cos(m),sy+rz*Math.sin(m),'≈ 1°',k.rd,{r:Math.PI-m,d:7,s:14})}
+    T(ctx,'zon',sx,sy+5,'black',{a:'center',s:13,w:800});AARDE(ctx,k,...p,r);
+    const w=o.rot*d2r,wx=p[0]+r*Math.cos(w),wy=p[1]-r*Math.sin(w);if(o.rot>4)BG(ctx,p[0],p[1],r+13,0,Math.min(o.rot,360),k.tb,{w:1.8,kop:1});PIJL(ctx,wx,wy,p[0]+(r+32)*Math.cos(w),p[1]-(r+32)*Math.sin(w),k.tb,3.2,10);Dot(ctx,wx,wy,5,k.tb,k.pp,1.5);
+    L.vrij(p[0],p[1],r+14);if(verder>r*2)L.vrij(p0[0],p0[1],r);
+    if(on('be')||verder<1)L((p0[0]+sx)/2-20,sy,sm?'T = 0 h':'T = 0 h · zon en ster in dezelfde richting',k.ink,{r:-Math.PI/2,d:7,s:12});
+    if(o.ster)L(p[0]+(W-p[0])*.5,p[1],sm?'naar de ster':'23 h 56 m 04 s · opnieuw naar de ster: 1 sterrendag',k.to,{r:Math.PI/2,d:6,s:12});
+    if(o.zon)L(p[0]+(ex-p[0])*.55,p[1]+(ey-p[1])*.55,sm?'naar de zon':'24 h · opnieuw naar de zon: 1 zonnedag',k.tg,{r:-Math.PI/2+.3,d:9,s:12});
+    L(p[0],p[1]+r+14,'gedraaid: '+nl(Math.min(o.rot,360)+(t>TS?HD*(t-TS)/(24-TS):0),t>TS?2:0)+'°',k.tb,{r:Math.PI/2,d:5,s:12});
+    if(!sm)L(p0[0]-6,sy-r-30,'baan',k.mu,{r:Math.PI,d:4,s:12});
+    T(ctx,sm?'De twee hoeken van ≈ 1° zijn even groot.':'De twee hoeken van ≈ 1° zijn even groot: verwisselende binnenhoeken bij evenwijdige lijnen.',14,H-12,k.mu,{s:sm?11:12})});
+  const cB=setupCanvas($('cvz'),(ctx,W,H)=>{const k=K(),o=st();ctx.clearRect(0,0,W,H);P2.title(ctx,k,'Drie momenten',W>300?'de waarnemer en zijn richting recht naar boven':'met de ster recht boven');if(W<230||H<220)return;
+    const cw=W/3,r=Math.min(cw*.23,(H-150)*.18),cy=H-86-r,le=Math.min(cy-r-66,r*3)+r,z=o.d1,i0=jaar?-1:o.zon?2:o.ster?1:t<.001?0:-1;
+    [['0 h 00 m',0,0,'zon en ster','recht boven'],['23 h 56 m',0,z,'ster boven,','zon nog niet'],['24 h 00 m',z,z,'zon boven,','ster voorbij']].forEach(([n,w,q,a,b],i)=>{const x=cw*(i+.5),op=(h,l)=>[x-l*Math.sin(h*d2r),cy-l*Math.cos(h*d2r)];if(i===i0)VK(ctx,cw*i+4,52,cw-8,H-84,k.tint,k.tb,1.6,8);else if(i)Ln(ctx,cw*i,60,cw*i,H-40,k.ln,1);
+      const S=op(0,le),Z=op(q,le-(q>9?2:20));Ln(ctx,x,cy,...S,k.to,1.6,[5,4]);Ln(ctx,x,cy,...Z,k.tg,1.4);AARDE(ctx,k,x,cy,r);const p=op(w,r),e=op(w,r+Math.min(30,le-r-26));PIJL(ctx,...p,...e,k.tb,3,9);Dot(ctx,...p,4.5,k.tb,null);STER(ctx,S[0],S[1]-4,8,k.to);ZON(ctx,k,...Z,8);
+      T(ctx,n,x,H-66,k.ink,{a:'center',s:cw<110?10.5:12,w:800});T(ctx,a,x,H-50,k.mu,{a:'center',s:cw<110?10:11.5});T(ctx,b,x,H-36,k.mu,{a:'center',s:cw<110?10:11.5})});
+    T(ctx,W>330?'De ster blijft op haar plaats, de zon schuift op naar links.':'De ster blijft, de zon schuift op.',14,H-11,k.mu,{s:11.5})});
+  const cC=setupCanvas($('cvt'),(ctx,W,H)=>{const k=K();ctx.clearRect(0,0,W,H);P2.title(ctx,k,'De rekensom',W>300?'waarom het verschil bijna 4 minuten is':'');if(W<230||H<220)return;const sm=W<340,rh=Math.min(26,(H-190)/4+4),x2=W*.31;
+    [['1 jaar',sm?'360° in 365,2422 dagen':'360° rond de zon in 365,2422 dagen'],['1 dag','360° / 365,2422 = '+nl(HD,4)+'°'],['extra draaien','≈ 1° bovenop de 360°'],['extra tijd',sm?'24 h − 23 h 56 m 04 s':'24 h − 23 h 56 m 04 s = 3 m 56 s']].forEach(([a,b],i)=>{const y=54+rh*(i+.65);T(ctx,a,14,y,k.ink,{s:sm?11:12.5,w:800});T(ctx,b,x2,y,k.ink,{s:sm?11:12.5});Ln(ctx,14,y+rh*.35,W-14,y+rh*.35,k.ln,1)});
+    const by=H-60,y=54+rh*4+(by-54-rh*4)*.56,X=m=>30+(m+10)*(W-64)/10,ts=(TS-24)*60;ctx.globalAlpha=.25;ctx.fillStyle=k.rd;ctx.fillRect(X(ts),y-9,X(0)-X(ts),9);ctx.globalAlpha=1;Ln(ctx,18,y,W-18,y,k.ink,1.5);for(let m=-10;m<=0;m+=2)Ln(ctx,X(m),y-5,X(m),y+5,k.ink,1.2);
+    Ln(ctx,X(ts),y-22,X(ts),y+7,k.to,2.6);Ln(ctx,X(0),y-22,X(0),y+7,k.tg,2.6);T(ctx,'sterrendag',X(ts)+8,y-27,k.to,{a:'right',s:12,w:800});T(ctx,'zonnedag',W-14,y-27,k.tg,{a:'right',s:12,w:800});T(ctx,'23 h 50 m',18,y+20,k.mu,{s:11});T(ctx,'24 h',X(0),y+20,k.mu,{a:'center',s:11});T(ctx,'3 m 56 s',(X(ts)+X(0))/2,y+21,k.rd,{a:'center',s:12.5,w:800});
+    const m=(t-24)*60;if(m>=-10&&!jaar){const x=X(m);ctx.beginPath();ctx.moveTo(x,y-1);ctx.lineTo(x-6,y-12);ctx.lineTo(x+6,y-12);ctx.closePath();ctx.fillStyle=k.tb;ctx.fill()}
+    VK(ctx,12,by,W-24,48,k.tint,jaar?k.tb:null,2,8);T(ctx,sm?'1 jaar: 365,24 zonnedagen':'Na een jaar: 365,24 zonnedagen = 366,24 sterrendagen.',22,by+20,k.ink,{s:sm?11:W<400?11:12,w:800});T(ctx,sm?'= 366,24 sterrendagen':'De aarde draait dus precies één keer vaker.',22,by+37,k.ink,{s:sm?11:W<400?11:12})});
+  const on=lagen(['ho','li','be'],()=>all());
+  const all=()=>{const o=st();et.value=t*3600;$('tv').textContent=jaar?'1 jaar':HMS(t);$('ev').textContent=o.E===1?'×1 (echt)':'×'+o.E;cA.redraw();cB.redraw();cC.redraw();
+    $('fo').innerHTML=jaar?'<b>Na een jaar</b> zijn er 365,24 zonnedagen en 366,24 sterrendagen voorbij. De aarde draaide één keer vaker om haar as dan je de zon zag terugkomen.':t<.001?'<b>T = 0 h.</b> Zon en ster staan in dezelfde richting.':o.zon?'<b>24 h 00 m 00 s.</b> De waarnemer wijst opnieuw naar de zon: <b>1 zonnedag</b>. De ster is al voorbij.':o.ster?'<b>23 h 56 m 04 s.</b> De aarde draaide 360° en wijst opnieuw naar de ster: <b>1 sterrendag</b>. De zon staat nog ≈ 1° verder.':`<b>${HMS(t)}.</b> De aarde draait en schuift tegelijk op langs haar baan.`;
+    const sd=t/TS;$('tb').innerHTML=(jaar?[['Zonnedagen','365,2422'],['Sterrendagen','366,2422'],['Verplaatst op de baan','360°']]:[['Gedraaid om de as',nl(360*sd,2)+'°'],['Verplaatst op de baan, echt',nl(HD*t/24,4)+'°'],['Verplaatst, zoals getekend',nl(o.d,1)+'°'],['Nog te draaien tot de zon',nl(Math.max(0,360+HD-360*sd),2)+'°']]).map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+    $('rs').innerHTML='Controle met de draaisnelheid: de aarde draait 360,9856° in 24 h. Voor 0,9856° heeft ze 24 h · 0,9856 / 360,9856 = <b>3 m 56 s</b> nodig.'};
+  let klaar=false;stapper('sn',4,s=>{if(klaar)sp.stop();jaar=s===3;t=[0,TS,24,24][s];if(klaar)all()});
+  const sp=speler($('sp'),dt=>{jaar=false;if(t>=24)t=0;const v=t<TS-.05?4.5:.045,n=t+dt*v;t=Math.min(24,n);all();if(t>=24)return false});
+  et.addEventListener('input',()=>{sp.stop();jaar=false;t=+et.value/3600;all()});ee.addEventListener('input',all);
+  const lay=split3($('vw3'),$('row3'),$('sph'),$('spv'),$('fs3'),'split3-sterrendag');klaar=true;all();
+  return {redraw:all,stop:()=>{sp.stop();cA.stop();cB.stop();cC.stop();lay.stop()}};
 }});
 
 /* ================= WATERPASSING: VAN ACHTERBAAK NAAR VOORBAAK ================= */
@@ -4895,6 +4999,7 @@ const vakken=[
   V('geoide-hoogtes','Geoïde, ellipsoïde en terrein','Waarom een GNSS-hoogte niet de TAW-hoogte is: h = H + N in een doorsnede.','1_3_DeAarde.pptx','Punt langs het profiel slepen',1),
   V('helmert','Helmert-transformatie (7 parameters)','Translatie, rotatie en schaal tussen twee datums, met een puntwolk die meeverschuift.','1_3_DeAarde.pptx','Elke parameter apart aan- en uitzetten')]],
  ['Astronomie',[
+  V('sterrendag-zonnedag','Sterrendag en zonnedag','Waarom de aarde na 360° nog ongeveer 1° verder moet draaien voor de zon weer op haar plaats staat.','syllabus GAC, H2, 2.3.3; 2_1_Astronomie.pptx','Tijd laten lopen, overdrijving instellen',1),
   V('hemelbol','De hemelbol','Universele (rechte klimming, declinatie) tegenover plaatselijke coördinaten (azimut, hoogte).','2_1_Astronomie.pptx','Breedte van de waarnemer en sterrentijd draaien'),
   V('breedte-poolster-zon','Breedte bepalen met poolster en zon','Hoogte van de poolster = breedte; middagzon met declinatie per seizoen.','2_2_Astronomie.pptx','Breedte en datum kiezen',1),
   V('lengte-zon','Lengte bepalen met de zon','Tijdverschil van de culminatie tegenover Greenwich, 15° per uur.','2_2_Astronomie.pptx, 2_3_Astronomie.pdf','Plaats op de wereldbol aanklikken')]],
