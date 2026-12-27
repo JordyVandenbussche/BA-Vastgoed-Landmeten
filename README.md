@@ -22,6 +22,8 @@ De map `huisstijl/` bevat de huisstijl *Ba Vastgoed Landmeten*: HOGENT als basis
 - De waterpassing (`#waterpassing-taw`) toont één slag, het traject en het kijkerbeeld. Sleep het toestel: de hoogte van punt B blijft gelijk.
 - De kaarthoek (`#kaarthoek-nieuw-punt`) toont in vier stappen hoe je van de vorige kaarthoek naar die van een nieuw punt gaat, in gon of graden.
 - Wiskunde en fysica: `#merkwaardige-getallen`, `#discriminant`, `#afgeleide`, `#spiegels` en `#lenzen`. In elke tekening kun je slepen of stap voor stap gaan.
+- Astronomie: `#sterrendag-zonnedag`, `#hemelsfeer` (de oude link `#hemelbol` blijft werken), `#plaatselijke-coordinaten` en `#culminatie-zon`. De 3D-figuren draai je door te slepen.
+- `#helmert` toont de zeven parameters apart en rekent de volledige keten BD72 → ETRS89. `#orthodroom-loxodroom` toont één loxodroom op de bol en op zes kaarten.
 - De familieboom (`#erfrecht`) is klikbaar: een kaart toont het pad en de graad, † zet iemand op overleden. Met Tab, de pijltjes en Enter werkt ze ook zonder muis.
 
 ## Structuur
