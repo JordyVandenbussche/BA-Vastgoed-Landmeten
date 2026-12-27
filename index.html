@@ -282,6 +282,27 @@ const GLOS={
  [/^ℓAB$/,'Afstand ℓAB','De horizontale afstand tussen A en B: ℓ = √(ΔX² + ΔY²).'],
  [/^ψBA$/,'Kaarthoek ψBA','De omgekeerde richting, van B naar A: 200 gon verschil met ψAB.'],
  [/^ψAB$/,'Kaarthoek ψAB','De hoek van het noorden (Y-as) naar de richting A→B, wijzerzin, in gon van 0 tot 400. De omgekeerde richting is ψBA = ψAB ± 200 gon.']],
+'waterpassing-taw':[
+ [/^H_A$/,'Gekende hoogte H_A','De hoogte van het punt onder de achterbaak, gemeten vanaf het nulpunt.'],
+ [/^h_a$/,'Aflezing h_a op de achterbaak','Zoveel ligt de vizierlijn boven punt A. In de cursustabellen heet deze aflezing A.'],
+ [/^h_b$/,'Aflezing h_b op de voorbaak','Zoveel ligt punt B onder de vizierlijn. In de cursustabellen heet deze aflezing V.'],
+ [/^H_B$/,'Gezochte hoogte H_B','H_A + h_a − h_b. Dit wordt de gekende hoogte van de volgende slag.'],
+ [/^vizierlijnhoogte/,'Vizierlijnhoogte','De hoogte van de horizontale vizierlijn: H_A + h_a. Ze is op beide baken gelijk.'],
+ [/^achterbaak$/,'Achterbaak','De baak op het punt waarvan je de hoogte al kent.'],
+ [/^voorbaak$/,'Voorbaak','De baak op het punt waarvan je de hoogte zoekt.'],
+ [/^TAW-nulpunt/,'TAW-nulpunt','Het nulpunt van de Tweede Algemene Waterpassing, het Belgische hoogtestelsel.'],
+ [/^relatief nulpunt/,'Relatief nulpunt','Zelf gekozen: de dorpel krijgt peil 10,000. Een relatief peil is geen TAW-hoogte.'],
+ [/^hoogte-as onderbroken$/,'Onderbroken as','Tussen het nulpunt en het terrein is een stuk van de hoogte weggelaten.'],
+ [/^(A = )?DG32$/,'DG32','Het hoogtemerk met gekende hoogte 10,981 m TAW.'],
+ [/^([AB] = )?W\d$/,'Wisselpunt','Een tijdelijk punt: eerst voorbaak, daarna achterbaak van de volgende slag.'],
+ [/^([AB] = )?dorpel$/,'Dorpel','Het punt waarvan je de TAW-hoogte zoekt.'],
+ [/^(\d|slag \d)$/,'Slag','Eén opstelling van het toestel, met een achterbaak en een voorbaak.'],
+ [/^BD/,'Bovendraad BD','De bovenste korte draad in de kijker.'],
+ [/^MD/,'Middendraad MD','De draad waarop je de hoogte afleest. MD = (BD + OD) / 2.'],
+ [/^OD/,'Onderdraad OD','De onderste korte draad in de kijker.'],
+ [/^(afstand|100 · )/,'Afstand uit de draden','100 · (BD − OD): de afstand van het toestel tot de baak.'],
+ [/^gewenst/,'Gewenst peil','De hoogte die je op het terrein wilt uitzetten.'],
+ [/^[\d,]+ m (omhoog|omlaag)$/,'Verplaatsing','Zoveel moet het punt hoger of lager om op het gewenste peil te liggen.']],
 'doorgaande-waterpassing':[
  [/^A \d/,'Achterwaartse aflezing (A)','De aflezing op de baak terug naar het punt met de gekende of al berekende hoogte. Δh = A − V.'],
  [/^V \d/,'Voorwaartse aflezing (V)','De aflezing op de baak vooruit naar het volgende punt. Δh = A − V; is A groter dan V, dan stijgt het terrein.'],
@@ -708,6 +729,7 @@ const SYMS={
  'precisie-nauwkeurigheid':{σ:['Spreiding σ','De standaardafwijking waarmee de metingen gesimuleerd worden: hoe ver ze typisch uit elkaar liggen.'],s:LET.s},
  'polygonatie':{_:'O A B B′',α:['Gemeten hoek α','De hoek die je op een station meet tussen de vorige en de volgende zijde, in gon.'],ℓ:['Afstand ℓ','De gemeten lengte van een zijde, in meter.'],g:['Kaarthoek g','De richting van een zijde vanaf het noorden, in wijzerzin, in gon.'],σ:LET.sig,ψ:LET.psi,BC:['Van B naar C','De richting van het gekende punt B naar het volgende gekende punt.'],f:['Sluitfout f','Berekende min gekende waarde in het eindpunt.'],X:LET.X,Y:LET.Y,i:LET.i},
  'doorgaande-waterpassing':{A:['A: aflezing of beginpunt','In Δh = A − V is A de achterwaartse aflezing. In de punten is A het gekende beginpunt.'],V:['Voorwaartse aflezing V','De aflezing op de baak in de richting waarin je verder gaat.'],B:['Eindpunt B','Het gekende punt waar de waterpassing eindigt.'],Δh:LET.dh,H:['Hoogte H','De hoogte van een punt boven het nulvlak, in meter.'],v:['Correctie v','Wat je bij de berekende hoogte optelt om de sluitfout te verdelen.'],σ:LET.sig,Σ:LET.som,ΣL:['Afgelegde weg ΣL','De som van alle afstanden tot en met dit punt.'],ε:['Sluitfout ε','Het verschil tussen de berekende en de gekende hoogte van het eindpunt.'],L:['Lengte L','De totale lengte van het traject. In de tolerantie in kilometer.'],i:LET.i},
+ 'waterpassing-taw':{A:['A: punt of aflezing','A is het punt met gekende hoogte. In Δh = A − V is A de achterwaartse aflezing.'],V:['Voorwaartse aflezing V','In de cursustabellen de aflezing op de voorbaak, hier h_b.'],B:['Punt B','Het punt waarvan je de hoogte zoekt.'],Δh:LET.dh,H:['Hoogte H','Hoogte van een punt boven het nulpunt. De index zegt welk punt.'],h:['Aflezing h','Wat je op de baak afleest, in meter: h_a achter, h_b voor.']},
  'waterpasinstrument':{A:['A: aflezing of baak','In Δh = A − V is A de achterwaartse aflezing. In dA is A de achterste baak.'],V:['Voorwaartse aflezing V','De aflezing op de voorste baak.'],B:['Baak B','De baak op het tweede punt.'],Δh:LET.dh,α:['Collimatiefout α','De kleine hoek tussen de vizierlijn en de echte horizontale.'],d:['Afstand d','De afstand van het toestel tot een baak, in meter.'],Z:['Hoogte Z','De lokale hoogte van een punt, in meter.']},
  'insnijding':{_:'A B C P',σ:LET.sig,α:['Hoek α','De gemeten hoek in A, tussen de basis en de richting naar P.'],β:['Hoek β','De gemeten hoek in B, tussen de basis en de richting naar P.'],γ:['Snijhoek γ','De hoek waaronder de twee richtingen elkaar in P snijden. Rond 100 gon is het best.']},
  'gelijkvormigheid':{x:['Lokale x','De eerste coördinaat in je eigen, lokale stelsel.'],y:['Lokale y','De tweede coördinaat in je eigen, lokale stelsel.'],X:['X in het doelstelsel','De omgezette coördinaat naar het oosten.'],Y:['Y in het doelstelsel','De omgezette coördinaat naar het noorden.'],s:['Schaal s','Verhouding tussen een afstand in het doelstelsel en dezelfde afstand in het lokale stelsel. Hier dus geen standaardafwijking.'],d:['Afstand d','De afstand tussen de twee paspunten, in het bron- of het doelstelsel.'],α:['Rotatie α','De hoek waarover het lokale stelsel gedraaid wordt.'],Ψ:['Kaarthoek Ψ','De richting tussen de twee paspunten, gemeten in elk stelsel.'],i:LET.i},
@@ -2924,9 +2946,15 @@ const speler=(knop,stap)=>{let id=0,t0=0;const uit=()=>{cancelAnimationFrame(id)
 
 /* 4. label met index in canvas: TI(ctx,'H_A',x,y,kleur,{bg:k.pp}). De woordenlijst zoekt op de hele tekst, dus op /^H_A$/ */
 const TI=(ctx,t,x,y,c,o={})=>{const z=o.s||13,d=String(t).split(/(_[A-Za-z0-9′]+)/).filter(Boolean).map(q=>q[0]==='_'?[q.slice(1),z*.72,z*.26]:[q,z,0]),
-  br=d.map(([q,s])=>{ctx.font=(o.w||600)+' '+s+'px '+FONT;return ctx.measureText(q).width}),w=br.reduce((a,b)=>a+b,0);let p=o.a==='center'?x-w/2:o.a==='right'?x-w:x;
+  br=d.map(([q,s])=>{ctx.font=(o.w||600)+' '+s+'px '+FONT;return ctx.measureText(q).width}),w=br.reduce((a,b)=>a+b,0);if(o.meet)return w;let p=o.a==='center'?x-w/2:o.a==='right'?x-w:x;
   if(o.bg){ctx.save();ctx.globalAlpha=.85;ctx.fillStyle=o.bg;ctx.fillRect(p-3,y-z*.85,w+6,z*1.25);ctx.restore()}
-  d.forEach(([q,s,dy],i)=>{T(ctx,q,p,y+dy,c,{...o,s,a:'left',g:i?null:t});p+=br[i]})};
+  d.forEach(([q,s,dy],i)=>{T(ctx,q,p,y+dy,c,{...o,s,a:'left',g:i?null:t});p+=br[i]});return w};
+/* 5. regel in meer kleuren: TR(ctx,[['H_B',blauw],[' = ',inkt]],x,y,{s,w,a,bg}); met meet:1 krijg je enkel de breedte */
+const TR=(ctx,d,x,y,o={})=>{const b=d.map(([t,c])=>TI(ctx,t,0,0,c,{...o,meet:1})),w=b.reduce((p,q)=>p+q,0);if(o.meet)return w;let p=o.a==='center'?x-w/2:o.a==='right'?x-w:x;if(o.bg){ctx.save();ctx.globalAlpha=.85;ctx.fillStyle=o.bg;ctx.fillRect(p-3,y-(o.s||13)*.9,w+6,(o.s||13)*1.35);ctx.restore()}d.forEach(([t,c],i)=>{TI(ctx,t,p,y,c,{...o,a:'left',bg:null});p+=b[i]});return w};
+/* 6. vinger: een aanraking op een greep versleept, elders schuift de pagina gewoon */
+const vinger=(cv,hits)=>{cv.style.touchAction='pan-y';cv.addEventListener('touchstart',e=>{const b=cv.getBoundingClientRect(),x=e.touches[0].clientX-b.left,y=e.touches[0].clientY-b.top;if(hits().some(h=>h&&Math.hypot(x-h[0],y-h[1])<24))e.preventDefault()},{passive:false})};
+/* 7. op een smal scherm staan de drie vakken onder elkaar: geef de figuur ook de klasse st */
+const CSS3S=`<style>@container (max-width:600px){.fig.f3.st{height:auto}.st .vw3{grid-template-rows:430px 330px 330px!important;gap:12px}.st .row3{display:contents}.st .sp3,.st .zb,.st .tb3{display:none}}</style>`;
 
 /* rekenkern: zuivere functies voor alle nieuwe pagina's. Reken nergens opnieuw in een module. Laat de twee markeringen staan. */
 /* kern:start */
@@ -3087,6 +3115,118 @@ function veelhoek(start, vorig, metingen, cirkel = 400) { let P = start, g = vor
 return {COEF, ELL, EPS, FUNCTIES, HOEK_PER_DAG, JAAR, PERIHELIUM, PROJECTIES, R, STERRENDAG_H, baan, bedragen, beeld, bikwadratisch, boom, boven, d2r, declinatie, differentiequotient, doorrekenen, g2r, getal, helmert, hemelpunt, hoekOpKaart, iso, isoInv, kaarthoek, kring, kwadrant, loxodroom, maal, merkwaardig, mod, naarBLH, naarXYZ, nieuwPunt, onder, orthodroom, plaatselijk, plus, slag, treffers, uitPlaatselijk, uitzetten, universeel, vanuit, veelhoek, verdeling, verwanteHoek, vruchtgebruik, zonLengte};
 })();
 /* kern:einde */
+
+/* ================= WATERPASSING: VAN ACHTERBAAK NAAR VOORBAAK ================= */
+mods.push({id:'waterpassing-taw',
+html:`<div class="mod">${CSS3}${CSS3S}${FIG3('Eén slag van een waterpassing met de achterbaak op het gekende punt A, het toestel en de voorbaak op punt B, en de maatlijnen H A, h a, h b en H B','Het traject met alle slagen','Kijkerbeeld op de voorbaak met bovendraad, middendraad en onderdraad','Kijkerbeeld','Eén slag','Traject').replace('fig f3','fig f3 st')}
+<aside class="legend"><h2>Van achterbaak naar voorbaak: hoogte in TAW</h2>
+<p class="lead">Op de achterbaak zoek je hoe hoog de vizierlijn ligt. Op de voorbaak trek je van die hoogte af wat je afleest. Zo ga je van een gekende hoogte H<sub>A</sub> naar een nieuwe hoogte H<sub>B</sub>.</p>
+<div class="sec">Voorbeeld</div>
+<div class="btns" id="vb" role="group" aria-label="Voorbeeld"><button class="btn" type="button" data-v="taw">DG32 naar dorpel (m TAW)</button><button class="btn" type="button" data-v="kring">volledige kring (relatief)</button></div>
+<div class="sec">Slag</div>
+<div class="btns" id="sl" role="group" aria-label="Slag kiezen"></div>
+<div class="sec">Wat doe je?</div>
+<div class="btns" id="md" role="group" aria-label="Meten of uitzetten"><button class="btn" type="button" data-m="meten">punt B meten</button><button class="btn" type="button" data-m="uit">een peil uitzetten</button></div>
+<label class="ctl"><span>Toestel: aflezing h<sub>a</sub></span><input type="range" id="ha" min="0.2" max="1.8" step="0.001"><output id="hav"></output></label>
+<label class="ctl"><span>Punt B: aflezing h<sub>b</sub></span><input type="range" id="hb" min="0.2" max="1.8" step="0.001"><output id="hbv"></output></label>
+<label class="ctl">Lengte van de slag<input type="range" id="ln" min="20" max="80" step="1"><output id="lnv"></output></label>
+<label class="ctl" id="gwl">Gewenst peil<input type="range" id="gw" min="9" max="13" step="0.001"><output id="gwv"></output></label>
+${LAYN([['maat','maatlijnen',1],['viz','vizierlijn',1],['draad','boven- en onderdraad',1]])}
+<div class="result" id="fo"></div>
+<div class="scroll" style="margin-top:14px"><table class="tbl"><thead id="th"></thead><tbody id="tb"></tbody></table></div>
+<div class="result" id="rs" aria-live="polite"></div>
+<details class="afl"><summary>Waarom valt de toestelhoogte weg?</summary><p>De vizierlijn is horizontaal en ligt overal even hoog. Op de achterbaak geldt: vizierlijn = H<sub>A</sub> + h<sub>a</sub>. Op de voorbaak geldt: vizierlijn = H<sub>B</sub> + h<sub>b</sub>.</p><p>Stel beide gelijk: H<sub>A</sub> + h<sub>a</sub> = H<sub>B</sub> + h<sub>b</sub>, dus <b>H<sub>B</sub> = H<sub>A</sub> + h<sub>a</sub> − h<sub>b</sub></b>.</p><p>Zet je het toestel 10 cm hoger, dan worden h<sub>a</sub> en h<sub>b</sub> allebei 10 cm groter. Hun verschil blijft hetzelfde. In de cursustabellen heten de aflezingen A en V: Δh = A − V.</p></details>
+<ol class="steps"><li style="--c:var(--tk-groen)"><b>Lees de achterbaak af</b>De baak staat op een punt met gekende hoogte. De aflezing is h<sub>a</sub>.</li><li style="--c:var(--tk-blauw)"><b>Bereken de vizierlijnhoogte</b>H<sub>A</sub> + h<sub>a</sub>.</li><li style="--c:var(--tk-oranje)"><b>Lees de voorbaak af</b>De aflezing is h<sub>b</sub>: zoveel ligt het punt onder de vizierlijn.</li><li style="--c:var(--ink)"><b>Ga verder</b>H<sub>B</sub> wordt H<sub>A</sub> van de volgende slag. De baak blijft staan, het toestel verhuist.</li></ol>
+<p class="note"><b>Bediening:</b> sleep de rode greep om het toestel hoger of lager te zetten, sleep de blauwe stip om punt B te verplaatsen, klik op een slag in het traject. De schuiven doen hetzelfde. Met een knop bij "Voorbeeld" zet je de oefening terug.<br><b>Relatief of TAW:</b> een relatief peil is geen TAW-hoogte. In de kring krijgt de dorpel zelf het peil 10,000. Pas door de aansluiting op DG32 (10,981 m TAW) ken je de TAW-hoogten. De losse terugweg geeft voor de dorpel 10,460 m TAW, de vereffende kring 10,459 m TAW: de terugweg alleen is nog niet vereffend.<br><b>Beperkingen:</b> hoogten sterk overdreven tegenover de afstanden. De boven- en onderdraad zijn berekend uit de halve slaglengte, het zijn geen meetwaarden.<br><b>Bron:</b> MM01_07 Uitvoering van waterpassingen; oefenreeks 5.</p></aside></div>`,
+init(){
+  const DG=10.981,VB={taw:{H0:DG,p:['DG32','W2','W1','dorpel'],s:[[1.402,1.536,56],[1.350,1.170,68],[.884,1.451,60]],e:'m TAW',gw:11},
+   kring:{H0:10,p:['dorpel','W1','W2','DG32','W2','W1','dorpel'],s:[[1.482,.915,62],[1.210,1.388,70],[1.605,1.471,54],[1.402,1.536,56],[1.350,1.170,68],[.884,1.451,60]],e:'relatief',gw:10.5}};
+  const LO=.2,HI=1.8,BL=2,r3=v=>Math.round(v*1000)/1000,z=v=>nl(v,3),kl=(v,a,b)=>Math.max(a,Math.min(b,v));
+  let vb='taw',s=[],act=0,mode='meten',gw=11,vast=null;
+  const ha=$('ha'),hb=$('hb'),ln=$('ln'),ge=$('gw');
+  const st=()=>{const V=VB[vb];let H=V.H0;const L=s.map(([a,b,l],i)=>{const q=KERN.slag(H,a,b),o={HA:H,a,b,l,...q,van:V.p[i],naar:V.p[i+1]};o.HB=r3(q.HB);H=o.HB;return o}),q=L[act];
+    return {V,L,q,e:V.e,uit:mode==='uit',lees:KERN.uitzetten(q.HA,q.a,gw),op:r3(gw-q.HB),half:q.l/400}};
+  const zet=(e,v,t)=>{e.value=v;$(e.id+'v').textContent=t};
+  const greep=()=>{const o=st();zet(ha,o.q.a,z(o.q.a)+' m');zet(hb,o.q.b,z(o.q.b)+' m');zet(ln,o.q.l,o.q.l+' m');ge.min=r3(o.q.HA-1.5);ge.max=r3(o.q.HA+1.5);gw=kl(gw,+ge.min,+ge.max);zet(ge,gw,z(gw)+' '+o.e);$('gwl').style.display=o.uit?'':'none';
+    [['vb','v',vb],['md','m',mode]].forEach(([i,d,w])=>$(i).querySelectorAll('button').forEach(b=>{const a=b.dataset[d]===w;b.classList.toggle('pri',a);b.setAttribute('aria-pressed',a)}));
+    $('sl').querySelectorAll('button').forEach((b,i)=>{b.classList.toggle('pri',i===act);b.setAttribute('aria-pressed',i===act)})};
+  const baak=(ctx,k,x,H,Y,br)=>{const y=Y(H),t=Y(H+BL);ctx.fillStyle=k.pp;ctx.fillRect(x-br/2,t,br,y-t);ctx.fillStyle=k.rd;for(let c=0;c<BL*10;c+=2){const a=Y(H+c/10),b=Y(H+(c+1)/10);ctx.fillRect(x-br/2,b,br,a-b)}ctx.strokeStyle=k.ink;ctx.lineWidth=1.3;ctx.strokeRect(x-br/2,t,br,y-t)};
+  const vlak=(ctx,k,p,yb,x0,x1)=>{ctx.beginPath();ctx.moveTo(x0,yb);p.forEach(q=>ctx.lineTo(...q));ctx.lineTo(x1,yb);ctx.closePath();ctx.fillStyle=k.p2;ctx.fill();ctx.beginPath();p.forEach((q,i)=>i?ctx.lineTo(...q):ctx.moveTo(...q));ctx.strokeStyle=k.ink;ctx.lineWidth=1.7;ctx.stroke()};
+  const glad=f=>f<=0?0:f>=1?1:f*f*(3-2*f);
+  /* vak A: één slag */
+  let G=null;const cv=$('cv3');
+  const cA=setupCanvas(cv,(ctx,W,H)=>{const k=K(),o=st(),q=o.q,sm=W<560;ctx.clearRect(0,0,W,H);P2.title(ctx,k,`Slag ${act+1}: van ${q.van} naar ${q.naar}`,sm?'sleep het toestel of punt B':'sleep het toestel omhoog of omlaag, of sleep punt B');G=null;if(H<230||W<270)return;
+    const y0=H-(sm?64:58),xa=Math.max(96,W*.26),xb=W-xa,xi=W/2,off=sm?32:58,yv=y0-84,lo=vast?vast.lo:Math.min(q.HA,q.HB),hi=vast?vast.hi:Math.max(q.HA,q.HB)+BL,sch=(yv-78)/(hi-lo),Y=h=>yv-(h-lo)*sch,yt=Y(q.vizierlijn),ya=Y(q.HA),yb=Y(q.HB),fs=sm?12.5:14;
+    G={Y,inv:y=>lo+(yv-y)/sch,lo,hi,xi,xb,yh:yt+24,yb};
+    const x0=sm?8:xa-120,x1=W-x0,ter=[];for(let x=x0;x<=x1+.1;x+=(x1-x0)/160){const d=Math.min(1,Math.max(0,Math.min(Math.abs(x-xa),Math.abs(x-xb))-10)/50);ter.push([x,Y(q.HA+(q.HB-q.HA)*glad((x-xa)/(xb-xa)))-7*Math.sin((x-xa)/58)*d])}
+    vlak(ctx,k,ter,y0,x0,x1);Ln(ctx,12,y0,W-12,y0,k.ink,2.4);
+    T(ctx,(vb==='taw'?'TAW-nulpunt':'relatief nulpunt')+': 0,000 m',W-14,y0+16,k.ink,{a:'right',s:12,w:800});if(!sm)T(ctx,'hoogte-as onderbroken',14,y0+16,k.mu,{s:11.5});
+    const gy=ter.reduce((a,p)=>Math.abs(p[0]-xi)<Math.abs(a[0]-xi)?p:a)[1];[-20,0,20].forEach(d=>Ln(ctx,xi+d*.25,yt+8,xi+d,gy,k.ink,2));
+    if(on('viz'))Ln(ctx,xa-off-12,yt,xb+off+12,yt,k.tb,2.2,[9,5]);
+    baak(ctx,k,xa,q.HA,Y,15);baak(ctx,k,xb,q.HB,Y,15);T(ctx,'achterbaak',xa,Y(q.HA+BL)-8,k.ink,{a:'center',s:12.5,w:700});T(ctx,'voorbaak',xb,Y(q.HB+BL)-8,k.ink,{a:'center',s:12.5,w:700});
+    ctx.fillStyle=k.ink;ctx.fillRect(xi-20,yt-8,40,15);ctx.fillRect(xi-29,yt-5,10,9);
+    if(on('viz')){const d=[['vizierlijnhoogte = ',k.tb],['H_A',k.tb],[' + ',k.tb],['h_a',k.tb],[' = '+z(q.vizierlijn)+' '+o.e,k.tb]],w=TR(ctx,d,0,0,{s:13,w:800,meet:1}),boven=yt-20;
+      if(w<xb-xa-90)TR(ctx,d,xi,boven,{s:13,w:800,a:'center',bg:k.pp});else{T(ctx,'vizierlijnhoogte',xi,boven-15,k.tb,{a:'center',s:12,w:800});T(ctx,z(q.vizierlijn)+' '+o.e,xi,boven,k.tb,{a:'center',s:12,w:800})}}
+    const tx=(x,y,t,sub,c,al,k2)=>{TI(ctx,t,x,y,c,{a:al,s:fs,w:800,bg:k2});T(ctx,sub,x,y+16,c,{a:al,s:sm?12:12.5,w:700});};
+    if(on('maat')){const m=(x,h1,h2,c,n,al,d)=>{const nul=h1===null,p=nul?y0:Y(h1),t=Y(h2),mx=x+(al==='right'?-9:9);Ln(ctx,x,p,x,t,c,d||2.4);[p,t].forEach(y=>Ln(ctx,x-5,y+5,x+5,y-5,c,2));
+        if(nul){ctx.fillStyle=k.p2;ctx.fillRect(x-8,y0-25,16,10);ctx.beginPath();[[0,-26],[-6,-23],[6,-17],[0,-14]].forEach(([a,b],i)=>i?ctx.lineTo(x+a,y0+b):ctx.moveTo(x+a,y0+b));ctx.strokeStyle=c;ctx.lineWidth=1.7;ctx.stroke()}
+        const my=nul?(t+y0-26)/2-7:Math.abs(p-t)<44?Math.min(p,t)-24:(p+t)/2-2;tx(mx,my,n,z(nul?h2:h2-h1),c,al);if(nul)T(ctx,o.e,mx,my+30,c,{a:al,s:11,w:600})};
+      [[xa,-1,ya],[xa,-1,yt],[xb,1,yb]].forEach(([x,d,y])=>Ln(ctx,x+d*9,y,x+d*off,y,k.mu,.9,[3,3]));
+      m(xa-off,null,q.HA,k.ink,'H_A','right');m(xa-off,q.HA,q.vizierlijn,k.tg,'h_a','right');m(xb+off,null,q.HB,k.tb,'H_B','left',3.4);m(xb+off,q.HB,q.vizierlijn,k.to,'h_b','left')}
+    if(o.uit){const yg=Y(gw);if(gw>=lo-.45&&gw<=hi){const op=o.op>=0,al=op?-22:(sm?40:18),xt=xb-(sm?14:op?46:62);Ln(ctx,xb-(sm?70:150),yg,xb+off,yg,k.to,2,[3,3]);if(Math.abs(yg-yb)>6){Ln(ctx,xb-16,yb,xb-16,yg,k.to,2.4);const d=op?1:-1;Ln(ctx,xb-16,yg,xb-20,yg+7*d,k.to,2.4);Ln(ctx,xb-16,yg,xb-12,yg+7*d,k.to,2.4)}
+        P2.lab(ctx,k,xt-6,yg+al,'gewenst '+z(gw)+' '+o.e,k.to,'right');P2.lab(ctx,k,xt-6,yg+al+15,o.op?z(Math.abs(o.op))+' m '+(op?'omhoog':'omlaag'):'juist',k.to,'right')}}
+    Dot(ctx,xa,yt,4.5,k.tg,k.pp,1.5);Dot(ctx,xb,yt,4.5,k.to,k.pp,1.5);Dot(ctx,xa,ya,6,k.ink,k.pp);Dot(ctx,xb,yb,7,k.tb,k.pp);
+    const al=sm?['left','right']:['center','center'],dx=sm?6:0;
+    T(ctx,'A = '+q.van,xa-dx,ya+23,k.ink,{a:al[0],s:fs,w:800});if(!sm)T(ctx,act?'uit vorige slag':'gekende hoogte',xa-dx,ya+38,k.mu,{a:al[0],s:11.5});T(ctx,'B = '+q.naar,xb+dx,yb+23,k.tb,{a:al[1],s:fs,w:800});if(!sm)T(ctx,'gezochte hoogte',xb+dx,yb+38,k.mu,{a:al[1],s:11.5});
+    P2.handle(ctx,k,xi,yt+24,1);
+    const f1=[['H_B',k.tb],[' = ',k.ink],['H_A',k.ink],[' + ',k.ink],['h_a',k.tg],[' − ',k.ink],['h_b',k.to]],f2=[[' = '+z(q.HA)+' + ',k.ink],[z(q.a),k.tg],[' − ',k.ink],[z(q.b),k.to],[' = ',k.ink],[z(q.HB)+' '+o.e,k.tb]];
+    if(sm){TR(ctx,f1,W/2,H-27,{s:13,w:800,a:'center'});TR(ctx,f2,W/2,H-9,{s:12.5,w:800,a:'center'})}else TR(ctx,[...f1,...f2],W/2,H-14,{s:14,w:800,a:'center'})});
+  /* vak B: het traject */
+  let XB=null;const cz=$('cvz');
+  const cB=setupCanvas(cz,(ctx,W,H)=>{const k=K(),o=st(),L=o.L,n=L.length;ctx.clearRect(0,0,W,H);P2.title(ctx,k,'Het traject',W>210?'klik op een slag':'');XB=null;if(H<170||W<200)return;
+    const x0=30,d=(W-60)/n,X=i=>x0+i*d,hs=[L[0].HA,...L.map(q=>q.HB)],lo=Math.min(...hs),hi=Math.max(...L.map(q=>q.vizierlijn)),yb=H-56,sch=(yb-44-76)/(hi-lo),Y=h=>yb-44-(h-lo)*sch;XB={x0,d,n};
+    ctx.beginPath();ctx.roundRect(X(act)-(act?4:14),56,d+(act?4:14)+(act===n-1?14:4),H-92,8);ctx.fillStyle=k.tint;ctx.fill();ctx.strokeStyle=k.tb;ctx.lineWidth=1.6;
+    const p=[[8,Y(hs[0])]];for(let i=0;i<n;i++)for(let j=0;j<=10;j++)p.push([X(i)+d*j/10,Y(hs[i]+(hs[i+1]-hs[i])*glad(j/10))]);p.push([W-8,Y(hs[n])]);vlak(ctx,k,p,yb,8,W-8);
+    ctx.beginPath();ctx.roundRect(X(act)-(act?4:14),56,d+(act?4:14)+(act===n-1?14:4),H-92,8);ctx.strokeStyle=k.tb;ctx.lineWidth=1.6;ctx.stroke();
+    L.forEach((q,i)=>{const a=i===act,y=Y(q.vizierlijn),xm=X(i)+d/2,c=a?k.tb:k.mu;Ln(ctx,X(i),y,X(i+1),y,c,a?2:1.3,[5,4]);Ln(ctx,X(i)+4,Y(q.HA),X(i)+4,y,k.tg,a?4:2.2);Ln(ctx,X(i+1)-4,Y(q.HB),X(i+1)-4,y,k.to,a?4:2.2);Ln(ctx,xm,y,xm,Y((q.HA+q.HB)/2),k.ink,1.2);ctx.fillStyle=a?k.tb:k.ink;ctx.fillRect(xm-8,y-4,16,8);
+      T(ctx,z(q.vizierlijn),xm,y-9,c,{a:'center',s:11,w:700});T(ctx,(d>50?'slag ':'')+(i+1),xm,H-42,c,{a:'center',s:11.5,w:a?800:600})});
+    hs.forEach((h,i)=>{const e=i===0||i===n,x=X(i);Dot(ctx,x,Y(h),5,e?k.ink:k.tb,k.pp,1.5);const al=i===0?'left':i===n?'right':'center',xx=i===0?8:i===n?W-8:x;T(ctx,o.V.p[i],xx,Y(h)+18,k.ink,{a:al,s:11.5,w:800});T(ctx,z(h),xx,Y(h)+32,i?k.tb:k.ink,{a:al,s:11.5,w:700})});
+    const t=n>act+1?`H_B van slag ${act+1} is H_A van slag ${act+2}.`:'Laatste slag: H_B is het eindpunt.';T(ctx,`Hoogten: ${o.e}`,W-12,H-9,k.mu,{a:'right',s:11.5});if(W>300)TR(ctx,t.split(/(H_[AB])/).map(q=>[q,k.mu]),12,H-9,{s:11.5})});
+  /* vak C: kijkerbeeld op de voorbaak */
+  const cC=setupCanvas($('cvt'),(ctx,W,H)=>{const k=K(),o=st(),q=o.q,b=q.b;ctx.clearRect(0,0,W,H);P2.title(ctx,k,'Aflezen op de voorbaak',W>230?'kijkerbeeld, slag '+(act+1):'');if(H<170||W<230)return;
+    const R=Math.max(40,Math.min((H-(o.uit?90:70))/2,(W-150)/2)),cx=12+R,cy=52+(H-(o.uit?84:64))/2,u=R/.235,Y=h=>cy-(h-b)*u,bw=R*.8;
+    ctx.save();ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.clip();ctx.fillStyle=k.p2;ctx.fillRect(cx-R,cy-R,2*R,2*R);const yT=Math.max(cy-R,Y(BL)),yO=Math.min(cy+R,Y(0));ctx.fillStyle=k.pp;ctx.fillRect(cx-bw/2,yT,bw,yO-yT);
+    for(let c=Math.max(0,Math.floor((b-.25)*100));c<Math.min(BL*100,(b+.25)*100);c++){const m=c%10,y=Y((c+1)/100);if(m%2===0){ctx.fillStyle=k.rd;ctx.fillRect(m<5?cx-bw/2:cx-bw/6,y,bw/3,u/100)}if(m===0)Ln(ctx,cx-bw/2,Y(c/100),cx+bw/2,Y(c/100),k.ink,1)}
+    for(let d=0;d<BL*10;d++){const y=Y(d/10+.03);if(Math.abs(y-cy)<R)T(ctx,String(d).padStart(2,'0'),cx+bw*.345,y,k.ink,{a:'center',s:Math.min(17,R*.17),w:800,g:null})}
+    [-1,1].forEach(s=>Ln(ctx,cx+s*bw/2,yT,cx+s*bw/2,yO,k.ink,1.2));Ln(ctx,cx,cy-R,cx,cy+R,k.mu,.7);
+    if(o.uit&&Math.abs(o.lees-b)<.235)Ln(ctx,cx-R,Y(o.lees),cx+R,Y(o.lees),k.to,2.4,[6,4]);ctx.restore();Dot(ctx,cx,cy,R,null,k.ink,3);
+    const xt=cx+R+10,rg=(h,n,c,w,lang)=>{const y=Y(h),br=lang?R:bw*.4;Ln(ctx,cx-br,y,cx+br,y,c,w);Ln(ctx,cx+(lang?R:bw*.5),y,xt-3,y,c,1,[3,3]);T(ctx,n+' = '+z(h),xt,y+4,c,{s:12.5,w:800})};
+    const dr=on('draad'),dy=Math.abs(Y(o.half)-Y(0));if(dr){rg(b+o.half,'BD',k.ink,1.6);rg(b-o.half,'OD',k.ink,1.6)}rg(b,'MD',k.tb,2.6,1);
+    TR(ctx,[['h_b',k.to],[', de aflezing',k.to]],xt,cy+19,{s:11.5,w:700});
+    if(dr&&dy>36){const y=Y(b-o.half)+20;if(y<H-(o.uit?44:27))T(ctx,'afstand tot de baak',xt,y,k.mu,{s:11});T(ctx,`100 · (BD − OD) = ${nl(o.half*200,1)} m`,W-10,H-(o.uit?26:9),k.ink,{s:11.5,w:700,a:'right'})}else if(dr)T(ctx,`afstand = 100 · (BD − OD) = ${nl(o.half*200,1)} m`,W-10,H-(o.uit?26:9),k.ink,{s:11.5,w:700,a:'right'});
+    if(o.uit)TR(ctx,o.lees<0||o.lees>BL?[['Dit peil lees je vanaf hier niet op de baak.',k.rd]]:[['uitzetten: lees ',k.ink],[`${z(q.vizierlijn)} − ${z(gw)} = `,k.ink],[z(o.lees),k.to]],W-10,H-9,{s:11.5,w:700,a:'right'})});
+  const nums=()=>{const o=st(),q=o.q,e=o.e,L=o.L,n=L.length,I=t=>t.replace(/_(\w)/g,'<sub>$1</sub>');
+    $('fo').innerHTML=I(`Vizierlijnhoogte = H_A + h_a = ${z(q.HA)} + ${z(q.a)} = <b>${z(q.vizierlijn)} ${e}</b><br>H_B = H_A + h_a − h_b = ${z(q.vizierlijn)} − ${z(q.b)} = <b>${z(q.HB)} ${e}</b><br>Δh = h_a − h_b = ${sg(q.dh)} m`)+(o.uit?`<br><b>Uitzetten op ${z(gw)} ${e}:</b> `+(o.lees<0||o.lees>BL?'dit peil lees je vanuit deze opstelling niet op de baak. Zet het toestel hoger of lager.':`lees ${z(q.vizierlijn)} − ${z(gw)} = <b>${z(o.lees)} m</b>. ${o.op?`Nu lees je ${z(q.b)} m, dus het punt moet <b>${z(Math.abs(o.op))} m ${o.op>0?'omhoog':'omlaag'}</b>.`:'Het punt ligt juist.'}`):'');
+    const A=L.reduce((x,y)=>x+y.a,0),V=L.reduce((x,y)=>x+y.b,0);let extra='';
+    if(vb==='taw'){$('th').innerHTML=I('<tr><th>Slag (m TAW)</th><th>H_A</th><th>h_a</th><th>vizierlijn</th><th>h_b</th><th>H_B</th></tr>');$('tb').innerHTML=L.map((p,i)=>`<tr${i===act?' style="background:var(--blauw-tint)"':''}><td>${p.van} → ${p.naar}</td><td>${z(p.HA)}</td><td>${z(p.a)}</td><td>${z(p.vizierlijn)}</td><td>${z(p.b)}</td><td>${z(p.HB)}</td></tr>`).join('')}
+    else{const kr=KERN.kring(s,o.V.H0),D=r3(kr.rij[2].Hv),mm=kr.sf*1000,ok=Math.abs(mm)<=kr.tol+1e-9,T0=h=>z(DG+r3(h)-D);
+      $('th').innerHTML='<tr><th>Punt</th><th>berekend, relatief</th><th>correctie (mm)</th><th>vereffend, relatief</th><th>m TAW</th></tr>';
+      $('tb').innerHTML=`<tr><td>dorpel (start)</td><td>${z(10)}</td><td></td><td>${z(10)}</td><td>${T0(10)}</td></tr>`+kr.rij.map((p,i)=>`<tr${i===act?' style="background:var(--blauw-tint)"':''}><td>${o.V.p[i+1]}</td><td>${z(p.H)}</td><td>${sg(-p.y*1000,1)}</td><td>${z(p.Hv)}</td><td>${T0(p.Hv)}</td></tr>`).join('');
+      extra=` Sluitfout ${sg(mm,0)} mm, tolerantie 6 · 2 · √${nl(kr.L/1000,3)} = ${nl(kr.tol,1)} mm over ${kr.L} m: ${ok?'binnen de tolerantie, vereffenen mag':'<b>buiten de tolerantie, opnieuw meten</b>'}.`}
+    const d=q.a+.1<=HI&&q.b+.1<=HI?.1:-.1;
+    $('rs').innerHTML=I(`Controle: zet je het toestel 0,100 m ${d>0?'hoger':'lager'}, dan lees je ${z(q.a+d)} en ${z(q.b+d)}. H_B = ${z(q.HA)} + ${z(q.a+d)} − ${z(q.b+d)} = ${z(KERN.slag(q.HA,q.a+d,q.b+d).HB)}, dus hetzelfde. Over alle slagen: ${z(A)} − ${z(V)} = ${sg(A-V)} m, gelijk aan eindpunt min beginpunt (${z(L[n-1].HB)} − ${z(L[0].HA)}).`)+extra};
+  const all=()=>{greep();cA.redraw();cB.redraw();cC.redraw();nums()},on=lagen(['maat','viz','draad'],()=>all());
+  const toestel=v=>{const q=s[act],d=kl(r3(v)-q[0],Math.max(LO-q[0],LO-q[1]),Math.min(HI-q[0],HI-q[1]));q[0]=r3(q[0]+d);q[1]=r3(q[1]+d);all()},puntB=v=>{s[act][1]=r3(kl(v,LO,HI));all()};
+  const slagen=()=>{$('sl').innerHTML=s.map((q,i)=>`<button class="btn" type="button" data-i="${i}">${i+1}: ${VB[vb].p[i]} → ${VB[vb].p[i+1]}</button>`).join('')},laad=v=>{vb=v;s=VB[v].s.map(q=>[...q]);act=0;gw=VB[v].gw;slagen();all()};
+  ha.addEventListener('input',()=>toestel(+ha.value));hb.addEventListener('input',()=>puntB(+hb.value));ln.addEventListener('input',()=>{s[act][2]=+ln.value;all()});ge.addEventListener('input',()=>{gw=r3(+ge.value);all()});
+  $('vb').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)laad(b.dataset.v)});$('md').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b){mode=b.dataset.m;all()}});$('sl').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b){act=+b.dataset.i;all()}});
+  /* tijdens het slepen blijft de schaal vast, zodat het punt onder de vinger blijft */
+  P2.drag(cv,()=>G?[[G.xi,G.yh,'t',24],[G.xb,G.yb,'b',24]]:[],(d,x,y)=>{if(!G)return;vast=vast||{lo:G.lo,hi:G.hi};const q=st().q;if(d==='t')toestel(G.inv(y-24)-q.HA);else puntB(q.vizierlijn-kl(G.inv(y),vast.lo-.2,vast.hi-BL+.15))});
+  const los=()=>{if(vast){vast=null;all()}};cv.addEventListener('pointerup',los);cv.addEventListener('pointercancel',los);vinger(cv,()=>G?[[G.xi,G.yh],[G.xb,G.yb]]:[]);
+  cz.addEventListener('click',e=>{if(!XB)return;const i=Math.floor((e.clientX-cz.getBoundingClientRect().left-XB.x0)/XB.d);act=kl(i,0,XB.n-1);all()});cz.style.cursor='pointer';
+  const lay=split3($('vw3'),$('row3'),$('sph'),$('spv'),$('fs3'),'split3-waterpassing-taw');laad('taw');
+  return {redraw:all,stop:()=>{cA.stop();cB.stop();cC.stop();lay.stop()}};
+}});
 
 mods.push(
 /* ================= FAMILIEBOOM: GRAAD EN ERFENIS ================= */
@@ -4110,6 +4250,7 @@ const vakken=[
   V('theodoliet-fouten','Theodoliet: assen en instrumentele fouten','Collimatie-, kipas- en indexfout, en hoe meten in twee standen ze elimineert.','MM01_08_De Theodoliet.pdf','Elke fout aanzetten, twee standen vergelijken')]],
  ['Waterpassing en polygonatie',[
   V('doorgaande-waterpassing','Doorgaande waterpassing en sluitfout','Opstellingen van A naar B, het hoogteprofiel en de vereffening van de sluitfout.','MM01_07_Uitvoering van Waterpassingen.pdf, waterpasstaat_sjabloon.xlsx','Aantal opstellingen en fout instellen',1),
+  V('waterpassing-taw','Van achterbaak naar voorbaak: hoogte in TAW','Wat elke hoogte betekent, hoe je op de voorbaak aan de TAW-hoogte komt en hoe je een peil uitzet.','MM01_07_Uitvoering van Waterpassingen.pdf, oefenreeks 5','Toestel en punt B slepen, slag kiezen, uitzetten',1),
   V('polygonatie','Aangesloten polygonatie en sluitfout','Een aangesloten veelhoek doorrekenen van A naar B en grove fouten terugvinden uit de sluitfout.','MM01_16_Polygonatie.pdf','Hoekpunten slepen, fout injecteren',1)]]
 ]},
 {id:'landmeetpraktijk-01',t:'Landmeetpraktijk 01',naam:'Landmeetpraktijk 01',sub:'Het veldwerk: opmeten met meetband en Disto, meetschetsen en de waterpasstaat.',groepen:[
