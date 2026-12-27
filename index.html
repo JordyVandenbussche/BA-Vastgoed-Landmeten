@@ -200,7 +200,7 @@ header .hg{order:4;height:26px;margin:0;flex:none}
 .leeg{border-radius:8px;padding:20px 24px;max-width:640px;border:1px dashed var(--line);color:var(--muted)}
 footer{max-width:1440px;margin:0 auto;padding:20px clamp(16px,3vw,32px) 32px;font-size:12px;color:var(--muted);border-top:1px solid var(--line)}
 </style>
-<footer>Voorstellen en visualisaties op basis van de cursusbestanden in de map 1_BA LANDMETEN (stand 19 december 2026). Rekenvoorbeelden gebruiken eigen voorbeeldwaarden, geen examengegevens.</footer>
+<footer>Voorstellen en visualisaties op basis van de cursusbestanden in de map 1_BA LANDMETEN (stand 19 december 2026). Rekenvoorbeelden gebruiken eigen waarden of getallen uit de oefenreeksen, geen examengegevens.</footer>
 <span id="probe" hidden></span>
 
 <script>
@@ -536,13 +536,26 @@ const GLOS={
  [/^Brussel/,'Brussel','Brussels Hoofdstedelijk Gewest. Voor gemeenschapszaken zijn zowel de Vlaamse als de Franse Gemeenschap bevoegd.'],
  [/taalgebied$|^Duits$|^2-talig$/,'Taalgebied','Een van de vier taalgebieden uit de Grondwet: Nederlands, Frans, Duits en tweetalig Brussel-Hoofdstad.']],
 'erfrecht':[
- [/^Erflater/,'Erflater','De overledene wiens nalatenschap verdeeld wordt.'],
- [/^Langstlevende$/,'Langstlevende echtgenoot (LLE)','Met afstammelingen: vruchtgebruik op de hele nalatenschap. Met 2e of 3e orde: volle eigendom van zijn deel van het gemeenschappelijk vermogen plus vruchtgebruik op de rest.'],
- [/^Kind/,'Kind (1e orde)','Afstammeling in de eerste graad. Kinderen erven gelijke delen; een vooroverleden kind wordt vervangen door zijn kinderen (plaatsvervulling).'],
- [/^KK\d/,'Kleinkind','Erft bij plaatsvervulling het deel van het vooroverleden kind (per staak).'],
- [/^(Vader|Moeder)$/,'Ouder','2e orde (samen met broers en zussen) of 3e orde (zonder broers en zussen).'],
- [/^(Grootvader|Grootmoeder)$/,'Grootouder','3e orde: erft als er geen 1e en 2e orde is. Verdeling via kloving, langs vaders- en moederszijde.'],
- [/broer|zus/,'Broers en zussen','2e orde, samen met de ouders.']],
+ [/^erflater$/,'Erflater','De overledene wiens nalatenschap verdeeld wordt.'],
+ [/^Orde$/,'Orde','De groep waarin een bloedverwant zit. 1e: afstammelingen. 2e: ouders samen met broers en zussen. 3e: ouders of grootouders, zonder broers en zussen. 4e: ooms, tantes, neven en nichten. Een dichtere orde sluit de verdere uit.'],
+ [/^(Graad|geen graad|omhoog: \d|omlaag: \d)$/,'Graad','Het aantal stappen tussen twee bloedverwanten: omhoog naar de gemeenschappelijke stam en dan omlaag.'],
+ [/^(gemeenschappelijke stam|ouders|grootouders)$/,'Gemeenschappelijke stam','De dichtste voorouders die twee bloedverwanten delen. Via hen tel je de graad in de zijlijn.'],
+ [/^Lijn$/,'Lijn','De familie langs vaderszijde of langs moederszijde van de erflater.'],
+ [/^Kloving$/,'Kloving','De nalatenschap wordt in twee gelijke helften gesplitst: één voor de vaderlijke en één voor de moederlijke lijn.'],
+ [/^Staken$/,'Staken','Elke tak van een kind of van een broer of zus telt als één staak. De staken krijgen gelijke delen.'],
+ [/^Plaatsvervulling$/,'Plaatsvervulling','Afstammelingen nemen samen de plaats in van iemand die overleden is of de erfenis verwerpt.'],
+ [/^Ouders$/,'Ouders in de 2e orde','Elke levende ouder krijgt 1/4 als er ook broers of zussen zijn.'],
+ [/^Broers en zussen$/,'Broers en zussen','2e orde. Ze verdelen wat overblijft na het deel van de ouders.'],
+ [/^(Langstlevende|gehuwd)$/,'Langstlevende echtgenoot (LLE)','Met afstammelingen: vruchtgebruik op de hele nalatenschap. Met 2e of 3e orde: de helft van het gemeenschappelijk vermogen in volle eigendom en vruchtgebruik op het eigen vermogen. Anders: alles.'],
+ [/^(partner|koppel)$/,'Partner','Geen bloedverwant, dus zonder graad. Erft enkel als langstlevende echtgenoot.'],
+ [/^(neef|nicht)$/,'Neef of nicht','Dubbelzinnig: een kind van je broer of zus is graad 3, een kind van je oom of tante is graad 4.'],
+ [/^(oom|tante)$/,'Oom of tante','Broer of zus van je vader of moeder: derde graad in de zijlijn, 4e orde.'],
+ [/^(broer|zus)$/,'Broer of zus','Tweede graad in de zijlijn, 2e orde.'],
+ [/^(vader|moeder)$/,'Ouder','Eerste graad in de rechte lijn. 2e orde samen met broers en zussen, anders 3e orde.'],
+ [/^(grootvader|grootmoeder)$/,'Grootouder','Tweede graad in de rechte lijn, 3e orde.'],
+ [/^(zoon|dochter|kind \d)$/,'Kind','Eerste graad in de rechte lijn, 1e orde.'],
+ [/^kleinkind$/,'Kleinkind','Tweede graad in de rechte lijn, 1e orde. Erft pas als de ouder overleden is of verwerpt.'],
+ [/^ik$/,'Ik','Het vertrekpunt van de boom: alle rollen zijn gezien vanuit jou.']],
 'zakenrecht-perceel':[
  [/^straat$/,'Openbare weg','Grenst aan de percelen.'],
  [/^Perceel 1/,'Perceel 1','Bij een erfdienstbaarheid het heersend erf: het perceel dat er voordeel van heeft.'],
@@ -2575,8 +2588,6 @@ init(){
 }}
 );
 const euro=v=>'€ '+nl(v,0);
-const frac=(a,b)=>{const g=(x,y)=>y?g(y,x%y):x,d=g(a,b)||1;return (a/d)+'/'+(b/d)};
-const coefVG=a=>a<=20?18:a<=30?17:a<=40?16:a<=50?14:a<=55?13:a<=60?11:a<=65?9.5:a<=70?8:a<=75?6:a<=80?4:2;
 function wizard(el,nodes,start,onEnd){let cur=start,path=[];const draw=()=>{const n=nodes[cur];el.innerHTML=`<div style="display:grid;gap:12px">${path.map(p=>`<div style="font-size:13px;color:var(--muted);border-left:3px solid var(--line);padding-left:10px">${p}</div>`).join('')}<div style="border:1px solid var(--line);border-radius:8px;padding:16px"><div style="font-size:17px;font-weight:700;margin-bottom:6px">${n.q}</div>${n.t?`<p style="margin:0 0 12px;font-size:14px">${n.t}</p>`:''}<div class="btns">${(n.a||[]).map((a,i)=>`<button class="btn${i?'':' pri'}" data-i="${i}">${a[0]}</button>`).join('')}${path.length?'<button class="btn" data-b="1">Opnieuw</button>':''}</div></div></div>`;onEnd&&onEnd(n)};
   el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.b){cur=start;path=[];draw();return}const a=nodes[cur].a[+b.dataset.i];path.push(nodes[cur].q+' → <b>'+a[0]+'</b>');cur=a[1];draw()});draw()}
 mods.push(
@@ -2635,76 +2646,6 @@ init(){
   $('qz').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const q=Q[qi%Q.length],ok=b.dataset.a===q[1];if(ok)score++;qi++;quiz();$('qf').innerHTML=(ok?'Juist. ':'Niet juist: '+q[0].toLowerCase()+' is '+({fed:'federaal',gm:'een gemeenschapsbevoegdheid',gw:'een gewestbevoegdheid'})[q[1]]+'. ')+`Score: ${score} van ${qi}`});
   $('nv').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;nv=b.dataset.n;[...$('nv').children].forEach(x=>x.classList.toggle('pri',x===b));c.redraw()});
   quiz();return c;
-}},
-{id:'erfrecht',
-html:`<div class="mod">
-<figure class="fig"><canvas id="cv" aria-label="Stamboom van de erflater met de erfgenamen en hun deel"></canvas><figcaption>Blauw = erft · grijs = erft niet · doorstreept = vooroverleden</figcaption></figure>
-<aside class="legend">
-<h2>Intestaat erfrecht: wie erft wat?</h2>
-<p class="lead">Stel de familie samen. De app volgt het stappenplan: huwelijksvermogens, erfenis, theoretische verdeling (orde, graad, kloving, plaatsvervulling, langstlevende), waardering VG en NE, en het bedrag per erfgenaam.</p>
-<div class="btns" id="pr"><button class="btn" data-p="6">Oefening 6</button><button class="btn" data-p="7">Oefening 7</button><button class="btn" data-p="5">Oefening 5</button></div>
-<label class="chk"><input type="checkbox" id="sp" checked><span>Gehuwd (wettelijk stelsel), echtgeno(o)t(e) leeft</span></label>
-<div class="inp" style="grid-template-columns:1fr 1fr 1fr"><label>Leeftijd LLE<input id="ag" inputmode="numeric" value="63"></label><label>Eigen vermogen (€)<input id="ev" inputmode="numeric" value="125000"></label><label>Gemeensch. verm. (€)<input id="gv" inputmode="numeric" value="0"></label></div>
-<p class="err" id="er" role="alert"></p>
-<label class="ctl">Kinderen in leven<input type="range" id="nk" min="0" max="5" step="1" value="1"><output id="nkv"></output></label>
-<label class="ctl">Kleinkinderen van een vooroverleden kind<input type="range" id="nkk" min="0" max="3" step="1" value="0"><output id="nkkv"></output></label>
-<label class="ctl">Broers en zussen<input type="range" id="nb" min="0" max="4" step="1" value="0"><output id="nbv"></output></label>
-<div class="btns" id="fam"><button class="btn pri" data-f="V">Vader leeft</button><button class="btn pri" data-f="M">Moeder leeft</button><button class="btn" data-f="GV1">Grootvader (v)</button><button class="btn" data-f="GM1">Grootmoeder (v)</button><button class="btn" data-f="GV2">Grootvader (m)</button><button class="btn" data-f="GM2">Grootmoeder (m)</button></div>
-<div class="scroll"><table class="tbl"><thead><tr><th>Erfgenaam</th><th>Erft</th><th>Waarde</th></tr></thead><tbody id="tb"></tbody></table></div>
-<div class="result" id="rs"></div>
-<p class="note">Waardering: VG = VE × 4 % × coëfficiënt volgens de leeftijd van de vruchtgebruiker; NE = VE − VG. De 4e orde moet niet gekend zijn en verliest alles tegenover de langstlevende. Vereenvoudigd: plaatsvervulling enkel bij één vooroverleden kind; geen testament, schenkingen of wettelijk samenwonen.<br><b>Bron:</b> STAPPENPLAN ERFENIS, Syllabus Deel 3 (technieken van het intestaat erfrecht, langstlevende echtgenoot, waardering VG–NE), Modeloplossing oefeningen intestaat erfrecht.</p>
-</aside></div>`,
-init(){
-  const fam={V:1,M:1,GV1:0,GM1:0,GV2:0,GM2:0};const nk=slider('nk'),nkk=slider('nkk'),nb=slider('nb'),sp=$('sp'),cv=$('cv');let res=null;
-  const num=id=>{const v=parseFloat($(id).value.replace(/[\s.]/g,'').replace(',','.'));return isNaN(v)?null:v};
-  const compute=()=>{
-    $('er').textContent='';const age=num('ag'),EV=num('ev'),GVv=sp.checked?num('gv'):0;
-    if(EV==null||EV<0||(sp.checked&&(GVv==null||GVv<0))){$('er').textContent='Geef de vermogens als bedrag in euro, bijvoorbeeld 125000.';return null}
-    if(sp.checked&&(age==null||age<18||age>110)){$('er').textContent='Geef de leeftijd van de langstlevende (18 tot 110).';return null}
-    const halfGV=GVv/2,est=EV+halfGV,coef=sp.checked?coefVG(age):0,vgv=v=>v*0.04*coef;
-    const heirs=[],steps=[];const kids=+nk.value,kk=+nkk.value,stirpes=kids+(kk>0?1:0);
-    steps.push(`Erfenis = EV ${euro(EV)}${sp.checked?` + ½ GV ${euro(halfGV)}`:''} = <b>${euro(est)}</b>`);
-    if(stirpes>0){
-      steps.push(`1e orde: ${stirpes} staak/staken${kk?`, waarvan één via plaatsvervulling (${kk} kleinkinderen)`:''}.`);
-      if(sp.checked){const vg=vgv(est);heirs.push(['Langstlevende','VG op de hele erfenis',vg]);steps.push(`LLE met afstammelingen: VG op alles = ${euro(est)} × 4 % × ${nl(coef,1)} = ${euro(vg)}`);
-        for(let i=0;i<kids;i++)heirs.push(['Kind '+(i+1),frac(1,stirpes)+' NE',(est-vg)/stirpes]);for(let j=0;j<kk;j++)heirs.push(['Kleinkind '+(j+1),frac(1,stirpes*kk)+' NE (plaatsvervulling)',(est-vg)/stirpes/kk])}
-      else{for(let i=0;i<kids;i++)heirs.push(['Kind '+(i+1),frac(1,stirpes)+' VE',est/stirpes]);for(let j=0;j<kk;j++)heirs.push(['Kleinkind '+(j+1),frac(1,stirpes*kk)+' VE (plaatsvervulling)',est/stirpes/kk])}
-      return {heirs,steps,ord:1};
-    }
-    const sib=+nb.value,par=['V','M'].filter(p=>fam[p]);let shares=[],ord=0,warn='';
-    if(sib>0){ord=2;steps.push('Geen 1e orde, wel broers/zussen: 2e orde. Elke levende ouder 1/4, de rest gelijk over broers en zussen.');par.forEach(p=>shares.push([p==='V'?'Vader':'Moeder',1,4]));const rest=4-par.length;for(let i=0;i<sib;i++)shares.push([(i%2?'Zus ':'Broer ')+(Math.floor(i/2)+1),rest,4*sib])}
-    else{const lines=[['vaderlijke',fam.V?[['Vader']]:[fam.GV1?['Grootvader (v)']:null,fam.GM1?['Grootmoeder (v)']:null].filter(Boolean)],['moederlijke',fam.M?[['Moeder']]:[fam.GV2?['Grootvader (m)']:null,fam.GM2?['Grootmoeder (m)']:null].filter(Boolean)]];
-      if(lines.some(([,l])=>l.length)){ord=3;steps.push('Geen 1e en 2e orde: kloving, elke lijn 1/2. In elke lijn erft de dichtste in graad.');lines.forEach(([n,l])=>{if(!l.length){warn=`In de ${n} lijn is er niemand van de 3e orde: die helft gaat naar verdere verwanten (4e orde) of de andere lijn. Dat valt buiten de cursus.`;return}l.forEach(([who])=>shares.push([who,1,2*l.length]))})}}
-    if(!shares.length){if(sp.checked){heirs.push(['Langstlevende','alles in VE',est]);steps.push('Geen erfgenamen in de 1e tot 3e orde: de langstlevende erft alles in volle eigendom.');return {heirs,steps,ord:4}}steps.push('Geen erfgenamen in de 1e tot 3e orde en geen echtgeno(o)t(e): valt buiten de cursus (4e orde of de staat).');return {heirs,steps,ord:0,warn:'Valt buiten de cursus.'}}
-    if(sp.checked){const vg=vgv(EV);heirs.push(['Langstlevende',`½ GV in VE + EV in VG`,halfGV+vg]);steps.push(`LLE met de ${ord}e orde: ½ GV in VE (${euro(halfGV)}) + EV in VG (${euro(EV)} × 4 % × ${nl(coef,1)} = ${euro(vg)})`);shares.forEach(([n,a,b])=>heirs.push([n,frac(a,b)+' NE van het EV',(EV-vg)*a/b]))}
-    else shares.forEach(([n,a,b])=>heirs.push([n,frac(a,b)+' VE',est*a/b]));
-    return {heirs,steps,ord,warn};
-  };
-  const c=setupCanvas(cv,(ctx,W,H)=>{
-    const k=K();ctx.clearRect(0,0,W,H);res=compute();const got=n=>res&&res.heirs.some(h=>h[0]===n);
-    const node=(x,y,l,on,dead)=>{ctx.fillStyle=on?k.bk:k.p2;ctx.strokeStyle=on?k.bk:k.ln;ctx.lineWidth=1.5;ctx.beginPath();ctx.roundRect(x-48,y-16,96,32,8);ctx.fill();ctx.stroke();T(ctx,l,x,y+5,on?k.pp:(dead?k.mu:k.ink),{w:700,s:12,a:'center'});if(dead)Ln(ctx,x-40,y,x+40,y,k.rd,1.5)};
-    const cx=W/2,y0=H*0.12,y1=H*0.32,y2=H*0.55,y3=H*0.78,y4=H*0.93;
-    [['Grootvader (v)',cx-W*0.36,'GV1'],['Grootmoeder (v)',cx-W*0.17,'GM1'],['Grootvader (m)',cx+W*0.17,'GV2'],['Grootmoeder (m)',cx+W*0.36,'GM2']].forEach(([l,x,f])=>node(x,y0,l.replace(' (v)','').replace(' (m)',''),got(l),!fam[f]));
-    node(cx-W*0.26,y1,'Vader',got('Vader'),!fam.V);node(cx+W*0.26,y1,'Moeder',got('Moeder'),!fam.M);
-    Ln(ctx,cx-W*0.26,y1+16,cx-W*0.26,y2-30,k.ln,1);Ln(ctx,cx+W*0.26,y1+16,cx+W*0.26,y2-30,k.ln,1);Ln(ctx,cx-W*0.4,y2-30,cx+W*0.26,y2-30,k.ln,1);
-    ctx.fillStyle=k.ink;ctx.beginPath();ctx.roundRect(cx-52,y2-18,104,36,8);ctx.fill();T(ctx,'Erflater †',cx,y2+5,k.pp,{w:800,s:13,a:'center'});
-    if(sp.checked){node(cx+W*0.3,y2,'Langstlevende',got('Langstlevende'),false);Ln(ctx,cx+52,y2,cx+W*0.3-48,y2,k.ink,1.5,[4,3])}
-    const nbv=+nb.value;if(nbv)node(cx-W*0.38,y2,nbv+(nbv>1?' broers/zussen':' broer/zus'),got('Broer 1')||got('Zus 1'),false);
-    const kids=+nk.value,kk=+nkk.value,tot=kids+(kk?1:0);if(tot)Ln(ctx,cx,y2+18,cx,y3-26,k.ln,1);
-    for(let i=0;i<tot;i++){const x=cx+(i-(tot-1)/2)*Math.min(110,W/(tot+1));if(i<kids)node(x,y3,'Kind '+(i+1),got('Kind '+(i+1)),false);else{node(x,y3,'Kind †',false,true);for(let j=0;j<kk;j++){const xx=x+(j-(kk-1)/2)*70;ctx.fillStyle=got('Kleinkind '+(j+1))?k.bk:k.p2;ctx.beginPath();ctx.roundRect(xx-32,y4-13,64,26,6);ctx.fill();T(ctx,'KK'+(j+1),xx,y4+5,got('Kleinkind '+(j+1))?k.pp:k.ink,{w:700,s:11,a:'center'})}}}
-    if(!res){$('tb').innerHTML='';$('rs').textContent='';return}
-    $('tb').innerHTML=res.heirs.map(([n,r,v])=>`<tr><td>${n}</td><td style="font-family:inherit;white-space:normal">${r}</td><td>${euro(v)}</td></tr>`).join('')+(res.heirs.length?`<tr class="sum"><td>Totaal</td><td></td><td>${euro(res.heirs.reduce((a,h)=>a+h[2],0))}</td></tr>`:'');
-    $('rs').innerHTML=res.steps.join('<br>')+(res.warn?`<br><b>Let op:</b> ${res.warn}`:'');
-  });
-  ['ag','ev','gv'].forEach(id=>$(id).addEventListener('input',c.redraw));[nk,nkk,nb].forEach(e=>e.addEventListener('input',c.redraw));sp.addEventListener('change',()=>{$('gv').disabled=$('ag').disabled=!sp.checked;c.redraw()});
-  $('fam').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;fam[b.dataset.f]^=1;b.classList.toggle('pri',!!fam[b.dataset.f]);c.redraw()});
-  const setF=o=>{Object.keys(fam).forEach(f=>{fam[f]=o[f]?1:0;document.querySelector(`#fam [data-f="${f}"]`).classList.toggle('pri',!!fam[f])})};
-  $('pr').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const p=b.dataset.p;
-    if(p==='6'){sp.checked=true;$('ag').value=58;$('ev').value=500000;$('gv').value=4000000;nk.value=5;nkk.value=0;nb.value=0;setF({V:1,M:1})}
-    if(p==='7'){sp.checked=true;$('ag').value=45;$('ev').value=20000;$('gv').value=60000;nk.value=0;nkk.value=0;nb.value=1;setF({V:1,M:1})}
-    if(p==='5'){sp.checked=false;$('ev').value=100000;nk.value=0;nkk.value=0;nb.value=0;setF({V:0,M:1,GV1:1})}
-    [nk,nkk,nb].forEach(x=>x.dispatchEvent(new Event('input')));$('gv').disabled=$('ag').disabled=!sp.checked;c.redraw()});
-  return c;
 }},
 {id:'contract-beslisboom',
 html:`<div class="mod">
@@ -3146,6 +3087,180 @@ function veelhoek(start, vorig, metingen, cirkel = 400) { let P = start, g = vor
 return {COEF, ELL, EPS, FUNCTIES, HOEK_PER_DAG, JAAR, PERIHELIUM, PROJECTIES, R, STERRENDAG_H, baan, bedragen, beeld, bikwadratisch, boom, boven, d2r, declinatie, differentiequotient, doorrekenen, g2r, getal, helmert, hemelpunt, hoekOpKaart, iso, isoInv, kaarthoek, kring, kwadrant, loxodroom, maal, merkwaardig, mod, naarBLH, naarXYZ, nieuwPunt, onder, orthodroom, plaatselijk, plus, slag, treffers, uitPlaatselijk, uitzetten, universeel, vanuit, veelhoek, verdeling, verwanteHoek, vruchtgebruik, zonLengte};
 })();
 /* kern:einde */
+
+mods.push(
+/* ================= FAMILIEBOOM: GRAAD EN ERFENIS ================= */
+{id:'erfrecht',
+html:`<div class="mod">${CSS3}<style>
+.fig.f3.fb{padding:0;overflow:visible;position:sticky;height:100vh}@container (max-width:900px){.fig.f3.fb{position:relative;height:820px}}
+.fb .pn3[data-v=d3]{display:flex;flex-direction:column}
+.fb .kp{padding:10px 56px 4px 14px;font-size:12px;line-height:1.35;color:var(--muted)}.fb .kp strong{display:block;font-size:14px;font-weight:800;color:var(--ink)}
+#bo{flex:1;min-height:0;overflow:auto;position:relative}#bi{position:relative;margin:0 auto}#bi svg{position:absolute;inset:0;overflow:visible}
+#bi .ld{fill:none;stroke:var(--ink);stroke-width:1.4}#bi .pd{fill:none;stroke:var(--tk-oranje);stroke-width:5;stroke-linejoin:round}
+#bi .st{fill:var(--tk-oranje);stroke:var(--paper);stroke-width:2}#bi .sn{fill:var(--paper);font:800 13px Montserrat,Arial,sans-serif;text-anchor:middle}
+.fk{position:absolute;padding:0;border:1.5px solid var(--line);border-radius:8px;background:var(--paper);color:var(--muted);font-weight:800;line-height:1;cursor:pointer;white-space:nowrap}
+.fk:hover{border-color:var(--blauw)}.fk.erft{background:var(--blauw);border-color:var(--blauw);color:var(--op-blauw)}.fk.lle{border:2.5px solid var(--blauw);color:var(--blauw)}
+.fk.weg{background:var(--paper-2);color:var(--muted);text-decoration:line-through var(--rood) 2px}.fk.erfl{background:var(--ink);border-color:var(--ink);color:var(--paper);text-decoration:none}
+.fk.opp{border:2.5px solid var(--tk-oranje)}.fk.opp:not(.erft,.erfl,.weg){color:var(--ink)}.fk.sel{border-width:4px}
+.fd{position:absolute;width:32px;height:32px;padding:0;border:0;background:none;cursor:pointer;z-index:2}
+.fd span{display:block;width:19px;height:19px;margin:auto;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--muted);font-size:12px;line-height:17px;font-weight:700}
+.fd:hover span{border-color:var(--rood);color:var(--rood)}.fd[aria-pressed=true] span{background:var(--rood);border-color:var(--rood);color:var(--paper)}
+.fg{position:absolute;z-index:1;width:19px;height:19px;border-radius:50%;border:1px solid var(--muted);background:var(--paper);color:var(--muted);font-size:11px;line-height:17px;font-weight:800;text-align:center;pointer-events:none}
+.fl{position:absolute;transform:translate(-50%,-50%);background:var(--paper);padding:0 4px;font-size:12px;font-weight:700;line-height:16px;color:var(--muted);white-space:nowrap;pointer-events:none}.fl.b{color:var(--blauw);font-weight:800;font-size:13px}.fl.r{color:var(--rood)}
+.fb .kn{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;padding:4px 10px 8px}.fb .kn .btn{min-height:32px;padding:4px 12px}
+#sts .btn:disabled,#kp:disabled,#km:disabled,#tak:disabled{opacity:.4;pointer-events:none}
+#vc{height:100%;overflow:auto;padding:10px 14px 12px;font-size:12px;line-height:1.35}#vc>*{min-width:230px}#vc .kp{padding:0 46px 8px 0}
+.bk{display:flex;gap:2px}.bk>div{min-width:0;overflow:hidden;background:var(--blauw);color:var(--op-blauw);border-radius:5px;padding:4px 2px;text-align:center;font-weight:700;text-overflow:ellipsis;white-space:nowrap}.bk span{display:block;font-size:13px;font-weight:800}
+.bv{border:2px dashed var(--blauw);color:var(--blauw);border-radius:5px;margin-top:4px;padding:3px 6px;text-align:center;font-weight:700}.bv.vol{border-style:solid}
+#vc ol{list-style:none;margin:9px 0;padding:0;display:grid;gap:6px;counter-reset:n}#vc li{position:relative;padding-left:28px;color:var(--muted);font-weight:600;counter-increment:n}#vc li b{display:table;color:var(--ink);font-weight:800}
+#vc li::before{content:counter(n);position:absolute;left:0;top:4px;width:20px;height:20px;line-height:20px;border-radius:50%;background:var(--blauw-tint);color:var(--blauw);text-align:center;font-weight:800}
+.bw{border:2px solid var(--tk-oranje);color:var(--tk-oranje);border-radius:6px;padding:6px 10px;font-weight:700}.bx{border:1.5px solid var(--rood);color:var(--rood);border-radius:6px;padding:5px 10px;margin-bottom:8px;font-weight:700}
+@container (max-width:600px){.fig.f3.fb{height:auto}.fb .vw3{display:grid;grid-template-rows:470px 340px auto!important;gap:12px}.fb .row3{display:contents}.fb .sp3,.fb .zb,.fb .tb3{display:none}#vc{height:auto}.fb .kp{padding-right:14px}}
+</style>${FIG3('','Pad van de erflater naar het gekozen familielid, als ladder via de gemeenschappelijke stam','','Verdeling','Familieboom','Pad en graad').replace('fig f3','fig html f3 fb').replace(/<canvas id="cv3"[^>]*><\/canvas>/,'<div class="kp"><strong>Familieboom</strong>klik op een familielid voor het pad en de graad · klik op † voor leeft of overleden</div><div id="bo"><div id="bi"></div></div><div class="kn"><button class="btn" id="tak" type="button"></button><button class="btn" id="weer" type="button">Alles leeft weer</button></div>').replace(/<canvas id="cvt"[^>]*><\/canvas>/,'<div id="vc"></div>')}
+<aside class="legend"><h2>Familieboom: graad en erfenis</h2>
+<p class="lead">Klik op een familielid: het pad licht op en toont de graad. Zet mensen op overleden en je ziet meteen hoe de nalatenschap verdeeld wordt.</p>
+<div class="sec">Wie is de erflater?</div>
+<div class="btns" id="wie" role="group" aria-label="Erflater"><button class="btn pri" type="button" data-w="ik" aria-pressed="true">ik</button><button class="btn" type="button" data-w="sel" aria-pressed="false">aangeklikte persoon: wat erf ik?</button></div>
+<div class="sec" id="sth"></div>
+<div class="btns" id="sts" role="group" aria-label="Toestand van de aangeklikte persoon"><button class="btn" type="button" data-t="leeft">leeft</button><button class="btn" type="button" data-t="overleden">overleden</button><button class="btn" type="button" data-t="verwerpt">verwerpt de erfenis</button></div>
+<div class="btns"><button class="btn" id="kp" type="button">+ kind van ik</button><button class="btn" id="km" type="button">− kind van ik</button></div>
+${LAYN([['graad','graden',1],['pad','pad',1],['breuk','breuken',1]])}
+<div class="sec">Oefeningen</div>
+<div class="btns" id="pr">${[5,6,7,8,9].map(n=>`<button class="btn" type="button" data-p="${n}">Oefening ${n}</button>`).join('')}</div>
+<div class="sec">Vermogens</div>
+<label class="chk"><input type="checkbox" id="gh" checked><span>Koppels zijn gehuwd (wettelijk stelsel)</span></label>
+<div class="inp" style="grid-template-columns:1fr 1fr 1fr"><label>Eigen vermogen (€)<input id="ev" inputmode="numeric" value="125000"></label><label>Gemeensch. verm. (€)<input id="gv" inputmode="numeric" value="250000"></label><label>Leeftijd LLE<input id="ag" inputmode="numeric" value="62"></label></div>
+<p class="err" id="er" role="alert"></p>
+<div class="result" id="fo"></div>
+<div class="scroll" style="margin-top:14px"><table class="tbl"><thead><tr><th>Wie</th><th>Erft</th><th>Waarde</th></tr></thead><tbody id="tb"></tbody></table></div>
+<div class="result" id="rs" aria-live="polite"></div>
+<details class="afl"><summary>Waardering van het vruchtgebruik</summary><p>VG = VE × 4 % × coëfficiënt volgens de leeftijd van de langstlevende. NE = VE − VG.</p><table class="tbl"><thead><tr><th>Leeftijd</th><th>Coëfficiënt</th><th>VG in % van VE</th></tr></thead><tbody>${KERN.COEF.map(([l,c],i,a)=>`<tr><td>${isFinite(l)?'tot en met '+l+' jaar':'ouder dan '+a[i-1][0]+' jaar'}</td><td>${nl(c,c%1?1:0)}</td><td>${nl(c*4,0)} %</td></tr>`).join('')}</tbody></table></details>
+<ol class="steps"><li><b>Tel de graad</b>Ga vanaf de erflater omhoog naar de gemeenschappelijke stam en dan omlaag. Elk streepje is één graad.</li><li><b>Zoek de orde</b>1e: afstammelingen. 2e: ouders samen met broers en zussen. 3e: ouders of grootouders, zonder broers en zussen. 4e: ooms, tantes, neven en nichten.</li><li><b>Verdeel</b>Een dichtere orde sluit de verdere uit. Daarna volgen graad, kloving en plaatsvervulling.</li><li><b>Reken de langstlevende mee</b>Die krijgt vruchtgebruik of volle eigendom, naargelang de orde van de anderen.</li></ol>
+<p class="note"><b>Bediening:</b> met Tab ga je langs de kaarten en de knoppen †, met de pijltjes spring je naar de dichtste kaart, met Enter kies je. De namen zijn de rollen gezien vanuit "ik", ook als iemand anders de erflater is.<br><b>Beperkingen:</b> studiemiddel, geen juridisch advies. Zonder testament, schenkingen, halfbroers of wettelijk samenwonen. De 4e orde is een aanvulling (volgens notaris.be en Wikifin) en moet je niet kennen.<br><b>Bron:</b> syllabus Juridische context, deel 3; stappenplan erfenis; modeloplossingen oefeningen intestaat erfrecht.</p></aside></div>`,
+init(){
+  const ES=[['gvv','gmv'],['gvm','gmm'],['vader','moeder'],['ik','partner']],P={},
+   zet=(o,v,m)=>o.split(' ').forEach(i=>P[i]={vader:v,moeder:m,status:'leeft'});
+  zet('gvv gmv gvm gmm');zet('oom vader','gvv','gmv');zet('moeder tante','gvm','gmm');zet('broer ik zus','vader','moeder');zet('partner');zet('zoon dochter','ik','partner');zet('kk1 kk2','zoon');zet('kk3','dochter');zet('neefbroer','broer');zet('nichtzus','zus');zet('neefoom','oom');zet('nichttante','tante');
+  const ROL={gvv:['grootvader','vader van vader'],gmv:['grootmoeder','moeder van vader'],gvm:['grootvader','vader van moeder'],gmm:['grootmoeder','moeder van moeder'],oom:['oom','broer van vader'],tante:['tante','zus van moeder'],vader:['vader','ouder'],moeder:['moeder','ouder'],broer:['broer','kind van je ouders'],zus:['zus','kind van je ouders'],ik:['ik','jijzelf'],partner:['partner','echtgenoot van ik'],zoon:['zoon','kind van ik'],dochter:['dochter','kind van ik'],kk1:['kleinkind','kind van zoon'],kk2:['kleinkind','kind van zoon'],kk3:['kleinkind','kind van dochter'],neefbroer:['neef','kind van broer'],nichtzus:['nicht','kind van zus'],neefoom:['neef','kind van oom'],nichttante:['nicht','kind van tante'],kind3:['kind 3','kind van ik'],kind4:['kind 4','kind van ik'],kind5:['kind 5','kind van ik']};
+  const nm=i=>ROL[i][0],vol=i=>/^(gv|gm|kk|neef|nicht)/.test(i)?`${nm(i)} (${ROL[i][1]})`:nm(i),en=l=>l.length<2?l.join(''):l.slice(0,-1).join(', ')+' en '+l[l.length-1],br=b=>b[1]===1?String(b[0]):b.join('/'),RANG=['','eerste','tweede','derde','vierde','vijfde','zesde'];
+  const echt=i=>{const e=ES.find(q=>q.includes(i));return e&&e.find(q=>q!==i)},extra=()=>Object.keys(P).filter(i=>/^kind/.test(i));
+  let sel='tante',modus='ik';P.zoon.status='overleden';
+  const num=id=>{const v=parseFloat($(id).value.replace(/[\s.]/g,'').replace(',','.'));return isNaN(v)?null:v};
+  const st=()=>{
+    const erfl=modus==='ik'?'ik':sel,wie=modus==='ik'?sel:'ik',Q={};for(const i in P)Q[i]={...P[i],status:i===erfl?'overleden':P[i].status};
+    const B=KERN.boom(Q),part=$('gh').checked?echt(erfl):null,v=KERN.verdeling(Q,erfl,part),leeft=i=>Q[i].status==='leeft',tak=i=>leeft(i)||B.kinderen(i).some(tak),
+     deel=i=>B.kinderen(i).reduce((s,k)=>KERN.plus(s,deel(k)),v.delen[i]||[0,1]),dood=Object.keys(P).filter(i=>i!==erfl&&P[i].status!=='leeft');
+    const metGV=!!part&&P[part].status!=='overleden',ev=num('ev'),gv=metGV?num('gv'):0,lt=num('ag');
+    const er=ev==null||ev<0||gv==null||gv<0?'Geef de vermogens als bedrag in euro, bijvoorbeeld 125000.':v.lle&&(lt==null||lt<18||lt>110)?'Geef de leeftijd van de langstlevende (18 tot 110).':'';
+    const buiten=!!(v.lle&&v.buitenCursus),bed=er||buiten?null:KERN.bedragen(v,{ev,gv,leeftijd:lt});
+    // plaatsvervulling: de bovenste persoon van een staak leeft niet meer, zijn afstammelingen erven
+    const pv={};for(const i in v.delen){const p=B.pad(erfl,i),t=p.via[p.op+(p.neer?1:0)];if(p.neer&&t!==i)(pv[t]=pv[t]||[]).push(i)}
+    return {erfl,wie,Q,B,v,part,leeft,tak,deel,dood,metGV,ev,gv,lt,er,buiten,bed,pv,pad:erfl===wie?null:B.pad(erfl,wie)}};
+  const orde=(s,i)=>{const p=s.B.pad(s.erfl,i);return !p?0:p.graad>4?5:p.op===0?1:p.op===1?2:p.neer===0?3:4};
+  const waarom=s=>{const i=s.wie,n=nm(i),v=s.v;
+    if(i===s.erfl)return 'Klik op een familielid om te zien of die persoon erft.';
+    if(i===v.lle)return `${n}: langstlevende echtgenoot. ${s.buiten?'De verdeling valt hier buiten de cursus.':v.orde===1?'Erft het vruchtgebruik op alles.':Object.keys(v.delen).length?'Krijgt de helft van het gemeenschappelijk vermogen en het vruchtgebruik op het eigen vermogen.':'Erft alles in volle eigendom.'}`;
+    if(!s.leeft(i))return `${n}: ${s.Q[i].status==='verwerpt'?'verwerpt de erfenis':'is overleden'} en erft niets.${s.pv[i]?` Het deel ${br(s.deel(i))} gaat via plaatsvervulling naar ${en([...new Set(s.pv[i].map(vol))])}.`:''}`;
+    if(v.delen[i]&&s.buiten)return `${n}: ${orde(s,i)===4?4:3}e orde. De verdeling valt hier buiten de cursus.`;if(v.delen[i]){const t=Object.keys(s.pv).find(k=>s.pv[k].includes(i));return `${n}: erft ${br(v.delen[i])}${t?` bij plaatsvervulling van ${nm(t)}`:orde(s,i)===4?', als dichtste verwant in die lijn (4e orde)':orde(s,i)===1?', als afstammeling (1e orde)':v.orde===2?' (2e orde)':', als dichtste in graad in die lijn (3e orde)'}.`}
+    const o=orde(s,i);if(!o)return `${n}: geen bloedverwant en niet gehuwd met de erflater. Erft hier niets.`;if(o===5)return `${n}: verder dan de vierde graad. Erft hier niets.`;
+    const g=s.pad.via.slice(s.pad.op+1,-1).find(k=>s.leeft(k));
+    if(g)return `${n}: ${nm(g)} leeft nog en gaat voor. Erft hier niets.`;
+    if(v.orde&&o>v.orde)return `${n}: ${o}e orde, uitgesloten door de ${v.orde}e orde. Erft hier niets.`;
+    return v.lle&&!Object.keys(v.delen).length?`${n}: ${o}e orde. De langstlevende gaat voor. Erft hier niets.`:`${n}: ${o}e orde, maar iemand anders in die lijn is dichter verwant. Erft hier niets.`};
+  const stappen=s=>{const v=s.v,e=s.erfl,H=Object.keys(v.delen),r=[],elk=l=>{const d=l.map(i=>br(s.deel(i)));return l.length>1&&d.every(q=>q===d[0])?`${en(l.map(nm))}: elk ${d[0]}`:en(l.map((i,j)=>`${nm(i)}: ${d[j]}`))};
+    if(v.orde===1){r.push(['Orde','er zijn afstammelingen: 1e orde sluit 2, 3 en 4 uit'],['Staken',(l=>l.length>1?elk(l):`één staak: ${nm(l[0])} krijgt alles`)(s.B.kinderen(e).filter(s.tak))])}
+    else if(v.orde===2){const o=s.B.ouders(e).filter(s.leeft);r.push(['Orde','geen afstammelingen, wel broers of zussen: 2e orde'],['Ouders',o.length?elk(o):'er leeft geen ouder: alles gaat naar broers en zussen'],['Broers en zussen','de rest, per staak: '+elk(s.B.siblings(e).filter(s.tak))])}
+    else if(H.length){const L={vaderlijke:[],moederlijke:[]};H.forEach(i=>L[s.B.pad(e,i).via[1]===P[e].vader?'vaderlijke':'moederlijke'].push(i));const vl=Object.keys(L).filter(k=>L[k].length),gr=i=>s.B.pad(e,i).graad;
+      r.push(['Orde',v.orde===4?'niemand in de 1e, 2e of 3e orde: 4e orde':'geen afstammelingen, broers of zussen: 3e orde'],['Lijn','bekijk de vaderlijke en de moederlijke lijn apart'],['Graad','de dichtste per lijn: '+vl.map(k=>`${k} lijn ${en(L[k].map(i=>`${nm(i)} (${gr(i)})`))}`).join('; ')]);if(!s.buiten)r.push(['Kloving',vl.length>1?'elke lijn krijgt 1/2'+(vl.some(k=>L[k].length>1)?', gelijk verdeeld in die lijn':''):`enkel de ${vl[0]} lijn heeft erfgenamen en krijgt alles`])}
+    else r.push(['Orde','geen erfgenamen'+(v.orde===4?' in de 1e, 2e of 3e orde':' tot en met de vierde graad')]);
+    const pv=Object.keys(s.pv);if(pv.length&&!s.buiten)r.push(['Plaatsvervulling',pv.map(t=>`${nm(t)} ${s.Q[t].status}: ${s.pv[t].length>1?s.pv[t].length+' afstammelingen delen':'1 afstammeling krijgt'} ${br(s.deel(t))}`).join('; ')]);
+    if(v.lle)r.push(['Langstlevende',s.buiten?'samen met een lijn in de 3e en een lijn in de 4e orde: buiten de cursus':v.orde===1?'vruchtgebruik; de anderen naakte eigendom':H.length?'½ gemeenschappelijk vermogen en vruchtgebruik op het eigen vermogen; de anderen de naakte eigendom':'alles in volle eigendom']);
+    else if(!H.length)r.push(['Geen erfgenaam','aanvulling: de nalatenschap gaat naar de Staat']);
+    return r};
+  /* vak A: kaarten als knoppen boven een svg met lijnen */
+  const bo=$('bo'),bi=$('bi');let hier='';
+  const plek=()=>{const x={gvv:[130,54],gmv:[268,54],gvm:[545,54],gmm:[683,54],oom:[82,132],vader:[262,132],moeder:[556,132],tante:[736,132],neefoom:[82,218],broer:[206,218],ik:[366,218],partner:[494,218],zus:[622,218],nichttante:[748,218],neefbroer:[206,304],zoon:[366,304],dochter:[494,304],nichtzus:[622,304],kk1:[299,388],kk2:[433,388],kk3:[567,388]},ex=extra();
+    if(ex.length){const l=['zoon','dochter',...ex],d=l.length>4?100:l.length>3?120:140;l.forEach((i,j)=>x[i]=[430+(j-(l.length-1)/2)*d,304]);x.neefbroer=[84,304];x.nichtzus=[752,304];const z=x.zoon[0];x.kk1=[z-60,388];x.kk2=[z+74,388];x.kk3=[z+208,388]}return x};
+  const tekenA=s=>{const X=plek(),ex=extra().length,W0=820,H0=430,W=bo.clientWidth,H=bo.clientHeight;if(!W||!H)return;const z=Math.max(.8,Math.min(W/W0,H/H0,1.6)),bw=i=>ex>1&&/^(zoon|dochter|kind)/.test(i)?76*z:Math.max(88,104*z),bh=34*z,fs=Math.max(11,12.5*z);
+    const f=document.activeElement,fk=bi.contains(f)?f.dataset.i?`[data-i="${f.dataset.i}"]`:`[data-d="${f.dataset.d}"]`:'';
+    const F=[...ES.map(([a,b])=>[a,b]),...Object.keys(P).filter(i=>!ES.flat().includes(i)).map(i=>[i])].map(([a,b])=>[a,b,s.B.kinderen(a)]).filter(q=>q[1]||q[2].length);
+    const fam=i=>F.find(q=>q[2].includes(i)),mid=q=>q[1]?(X[q[0]][0]+X[q[1]][0])/2:X[q[0]][0],bus=q=>X[q[0]][1]+(X[q[0]][1]<60?34:44),L=(p,c)=>`<path class="${c}" d="M${p.map(([a,b])=>(a*z).toFixed(1)+' '+(b*z).toFixed(1)).join('L')}"/>`;
+    let g='';F.forEach(q=>{const m=mid(q),y=X[q[0]][1];if(q[1])g+=L([[X[q[0]][0],y],[X[q[1]][0],y]],'ld');q[2].forEach(k=>g+=L([[m,q[1]?y:y+17],[m,bus(q)],[X[k][0],bus(q)],[X[k][0],X[k][1]-17]],'ld'))});
+    const op=new Set(),pd=s.pad,dots=[];
+    if(pd&&on('pad')){const v=pd.via,sa=echt(pd.stam),samen=pd.op&&pd.neer&&sa&&s.B.voor(s.wie).has(sa)&&s.B.voor(s.erfl).has(sa);v.forEach(i=>op.add(i));if(samen){op.add(sa);g+=L([[X[pd.stam][0],X[pd.stam][1]],[X[sa][0],X[sa][1]]],'pd')}
+      for(let j=0;j<v.length-1;j++){const [k,o]=j<pd.op?[v[j],v[j+1]]:[v[j+1],v[j]],q=fam(k),m=mid(q),y=X[o][1],b=bus(q),kx=X[k][0],pt=[[kx,X[k][1]-17],[kx,b],[m,b],[m,q[1]?y:y+17]];if(q[1]&&!(o===pd.stam&&samen))pt.push([X[o][0],y]);g+=L(pt,'pd');
+        dots.push(Math.abs(kx-m)>=50?[(kx+m)/2,b]:kx===m?[m,(y+17+X[k][1]-17)/2]:[m,(b+y+(q[1]?0:17))/2])}}
+    else if(!pd&&s.wie!==s.erfl&&on('pad'))op.add(s.wie);
+    g+=dots.map(([x,y],i)=>`<circle class="st" cx="${x*z}" cy="${y*z}" r="11"/><text class="sn" x="${x*z}" y="${y*z+4.5}">${i+1}</text>`).join('');
+    let h=`<svg width="${W0*z}" height="${H0*z}" aria-hidden="true">${g}</svg>`;const lb=(t,x,y,c='')=>`<span class="fl ${c}" style="left:${x*z}px;top:${y*z}px">${t}</span>`;
+    h+=lb('vaderlijke lijn',199,10)+lb('moederlijke lijn',614,10);
+    Object.keys(P).sort((a,b)=>X[a][1]-X[b][1]||X[a][0]-X[b][0]).forEach(i=>{const [x,y]=X[i],w=bw(i),l=x*z-w/2,t=y*z-bh/2,d=s.buiten?null:s.v.delen[i],p=s.B.pad(s.erfl,i),stt=P[i].status,isE=i===s.erfl,lle=i===s.v.lle;
+      const wat=isE?'erflater':lle?'langstlevende':s.buiten&&s.v.delen[i]?'buiten de cursus':d?'erft '+br(d):'erft niet';
+      h+=`<button type="button" class="fk${isE?' erfl':stt!=='leeft'?' weg':d?' erft':lle?' lle':''}${op.has(i)?' opp':''}${i===sel?' sel':''}" data-i="${i}" aria-pressed="${i===sel}" aria-label="${nm(i)}, ${ROL[i][1]}${p&&p.graad?', graad '+p.graad:''}, ${isE?'':stt+', '}${wat}" style="left:${l}px;top:${t}px;width:${w}px;height:${bh}px;font-size:${fs}px"><span>${nm(i)}</span></button>`;
+      if(!isE)h+=`<button type="button" class="fd" data-d="${i}" aria-pressed="${stt==='overleden'}" aria-label="${vol(i)} is overleden" style="left:${l+w-22}px;top:${t-19}px"><span>†</span></button>`;
+      if(on('graad')&&p&&p.graad)h+=`<span class="fg" aria-hidden="true" style="left:${l-5}px;top:${t-13}px">${p.graad}</span>`;
+      if(isE)h+=lb('erflater',x+64,y-29);
+      if(stt==='verwerpt'&&!isE)h+=lb('verwerpt',x,y+26,'r');else if(on('breuk')&&d)h+=lb(br(d),x,y+26,'b');else if(on('breuk')&&lle)h+=lb(s.buiten?'buiten cursus':s.v.orde===1||Object.keys(s.v.delen).length?'vruchtgebruik':'alles',x,y+26,'b')});
+    bi.style.width=W0*z+'px';bi.style.height=H0*z+'px';bi.innerHTML=h;
+    if(fk)bi.querySelector(fk)?.focus({preventScroll:true});
+    if(hier!==String(z)&&W<W0*z){bo.scrollLeft=X.ik[0]*z-W/2+30;bo.scrollTop=0}hier=String(z)};
+  /* vak B: ladder */
+  const cB=setupCanvas($('cvz'),(ctx,W,H)=>{const k=K(),s=st(),p=s.pad,n=nm(s.wie);ctx.clearRect(0,0,W,H);
+    const kaart=(x,y,w,t,sub,o={})=>{ctx.beginPath();ctx.roundRect(x-w/2,y-15,w,30,7);ctx.fillStyle=o.f||k.pp;ctx.fill();ctx.strokeStyle=o.r||k.to;ctx.lineWidth=o.d||2;ctx.stroke();T(ctx,t,x,y+(sub?-1:4.5),o.k||k.ink,{a:'center',w:800,s:12.5,g:sub?null:t});if(sub)T(ctx,sub,x,y+10.5,o.k||k.mu,{a:'center',s:10,w:600,g:null})};
+    const dot=(x,y,t)=>{Dot(ctx,x,y,11,k.to,k.pp);T(ctx,t,x,y+4.5,k.pp,{a:'center',w:800,s:13,g:null})};
+    P2.title(ctx,k,'Pad en graad'+(s.wie===s.erfl?'':': '+n),W>240?'tel de streepjes vanaf '+(s.erfl==='ik'?'ik':nm(s.erfl)):'');
+    if(H<180||W<200)return;const yb=H-76,vak=(a,b)=>{ctx.fillStyle=k.tint;ctx.beginPath();ctx.roundRect(14,yb,W-28,46,8);ctx.fill();T(ctx,a,W/2,yb+19,k.ink,{a:'center',w:800,s:15,g:null});T(ctx,b,W/2,yb+36,k.ink,{a:'center',w:700,s:12,g:null})};
+    const EK={f:k.ink,r:k.ink,k:k.pp};
+    if(!p){const y=(56+yb)/2;if(s.wie===s.erfl){kaart(W/2,y,100,nm(s.erfl),'erflater',EK);vak('graad 0','klik op een ander familielid')}
+      else{Ln(ctx,W*.28,y,W*.72,y,k.bk,2,[5,4]);kaart(W*.28,y,96,nm(s.erfl),'erflater',EK);kaart(W*.72,y,96,n,'',{r:k.bk});P2.lab(ctx,k,W/2,y-10,$('gh').checked?'gehuwd':'koppel',k.bk,'center');vak('geen graad',n+': geen bloedverwant')}
+      return}
+    const nv=Math.max(p.op,p.neer),y0=nv<3&&p.op&&p.neer?86:72,dy=Math.min(74,(yb-24-y0)/Math.max(1,nv)),Y=l=>y0+dy*l,recht=!p.op||!p.neer,xL=recht?W/2:W*.22,xR=recht?W/2:W*.78,sa=echt(p.stam),samen=!recht&&sa&&s.B.voor(s.wie).has(sa)&&s.B.voor(s.erfl).has(sa);
+    const N=p.via.map((i,j)=>j===p.op&&!recht?[W/2,Y(0)]:j<p.op?[xL,Y(p.op-j)]:recht&&!p.op?[xL,Y(j)]:recht?[xL,Y(0)]:[xR,Y(j-p.op)]);
+    N.slice(1).forEach((q,j)=>Ln(ctx,...N[j],...q,k.to,5));
+    N.slice(1).forEach((q,j)=>{const a=N[j];dot((a[0]+q[0])/2,(a[1]+q[1])/2,String(j+1))});
+    p.via.forEach((i,j)=>{const e=j===0,t=j===p.op&&samen?(nm(i)[0]==='g'?'grootouders':'ouders'):nm(i);kaart(N[j][0],N[j][1],j===p.op&&!recht?118:104,t,e?'erflater':j===p.op&&!recht?'':/^(gv|gm|kk|neef|nicht)/.test(i)?ROL[i][1]:'',e?EK:{d:i===s.wie?3.5:2})});
+    if(!recht)T(ctx,'gemeenschappelijke stam',W/2,y0-22,k.mu,{a:'center',s:12});
+    const bx=recht?W/2+66:0,yy=recht?Y(nv/2)+4:Y(.5)-10;
+    if(p.op)T(ctx,'omhoog: '+p.op,recht?bx:14,yy,k.mu,{s:12});if(p.neer)T(ctx,'omlaag: '+p.neer,recht?bx:W-14,yy,k.mu,{s:12,a:recht?'left':'right'});
+    vak(recht?String(p.graad):`${p.op} + ${p.neer} = ${p.graad}`,`${n}: ${RANG[p.graad]} graad, ${recht?'rechte lijn':'zijlijn'}`);
+    if(W>330)T(ctx,recht?'In de rechte lijn tel je enkel omhoog of enkel omlaag.':'In de zijlijn tel je altijd via de stam, nooit rechtstreeks.',14,H-11,k.mu,{s:11,g:null})});
+  /* vak C: verdeling */
+  const tekenC=s=>{const v=s.v,H=Object.keys(v.delen),d=s.dood,w=v.lle&&nm(v.lle);
+    $('vc').innerHTML=`<div class="kp"><strong>Hoe wordt de nalatenschap verdeeld?</strong>erflater: ${nm(s.erfl)}${d.length?' · '+(d.length>2?d.length+' familieleden erven niet zelf':d.map(i=>nm(i)+' '+P[i].status).join(', ')):' · iedereen leeft'}</div>`+
+     (s.buiten?'<div class="bx">Buiten de cursus: geen verdeling in bedragen.</div>':v.buitenCursus||v.orde===4&&!v.lle?'<div class="bx">4e orde: aanvulling, niet te kennen.</div>':'')+
+     (H.length&&!s.buiten?`<div class="bk">${H.map(i=>`<div style="flex:${v.delen[i][0]/v.delen[i][1]} 1 0" title="${vol(i)}: ${br(v.delen[i])}">${nm(i)}<span>${br(v.delen[i])}</span></div>`).join('')}</div>`:'')+
+     (w&&!s.buiten?`<div class="bv${H.length?'':' vol'}">${w}: ${v.orde===1?'vruchtgebruik op het geheel':H.length?'½ gemeenschappelijk vermogen + vruchtgebruik op het eigen vermogen':'alles in volle eigendom'}</div>`:'')+
+     `<ol>${stappen(s).map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('')}</ol><div class="bw">${waarom(s)}</div>`};
+  const nums=s=>{const v=s.v,H=Object.keys(v.delen),b=s.bed,half=s.gv/2,o1=v.orde===1;$('er').textContent=s.er;$('gv').disabled=!s.metGV;$('ag').disabled=!v.lle;
+    const cf=KERN.COEF.find(([l])=>s.lt<=l),c=cf?cf[1]:0,basis=o1?s.ev+half:s.ev;
+    $('fo').innerHTML=!b?(s.buiten?'Een langstlevende samen met een lijn in de 3e en een lijn in de 4e orde: <b>buiten de cursus</b>, dus geen bedragen.':'Vul eerst de vermogens juist in.'):`Erfenis = EV${s.metGV?' + ½ GV':''} = ${s.metGV?euro(s.ev)+' + '+euro(half)+' = ':''}<b>${euro(b.erfenis)}</b>`+(v.lle&&H.length?`<br>VG = ${euro(basis)} × 4 % × ${nl(c,c%1?1:0)} = <b>${euro(b.vg)}</b>`:'');
+    const rij=(n,e,w)=>`<tr><td style="font-family:inherit;white-space:normal">${n}</td><td style="font-family:inherit;white-space:normal">${e}</td><td>${w==null?'–':euro(w)}</td></tr>`;let t='';
+    if(!s.buiten){if(v.lle)t+=rij(nm(v.lle)+' (LLE)',o1?'VG op alles':H.length?'½ GV in VE + VG op EV':'alles in VE',b&&b.uit[v.lle]);
+      H.forEach(i=>t+=rij(vol(i),br(v.delen[i])+(v.lle?o1?' NE':' NE van EV':' VE')+(Object.values(s.pv).some(l=>l.includes(i))?' (plaatsvervulling)':''),b&&b.uit[i]));if(b&&t)t+=`<tr class="sum"><td>Totaal</td><td></td><td>${euro(Object.values(b.uit).reduce((x,y)=>x+y,0))}</td></tr>`}
+    $('tb').innerHTML=t;
+    const som=H.reduce((x,i)=>KERN.plus(x,v.delen[i]),[0,1]),tot=b?Object.values(b.uit).reduce((x,y)=>x+y,0):0;
+    $('rs').innerHTML=s.buiten?waarom(s):(H.length?`Controle: ${H.map(i=>br(v.delen[i])).join(' + ')}${H.length>1?' = '+br(som):''}, dus de breuken zijn samen ${som[0]===som[1]?'1':'<b>niet 1</b>'}.`:v.lle?'Controle: de langstlevende krijgt alles.':'Er is geen erfgenaam in deze familieboom.')+(b&&t?` De waarden zijn samen ${euro(tot)}, ${Math.abs(tot-b.erfenis)<.01?'gelijk aan':'<b>niet gelijk aan</b>'} de erfenis.`:'')};
+  const knoppen=s=>{const q=[sel];for(let i=0;i<q.length;i++)q.push(...s.B.kinderen(q[i]).filter(k=>!q.includes(k)));const l=q.filter(i=>i!==s.erfl),alle=l.length&&l.every(i=>P[i].status!=='leeft');
+    $('tak').textContent=`tak van ${nm(sel)}: ${alle?'leeft weer':'†'}`;$('tak').disabled=!l.length||sel===s.erfl&&l.length<1;$('tak')._l=l;$('tak')._a=alle;
+    $('sth').textContent=`Toestand van ${vol(sel)}`+(sel===s.erfl?' (erflater)':'');$('sts').querySelectorAll('button').forEach(b=>{const a=sel!==s.erfl&&P[sel].status===b.dataset.t;b.classList.toggle('pri',a);b.setAttribute('aria-pressed',a);b.disabled=sel===s.erfl});
+    $('wie').querySelectorAll('button').forEach(b=>{const a=b.dataset.w===modus;b.classList.toggle('pri',a);b.setAttribute('aria-pressed',a)});const n=extra().length;$('kp').disabled=n>=3;$('km').disabled=!n};
+  const all=()=>{const s=st();tekenA(s);cB.redraw();tekenC(s);nums(s);knoppen(s)},on=lagen(['graad','pad','breuk'],()=>all());
+  bi.addEventListener('click',e=>{const d=e.target.closest('[data-d]'),i=e.target.closest('[data-i]');if(d){const p=P[d.dataset.d];p.status=p.status==='overleden'?'leeft':'overleden'}else if(i)sel=i.dataset.i;else return;glosHide();all()});
+  bi.addEventListener('keydown',e=>{const r=[[1,0],[-1,0],[0,1],[0,-1]][['ArrowRight','ArrowLeft','ArrowDown','ArrowUp'].indexOf(e.key)],a=e.target.dataset.i||e.target.dataset.d;if(!r||!a)return;e.preventDefault();const X=plek();let b=null,m=1e9;for(const i in P){const x=X[i][0]-X[a][0],y=X[i][1]-X[a][1],v=x*r[0]+y*r[1],h=Math.abs(x*r[1]+y*r[0]),c=v+h*(r[0]?6:1);if(v>5&&(r[0]?h<30:1)&&c<m){m=c;b=i}}if(b)bi.querySelector(`[data-i="${b}"]`).focus()});
+  bi.addEventListener('pointerover',e=>{const b=e.target.closest('[data-i]');if(!b||e.pointerType!=='mouse')return;const i=b.dataset.i,s=st(),p=s.B.pad(s.erfl,i);glosShow([null,nm(i)[0].toUpperCase()+nm(i).slice(1),ROL[i][1][0].toUpperCase()+ROL[i][1].slice(1)+'. '+(i===s.erfl?'Dit is de erflater.':p?`Bloedverwant in de ${RANG[p.graad]||p.graad+'e'} graad van ${nm(s.erfl)}.`:`Geen bloedverwant van ${nm(s.erfl)}, dus geen graad.`)],e)});
+  bi.addEventListener('pointerout',e=>{if(e.target.closest('[data-i]'))glosHide()});
+  $('tak').addEventListener('click',()=>{const {_l:l,_a:a}=$('tak');l.forEach(i=>P[i].status=a?'leeft':'overleden');all()});
+  const leven=()=>{for(const i in P)P[i].status='leeft'};$('weer').addEventListener('click',()=>{leven();all()});
+  $('sts').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){P[sel].status=b.dataset.t;all()}});
+  $('wie').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(b){modus=b.dataset.w;all()}});
+  const erbij=()=>{const n=extra().length+3;if(n<6)zet('kind'+n,'ik','partner')},eraf=()=>{const l=extra();if(!l.length)return;const i=l[l.length-1];delete P[i];if(sel===i)sel='dochter'};
+  $('kp').addEventListener('click',()=>{erbij();all()});$('km').addEventListener('click',()=>{eraf();all()});
+  const AF='zoon dochter kk1 kk2 kk3 ',OEF={5:[AF+'partner broer zus neefbroer nichtzus vader gmv',100000,0,62,'gvv'],6:['',500000,4e6,58,'partner'],7:[AF+'broer neefbroer',20000,60000,42,'zus'],8:['',125000,250000,62,'dochter'],9:[AF+'broer neefbroer vader moeder',0,237500,60,'zus']};
+  $('pr').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const [d,ev,gv,a,w]=OEF[b.dataset.p];while(extra().length)eraf();if(b.dataset.p==='6'){erbij();erbij();erbij()}leven();d.split(' ').filter(Boolean).forEach(i=>P[i].status='overleden');$('gh').checked=true;$('ev').value=ev;$('gv').value=gv;$('ag').value=a;modus='ik';sel=w;all()});
+  ['ev','gv','ag'].forEach(i=>$(i).addEventListener('input',all));$('gh').addEventListener('change',all);
+  const ro=new ResizeObserver(()=>tekenA(st()));ro.observe(bo);document.fonts?.ready.then(()=>bo.isConnected&&all());const lay=split3($('vw3'),$('row3'),$('sph'),$('spv'),$('fs3'),'split3-erfrecht');all();
+  return {redraw:all,stop:()=>{ro.disconnect();cB.stop();lay.stop()}};
+}});
 
 mods.push(
 /* ================= AZIMUTALE PROJECTIES: 3 GEKOPPELDE AANZICHTEN ================= */
@@ -4032,7 +4147,7 @@ const vakken=[
   V('rechtsbronnen','Hiërarchie van de rechtsbronnen','Van internationaal verdrag tot uitvoeringsbesluit, en wat dwingend of aanvullend is.','Syllabus Juridische context (D1), Woordenlijst D1.pdf','Bron aanklikken voor uitleg'),
   V('staatsstructuur','Belgische staatsstructuur','Federaal, gemeenschappen en gewesten met hun wetgevende en uitvoerende macht.','Geledingen van de federale staat 2024.pdf, student ppt Deel 1','Niveau aanklikken')]],
  ['Erfrecht',[
-  V('erfrecht','Intestaat erfrecht: orden en graden','Een stamboom waarin je aanduidt wie overleden is en ziet wie erft en hoeveel.','STAPPENPLAN ERFENIS.pdf, Modeloplossing oefeningen intestaat erfrecht.pdf','Familieleden aan- en uitzetten',1)]],
+  V('erfrecht','Familieboom: graad en erfenis','Een klikbare familieboom: het pad en de graad van elk familielid, en hoe het intestaat erfrecht de nalatenschap verdeelt.','STAPPENPLAN ERFENIS.pdf, Modeloplossing oefeningen intestaat erfrecht.pdf','Familieleden aan- en uitzetten',1)]],
  ['Contracten- en zakenrecht',[
   V('contract-beslisboom','Geldigheid en contractbreuk','Beslisboom: is het contract geldig, en welke remedies zijn er bij wanprestatie?','student ppt Deel 4 Contractenrecht H4 en H5','Vragen beantwoorden, pad volgen'),
   V('zakenrecht-perceel','Eigendom en erfdienstbaarheden op een perceel','Mandeligheid, erfdienstbaarheden en overgang van eigendom op een perceelplan.','student ppt Deel 6 Zakenrecht, Woordenlijst D5.pdf','Situatie kiezen op het plan')]]

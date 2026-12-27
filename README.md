@@ -8,7 +8,7 @@ Interactieve visualisaties bij de bachelor Vastgoed – Landmeten (HOGENT), per 
 
 ## Bekijken
 
-Open de site via GitHub Pages, of open `index.html` rechtstreeks in een browser. Het is één bestand zonder build-stap; enkel het lettertype Overpass wordt van Google Fonts geladen.
+Open de site via GitHub Pages, of open `index.html` rechtstreeks in een browser. Het is één bestand zonder build-stap; enkel de lettertypes Montserrat en JetBrains Mono worden van Google Fonts geladen.
 
 ## Huisstijl
 
@@ -19,6 +19,7 @@ De map `huisstijl/` bevat de huisstijl *Ba Vastgoed Landmeten*: HOGENT als basis
 - De kop heeft twee rijen. Bovenaan staan logo, vaknaam en zoekveld. De tabbalk met de vakken klapt open als je met de muis over de vaknaam gaat (op een tablet: tikken); met "Vastzetten" blijft hij open. De zijbalk links met de visualisaties staat standaard ingeklapt tot een strip aan de linkerrand en schuift open als je erover gaat (of op ☰ tikt); met "Vastzetten" blijft hij staan.
 - De bedieningskolom rechts (knoppen, formules, tabel) staat standaard open. Met "Losmaken" klapt ze in tot een strip aan de rechterrand die openschuift als je erover gaat.
 - De projectiepagina's (cilindrisch, azimutaal, kegel) tonen drie gekoppelde aanzichten: 3D, zijaanzicht en kaart. Wat je in één aanzicht versleept, beweegt mee in de andere. De grijze balkjes tussen de vakken zijn versleepbaar (dubbelklik zet terug), het vergrootglas maakt een vak groot en "Volledige breedte" verbergt beide zijbalken.
+- De familieboom (`#erfrecht`) is klikbaar: een kaart toont het pad en de graad, † zet iemand op overleden. Met Tab, de pijltjes en Enter werkt ze ook zonder muis.
 
 ## Structuur
 
