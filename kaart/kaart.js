@@ -18,18 +18,22 @@ const VOORKEUR=[MERC,L72,L08,'EPSG:25831','EPSG:4258','EPSG:4326'],VVECTOR=[L72,
 const epsg=s=>{const m=/(?:EPSG|crs)[:/]+(?:[\d.]*[:/])?(\d+)$/i.exec((s||'').trim());return m?'EPSG:'+m[1]:/CRS:?84$/i.test(s||'')?'EPSG:4326':''};
 const kies=(l,v=VOORKEUR)=>{const e=l.map(epsg);return v.find(c=>e.includes(c))};
 
+/* Jaren zijn astronomisch geteld, zoals in OHM: 0 = 1 v.C., -4999 = 5000 v.C. */
+const jt=j=>j>0?String(j):(1-j)+' v.C.';
 /* 2. Bewaarde toestand. Elke laag is {spec,aan,tr,ol,status,fout}; tr = transparantie in procent */
-const NU=new Date().getFullYear(),J0=1550,OUD=KAARTLAGEN.filter(l=>l.groep==='oud').sort((a,b)=>a.jaar-b.jaar);
-const BEGIN={mid:ol.proj.transform([49050,214300],L72,MERC),zoom:15,jaar:1777,basis:'osm',balk:.5,balkAan:true,menu:innerWidth>820,aan:{ferraris:1},tr:{},eigen:[]};
+const NU=new Date().getFullYear(),J0=-4999,OUD=KAARTLAGEN.filter(l=>l.groep==='oud').sort((a,b)=>a.jaar-b.jaar);
+const BEGIN={mid:ol.proj.transform([49050,214300],L72,MERC),zoom:15,jaar:1777,ven:[1550,NU],basis:'osm',balk:.5,balkAan:true,menu:innerWidth>820,aan:{ferraris:1},tr:{},eigen:[]};
 let st={...BEGIN};try{const o=JSON.parse(localStorage.getItem('kaart2'));if(o&&Array.isArray(o.mid)&&o.mid.every(Number.isFinite)&&o.zoom>0&&o.jaar>=J0&&Array.isArray(o.eigen))st={...st,...o}}catch(e){}
+const MINV=20,okVen=v=>Array.isArray(v)&&v.every(Number.isInteger)&&v[0]>=J0&&v[1]<=NU&&v[1]-v[0]>=MINV;if(!okVen(st.ven))st.ven=[...BEGIN.ven];
+let [va,vb]=st.ven; /* venster van de tijdlijn */
 const nieuw=spec=>({spec,aan:!!st.aan[spec.id],tr:st.tr[spec.id]||0,status:''});
 let lagen=[...KAARTLAGEN.filter(l=>l.groep!=='basis'),...st.eigen].map(nieuw);
 const bases=KAARTLAGEN.filter(l=>l.groep==='basis').map(nieuw),oud=OUD.map(s=>lagen.find(l=>l.spec===s));
-let basis=bases.find(b=>b.spec.id===st.basis)||bases[0],jaar=Math.min(NU,st.jaar);
+let basis=bases.find(b=>b.spec.id===st.basis)||bases[0],jaar=Math.max(va,Math.min(vb,Math.round(st.jaar)));
 const periode=j=>j>=NU?null:oud.filter(l=>l.spec.jaar<=j).pop()||null;
 const naam=l=>l.spec.kort||l.spec.t,badge=l=>l.spec.badge||l.spec.soort.toUpperCase();
 const bewaar=()=>{const v=map.getView(),k=f=>Object.fromEntries(lagen.filter(f).map(l=>[l.spec.id,f(l)]));
-  st={...st,mid:v.getCenter(),zoom:v.getZoom(),jaar,basis:basis.spec.id,aan:k(l=>l.aan?1:0),tr:k(l=>l.tr),eigen:lagen.filter(l=>l.spec.groep==='eigen').map(l=>l.spec)};try{localStorage.setItem('kaart2',JSON.stringify(st))}catch(e){}};
+  st={...st,ven:[va,vb],mid:v.getCenter(),zoom:v.getZoom(),jaar,basis:basis.spec.id,aan:k(l=>l.aan?1:0),tr:k(l=>l.tr),eigen:lagen.filter(l=>l.spec.groep==='eigen').map(l=>l.spec)};try{localStorage.setItem('kaart2',JSON.stringify(st))}catch(e){}};
 
 /* 3. Pagina */
 const groep=(t,g)=>`<div class="sec">${t}</div><ul class="klg" data-g="${g}"></ul>`;
@@ -38,7 +42,9 @@ main.innerHTML=`<div class="kapp" id="kapp"><div class="kvak">
 <div class="kswipe" id="kswipe"><span class="kzij l" id="kzl"></span><span class="kzij r" id="kzr"></span><button type="button" class="kgreep" id="kgreep" role="slider" aria-label="Schuifbalk tussen de oude kaart en de onderlaag" aria-valuemin="0" aria-valuemax="100">◁ ▷</button></div>
 <div class="kinfo" id="kinfo" aria-live="polite" hidden></div>
 <button type="button" class="kk kmk" id="kopen" aria-controls="kmenu" title="Kaartlagen tonen">☰ Kaartlagen</button></div>
-<div class="ktijd"><div class="kjaar"><output class="num" id="kj"></output><span id="kjn"></span></div><div class="ktl"><div class="kticks" id="kticks"></div><div class="kas"><i id="kper"></i></div><input type="range" id="kt" min="${J0}" max="${NU}" step="1" aria-label="Jaar"><div class="keeuw" id="keeuw"></div></div></div>
+<div class="ktijd"><div class="kjaar"><output class="num" id="kj"></output><span id="kjn"></span></div><div class="ktl"><div class="kticks" id="kticks"></div><div class="kas"><i id="kper"></i></div><input type="range" id="kt" min="${va}" max="${vb}" step="1" aria-label="Jaar"><div class="keeuw" id="keeuw"></div>
+<div class="kover" id="kover" title="Sleep het venster of zijn randen; scrollen op de tijdlijn zoomt in de tijd"><i class="kj1" id="kj1"></i><div class="kven" id="kven"><button type="button" role="slider" data-r="a" aria-label="Begin van de tijdlijn" aria-valuemin="${J0}">◂</button><button type="button" role="slider" data-r="b" aria-label="Einde van de tijdlijn" aria-valuemax="${NU}">▸</button></div></div>
+<div class="keind"><span id="ke0">${jt(J0)}</span><span id="kva"></span><span id="kvb"></span><span id="ke1">nu</span></div></div></div>
 <div class="kbalk"><span>Lambert 72 &nbsp;<span class="num" id="kxy">–</span></span><span>schaal ca. <span class="num" id="ksch"></span></span><span id="kwijs">Klik op de kaart voor coördinaten en gegevens</span></div></div>
 <aside class="kmenu" id="kmenu" aria-label="Kaartlagen"><div class="kkop"><h2>Kaartlagen</h2><button type="button" class="kk" id="kdicht" aria-controls="kmenu" title="Kaartlagen verbergen" aria-label="Kaartlagen verbergen">☰ ▸</button></div>
 <label class="sec" for="kbasis">Onderlaag</label><select id="kbasis">${bases.map(b=>`<option value="${b.spec.id}">${esc(b.spec.t)}</option>`).join('')}</select><div class="kst" id="kbst" role="status"></div>
@@ -179,22 +185,45 @@ $('kdicht').addEventListener('click',()=>{zetMenu(false);bewaar();$('kopen').foc
 
 /* 6b. Tijdlijn: een oude kaart blijft staan tot de volgende begint; het laatste jaar toont enkel de onderlaag */
 let vorige=periode(jaar);
-function zetJaar(j,houd){jaar=Math.max(J0,Math.min(NU,j));const p=periode(jaar);if(p!==vorige&&!houd)oud.forEach(l=>l.aan!==(l===p)&&zetAan(l,l===p));vorige=p;werkBij()}
+function zetJaar(j,houd){jaar=Math.max(J0,Math.min(NU,j));if(jaar<va||jaar>vb){const b=vb-va,a=Math.max(J0,Math.min(NU-b,Math.round(jaar-b/2)));va=a;vb=a+b;tekenVen()}const p=periode(jaar);if(p!==vorige&&!houd)oud.forEach(l=>l.aan!==(l===p)&&zetAan(l,l===p));vorige=p;werkBij()}
 let raf=0;
-function werkBij(){const p=periode(jaar),i=oud.indexOf(p),f=j=>(j-J0)/(NU-J0)*100,zicht=oud.filter(l=>l.aan),t=$('kt');
-  t.value=jaar;$('kj').textContent=jaar;$('kjn').textContent=p?.aan?naam(p):jaar>=NU?'vandaag':'geen oude kaart';t.setAttribute('aria-valuetext',jaar+', '+$('kjn').textContent);
+function werkBij(){const p=periode(jaar),i=oud.indexOf(p),f=j=>Math.max(0,Math.min(1,(j-va)/(vb-va)))*100,zicht=oud.filter(l=>l.aan),t=$('kt');
+  t.value=jaar;$('kj').innerHTML=jt(jaar).replace(' v.C.',' <small>v.C.</small>');$('kj1').style.left=(jaar-J0)/(NU-J0)*100+'%';$('kjn').textContent=p?.aan?naam(p):jaar>=NU?'vandaag':'geen oude kaart';t.setAttribute('aria-valuetext',jt(jaar)+', '+$('kjn').textContent);
   $('kper').hidden=!p;if(p){const e=oud[i+1]?.spec.jaar??NU;$('kper').style.left=f(p.spec.jaar)+'%';$('kper').style.width=f(e)-f(p.spec.jaar)+'%'}
   $('kticks').querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',k<oud.length?oud[k].aan:jaar>=NU));
-  $('kzl').textContent=zicht.length?zicht.map(l=>`${naam(l)} ${l.spec.periode}`).join(' + '):'';$('kzr').textContent=naam(basis)+(basis.spec.soort==='ohm'?' '+jaar:'');
+  $('kzl').textContent=zicht.length?zicht.map(l=>`${naam(l)} ${l.spec.periode}`).join(' + '):'';$('kzr').textContent=naam(basis)+(basis.spec.soort==='ohm'?' '+jt(jaar):'');
   $('kswipe').hidden=!balkZicht();if(!raf)raf=requestAnimationFrame(()=>{raf=0;if(basis.vt)basis.vt.changed();map.render()})}
 $('kt').addEventListener('input',e=>zetJaar(+e.target.value));$('kt').addEventListener('change',bewaar);
 $('kticks').innerHTML=[...oud.map(l=>`<button type="button" title="${esc(l.spec.t)}, ${l.spec.periode}"><i></i><span><b>${l.spec.jaar}</b> ${esc(naam(l))}</span></button>`),`<button type="button" title="Enkel de onderlaag"><i></i><span><b>${NU}</b> Vandaag</span></button>`].join('');
 $('kticks').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const l=oud[[...$('kticks').children].indexOf(b)];oud.forEach(x=>x.aan!==(x===l)&&zetAan(x,x===l));zetJaar(l?l.spec.jaar:NU,true);bewaar()});
-$('keeuw').innerHTML=[1600,1700,1800,1900,2000].map(j=>`<span style="left:${(j-J0)/(NU-J0)*100}%">${j}</span>`).join('');
+
+/* Venster: de onderste balk loopt van 5000 v.C. tot nu, de tijdlijn erboven toont enkel het stuk tussen de twee randen */
+function tekenVen(){const f=j=>(j-J0)/(NU-J0)*100,w=$('kticks').clientWidth||1,b=vb-va,k=$('kven').style;
+  k.left=f(va)+'%';k.width=f(vb)-f(va)+'%';$('kt').min=va;$('kt').max=vb;
+  const [ra,rb]=$('kven').children;ra.setAttribute('aria-valuenow',va);ra.setAttribute('aria-valuemax',vb-MINV);ra.setAttribute('aria-valuetext',jt(va));rb.setAttribute('aria-valuenow',vb);rb.setAttribute('aria-valuemin',va+MINV);rb.setAttribute('aria-valuetext',jt(vb));
+  /* ronde jaartallen op minstens 74 px van elkaar; voor Christus rond in v.C.-jaren */
+  const ruw=b*74/w,m=10**Math.floor(Math.log10(ruw)),stap=Math.max(1,[1,2,5,10].map(x=>x*m).find(x=>x>=ruw)),uit=[];
+  for(let q=Math.ceil((va-1)/stap)*stap;q<=vb;q+=stap){const j=q>0?q:q+1;if(j>=va&&j<=vb)uit.push(`<span style="left:${(j-va)/b*100}%">${jt(j)}</span>`)}
+  $('keeuw').innerHTML=uit.join('');
+  /* jaartallen onder de randen, zonder elkaar of de uiteinden te raken */
+  const A=$('kva'),B=$('kvb'),E0=$('ke0'),E1=$('ke1');A.textContent=jt(va);B.textContent=vb===NU?'nu':jt(vb);
+  const wa=A.offsetWidth,wb=B.offsetWidth;let xa=Math.max(0,Math.min(w-wa-wb-10,f(va)/100*w-wa/2-8)),xb=Math.min(w-wb,Math.max(xa+wa+10,f(vb)/100*w-wb/2+8));if(xb-xa<wa+10)xa=Math.max(0,xb-wa-10);
+  A.style.left=xa+'px';B.style.left=xb+'px';E0.style.visibility=xa<E0.offsetWidth+8?'hidden':'';E1.style.visibility=xb+wb>w-E1.offsetWidth-8?'hidden':'';
+  legLabels()}
+function zetVen(a,b){va=Math.round(a);vb=Math.round(b);tekenVen();const j=Math.max(va,Math.min(vb,jaar));j===jaar?werkBij():zetJaar(j)}
+const schuif=(a,b)=>{const n=Math.max(J0,Math.min(NU-b,a));zetVen(n,n+b)},rand=(r,j)=>r==='a'?zetVen(Math.max(J0,Math.min(vb-MINV,j)),vb):zetVen(va,Math.min(NU,Math.max(va+MINV,j)));
+{const o=$('kover');let d=null;const jr=e=>{const q=o.getBoundingClientRect();return J0+(e.clientX-q.left)/q.width*(NU-J0)};
+ o.addEventListener('pointerdown',e=>{const r=e.target.closest('[data-r]')?.dataset.r,j=jr(e),b=vb-va;if(!r&&(j<va||j>vb))schuif(j-b/2,b);d={r,b,o:r?j-(r==='a'?va:vb):j-va};o.setPointerCapture(e.pointerId);e.preventDefault();e.target.closest('[data-r]')?.focus()});
+ o.addEventListener('pointermove',e=>{if(!d)return;const j=jr(e)-d.o;d.r?rand(d.r,j):schuif(j,d.b)});
+ const los=()=>{if(d){d=null;bewaar()}};o.addEventListener('pointerup',los);o.addEventListener('pointercancel',los);
+ o.addEventListener('keydown',e=>{const r=e.target.dataset.r,n={ArrowLeft:-10,ArrowDown:-10,ArrowRight:10,ArrowUp:10,PageDown:-100,PageUp:100}[e.key];if(!r||!n)return;e.preventDefault();rand(r,(r==='a'?va:vb)+n);bewaar()});
+ /* scrollen boven de tijdlijn zoomt rond het jaar onder de muis */
+ let tm=0;$('kt').closest('.ktl').addEventListener('wheel',e=>{if(!e.deltaY)return;e.preventDefault();const q=$('kticks').getBoundingClientRect(),over=e.target.closest('#kover,.keind'),f=over?.5:Math.max(0,Math.min(1,(e.clientX-q.left)/q.width)),j=va+f*(vb-va),b=Math.max(MINV,Math.min(NU-J0,Math.round((vb-va)*Math.exp(Math.max(-100,Math.min(100,e.deltaY))*.0025))));schuif(j-f*b,b);clearTimeout(tm);tm=setTimeout(()=>dood||bewaar(),300)},{passive:false})}
 /* labels schuiven opzij als ze te dicht bij elkaar staan; het streepje wijst naar het juiste jaar */
-function legLabels(){const w=$('kticks').clientWidth,g=18,x=[...oud.map(l=>l.spec.jaar),NU].map(j=>(j-J0)/(NU-J0)*w),q=[...x];
+function legLabels(){const w=$('kticks').clientWidth,g=18,js=[...oud.map(l=>l.spec.jaar),NU],ks=[...$('kticks').children],in_=js.map((j,i)=>i).filter(i=>js[i]>=va&&js[i]<=vb),x=in_.map(i=>(js[i]-va)/(vb-va)*w),q=[...x];
+  ks.forEach((b,i)=>b.hidden=!in_.includes(i));if(!q.length)return;
   for(let i=1;i<q.length;i++)q[i]=Math.max(q[i],q[i-1]+g);q[q.length-1]=Math.min(q[q.length-1],w);for(let i=q.length-2;i>=0;i--)q[i]=Math.min(q[i],q[i+1]-g);
-  [...$('kticks').children].forEach((b,i)=>{b.style.left=q[i]+'px';const d=x[i]-q[i],s=b.firstChild.style;s.height=Math.hypot(d,14)+'px';s.transform=`rotate(${-Math.atan2(d,14)}rad)`})}
+  in_.forEach((k,i)=>{const b=ks[k],d=x[i]-q[i],s=b.firstChild.style;b.style.left=q[i]+'px';s.height=Math.hypot(d,14)+'px';s.transform=`rotate(${-Math.atan2(d,14)}rad)`})}
 
 /* 6c. Schuifbalk */
 function balkZicht(){return st.balkAan&&oud.some(l=>l.aan)}
@@ -236,7 +265,7 @@ function vraag(p){const nr=++klik,i=$('kinfo'),g=ol.proj.toLonLat(p),px=map.getP
   i.hidden=false;i.scrollTop=0;i.querySelector('.kx').onclick=sluit;
   const blok=(t,h)=>{const s=document.createElement('section');s.innerHTML=`<h3>${esc(t)}</h3><div>${h}</div>`;i.append(s);return s.lastChild};
   const raak=x=>px?map.getFeaturesAtPixel(px,{layerFilter:y=>y===x,hitTolerance:4}):[];
-  if(basis.vt){const zien=new Set(),fs=raak(basis.vt).filter(f=>f.get('layer')!=='land_ohm_lines'&&!zien.has(f.get('osm_id'))&&zien.add(f.get('osm_id'))).slice(0,6);if(fs.length)blok('OpenHistoricalMap '+jaar,fs.map(f=>rijen({naam:f.get('name'),soort:[f.get('class'),f.get('type')].filter(Boolean).join(', ')||f.get('layer'),van:f.get('start_date'),tot:f.get('end_date')})).join('<hr>'))}
+  if(basis.vt){const zien=new Set(),fs=raak(basis.vt).filter(f=>f.get('layer')!=='land_ohm_lines'&&!zien.has(f.get('osm_id'))&&zien.add(f.get('osm_id'))).slice(0,6);if(fs.length)blok('OpenHistoricalMap '+jt(jaar),fs.map(f=>rijen({naam:f.get('name'),soort:[f.get('class'),f.get('type')].filter(Boolean).join(', ')||f.get('layer'),van:f.get('start_date'),tot:f.get('end_date')})).join('<hr>'))}
   for(const l of lagen){if(!l.aan||!l.ol)continue;
     if(l.spec.soort==='wfs'){const fs=raak(l.ol);if(fs.length)blok(l.spec.t,fs.slice(0,5).map(f=>{const {[f.getGeometryName()]:_,...a}=f.getProperties();return rijen(a)}).join('<hr>'));continue}
     if(l.spec.soort!=='wms'||l.spec.groep!=='eigen')continue;
@@ -257,8 +286,8 @@ let dood=false;
 const schaal=()=>{const s=res()/.00028,r=10**Math.max(0,Math.floor(Math.log10(s))-1);$('ksch').textContent='1:'+nl(Math.round(s/r)*r)};
 map.on('moveend',()=>{if(dood)return;schaal();bewaar();lagen.forEach(l=>l.spec.soort==='wfs'&&laadWfs(l))});
 $('kreset').addEventListener('click',()=>{lagen.filter(l=>l.spec.groep==='eigen').forEach(weg);sluit();lagen.forEach(l=>{l.tr=0;l.aan=!!BEGIN.aan[l.spec.id];toon(l)});teken();
-  basis.aan=false;toon(basis);basis=bases[0];basis.aan=true;toon(basis);$('kbasis').value=basis.spec.id;st.balkAan=$('kbaan').checked=true;zetBalk(BEGIN.balk);zetJaar(BEGIN.jaar,true);map.getView().setCenter(BEGIN.mid);map.getView().setZoom(BEGIN.zoom);bewaar()});
-const ro=new ResizeObserver(()=>{maat();legLabels()});ro.observe(document.querySelector('header'));ro.observe($('kticks'));addEventListener('resize',maat);
-maat();zetMenu(st.menu);teken();legLabels();$('kbasis').value=basis.spec.id;$('kbaan').checked=st.balkAan;basis.aan=true;toon(basis);lagen.forEach(l=>l.aan&&toon(l));zetBalk(st.balk);werkBij();schaal();
+  basis.aan=false;toon(basis);basis=bases[0];basis.aan=true;toon(basis);$('kbasis').value=basis.spec.id;st.balkAan=$('kbaan').checked=true;zetBalk(BEGIN.balk);[va,vb]=BEGIN.ven;tekenVen();zetJaar(BEGIN.jaar,true);map.getView().setCenter(BEGIN.mid);map.getView().setZoom(BEGIN.zoom);bewaar()});
+const ro=new ResizeObserver(()=>{maat();tekenVen()});ro.observe(document.querySelector('header'));ro.observe($('kticks'));addEventListener('resize',maat);
+maat();zetMenu(st.menu);teken();tekenVen();$('kbasis').value=basis.spec.id;$('kbaan').checked=st.balkAan;basis.aan=true;toon(basis);lagen.forEach(l=>l.aan&&toon(l));zetBalk(st.balk);werkBij();schaal();
 return {redraw(){kruis.changed();lagen.forEach(l=>l.verf?.())},stop(){dood=true;klik++;cancelAnimationFrame(raf);lagen.forEach(l=>l.stop?.abort());removeEventListener('resize',maat);ro.disconnect();map.setTarget(null)},map}
 }};

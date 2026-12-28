@@ -30,7 +30,7 @@ De map `huisstijl/` bevat de huisstijl *Ba Vastgoed Landmeten*: HOGENT als basis
 
 Het tabblad **Kaart** (`#kaart`) legt historische kaarten naast de kaart van nu.
 
-- **Tijdlijn** onderaan: een oude kaart blijft staan tot de volgende begint. Helemaal rechts zie je enkel de onderlaag.
+- **Tijdlijn** onderaan: een oude kaart blijft staan tot de volgende begint. Helemaal rechts zie je enkel de onderlaag. De balk eronder loopt van 5000 v.C. tot nu: sleep het venster of zijn randen om de tijdlijn te verschuiven, te vernauwen of te verbreden (scrollen op de tijdlijn doet hetzelfde).
 - **Schuifbalk**: links de oude kaart, rechts de onderlaag.
 - **Kaartlagen** rechts, gesorteerd op datum en te verbergen met de knop bovenaan. ▽ opent de transparantie van een laag.
 - **Onderlaag**: OpenStreetMap, OpenHistoricalMap (toont enkel wat in het gekozen jaar bestond), GRB, luchtfoto of NGI.

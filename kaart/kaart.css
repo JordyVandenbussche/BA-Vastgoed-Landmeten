@@ -20,10 +20,17 @@
 .kgreep{position:absolute;z-index:1;top:50%;left:0;transform:translate(-50%,-50%);width:56px;height:44px;border-radius:999px;border:2px solid #fff;background:var(--blauw);color:var(--op-blauw);font-size:16px;cursor:ew-resize;padding:0;touch-action:none}
 .kzij{position:absolute;top:12px;padding:4px 10px;background:var(--paper);border:1px solid var(--line);border-radius:8px;font-size:12px;font-weight:700;white-space:nowrap;max-width:220px;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
 .kzij:empty{display:none}.kzij.l{right:12px}.kzij.r{left:12px}.lr .kzij.l,.rr .kzij.r{display:none}
+/* venster op de volledige tijd */
+.kover{position:absolute;left:0;right:0;top:176px;height:20px;border-radius:4px;background:var(--paper-2);border:1px solid var(--line);cursor:pointer;touch-action:none}
+.kven{position:absolute;top:-1px;bottom:-1px;background:var(--blauw-tint);border:1px solid var(--blauw);cursor:grab}.kven:active{cursor:grabbing}
+.kven button{all:unset;position:absolute;top:-4px;bottom:-4px;width:16px;border-radius:4px;background:var(--blauw);color:var(--op-blauw);font-size:11px;line-height:26px;text-align:center;cursor:ew-resize;touch-action:none}
+.kven button::after{content:'';position:absolute;inset:-6px -4px}.kven [data-r=a]{right:100%}.kven [data-r=b]{left:100%}.kven button:focus-visible{outline:2px solid var(--ink)}
+.kj1{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--rood);z-index:1;pointer-events:none}
+.keind{position:absolute;left:0;right:0;top:200px;height:16px;font:500 11px/16px "JetBrains Mono",monospace;color:var(--muted)}.keind span{position:absolute;white-space:nowrap}#ke1{right:0}#kva,#kvb{color:var(--blauw)}
 /* tijdlijn */
 .ktijd{flex:none;display:flex;gap:18px;padding:8px 28px 4px 14px;border-top:1px solid var(--line);background:var(--paper)}
-.kjaar{flex:none;width:96px;align-self:flex-end;padding-bottom:14px;line-height:1.25}.kjaar output{display:block;font-size:26px}.kjaar span{font-size:12px;font-weight:600;color:var(--muted)}
-.ktl{flex:1;position:relative;height:168px}
+.kjaar{flex:none;width:96px;padding-top:98px;line-height:1.25}.kjaar output{display:block;font-size:26px;white-space:nowrap}.kjaar output small{font-size:12px}.kjaar span{font-size:12px;font-weight:600;color:var(--muted)}
+.ktl{flex:1;position:relative;height:216px}
 .kticks{position:absolute;left:0;right:0;top:0;height:132px}
 .kticks button{all:unset;position:absolute;bottom:0;width:18px;margin-left:-9px;height:132px;cursor:pointer;color:var(--muted)}
 .kticks span{position:absolute;left:0;bottom:18px;writing-mode:vertical-rl;transform:rotate(180deg);line-height:18px;font-size:11.5px;white-space:nowrap}.kticks b{font-family:"JetBrains Mono",monospace;font-weight:500}
@@ -33,7 +40,7 @@
 #kt{position:absolute;left:-10px;width:calc(100% + 20px);top:126px;height:28px;margin:0;appearance:none;-webkit-appearance:none;background:none;cursor:pointer}
 #kt::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--blauw);border:2px solid #fff;box-shadow:0 0 0 1px var(--blauw)}
 #kt::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--blauw);border:2px solid #fff}
-.keeuw{position:absolute;left:0;right:0;top:151px;font:500 11px "JetBrains Mono",monospace;color:var(--muted)}.keeuw span{position:absolute;transform:translateX(-50%)}
+.keeuw{position:absolute;left:0;right:0;top:151px;font:500 11px "JetBrains Mono",monospace;color:var(--muted)}.kticks button[hidden]{display:none}.keeuw span{white-space:nowrap;position:absolute;transform:translateX(-50%)}
 #kmap{position:absolute;inset:0;background:var(--paper-2)}
 #kmap .ol-control button{width:40px;height:40px;margin:0;font-size:20px;font-weight:600;background:var(--paper);color:var(--ink);border-radius:0}
 #kmap .ol-control button:hover{color:var(--blauw)}
