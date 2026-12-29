@@ -4079,7 +4079,7 @@ ${KZ('vb',[['start','Beginstand'],['mb','Madrid – Beijing'],['pool','60° N, �
 <div class="inp" style="grid-template-columns:1fr 1fr 1fr"><label>φ (N)<input id="tf" type="text" autocomplete="off" aria-describedby="tm"></label><label>λ₁<input id="ta" type="text" autocomplete="off" aria-describedby="tm"></label><label>λ₂<input id="tb2" type="text" autocomplete="off" aria-describedby="tm"></label></div>
 <div class="btns" style="margin-top:10px"><button class="btn pri" type="button" id="tk">Toon deze punten</button></div><p id="tm" aria-live="polite" style="color:var(--rood);font-weight:700"></p></details>
 <div class="btns"><button class="btn" type="button" id="zin">+ Inzoomen</button><button class="btn" type="button" id="zut">− Uitzoomen</button><button class="btn" type="button" id="hog">Hoger kijken</button><button class="btn" type="button" id="lag">Lager kijken</button><button class="btn" type="button" id="cen">Kijkrichting terug</button></div>
-${LAYN([['ho','hoeken in O',1],['rr','M′ en straal r',1],['gc','volledige grootcirkel en zijn vlak',1]])}
+${LAYN([['ho','hoeken in O',1],['rr','M′ en straal r',1],['gc','volledige grootcirkel',1]])}
 <div class="result" id="fo" aria-live="polite"></div>
 <table class="tbl" style="margin-top:14px"><tbody id="tb"></tbody></table>
 <div class="result" id="rs"></div>
@@ -4100,8 +4100,12 @@ init(){
   GREEP(cv,()=>GA&&s>0?GA:[],(w,x,y)=>{const {gx,gy,gr,cl,ti}=g.s;let u=(x-gx)/gr,v=(gy-y)/gr;const q=Math.hypot(u,v);if(q>.995){u*=.995/q;v*=.995/q}const e=Math.sqrt(1-u*u-v*v),z=Math.cos(ti)*v+Math.sin(ti)*e,p=Math.cos(ti)*e-Math.sin(ti)*v;f=Math.max(0,Math.min(85,Math.round(Math.asin(z)/d2r)));zetL(w,Math.atan2(p*Math.sin(cl)+u*Math.cos(cl),p*Math.cos(cl)-u*Math.sin(cl))/d2r);all()});
   const g=G3(cv,{l:-5,t:26,glas:true,ext:2.22,wf:.42,dy:.02,hit:1.2,zin:'zin',zut:'zut',cen:'cen',hog:'hog',lag:'lag'});
   const cA=setupCanvas(cv,(ctx,W,H)=>{const k=K(),w=DUN(),o=st(),sm=W<560,kern=s===5;ctx.clearRect(0,0,W,H);P2.title(ctx,k,'Boldriehoek in 3D',s?'sleep P₁ of P₂ · sleep ernaast om te draaien':'sleep om te draaien');GA=null;if(W<240||H<240)return;
-    g.begin(ctx,k,[0,0,W,H]);const P=v=>g.P(...v),pad=(q,c,w,ds,bk=.35)=>g.path(q.map(P),c,w,ds,bk),{gx,gy,gr}=g.s,L=PLAK(ctx,k,[6,48,W-12,H-54],1),ra=q=>Math.atan2(q[1]-gy,q[0]-gx),vul=(q,c,al)=>{ctx.beginPath();q.map(P).forEach(p=>ctx.lineTo(p[0],p[1]));ctx.closePath();ctx.globalAlpha=al;ctx.fillStyle=c;ctx.fill();ctx.globalAlpha=1},lijn=(u,v,c,w,ds)=>{const p=P(u),q=P(v);Ln(ctx,p[0],p[1],q[0],q[1],c,w,ds)};
-    const p1=bolp(f,a),p2=bolp(f,b),q1=bolp(0,a),q2=bolp(0,b),M=[0,0,Math.sin(f*d2r)],ev=V3.cirkel([1,0,0],[0,1,0]),dd=boogd(o),pp=rij(f,o),lb=[],zeg=(v,t,c,op={})=>lb.push([P(v),t,c,op]);
+    g.begin(ctx,k,[0,0,W,H]);const P=v=>g.P(...v),pad=(q,c,w,ds,bk=.35)=>g.path(q.map(P),c,w,ds,bk),{gx,gy,gr}=g.s,L=PLAK(ctx,k,[6,48,W-12,H-54],1),ra=q=>Math.atan2(q[1]-gy,q[0]-gx),vul=(q,c,al)=>{ctx.beginPath();q.map(P).forEach(p=>ctx.lineTo(p[0],p[1]));ctx.closePath();ctx.globalAlpha=al;ctx.fillStyle=c;ctx.fill();ctx.globalAlpha=1},
+      /* het boloppervlak zelf vullen, in driehoekjes met dezelfde draaizin: zo klopt het ook als de boldriehoek over de rand naar achter vouwt */
+      bolvlak=(d,c,al)=>{const R=d.map(v=>V3.tussen(U,v,1,16).map(P)),drie=(a,b,e)=>{const o=(b[0]-a[0])*(e[1]-a[1])-(b[1]-a[1])*(e[0]-a[0]);if(Math.abs(o)<1e-6)return;(o>0?[a,b,e]:[a,e,b]).forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.closePath()};
+        ctx.beginPath();for(let i=1;i<R.length;i++)for(let n=1;n<=16;n++){drie(R[i-1][n-1],R[i-1][n],R[i][n]);drie(R[i-1][n-1],R[i][n],R[i][n-1])}ctx.globalAlpha=al;ctx.fillStyle=c;ctx.fill('nonzero');ctx.globalAlpha=1},
+      lijn=(u,v,c,w,ds)=>{const p=P(u),q=P(v);Ln(ctx,p[0],p[1],q[0],q[1],c,w,ds)};
+    const p1=bolp(f,a),p2=bolp(f,b),q1=bolp(0,a),q2=bolp(0,b),M=[0,0,Math.sin(f*d2r)],ev=V3.cirkel([1,0,0],[0,1,0]),dd=boogd(o),zw=P(V3.m(V3.p(V3.p(U,p1),p2),1/3)),weg=v=>{const q=P(v);return Math.atan2(q[1]-zw[1],q[0]-zw[0])},pp=rij(f,o),lb=[],zeg=(v,t,c,op={})=>lb.push([P(v),t,c,op]);
     ctx.globalAlpha=.07;Dot(ctx,gx,gy,gr,k.aarde,null);ctx.globalAlpha=1;Dot(ctx,gx,gy,gr,null,k.aardeR,w.ae);
     if(!kern)vul(ev,k.tb,.05);pad(ev,k.tb,w.ev);lijn([0,0,-1.1],[0,0,1.1],k.as,w.as,kern?[2,4]:null);
     if(s>=1&&!kern){if(on('ho')){lijn(O,q1,k.to,w.st);lijn(O,q2,k.to,w.st);lijn(O,p1,k.to,w.st);lijn(O,p2,k.to,w.st);
@@ -4110,16 +4114,16 @@ init(){
       [a,b].forEach(l=>pad(V3.cirkel(bolp(0,l),U),k.mu,Math.max(.8,w.rs),[5,4],2))}
     if(s>=2){if(!kern)pad(V3.cirkel([Math.cos(f*d2r),0,0],[0,Math.cos(f*d2r),0]).map(v=>[v[0],v[1],M[2]]),k.ink,Math.max(.8,w.pp),[6,5],2);
       if(!kern&&on('rr')&&f>0){lijn(M,p1,k.tg,w.st,[5,4]);lijn(M,p2,k.tg,w.st,[5,4]);if(o.dl>5&&s<4){const c=rij(f,o,40).map(v=>[v[0]*.34,v[1]*.34,M[2]]);g.path(c.map(P),k.tg,w.bo,null,2);zeg(c[20],'Δλ',k.tg,{r:Math.PI/2,d:3,s:13})}zeg(V3.m(V3.p(M,p1),.5),'r',k.tg,{r:-Math.PI/2,d:4,s:14})}}
-    if(s>=3&&!kern&&on('gc')&&f>0&&!o.nul){const n=V3.n(V3.x(p1,p2)),n2=V3.x(n,p1);if(o.dl<179.99||f<89)pad(V3.cirkel(p1,n2),k.tp,w.st,[2,4],2);vul([O,...dd],k.tp,.05)}
-    if(s>=4&&!o.nul){const m1=V3.tussen(U,p1),m2=V3.tussen(U,p2);if(f>0||o.dl<179.99)vul([...m1,...dd,...m2.slice().reverse()],k.tp,.13);pad(m1,k.tp,w.to);pad(m2,k.tp,w.to);
-      zeg(m1[20],'90° − φ',k.tp,{r:o.D>=0?Math.PI:0});zeg(m2[20],'90° − φ',k.tp,{r:o.D>=0?0:Math.PI});
+    if(s>=3&&!kern&&on('gc')&&f>0&&!o.nul){const n=V3.n(V3.x(p1,p2)),n2=V3.x(n,p1);if(o.dl<179.99||f<89)pad(V3.cirkel(p1,n2),k.tp,w.st,[2,4],2);if(s===3)vul([O,...dd],k.tp,.09)}
+    if(s>=4&&!o.nul){const m1=V3.tussen(U,p1),m2=V3.tussen(U,p2);if(f>0||o.dl<179.99)bolvlak(dd,k.tp,.13);pad(m1,k.tp,w.to);pad(m2,k.tp,w.to);
+      zeg(m1[20],'90° − φ',k.tp,{r:weg(m1[20])});zeg(m2[20],'90° − φ',k.tp,{r:weg(m2[20])});
       if(o.dl>5){const h=Math.max(f+3,90-Math.min(20,(90-f)*.45)),c=rij(h,o,40);g.path(c.map(P),k.tg,w.bo,null,2);zeg(c[20],'Δλ',k.tg,{r:Math.PI/2,d:3,s:14})}}
-    if(s>=2&&!o.nul){pad(pp,k.tr,w.ra,[9,4]);zeg(pp[30],f===0&&s>=3?'d = dparr':'dparr',k.tr,{r:Math.PI/2,d:7,s:14})}
-    if(s>=3&&!o.nul){pad(dd,k.tp,w.ra,null,.5);if(f>0)zeg(dd[41],'d',k.tp,{r:-Math.PI/2,d:6,s:14.5})}
+    if(s>=2&&!o.nul){pad(pp,k.tr,w.ra,[9,4],2);zeg(pp[30],f===0&&s>=3?'d = dparr':'dparr',k.tr,{r:weg(pp[30]),d:7,s:14})}
+    if(s>=3&&!o.nul){pad(dd,k.tp,w.ra,null,.5);if(f>0)zeg(dd[41],'d',k.tp,{r:weg(dd[41])+(Math.hypot(P(dd[41])[0]-zw[0],P(dd[41])[1]-zw[1])>34?Math.PI:0),d:6,s:14.5})}
     const stip=(v,r,c)=>{const q=P(v);Dot(ctx,q[0],q[1],r,q[2]>=0?c:k.pp,c,1);L.vrij(q[0],q[1],r+2);return q};
     stip(U,1.8,k.ink);zeg(U,'N',k.ink,{r:-.7,s:14});if(!kern){stip([0,0,-1],1.6,k.ink);zeg([0,0,-1],'zuidpool',k.ink,{r:.7,s:12,w:600})}
     if(!kern){stip(O,1.8,k.ink);zeg(O,'O',k.ink,{r:Math.PI*.75,s:14})}if(s>=2&&!kern&&on('rr')&&f>0){stip(M,1.6,k.tg);zeg(M,'M′',k.tg,{r:-2.5,s:13})}
-    if(s>=1){const u=stip(p1,3,k.to),v=stip(p2,3,k.to);GA=[[u[0],u[1],'a',20],[v[0],v[1],'b',20]];zeg(p1,'P₁',k.to,{r:o.D>=0?Math.PI-.3:.3,s:14,d:9});zeg(p2,'P₂',k.to,{r:o.D>=0?.3:Math.PI-.3,s:14,d:9})}
+    if(s>=1){const u=stip(p1,3,k.to),v=stip(p2,3,k.to);GA=[[u[0],u[1],'a',20],[v[0],v[1],'b',20]];zeg(p1,'P₁',k.to,{r:weg(p1),s:14,d:9});zeg(p2,'P₂',k.to,{r:weg(p2),s:14,d:9})}
     const VOOR=['P₁','P₂','N','O','d','dparr','90° − φ'];lb.sort((x,y)=>(VOOR.includes(y[1])?1:0)-(VOOR.includes(x[1])?1:0)).forEach(([q,t,c,op])=>L(q[0],q[1],t,c,{r:op.r??ra(q),s:op.s||12.5,d:op.d||9,w:op.w}));
     if(!sm){let q=null;ev.map(P).forEach(p=>{if(p[2]>=0&&(!q||p[0]>q[0]))q=p});L(q[0],q[1],'evenaar',k.tb,{r:.5,d:8,s:12});const z=P([0,0,1.1]);L(z[0],z[1],'aardas',k.ink,{r:0,d:8,s:12,w:600});if(s>=2&&!kern&&f>0){let u=null;V3.cirkel([Math.cos(f*d2r),0,0],[0,Math.cos(f*d2r),0]).map(v=>P([v[0],v[1],M[2]])).forEach(p=>{if(!u||p[0]>u[0])u=p});L(u[0],u[1],'parallel',k.ink,{r:-.3,d:8,s:12,w:600})}}
     g.end();if(W>800&&s>=2){[['d_parr = '+km(o.dp),'langs de parallel',k.tr],...(s>=3?[['d = '+km(o.d),'langs de grootcirkel',k.tp]]:[])].forEach(([t,u,c],i)=>{const y=62+i*52;Ln(ctx,W-182,y+6,W-182,y+38,c,1.4);TI(ctx,t,W-172,y+19,c,{s:14,w:700,u:0});T(ctx,u,W-172,y+36,k.mu,{s:11.5})})}});
