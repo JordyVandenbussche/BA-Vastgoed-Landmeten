@@ -1670,27 +1670,28 @@ init(){
 }},
 {id:'tissot',
 html:`<div class="mod">
-<figure class="fig"><canvas id="cv" aria-label="Kaartprojectie met de indicatrices van Tissot"></canvas><figcaption>Elke ellips is een even grote cirkel op de bol</figcaption></figure>
+<figure class="fig"><canvas id="cv" aria-label="Kaartprojectie met de indicatrices van Tissot"></canvas><figcaption><b id="kt"></b></figcaption></figure>
 <aside class="legend">
 <h2>Vervormingen en de indicatrix van Tissot</h2>
-<p class="lead">Op de bol teken je overal even grote cirkels. Na de projectie worden het ellipsen: hun vorm en grootte tonen wat de projectie vervormt. Geen enkele vlakke kaart is tegelijk conform en equivalent.</p>
-<div class="btns" id="pj"><button class="btn pri" data-p="pc">Plate carrée</button><button class="btn" data-p="me">Mercator</button><button class="btn" data-p="pe">Peters</button><button class="btn" data-p="ae">Azimutaal equidistant</button><button class="btn" data-p="st">Stereografisch</button></div>
+<p class="lead">Op de bol teken je overal even grote cirkels. Na de projectie worden het ellipsen: hun vorm en grootte tonen wat de projectie vervormt. Geen enkele vlakke kaart is tegelijk hoekgetrouw (conform) en equivalent.</p>
+<style>#pj .btn{text-align:left;line-height:1.25}#pj .btn small{display:block;margin-top:2px;font-size:11px;font-weight:500;opacity:.8}</style>
+<div class="btns" id="pj" role="group" aria-label="Eigenschap van de projectie"><button class="btn pri" type="button" data-p="pc" aria-pressed="true">Equidistant<small>Plate carrée</small></button><button class="btn" type="button" data-p="ae" aria-pressed="false">Equidistant<small>Azimutaal, vanaf de pool</small></button><button class="btn" type="button" data-p="me" aria-pressed="false">Hoekgetrouw<small>Mercator</small></button><button class="btn" type="button" data-p="st" aria-pressed="false">Hoekgetrouw<small>Stereografisch</small></button><button class="btn" type="button" data-p="pe" aria-pressed="false">Equivalent<small>Peters</small></button></div>
 <label class="ctl">Breedte φ<input type="range" id="la" min="0" max="80" step="5" value="50"><output id="lav"></output></label>
 <ol class="steps">
 <li style="--c:var(--blauw)"><b>Eigenschap</b><span id="ei"></span></li>
 <li style="--c:var(--ink)"><b>Schaalfactoren op φ</b>meridiaan h = <span class="num" id="h"></span> · parallel k = <span class="num" id="k"></span></li>
 <li style="--c:var(--cyaan-t)"><b>Oppervlakte en vorm</b>oppervlakteschaal h·k = <span class="num" id="hk"></span> · vorm h/k = <span class="num" id="r"></span></li>
 </ol>
-<p class="note">Conform: h = k (vormen klein gebied blijven, cirkels blijven cirkels). Equivalent: h·k = 1 (oppervlakten kloppen). Equidistant: h = 1 langs de meridianen. Peters: cilindrisch equivalent met standaardparallel 45°.<br><b>Bron:</b> 3_1_Cartografie.pptx (Gaussiaanse kromming, Tissot), 3_2 en 3_3.</p>
+<p class="note">Hoekgetrouw = conform: h = k (vormen klein gebied blijven, cirkels blijven cirkels). Equivalent: h·k = 1 (oppervlakten kloppen). Equidistant: h = 1 langs de meridianen. Peters: cilindrisch equivalent met standaardparallel 45°.<br><b>Bron:</b> 3_1_Cartografie.pptx (Gaussiaanse kromming, Tissot), 3_2 en 3_3.</p>
 </aside></div>`,
 init(){
   let pj='pc';const la=slider('la',v=>v+'°'),cv=$('cv');
   const P={
     pc:{n:'Equidistant langs de meridianen (h = 1).',az:0,f:(f,l)=>[l,f],hk:f=>[1,1/Math.cos(f)]},
-    me:{n:'Conform: h = k, hoeken kloppen; oppervlakte groeit sterk naar de polen.',az:0,f:(f,l)=>[l,Math.log(Math.tan(Math.PI/4+Math.min(f,1.45)/2))],hk:f=>[1/Math.cos(f),1/Math.cos(f)]},
+    me:{n:'Hoekgetrouw (conform): h = k, hoeken kloppen; oppervlakte groeit sterk naar de polen.',az:0,f:(f,l)=>[l,Math.log(Math.tan(Math.PI/4+Math.min(f,1.45)/2))],hk:f=>[1/Math.cos(f),1/Math.cos(f)]},
     pe:{n:'Equivalent: h·k = 1, oppervlakten kloppen; vormen vervormen.',az:0,f:(f,l)=>{const c0=Math.cos(45*d2r);return [l*c0,Math.sin(f)/c0]},hk:f=>{const c0=Math.cos(45*d2r);return [Math.cos(f)/c0,c0/Math.cos(f)]}},
     ae:{n:'Equidistant vanaf de pool (h = 1); poolaspect.',az:1,f:(f,l)=>{const r=Math.PI/2-f;return [r*Math.sin(l),-r*Math.cos(l)]},hk:f=>[1,(Math.PI/2-f)/Math.cos(f)]},
-    st:{n:'Conform (perspectief vanuit de tegenpool); poolaspect.',az:1,f:(f,l)=>{const r=2*Math.tan((Math.PI/2-f)/2);return [r*Math.sin(l),-r*Math.cos(l)]},hk:f=>{const v=2/(1+Math.sin(f));return [v,v]}}
+    st:{n:'Hoekgetrouw (conform): h = k; perspectief vanuit de tegenpool, poolaspect.',az:1,f:(f,l)=>{const r=2*Math.tan((Math.PI/2-f)/2);return [r*Math.sin(l),-r*Math.cos(l)]},hk:f=>{const v=2/(1+Math.sin(f));return [v,v]}}
   };
   const c=setupCanvas(cv,(ctx,W,H)=>{
     const k=K();ctx.clearRect(0,0,W,H);const p=P[pj];
@@ -1710,10 +1711,10 @@ init(){
      const qi=p.az?F(30,-150):F(30,-120);lab([qi[0]+14,qi[1]-12],'indicatrix',k.bk,{});
      if(!p.az){const qe=F(0,178);lab([qe[0]-4,qe[1]-6],'evenaar',k.mu,{a:'right'})}else{const qn=F(85,0);lab([qn[0]+8,qn[1]+4],'pool',k.mu,{})}}
     const fr=(+la.value)*d2r,[h,kk]=p.hk(fr);
-    $('ei').textContent=p.n;$('h').textContent=nl(h,3);$('k').textContent=nl(kk,3);$('hk').textContent=nl(h*kk,3);$('r').textContent=nl(h/kk,3);
+    $('ei').textContent=p.n;{const b=$('pj').querySelector('[data-p='+pj+']');$('kt').textContent=b.firstChild.textContent+' · '+b.lastChild.textContent}$('h').textContent=nl(h,3);$('k').textContent=nl(kk,3);$('hk').textContent=nl(h*kk,3);$('r').textContent=nl(h/kk,3);
   });
   la.addEventListener('input',c.redraw);
-  $('pj').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;pj=b.dataset.p;[...$('pj').children].forEach(x=>x.classList.toggle('pri',x===b));c.redraw()});
+  $('pj').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;pj=b.dataset.p;[...$('pj').children].forEach(x=>{x.classList.toggle('pri',x===b);x.setAttribute('aria-pressed',x===b)});c.redraw()});
   return c;
 }},
 {id:'omtrek-aarde',
@@ -5416,7 +5417,7 @@ const vakken=[
   V('breedte-poolster-zon','Breedte bepalen met poolster en zon','Hoogte van de poolster = breedte; middagzon met declinatie per seizoen.','2_2_Astronomie.pptx','Breedte en datum kiezen',1),
   V('lengte-zon','Lengte bepalen met de zon','Tijdverschil van de culminatie tegenover Greenwich, 15° per uur.','2_2_Astronomie.pptx, 2_3_Astronomie.pdf','Plaats op de wereldbol aanklikken')]],
  ['Cartografie',[
-  V('tissot','Vervormingen en de indicatrix van Tissot','Conform, equivalent en equidistant: de cirkels van Tissot laten zien wat een projectie opoffert.','3_1_Cartografie.pptx','Projectie wisselen, cirkels zien vervormen',1),
+  V('tissot','Vervormingen en de indicatrix van Tissot','Hoekgetrouw, equivalent en equidistant: de cirkels van Tissot laten zien wat een projectie opoffert.','3_1_Cartografie.pptx','Projectie wisselen, cirkels zien vervormen',1),
   V('cilinderprojecties','Cilindrische projecties','Gnomisch, Braun en Gall, Lambert, Gall-Peters en Behrmann, Plate Carrée en Mercator, normaal of transversaal (UTM), in drie gekoppelde aanzichten met formules en afleiding.','3_2_Cartografie.pptx, Afleiding_Cilindrisch_Conform_Mercator.pdf, Lambert_equivalent.pdf','P, cilinder en methode in elk aanzicht verslepen',1),
   V('azimutale-projecties','Azimutale projecties','Gnomisch, stereografisch, orthografisch, equidistant en equivalent in drie gekoppelde aanzichten: 3D, zijaanzicht en bovenaanzicht, met formules en afleiding.','3_3_Cartografie.pptx, Bewijs_Azimutaal_*.pdf','P, vlak en methode in elk aanzicht verslepen',1),
   V('kegelprojecties','Kegelprojecties en Belgische Lambert','Gnomisch, equidistant, Albers en Lambert, rakend of snijdend, in drie gekoppelde aanzichten: 3D, zijaanzicht en waaier, met kegelconstante n en de schaal over België.','3_4_Cartografie.pptx, 3_5_Cartografie.pptx','P, kegel en methode in elk aanzicht verslepen',1)]],
