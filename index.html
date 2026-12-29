@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=JetBrains+Mono:wght@500&display=swap">
 <style>
 /* Huisstijl: kleuren. De --vis-* variabelen op deze regel bepalen kleur en lijndikte van alle projectietekeningen, de --tk-* variabelen aan het einde zijn de tekenkleuren per onderwerp; zie huisstijl/README.md. */
-:root{color-scheme:light dark;--paper:light-dark(#ffffff,#0b0d14);--paper-2:light-dark(#f4f5f8,#161a26);--line:light-dark(#d9dce3,#2c3244);--ink:light-dark(#040707,#f3f4f7);--muted:light-dark(#555b66,#a7aebc);--blauw:light-dark(#1e32be,#8e9bff);--op-blauw:light-dark(#ffffff,#0b0d14);--blauw-tint:light-dark(#e8ebfa,#1c2353);--cyaan:#3caae9;--cyaan-t:light-dark(#0b6fa8,#6cc4f2);--rood:light-dark(#d7261e,#ff6b5e);--ok:light-dark(#1e7d46,#4cc283);--vis-aarde:light-dark(#a9bdec,#7f95d8);--vis-aarde-alfa:.07;--vis-aarde-rand:light-dark(#9db4ea,#5f76c4);--vis-w-aarde:1.2;--vis-evenaar:light-dark(#8a8f99,#8f96a3);--vis-w-evenaar:1.6;--vis-evenaarsvlak:light-dark(#9aa0aa,#aab0ba);--vis-evenaarsvlak-alfa:.14;--vis-as:var(--ink);--vis-w-as:1;--vis-pool:var(--ink);--vis-vlak:var(--ink);--vis-w-vlak:1.6;--vis-raak:var(--rood);--vis-w-raak:2.4;--vis-toon:var(--blauw);--vis-w-toon:1.8;--vis-straal:var(--blauw);--vis-w-straal:1.1;--vis-w-hoek:1.4;--vis-punt:var(--blauw);--vis-meridiaan0:var(--ink);--vis-meridiaan:light-dark(#1e8f4e,#4cc283);--vis-w-meridiaan:1.4;--vis-parallelbeeld:light-dark(#8fd0f2,#3f86b3);--vis-w-raster:.6;--vis-w-parallelbeeld:var(--vis-w-raster);--vis-w-parallel-p:var(--vis-w-raster);--vis-w-boog:1.2;--tk-blauw:light-dark(#1e32be,#8e9bff);--tk-rood:light-dark(#9e0301,#ff2f16);--tk-groen:light-dark(#045634,#75f77e);--tk-oranje:light-dark(#a65f00,#e7a375);--tk-paars:light-dark(#983ce9,#be48ff);--tk-magenta:light-dark(#b52c92,#f378b7)}
+:root{color-scheme:light dark;--paper:light-dark(#ffffff,#0b0d14);--paper-2:light-dark(#f4f5f8,#161a26);--line:light-dark(#d9dce3,#2c3244);--ink:light-dark(#040707,#f3f4f7);--muted:light-dark(#555b66,#a7aebc);--blauw:light-dark(#1e32be,#8e9bff);--op-blauw:light-dark(#ffffff,#0b0d14);--blauw-tint:light-dark(#e8ebfa,#1c2353);--cyaan:#3caae9;--cyaan-t:light-dark(#0b6fa8,#6cc4f2);--rood:light-dark(#d7261e,#ff6b5e);--ok:light-dark(#1e7d46,#4cc283);--vis-aarde:light-dark(#a9bdec,#7f95d8);--vis-aarde-alfa:.07;--vis-aarde-rand:light-dark(#9db4ea,#5f76c4);--vis-w-aarde:1.2;--vis-evenaar:var(--tk-blauw);--vis-w-evenaar:1.6;--vis-evenaarsvlak:var(--tk-blauw);--vis-evenaarsvlak-alfa:.06;--vis-as:var(--ink);--vis-w-as:1;--vis-pool:var(--ink);--vis-vlak:var(--ink);--vis-w-vlak:1.6;--vis-raak:var(--rood);--vis-w-raak:2.4;--vis-toon:var(--blauw);--vis-w-toon:1.8;--vis-straal:var(--blauw);--vis-w-straal:1.1;--vis-w-hoek:1.4;--vis-punt:var(--blauw);--vis-meridiaan0:var(--ink);--vis-meridiaan:var(--tk-groen);--vis-breedte:var(--tk-oranje);--vis-lengte:var(--tk-groen);--vis-poolafstand:var(--tk-paars);--vis-verticaal:var(--tk-oranje);--vis-horizon:var(--cyaan-t);--vis-noordhoek:var(--tk-paars);--vis-grootcirkel:var(--tk-paars);--vis-ster:var(--tk-magenta);--vis-loxodroom:var(--tk-magenta);--vis-zon:var(--tk-oranje);--vis-w-meridiaan:1.4;--vis-parallelbeeld:light-dark(#8fd0f2,#3f86b3);--vis-w-raster:.6;--vis-w-parallelbeeld:var(--vis-w-raster);--vis-w-parallel-p:var(--vis-w-raster);--vis-w-boog:1.2;--vis-fijn:.4;--tk-blauw:light-dark(#1e32be,#8e9bff);--tk-rood:light-dark(#9e0301,#ff2f16);--tk-groen:light-dark(#045634,#75f77e);--tk-oranje:light-dark(#a65f00,#e7a375);--tk-paars:light-dark(#983ce9,#be48ff);--tk-magenta:light-dark(#b52c92,#f378b7)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Montserrat,"Segoe UI",Arial,sans-serif;overflow-x:clip}
@@ -213,12 +213,12 @@ const $=id=>document.getElementById(id);
 const probe=$('probe');
 const col=n=>{probe.style.color=`var(--${n})`;probe.hidden=false;const c=getComputedStyle(probe).color;probe.hidden=true;return c};
 const K=()=>({ink:col('ink'),mu:col('muted'),ln:col('line'),bk:col('blauw'),cy:col('cyaan'),ct:col('cyaan-t'),rd:col('rood'),ok:col('ok'),pp:col('paper'),p2:col('paper-2'),tint:col('blauw-tint'),
-  aarde:col('vis-aarde'),aardeR:col('vis-aarde-rand'),ev:col('vis-evenaar'),evv:col('vis-evenaarsvlak'),as:col('vis-as'),pool:col('vis-pool'),vlak:col('vis-vlak'),raak:col('vis-raak'),toon:col('vis-toon'),straal:col('vis-straal'),punt:col('vis-punt'),m0:col('vis-meridiaan0'),mp:col('vis-meridiaan'),pb:col('vis-parallelbeeld'),
+  aarde:col('vis-aarde'),aardeR:col('vis-aarde-rand'),ev:col('vis-evenaar'),evv:col('vis-evenaarsvlak'),as:col('vis-as'),pool:col('vis-pool'),vlak:col('vis-vlak'),raak:col('vis-raak'),toon:col('vis-toon'),straal:col('vis-straal'),punt:col('vis-punt'),m0:col('vis-meridiaan0'),mp:col('vis-meridiaan'),fi:col('vis-breedte'),la:col('vis-lengte'),pa:col('vis-poolafstand'),ve:col('vis-verticaal'),hz:col('vis-horizon'),nh:col('vis-noordhoek'),gc:col('vis-grootcirkel'),st:col('vis-ster'),lx:col('vis-loxodroom'),zo:col('vis-zon'),pb:col('vis-parallelbeeld'),
   tb:col('tk-blauw'),tr:col('tk-rood'),tg:col('tk-groen'),to:col('tk-oranje'),tp:col('tk-paars'),tm:col('tk-magenta')});
 /* lijndiktes en transparantie van de visualisaties: komen uit de --vis-* variabelen bovenaan (huisstijl) */
 const VW=()=>{const cs=getComputedStyle(document.documentElement),n=(k,d)=>{const v=parseFloat(cs.getPropertyValue('--vis-'+k));return isFinite(v)?v:d};return {ae:n('w-aarde',1.2),aa:n('aarde-alfa',.07),ev:n('w-evenaar',1.6),ea:n('evenaarsvlak-alfa',.14),as:n('w-as',1),vl:n('w-vlak',1.6),ra:n('w-raak',2.4),rs:n('w-raster',.6),to:n('w-toon',1.8),st:n('w-straal',1.1),ho:n('w-hoek',1.4),me:n('w-meridiaan',1.4),pb:n('w-parallelbeeld',.6),pp:n('w-parallel-p',.6),bo:n('w-boog',1.2)}};
 const DSTR=[4,3];
-const STY=(o,k,w)=>o.role==='t'?[k.toon,w.to,null]:o.role==='s'?[k.straal,w.st,DSTR]:o.role==='h'?[k.toon,w.ho,null]:[k.toon,1.2,null];
+const STY=(o,k,w)=>o.role==='t'?[k.toon,w.to,null]:o.role==='s'?[k.straal,w.st,DSTR]:o.role==='h'?[/^D/.test(o.lab)?k.pa:/^φ/.test(o.lab)?k.fi:k.toon,w.ho,null]:[k.toon,1.2,null];
 const d2r=Math.PI/180,G=Math.PI/200,f3=v=>v.toFixed(3),f1=v=>v.toFixed(1);
 const nl=(v,d=3)=>{if(!isFinite(v))return '–';const s=Math.abs(v).toFixed(d).split('.');s[0]=s[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ');return (v<0?'−':'')+s.join(',')};
 const sg=(v,d=3)=>(v>=0?'+':'')+nl(v,d);
@@ -572,9 +572,13 @@ const GLOS={
  [/^sleep: /,'Handle','Sleep naar binnen: de cilinder wordt smaller en snijdt de bol op ±φ₀.'],
  [/^3D$/,'3D','Draai en zoom de bol. Sleep de balkjes tussen de vakken om ze groter of kleiner te maken.'],
  [/^Zijaanzicht$/,'Zijaanzicht','Doorsnede door de cilinderas en P: de stralen zie je zonder vertekening.'],
- [/^Uitgerolde cilinder$/,'Uitgerolde cilinder','De kaart. Grijs: meridianen en parallellen, rood: λ₀ en de lijnen met schaal 1, blauw: de meridiaan van P, cyaan: de parallel van P.'],
+ [/^Uitgerolde cilinder$/,'Uitgerolde cilinder','De kaart. Grijs: meridianen en parallellen, zwart: λ₀, rood: de lijnen met schaal 1, groen: de meridiaan van P, cyaan: de parallel van P.'],
  [/^zoom/,'Zoomfactor','Dubbelklik zet terug op 1×.']],
 'kegelprojecties':[
+ [/^A$/,'Punt A','Aanvulling: het punt op de aardas op hoogte R · n. Bij een rakende kegel is dat het middelpunt van de raakcirkel.'],
+ [/^passer rond A$/,'Passer rond A','Draai P rond A tot in het vlak van de raakcirkel of de dichtste snijcirkel en ga dan evenwijdig met de aardas naar de kegelwand. Dat geeft exact r van Albers.'],
+ [/^boog$/,'Boog','De boog langs de meridiaan van de raaklijn (snijdend: het midden tussen φ₁ en φ₂) tot P.'],
+ [/^boog afgerold$/,'Boog afgerold','De boog wordt afgerold tot op de raaklijn aan de bol en behoudt zijn lengte. Bij conform volgt daarna een berekende uitrekking langs de wand.'],
  [/^O( = projectiepunt)?$/,'Middelpunt O','Het middelpunt van de bol. Bij gnomisch vertrekken de stralen hier.'],
  [/^top van de kegel$|^top$/,'Top van de kegel','Hier komen alle meridianen samen. Op de waaier het middelpunt van alle cirkelbogen.'],
  [/^raaklijn φ₀$/,'Raaklijn φ₀','De kegel raakt de bol langs deze parallel: schaalfactor 1 en n = sin φ₀.'],
@@ -956,10 +960,14 @@ const GRIEKS={α:'alfa',β:'bèta',γ:'gamma',δ:'delta',Δ:'delta (hoofdletter)
 const glosBody=g=>{const l=/Griekse/.test(g[2])?[]:[...new Set(g[1])].filter(c=>GRIEKS[c]);return '<b>'+g[1]+'</b><p>'+g[2]+'</p>'+(l.length?'<p class="gr">'+l.map(c=>c+' = Griekse letter '+GRIEKS[c]).join(' · ')+'</p>':'')};
 
 let HUIDIG='';window.GLOS=GLOS;
+/* Fijne lijnen, voor alle tekeningen op één plaats: tot 1 px blijft een lijn zoals ze is, wat erboven ligt telt voor --vis-fijn mee (2 → 1,4 en 4 → 2,2).
+   De rangorde dik-dun blijft. Is de dikte zelf een gegeven, zet dan ctx.ruw=true rond het tekenen. */
+const LW=Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype,'lineWidth');
 function setupCanvas(cv,draw0){
-  const ctx=cv.getContext('2d');let W=0,H=0;
+  const ctx=cv.getContext('2d');let W=0,H=0,fijn=.4;
+  Object.defineProperty(ctx,'lineWidth',{configurable:true,get(){return LW.get.call(this)},set(w){LW.set.call(this,this.ruw||!(w>1)?w:1+(w-1)*fijn)}});
   const gl=GLOS[HUIDIG];if(gl){cv._gl=gl;cv._lab=[];glosHover(cv)}
-  const draw=(c,w,h)=>{if(cv._gl)cv._lab=[];draw0(c,w,h)};
+  const draw=(c,w,h)=>{if(cv._gl)cv._lab=[];const f=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--vis-fijn'));fijn=isFinite(f)?f:.4;draw0(c,w,h)};
   const fit=()=>{const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;H=r.height;if(!W||!H)return;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);draw(ctx,W,H)};
   const ro=new ResizeObserver(fit),lt=()=>W&&draw(ctx,W,H);ro.observe(cv);document.fonts?.addEventListener('loadingdone',lt); /* hertekent zodra het lettertype binnen is */
   return {redraw:lt,stop:()=>{ro.disconnect();document.fonts?.removeEventListener('loadingdone',lt)}};
@@ -1007,7 +1015,7 @@ function glosTekst(){const lg=document.querySelector('#main .legend');if(!lg||!S
 function glosLegend(){const gl=GLOS[HUIDIG],lg=document.querySelector('#main .legend');if(!gl||!lg)return;glosHtml(gl);const seen=new Set(),rows=gl.filter(g=>!seen.has(g[1])&&seen.add(g[1]));
   const d=document.createElement('details');d.className='glos auto';d.innerHTML='<summary>Begrippen in de tekening ('+rows.length+')</summary><p class="note" style="margin:6px 0 10px">Woorden met een stippellijn in de tekening: ga erover met de muis (of tik erop) voor uitleg.</p><dl>'+rows.map(g=>'<dt>'+g[1]+'</dt><dd>'+g[2]+'</dd>').join('')+'</dl>';
   const src=[...lg.querySelectorAll('p.note')].pop();src?lg.insertBefore(d,src):lg.appendChild(d)}
-const T=(ctx,t,x,y,c,o={})=>{ctx.fillStyle=c;ctx.font=(o.w||600)+' '+(o.s||13)+'px '+(o.m?MONO:FONT);ctx.textAlign=o.a||'left';ctx.textBaseline=o.b||'alphabetic';if(o.hal){ctx.save();ctx.lineJoin='round';ctx.lineWidth=4;ctx.globalAlpha*=.85;ctx.strokeStyle=o.hal;ctx.strokeText(t,x,y);ctx.restore()}ctx.fillText(t,x,y);
+const T=(ctx,t,x,y,c,o={})=>{ctx.fillStyle=c;ctx.font=(o.w||600)+' '+(o.s||13)+'px '+(o.m?MONO:FONT);ctx.textAlign=o.a||'left';ctx.textBaseline=o.b||'alphabetic';if(o.hal){ctx.save();ctx.lineJoin='round';LW.set.call(ctx,4);ctx.globalAlpha*=.85;ctx.strokeStyle=o.hal;ctx.strokeText(t,x,y);ctx.restore()}ctx.fillText(t,x,y);
   const gl=ctx.canvas._gl;if(gl&&o.g!==null){const s=String(o.g||t).trim(),g=gl.find(e=>e[0].test(s));if(g){const sz=o.s||13,w=ctx.measureText(t).width,al=o.a||'left',x0=al==='center'?x-w/2:al==='right'?x-w:x,bl=o.b||'alphabetic',y0=bl==='middle'?y-sz/2:bl==='top'?y:bl==='bottom'?y-sz:y-sz*0.78,y1=y0+sz*1.02;{const m=ctx.getTransform(),d=ctx.canvas.width/(ctx.canvas.clientWidth||1),cs=[[x0,y0],[x0+w,y0],[x0,y1],[x0+w,y1]].map(([a,b])=>[(m.a*a+m.c*b+m.e)/d,(m.b*a+m.d*b+m.f)/d]),xs=cs.map(c=>c[0]),ys=cs.map(c=>c[1]);ctx.canvas._lab.push([Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys),g])}if(o.u!==0){ctx.save();ctx.globalAlpha*=0.7;ctx.setLineDash([1.5,2.5]);ctx.strokeStyle=c;ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(x0,y1+2);ctx.lineTo(x0+w,y1+2);ctx.stroke();ctx.restore()}}}
   ctx.textAlign='left';ctx.textBaseline='alphabetic'};
 const Ln=(ctx,x1,y1,x2,y2,c,w=1,dash)=>{ctx.beginPath();ctx.setLineDash(dash||[]);ctx.strokeStyle=c;ctx.lineWidth=w;ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.setLineDash([])};
@@ -1054,7 +1062,7 @@ init(){
     const O=[0,0,0],A=[Math.cos(-35*d2r),Math.sin(-35*d2r),0],B=[Math.cos(45*d2r),Math.sin(45*d2r),0];
     const e=elev*d2r,t=8*d2r,C=[Math.cos(e)*Math.cos(t),Math.cos(e)*Math.sin(t),Math.sin(e)];
     const P=[C[0],C[1],0],D=mul(A,dot(C,A)),E=mul(B,dot(C,B));
-    ctx.beginPath();ctx.arc(cx,cy,R,0,2*Math.PI);ctx.fillStyle=k.p2;ctx.fill();ctx.strokeStyle=k.ln;ctx.lineWidth=1;ctx.stroke();
+    AB(ctx,k,cx,cy,R);
     const eq=[];for(let i=0;i<=72;i++){const a=i*5*d2r;eq.push([Math.cos(a),Math.sin(a),0])}
     poly(eq,k.mu,0.8,[4,4]);
     line(O,A,k.mu,1);line(O,B,k.mu,1);line(O,C,k.mu,1);line(D,P,k.mu,1,[3,3]);line(E,P,k.mu,1,[3,3]);
@@ -1129,10 +1137,10 @@ html:`<div class="mod">
 <p class="lead">De kaarthoek ψ<sub>AB</sub> meet je vanaf de Y-as (noord) in wijzerzin, in gon. Het kwadrant bepaalt welke correctie je na de boogtangens moet doen.</p>
 <label class="chk"><input type="checkbox" id="tba"><span>Toon ook ψ<sub>BA</sub> = ψ<sub>AB</sub> ± 200 gon</span></label>
 <ol class="steps">
-<li style="--c:var(--cyaan-t)"><b>1. Coördinaatverschillen</b>X<sub>B</sub> − X<sub>A</sub> = <span class="num" id="dx"></span> m<br>Y<sub>B</sub> − Y<sub>A</sub> = <span class="num" id="dy"></span> m</li>
+<li style="--c:var(--vis-evenaar)"><b>1. Coördinaatverschillen</b>X<sub>B</sub> − X<sub>A</sub> = <span class="num" id="dx"></span> m<br>Y<sub>B</sub> − Y<sub>A</sub> = <span class="num" id="dy"></span> m</li>
 <li style="--c:var(--line)"><b>2. Boogtangens</b>bgtg(ΔX / ΔY) = <span class="num" id="raw"></span> gon</li>
-<li style="--c:var(--blauw)"><b>3. Kwadrant <span id="kw"></span></b><span id="kwt"></span><br>ψ<sub>AB</sub> = <span class="num" id="psi"></span> gon <span class="note" id="psid"></span></li>
-<li style="--c:var(--blauw)"><b>4. Afstand</b>ℓ<sub>AB</sub> = √(ΔX² + ΔY²) = <span class="num" id="l"></span> m</li>
+<li style="--c:var(--vis-noordhoek)"><b>3. Kwadrant <span id="kw"></span></b><span id="kwt"></span><br>ψ<sub>AB</sub> = <span class="num" id="psi"></span> gon <span class="note" id="psid"></span></li>
+<li style="--c:var(--vis-noordhoek)"><b>4. Afstand</b>ℓ<sub>AB</sub> = √(ΔX² + ΔY²) = <span class="num" id="l"></span> m</li>
 </ol>
 <div class="result">A (<span class="num" id="ca"></span>)<br>B (<span class="num" id="cb"></span>)</div>
 <div class="sec">Omgekeerd: B uit afstand en kaarthoek</div>
@@ -1148,19 +1156,19 @@ init(){
     const s=Math.min(W,H)/150,cx=W/2,cy=H/2;geo={s,cx,cy};
     const P=p=>[cx+(p[0]-A[0])*s,cy-(p[1]-A[1])*s];
     for(let g=-80;g<=80;g+=10){const a=P([A[0]+g,A[1]]),b=P([A[0],A[1]+g]);Ln(ctx,a[0],0,a[0],H,k.ln,g?0.6:0);Ln(ctx,0,b[1],W,b[1],k.ln,g?0.6:0)}
-    Ln(ctx,cx,cy,cx,cy-70*s,k.mu,1.2);Ln(ctx,cx,cy,cx+70*s,cy,k.mu,1,[2,4]);Ln(ctx,cx,cy,cx,cy+70*s,k.mu,1,[2,4]);Ln(ctx,cx,cy,cx-70*s,cy,k.mu,1,[2,4]);
-    T(ctx,'Y (noord)',cx+6,cy-70*s+14,k.mu,{s:12});T(ctx,'X (oost)',cx+70*s-6,cy-6,k.mu,{s:12,a:'right'});
+    Ln(ctx,cx,cy,cx,cy-70*s,k.as,1.2);Ln(ctx,cx,cy,cx+70*s,cy,k.ev,1.2);Ln(ctx,cx,cy,cx,cy+70*s,k.as,1,[2,4]);Ln(ctx,cx,cy,cx-70*s,cy,k.ev,1,[2,4]);
+    T(ctx,'Y (noord)',cx+6,cy-70*s+14,k.as,{s:12});T(ctx,'X (oost)',cx+70*s-6,cy-6,k.ev,{s:12,a:'right'});
     [['I · 0–100 gon',1,1],['II · 100–200',1,-1],['III · 200–300',-1,-1],['IV · 300–400',-1,1]].forEach(([t,sx,sy])=>T(ctx,t,cx+sx*48*s,cy-sy*58*s,k.mu,{s:12,a:'center'}));
     const pB=P(B),pC=P([B[0],A[1]]),dX=B[0]-A[0],dY=B[1]-A[1];
-    Ln(ctx,cx,cy,pC[0],pC[1],k.ct,2.5,[6,4]);Ln(ctx,pC[0],pC[1],pB[0],pB[1],k.ct,2.5,[6,4]);
-    T(ctx,'XB − XA',(cx+pC[0])/2,cy+(dY>=0?18:-8),k.ct,{s:12,a:'center'});
-    T(ctx,'YB − YA',pC[0]+(dX>=0?8:-8),(cy+pB[1])/2,k.ct,{s:12,a:dX>=0?'left':'right'});
-    Ln(ctx,cx,cy,pB[0],pB[1],k.bk,3.5);
+    Ln(ctx,cx,cy,pC[0],pC[1],k.ev,2.5,[6,4]);Ln(ctx,pC[0],pC[1],pB[0],pB[1],k.as,2.5,[6,4]);
+    T(ctx,'XB − XA',(cx+pC[0])/2,cy+(dY>=0?18:-8),k.ev,{s:12,a:'center'});
+    T(ctx,'YB − YA',pC[0]+(dX>=0?8:-8),(cy+pB[1])/2,k.as,{s:12,a:dX>=0?'left':'right'});
+    Ln(ctx,cx,cy,pB[0],pB[1],k.nh,3.5);
     const L=Math.hypot(dX,dY),psi=mod400(Math.atan2(dX,dY)/G),ux=dX/L,uy=dY/L;
-    T(ctx,'ℓAB',(cx+pB[0])/2-uy*16,(cy+pB[1])/2-ux*16+4,k.bk,{w:700,a:'center'});
+    T(ctx,'ℓAB',(cx+pB[0])/2-uy*16,(cy+pB[1])/2-ux*16+4,k.nh,{w:700,a:'center'});
     const arc=(x,y,r,g,cl,dash,lab)=>{ctx.beginPath();ctx.setLineDash(dash||[]);ctx.strokeStyle=cl;ctx.lineWidth=2;ctx.arc(x,y,r,-Math.PI/2,-Math.PI/2+g*G,false);ctx.stroke();ctx.setLineDash([]);const am=-Math.PI/2+g*G/2;T(ctx,lab,x+(r+16)*Math.cos(am),y+(r+16)*Math.sin(am)+4,cl,{w:700,a:'center'})};
-    arc(cx,cy,34,psi,k.bk,null,'ψAB');
-    if(tba.checked){Ln(ctx,pB[0],pB[1],pB[0],pB[1]-34,k.mu,1.2);arc(pB[0],pB[1],26,mod400(psi+200),k.bk,[4,3],'ψBA')}
+    arc(cx,cy,34,psi,k.nh,null,'ψAB');
+    if(tba.checked){Ln(ctx,pB[0],pB[1],pB[0],pB[1]-34,k.as,1.2);arc(pB[0],pB[1],26,mod400(psi+200),k.nh,[4,3],'ψBA')}
     Tri(ctx,cx,cy,9,k.ink);T(ctx,'A',cx-12,cy+18,k.ink,{w:800,s:15,a:'right'});
     Dot(ctx,pB[0],pB[1],7,k.bk,k.pp,2);T(ctx,'B',pB[0]+12,pB[1]-10,k.ink,{w:800,s:15});
     const raw=Math.abs(dY)<1e-9?NaN:Math.atan(dX/dY)/G;
@@ -1290,7 +1298,7 @@ init(){
     const pl=(pts,cl,w,dash)=>{ctx.beginPath();ctx.setLineDash(dash||[]);pts.forEach((p,i)=>{const q=P(p);i?ctx.lineTo(...q):ctx.moveTo(...q)});ctx.strokeStyle=cl;ctx.lineWidth=w;ctx.stroke();ctx.setLineDash([])};
     pl([O,A],k.ink,1.5,[6,4]);pl([B,C],k.ink,1.5,[6,4]);pl(S,k.mu,1,[2,4]);pl(cp,k.bk,3);
     plek=cp.slice(0,4).map(P);const gr=Math.max(17,Math.min(28,W/26));
-    plek.forEach(([x,y],i)=>{const a=i===kies,gi=rows[i].g,q=gi*G*.3-Math.PI/2;NL(ctx,x,y,gr+12,k.mu);HB(ctx,x,y,gr,0,gi,k.tp,a?4:2);P2.lab(ctx,k,x+(gr+8)*Math.cos(q),y+(gr+8)*Math.sin(q)+2,(a?'g = ':'')+nl(gi,1),k.tp)});
+    plek.forEach(([x,y],i)=>{const a=i===kies,gi=rows[i].g,q=gi*G*.3-Math.PI/2;NL(ctx,x,y,gr+12,k.as);HB(ctx,x,y,gr,0,gi,k.nh,a?4:2);P2.lab(ctx,k,x+(gr+8)*Math.cos(q),y+(gr+8)*Math.sin(q)+2,(a?'g = ':'')+nl(gi,1),k.nh)});
     {const vg=kies?rows[kies-1].g:ps(O,A),raw=vg-200+am[kies];$('gk').innerHTML=`Station ${names[kies]}: g = vorige g − 200 + α = ${nl(vg,4)} − 200 + ${nl(am[kies],4)}${raw<0?' + 400':raw>=400?' − 400':''} = <b>${nl(rows[kies].g,4)} gon</b>${kies?'':'<br>De vorige g is hier de kaarthoek van O naar A.'}`;
       $('stn').querySelectorAll('button').forEach((b,i)=>{b.classList.toggle('pri',i===kies);b.setAttribute('aria-pressed',i===kies)})}
     [[O,'O'],[A,'A'],[B,'B'],[C,'C']].forEach(([p,t])=>{const q=P(p),onder=t==='A';if(onder){Tri(ctx,q[0],q[1],9,k.ink);T(ctx,t,q[0],q[1]+26,k.ink,{w:800,s:15,a:'center'});return}Tri(ctx,q[0],q[1],9,k.ink);T(ctx,t,q[0],q[1]-14,k.ink,{w:800,s:15,a:'center'})});
@@ -1467,14 +1475,14 @@ init(){
     if(mode==='v'){
       const fA=KERN.kaarthoek(A,B),fP=KERN.kaarthoek(A,P),gA=KERN.kaarthoek(B,A),gP=KERN.kaarthoek(B,P);
       [[A,'A',fA,fP,'α'],[B,'B',gA,gP,'β']].forEach(([S,n,f,p,h])=>{const [x,y]=Q(S),z=Math.min(1,W/620),d=((p-f+600)%400)-200,ln=(t,a,r,c)=>{const q=a*Math.PI/200-Math.PI/2,X=x+r*Math.cos(q),Y=y+r*Math.sin(q)+4;P2.lab(ctx,k,X,Y,t,c,Math.cos(q)>.3?'left':Math.cos(q)<-.3?'right':'center')};
-        NL(ctx,x,y,104*z,k.mu);HB(ctx,x,y,62*z,0,f,k.to,3);HB(ctx,x,y,42*z,Math.min(f,f+d),Math.max(f,f+d),k.tb,3,0);HB(ctx,x,y,84*z,0,p,k.tp,4);
-        ln(`φ(${n}${n==='A'?'B':'A'})`,n==='A'?f*.82:f*.42,n==='A'?70*z:50*z,k.to);ln(h,f+d/2,24*z,k.tb);ln(`φ(${n}P)`,p*.5,94*z,k.tp)});
+        NL(ctx,x,y,104*z,k.as);HB(ctx,x,y,62*z,0,f,k.to,3);HB(ctx,x,y,42*z,Math.min(f,f+d),Math.max(f,f+d),k.tb,3,0);HB(ctx,x,y,84*z,0,p,k.nh,4);
+        ln(`φ(${n}${n==='A'?'B':'A'})`,n==='A'?f*.82:f*.42,n==='A'?70*z:50*z,k.to);ln(h,f+d/2,24*z,k.tb);ln(`φ(${n}P)`,p*.5,94*z,k.nh)});
       const gam=Math.abs(oang([A[0]-P[0],A[1]-P[1]],[B[0]-P[0],B[1]-P[1]]))/G;
       for(let i=0;i<300;i++){const a1=ps(A,P)+sg_*Z[2*i],b1=ps(B,P)+sg_*Z[2*i+1];
         const d1=[Math.sin(a1),Math.cos(a1)],d2=[Math.sin(b1),Math.cos(b1)],den=d1[0]*d2[1]-d1[1]*d2[0];if(Math.abs(den)<1e-9)continue;
         const t=((B[0]-A[0])*d2[1]-(B[1]-A[1])*d2[0])/den;cloud.push([A[0]+t*d1[0],A[1]+t*d1[1]])}
       const al=Math.abs(oang([B[0]-A[0],B[1]-A[1]],[P[0]-A[0],P[1]-A[1]]))/G,be=Math.abs(oang([A[0]-B[0],A[1]-B[1]],[P[0]-B[0],P[1]-B[1]]))/G;
-      $('st').innerHTML=`<li style="--c:var(--ink)"><b>Gekend</b>A en B, met de basis AB (kaarthoek en lengte uit coördinaten).</li><li style="--c:var(--blauw)"><b>Gemeten</b>α in A = <span class="num">${nl(al,3)}</span> gon, β in B = <span class="num">${nl(be,3)}</span> gon</li><li style="--c:var(--tk-paars)"><b>Kaarthoeken naar P</b>${[['A','B',fA,fP,'α',al],['B','A',gA,gP,'β',be]].map(([n,o,f,p,h,v])=>{const pl=((p-f+400)%400)<200,raw=f+(pl?v:-v);return `φ(${n}P) = φ(${n}${o}) ${pl?'+':'−'} ${h} = ${nl(f,3)} ${pl?'+':'−'} ${nl(v,3)}${raw<0?' + 400':raw>=400?' − 400':''} = <span class="num">${nl(p,3)}</span> gon`}).join('<br>')}</li><li style="--c:var(--cyaan-t)"><b>Snijhoek in P</b>γ = 200 − α − β = <span class="num">${nl(gam,3)}</span> gon</li>`;
+      $('st').innerHTML=`<li style="--c:var(--ink)"><b>Gekend</b>A en B, met de basis AB (kaarthoek en lengte uit coördinaten).</li><li style="--c:var(--blauw)"><b>Gemeten</b>α in A = <span class="num">${nl(al,3)}</span> gon, β in B = <span class="num">${nl(be,3)}</span> gon</li><li style="--c:var(--vis-noordhoek)"><b>Kaarthoeken naar P</b>${[['A','B',fA,fP,'α',al],['B','A',gA,gP,'β',be]].map(([n,o,f,p,h,v])=>{const pl=((p-f+400)%400)<200,raw=f+(pl?v:-v);return `φ(${n}P) = φ(${n}${o}) ${pl?'+':'−'} ${h} = ${nl(f,3)} ${pl?'+':'−'} ${nl(v,3)}${raw<0?' + 400':raw>=400?' − 400':''} = <span class="num">${nl(p,3)}</span> gon`}).join('<br>')}</li><li style="--c:var(--cyaan-t)"><b>Snijhoek in P</b>γ = 200 − α − β = <span class="num">${nl(gam,3)}</span> gon</li>`;
       info=gam<40||gam>160?'Slechte snijding: de lijnen snijden schuin, de fout wordt groot in één richting.':'Goede snijding: hoe dichter γ bij 100 gon, hoe ronder en kleiner de wolk.';
       $('nt').innerHTML='<b>Vuistregel.</b> Houd de snijhoek tussen ongeveer 30 en 170 gon. Sleep P dicht bij de lijn AB of ver weg en kijk hoe de wolk uitrekt.<br><b>Stap voor stap:</b> <a href="#kaarthoek-nieuw-punt">Kaarthoek naar een nieuw punt</a>.';
     } else {
@@ -1533,7 +1541,7 @@ init(){
     vf=viewFit([[T1[0]-40,T1[1]-60],[T1[0]+160,T1[1]+120]],W,H,30);const Q=vf.P;
     for(let g=Math.ceil((T1[0]-60)/20)*20;g<T1[0]+180;g+=20){const a=Q([g,T1[1]-80]),b=Q([g,T1[1]+140]);Ln(ctx,a[0],a[1],b[0],b[1],k.ln,.6)}
     for(let g=Math.ceil((T1[1]-80)/20)*20;g<T1[1]+140;g+=20){const a=Q([T1[0]-60,g]),b=Q([T1[0]+180,g]);Ln(ctx,a[0],a[1],b[0],b[1],k.ln,.6)}
-    const o=tf([100,100]),ex=tf([128,100]),ey=tf([100,128]);[[ex,'x'],[ey,'y']].forEach(([e,l])=>{const a=Q(o),b=Q(e);Ln(ctx,a[0],a[1],b[0],b[1],k.ct,2);T(ctx,l+' (lokaal)',b[0]+6,b[1],k.ct,{s:12})});
+    const o=tf([100,100]),ex=tf([128,100]),ey=tf([100,128]);[[ex,'x'],[ey,'y']].forEach(([e,l])=>{const a=Q(o),b=Q(e);Ln(ctx,a[0],a[1],b[0],b[1],l==='x'?k.ev:k.as,2);T(ctx,l+' (lokaal)',b[0]+6,b[1],l==='x'?k.ev:k.as,{s:12})});
     const poly=out.slice(2);ctx.beginPath();poly.forEach((p,i)=>{const q=Q(p);i?ctx.lineTo(...q):ctx.moveTo(...q)});ctx.closePath();ctx.fillStyle=k.tint;ctx.fill();ctx.strokeStyle=k.bk;ctx.lineWidth=2.5;ctx.stroke();
     Ln(ctx,...Q(out[0]),...Q(out[1]),k.ink,1.2,[5,4]);
     out.forEach((p,i)=>{const q=Q(p);if(i<2){Tri(ctx,q[0],q[1],10,k.ink);if(i===1)Dot(ctx,q[0],q[1],7,k.bk,k.pp,2)}else Dot(ctx,q[0],q[1],4,k.bk,null);T(ctx,String(i+1),q[0]+10,q[1]-8,i<2?k.ink:k.bk,{w:800,s:13})});
@@ -1572,7 +1580,7 @@ init(){
     const sq=d*sp,sx=Math.sqrt((Math.sin(psi)*sdv)**2+(d*Math.cos(psi)*sp)**2),sy=Math.sqrt((Math.cos(psi)*sdv)**2+(d*Math.sin(psi)*sp)**2);
     const s=Math.min(W,H)/1150,A=[W/2,H/2],P=[A[0]+d*s*Math.sin(psi),A[1]-d*s*Math.cos(psi)];
     for(let r=100;r<=500;r+=100){ctx.beginPath();ctx.arc(A[0],A[1],r*s,0,2*Math.PI);ctx.strokeStyle=k.ln;ctx.lineWidth=.8;ctx.stroke();T(ctx,r+' m',A[0]-r*s*0.71-4,A[1]+r*s*0.71+12,k.mu,{s:10,a:'right'})}
-    Ln(ctx,A[0],A[1],A[0],A[1]-520*s,k.mu,1);T(ctx,'N',A[0]+5,A[1]-520*s+12,k.mu,{s:12});
+    Ln(ctx,A[0],A[1],A[0],A[1]-520*s,k.as,1);T(ctx,'N',A[0]+5,A[1]-520*s+12,k.as,{s:12});
     Ln(ctx,A[0],A[1],P[0],P[1],k.ink,1.5,[6,4]);
     const big=Math.max(sdv,sq),sc=Math.min(70/(big*1||1e-9),1e6),ux=Math.sin(psi),uy=-Math.cos(psi),vx=-uy,vy=ux;
     ctx.globalAlpha=.45;for(let i=0;i<300;i++){const a=Z[2*i]*sdv*sc,b=Z[2*i+1]*sq*sc;Dot(ctx,P[0]+a*ux+b*vx,P[1]+a*uy+b*vy,2,k.bk,null)}ctx.globalAlpha=1;
@@ -1596,11 +1604,13 @@ function globe(ctx,W,H,yaw,pitch,k){
   const tr=v=>{const c=Math.cos(yaw),s=Math.sin(yaw),x1=v[0]*c+v[1]*s,y1=-v[0]*s+v[1]*c,cp=Math.cos(pitch),sp=Math.sin(pitch);return [x1*cp+v[2]*sp,y1,-x1*sp+v[2]*cp]};
   const pr=v=>{const t=tr(v);return [cx+R*t[1],cy-R*t[2],t[0]]};
   const path=(pts,cl,w,dash,backAlpha=.25)=>{let prev=null;pts.forEach(v=>{const p=pr(v);if(prev){ctx.globalAlpha=(prev[2]>0&&p[2]>0)?1:backAlpha;Ln(ctx,prev[0],prev[1],p[0],p[1],cl,w,prev[2]>0&&p[2]>0?dash:[3,4])}prev=p});ctx.globalAlpha=1};
-  Dot(ctx,cx,cy,R,k.p2,k.ln,1);
-  for(let la=-60;la<=60;la+=30){const pts=[];for(let lo=-180;lo<=180;lo+=5)pts.push(sph(la,lo));path(pts,la?k.ln:k.mu,la?0.8:1.2,null,0)}
-  for(let lo=-180;lo<180;lo+=30){const pts=[];for(let la=-90;la<=90;la+=5)pts.push(sph(la,lo));path(pts,lo?k.ln:k.mu,lo?0.8:1.2,null,0)}
+  AB(ctx,k,cx,cy,R);
+  for(let la=-60;la<=60;la+=30){const pts=[];for(let lo=-180;lo<=180;lo+=5)pts.push(sph(la,lo));path(pts,la?k.ln:k.ev,la?0.8:1.6,null,0)}
+  for(let lo=-180;lo<180;lo+=30){const pts=[];for(let la=-90;la<=90;la+=5)pts.push(sph(la,lo));path(pts,lo?k.ln:k.m0,lo?0.8:1.2,null,0)}
   return {pr,path,R,cx,cy};
 }
+/* aarde in doorsnede: overal dezelfde lichtblauwe, doorzichtige schijf */
+const AB=(ctx,k,x,y,r)=>{const w=VW();ctx.globalAlpha=w.aa;Dot(ctx,x,y,r,k.aarde,null);ctx.globalAlpha=1;Dot(ctx,x,y,r,null,k.aardeR,w.ae)};
 const slerp2=(a,b,n=60)=>{const om=Math.acos(Math.max(-1,Math.min(1,a[0]*b[0]+a[1]*b[1]+a[2]*b[2]))),o=[];for(let i=0;i<=n;i++){const t=i/n,s=Math.sin(om)||1e-9;o.push([0,1,2].map(j=>(Math.sin((1-t)*om)*a[j]+Math.sin(t*om)*b[j])/s))}return o};
 function globeDrag(cv,st,redraw){let d=null;cv.style.cursor='grab';cv.addEventListener('pointerdown',e=>{d=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});cv.addEventListener('pointermove',e=>{if(!d)return;st.yaw-=(e.clientX-d[0])*0.008;st.pitch=Math.max(-1.4,Math.min(1.4,st.pitch+(e.clientY-d[1])*0.008));d=[e.clientX,e.clientY];redraw()});cv.addEventListener('pointerup',()=>d=null)}
 const opts=sel=>STEDEN.map((s,i)=>`<option value="${i}"${i===sel?' selected':''}>${s[0]}</option>`).join('');
@@ -1647,8 +1657,8 @@ html:`<div class="mod">
 <div class="inp" style="grid-template-columns:1fr 1fr"><label>Van<select id="pa" class="btn">${opts(0)}</select></label><label>Naar<select id="pb" class="btn">${opts(5)}</select></label></div>
 <ol class="steps">
 <li style="--c:var(--ink)"><b>Zijden vanaf de pool</b>90° − φ<sub>A</sub> = <span class="num" id="ca"></span>°, 90° − φ<sub>B</sub> = <span class="num" id="cb"></span>°</li>
-<li style="--c:var(--cyaan-t)"><b>Hoek aan de pool</b>Δλ = <span class="num" id="dl"></span>°</li>
-<li style="--c:var(--blauw)"><b>Cosinusregel</b>cos c = sin φ<sub>A</sub> sin φ<sub>B</sub> + cos φ<sub>A</sub> cos φ<sub>B</sub> cos Δλ<br>c = <span class="num" id="c"></span>°</li>
+<li style="--c:var(--vis-lengte)"><b>Hoek aan de pool</b>Δλ = <span class="num" id="dl"></span>°</li>
+<li style="--c:var(--vis-grootcirkel)"><b>Cosinusregel</b>cos c = sin φ<sub>A</sub> sin φ<sub>B</sub> + cos φ<sub>A</sub> cos φ<sub>B</sub> cos Δλ<br>c = <span class="num" id="c"></span>°</li>
 </ol>
 <div class="result">Afstand = c · R = <span class="num" id="km"></span> km<br>= <span class="num" id="nm"></span> zeemijl (1 zeemijl = 1 boogminuut)</div>
 <p class="note">R = 6 371 km (bol als benadering). Een zeemijl is de lengte van één boogminuut langs een grootcirkel, ongeveer 1 852 m.<br><b>Bron:</b> 4_1_Boldriehoeksmeetkunde.pptx (cosinusregel, zeemijl, grootcirkelafstand).</p>
@@ -1658,7 +1668,7 @@ init(){
   const c=setupCanvas(cv,(ctx,W,H)=>{
     const k=K();ctx.clearRect(0,0,W,H);const g=globe(ctx,W,H,st.yaw,st.pitch,k);
     const A=STEDEN[+pa.value],B=STEDEN[+pb.value],N=[0,0,1],va=sph(A[1],A[2]),vb=sph(B[1],B[2]);
-    g.path(slerp2(N,va),k.ink,2);g.path(slerp2(N,vb),k.ink,2);g.path(slerp2(va,vb,90),k.bk,3.5);
+    g.path(slerp2(N,va),k.ink,2);g.path(slerp2(N,vb),k.ink,2);g.path(slerp2(va,vb,90),k.gc,3.5);
     [[N,'N'],[va,A[0]],[vb,B[0]]].forEach(([v,t])=>{const p=g.pr(v);ctx.globalAlpha=p[2]>0?1:.35;Dot(ctx,p[0],p[1],6,t==='N'?k.ink:k.bk,k.pp,2);T(ctx,t,p[0]+9,p[1]-9,k.ink,{w:800,s:13});ctx.globalAlpha=1});
     const fa=A[1]*d2r,fb=B[1]*d2r;let dl=Math.abs(B[2]-A[2]);if(dl>180)dl=360-dl;
     const cc=Math.acos(Math.max(-1,Math.min(1,Math.sin(fa)*Math.sin(fb)+Math.cos(fa)*Math.cos(fb)*Math.cos(dl*d2r))));
@@ -1699,7 +1709,7 @@ init(){
     let b=[1e9,1e9,-1e9,-1e9];for(let f=latR[0];f<=latR[1];f+=5)for(let l=-180;l<=180;l+=10){const q=p.f(f*d2r,l*d2r);b=[Math.min(b[0],q[0]),Math.min(b[1],q[1]),Math.max(b[2],q[0]),Math.max(b[3],q[1])]}
     const s=Math.min((W-40)/(b[2]-b[0]),(H-40)/(b[3]-b[1])),ox=(W-(b[2]-b[0])*s)/2,oy=(H-(b[3]-b[1])*s)/2;
     const Q=q=>[ox+(q[0]-b[0])*s,H-oy-(q[1]-b[1])*s],F=(f,l)=>Q(p.f(f*d2r,l*d2r));
-    for(let f=latR[0];f<=latR[1];f+=(p.az?15:20)){ctx.beginPath();for(let l=-180;l<=180;l+=3){const q=F(f,l);l===-180?ctx.moveTo(...q):ctx.lineTo(...q)}ctx.strokeStyle=f===+la.value?k.ct:k.ln;ctx.lineWidth=f===+la.value?2:.8;ctx.stroke()}
+    for(let f=latR[0];f<=latR[1];f+=(p.az?15:20)){ctx.beginPath();for(let l=-180;l<=180;l+=3){const q=F(f,l);l===-180?ctx.moveTo(...q):ctx.lineTo(...q)}ctx.strokeStyle=f===+la.value?k.fi:!f&&!p.az?k.ev:k.ln;ctx.lineWidth=f===+la.value?2:!f&&!p.az?1.6:.8;ctx.stroke()}
     for(let l=-180;l<=180;l+=30){ctx.beginPath();for(let f=latR[0];f<=latR[1];f+=2){const q=F(f,l);f===latR[0]?ctx.moveTo(...q):ctx.lineTo(...q)}ctx.strokeStyle=k.ln;ctx.lineWidth=.8;ctx.stroke()}
     const rad=4.2;
     const lats=p.az?[0,15,30,45,60,75]:[-60,-30,0,30,60,75];
@@ -1707,9 +1717,9 @@ init(){
       const w=[0,1,2].map(j=>v[j]*Math.cos(a)+(e[j]*Math.cos(t*d2r)+n[j]*Math.sin(t*d2r))*Math.sin(a)),ff=Math.asin(w[2])/d2r,ll=Math.atan2(w[1],w[0])/d2r;if(Math.abs(ff)>84)continue;const q=F(ff,ll);t?ctx.lineTo(...q):ctx.moveTo(...q)}
       ctx.closePath();ctx.globalAlpha=.25;ctx.fillStyle=k.bk;ctx.fill();ctx.globalAlpha=1;ctx.strokeStyle=k.bk;ctx.lineWidth=1.5;ctx.stroke()}});
     {const lab=(q,tx,cl,o2)=>{if(!q||!isFinite(q[0]))return;ctx.font='700 12px '+FONT;const w=ctx.measureText(tx).width,x=o2.a==='right'?q[0]-w:q[0];ctx.globalAlpha=.85;ctx.fillStyle=k.pp;ctx.fillRect(x-3,q[1]-11,w+6,15);ctx.globalAlpha=1;T(ctx,tx,q[0],q[1],cl,{w:700,s:12,...o2})};
-     const fa=+la.value,qp=p.az?F(fa,135):F(fa,-178);lab(qp?[qp[0]+(p.az?6:4),qp[1]-6]:null,'φ = '+fa+'°',k.ct,{});
+     const fa=+la.value,qp=p.az?F(fa,135):F(fa,-178);lab(qp?[qp[0]+(p.az?6:4),qp[1]-6]:null,'φ = '+fa+'°',k.fi,{});
      const qi=p.az?F(30,-150):F(30,-120);lab([qi[0]+14,qi[1]-12],'indicatrix',k.bk,{});
-     if(!p.az){const qe=F(0,178);lab([qe[0]-4,qe[1]-6],'evenaar',k.mu,{a:'right'})}else{const qn=F(85,0);lab([qn[0]+8,qn[1]+4],'pool',k.mu,{})}}
+     if(!p.az){const qe=F(0,178);lab([qe[0]-4,qe[1]-6],'evenaar',k.ev,{a:'right'})}else{const qn=F(85,0);lab([qn[0]+8,qn[1]+4],'pool',k.mu,{})}}
     const fr=(+la.value)*d2r,[h,kk]=p.hk(fr);
     $('ei').textContent=p.n;{const b=$('pj').querySelector('[data-p='+pj+']');$('kt').textContent=b.firstChild.textContent+' · '+b.lastChild.textContent}$('h').textContent=nl(h,3);$('k').textContent=nl(kk,3);$('hk').textContent=nl(h*kk,3);$('r').textContent=nl(h/kk,3);
   });
@@ -1739,7 +1749,7 @@ init(){
     const k=K();ctx.clearRect(0,0,W,H);
     const h=(+hh.value)/1000,t=(+th.value)/60*d2r,R=h*Math.cos(t)/(1-Math.cos(t));
     const Rp=Math.min(W,H)*0.36,cx=W/2,cy=H*0.58,ex=0.32,hp=Rp*(1/Math.cos(ex)-1);
-    Dot(ctx,cx,cy,Rp,k.p2,k.ink,1.5);
+    AB(ctx,k,cx,cy,Rp);
     const top=[cx,cy-Rp-hp];ctx.beginPath();ctx.moveTo(cx-24,cy-Rp+2);ctx.lineTo(top[0],top[1]);ctx.lineTo(cx+24,cy-Rp+2);ctx.closePath();ctx.fillStyle=k.ink;ctx.fill();
     const tp=[cx+Rp*Math.sin(ex),cy-Rp*Math.cos(ex)];
     Ln(ctx,top[0]-Rp*0.4,top[1],top[0]+Rp*1.1,top[1],k.mu,1.2,[6,4]);T(ctx,'horizontaal',top[0]+Rp*1.1,top[1]-6,k.mu,{s:12,a:'right'});
@@ -1782,15 +1792,15 @@ init(){
     const [n,a,inv]=E[ei],f=1/inv,b=a*(1-f),e2=2*f-f*f,X=+ov.value,fv=Math.min(0.45,f*X),phi=(+la.value)*d2r;
     const A=Math.min(W*0.42,H*0.44),B=A*(1-fv),cx=W/2,cy=H/2,e2v=2*fv-fv*fv;
     ctx.beginPath();ctx.arc(cx,cy,A,0,2*Math.PI);ctx.strokeStyle=k.ln;ctx.setLineDash([4,4]);ctx.lineWidth=1;ctx.stroke();ctx.setLineDash([]);
-    ctx.beginPath();ctx.ellipse(cx,cy,A,B,0,0,2*Math.PI);ctx.fillStyle=k.p2;ctx.fill();ctx.strokeStyle=k.ink;ctx.lineWidth=2;ctx.stroke();
-    Ln(ctx,cx-A-10,cy,cx+A+10,cy,k.mu,1);Ln(ctx,cx,cy-B-10,cx,cy+B+10,k.mu,1);
-    T(ctx,'a',cx+A/2,cy+18,k.ink,{w:800,s:15,a:'center'});T(ctx,'b',cx-14,cy-B/2,k.ink,{w:800,s:15,a:'right'});
+    ctx.beginPath();ctx.ellipse(cx,cy,A,B,0,0,2*Math.PI);ctx.globalAlpha=VW().aa;ctx.fillStyle=k.aarde;ctx.fill();ctx.globalAlpha=1;ctx.strokeStyle=k.aardeR;ctx.lineWidth=2;ctx.stroke();
+    Ln(ctx,cx-A-10,cy,cx+A+10,cy,k.ev,VW().ev);Ln(ctx,cx,cy-B-10,cx,cy+B+10,k.as,VW().as);
+    T(ctx,'a',cx+A/2,cy+18,k.ev,{w:800,s:15,a:'center'});T(ctx,'b',cx-14,cy-B/2,k.ink,{w:800,s:15,a:'right'});
     const Nv=A/Math.sqrt(1-e2v*Math.sin(phi)**2),px=cx+Nv*Math.cos(phi),py=cy-Nv*(1-e2v)*Math.sin(phi);
     const zx=cx,zy=cy+Nv*e2v*Math.sin(phi);
-    Ln(ctx,zx,zy,px+(px-zx)*0.25,py+(py-zy)*0.25,k.bk,2.5);Ln(ctx,cx,cy,px,py,k.ct,2,[6,4]);
-    ctx.beginPath();ctx.arc(zx,zy,40,0,-phi,true);ctx.strokeStyle=k.bk;ctx.lineWidth=2;ctx.stroke();T(ctx,'φ',zx+46,zy-8,k.bk,{w:800,s:14});
+    Ln(ctx,zx,zy,px+(px-zx)*0.25,py+(py-zy)*0.25,k.ve,2.5);Ln(ctx,cx,cy,px,py,k.ct,2,[6,4]);
+    ctx.beginPath();ctx.arc(zx,zy,40,0,-phi,true);ctx.strokeStyle=k.fi;ctx.lineWidth=2;ctx.stroke();T(ctx,'φ',zx+46,zy-8,k.fi,{w:800,s:14});
     const psiv=Math.atan((1-e2v)*Math.tan(phi));ctx.beginPath();ctx.arc(cx,cy,26,0,-psiv,true);ctx.strokeStyle=k.ct;ctx.stroke();T(ctx,'ψ',cx+30,cy-4,k.ct,{w:800,s:14});
-    Dot(ctx,px,py,6,k.bk,k.pp,2);T(ctx,'P',px+10,py-8,k.ink,{w:800,s:15});T(ctx,'normaal',px+(px-zx)*0.25+6,py+(py-zy)*0.25,k.bk,{s:12});
+    Dot(ctx,px,py,6,k.bk,k.pp,2);T(ctx,'P',px+10,py-8,k.ink,{w:800,s:15});T(ctx,'normaal',px+(px-zx)*0.25+6,py+(py-zy)*0.25,k.ve,{s:12});
     $('cap').textContent='Afplatting ×'+X+' overdreven · gestippeld: bol met straal a';
     const psi=Math.atan((1-e2)*Math.tan(phi));
     $('a').textContent=nl(a,3);$('f').textContent=nl(inv,6);$('b').textContent=nl(b,3);$('e2').textContent=nl(e2,9);
@@ -2067,24 +2077,24 @@ init(){
   const c=setupCanvas(cv,(ctx,W,H)=>{
     const k=K();ctx.clearRect(0,0,W,H);const f=(+la.value)*d2r,R=Math.min(W*0.3,H*0.28),cx=W*0.42,cy=H*0.6;
     const N=parseD()??193,dl=declin(N)*d2r;
-    Dot(ctx,cx,cy,R,k.p2,k.ink,1.5);Ln(ctx,cx,cy-R*1.35,cx,cy+R*1.35,k.mu,1,[5,4]);T(ctx,'aardas',cx+6,cy-R*1.3,k.mu,{s:12});
-    Ln(ctx,cx-R*1.2,cy,cx+R*1.2,cy,k.ct,1.2);T(ctx,'evenaar',cx-R*1.2,cy-6,k.ct,{s:12});
+    AB(ctx,k,cx,cy,R);Ln(ctx,cx,cy-R*1.35,cx,cy+R*1.35,k.as,1,[5,4]);T(ctx,'aardas',cx+6,cy-R*1.3,k.as,{s:12});
+    Ln(ctx,cx-R*1.2,cy,cx+R*1.2,cy,k.ev,1.6);T(ctx,'evenaar',cx-R*1.2,cy-6,k.ev,{s:12});
     const ox=cx+R*Math.cos(f),oy=cy-R*Math.sin(f),tx=-Math.sin(f),ty=-Math.cos(f);
-    Ln(ctx,cx,cy,ox,oy,k.mu,1);ctx.beginPath();ctx.arc(cx,cy,R*0.22,0,-f,true);ctx.strokeStyle=k.ink;ctx.stroke();T(ctx,'φ',cx+R*0.28,cy-R*0.08,k.ink,{w:800});
-    Ln(ctx,ox-tx*R*0.9,oy-ty*R*0.9,ox+tx*R*0.9,oy+ty*R*0.9,k.ink,2.5);T(ctx,'horizon',ox-tx*R*0.9+8,oy-ty*R*0.9+4,k.ink,{s:12,w:700});T(ctx,'N',ox+tx*R*0.9-8,oy+ty*R*0.9-6,k.mu,{w:800,s:12,a:'right'});T(ctx,'Z',ox-tx*R*0.9+8,oy-ty*R*0.9+20,k.mu,{w:800,s:12});
+    Ln(ctx,cx,cy,ox,oy,k.mu,1);ctx.beginPath();ctx.arc(cx,cy,R*0.22,0,-f,true);ctx.strokeStyle=k.fi;ctx.stroke();T(ctx,'φ',cx+R*0.28,cy-R*0.08,k.fi,{w:800});
+    Ln(ctx,ox-tx*R*0.9,oy-ty*R*0.9,ox+tx*R*0.9,oy+ty*R*0.9,k.hz,2.5);T(ctx,'horizon',ox-tx*R*0.9+8,oy-ty*R*0.9+4,k.hz,{s:12,w:700});T(ctx,'N',ox+tx*R*0.9-8,oy+ty*R*0.9-6,k.mu,{w:800,s:12,a:'right'});T(ctx,'Z',ox-tx*R*0.9+8,oy-ty*R*0.9+20,k.mu,{w:800,s:12});
     Dot(ctx,ox,oy,6,k.bk,k.pp,2);
     if(mode==='p'){
-      Ln(ctx,ox,oy,ox,oy-R*0.85,k.bk,2.5);Tri(ctx,ox,oy-R*0.9,8,k.bk);T(ctx,'naar de poolster (∥ aardas)',ox+10,oy-R*0.85,k.bk,{s:12,w:700});
-      ctx.beginPath();ctx.arc(ox,oy,R*0.3,-Math.PI/2,-Math.PI/2-f,true);ctx.strokeStyle=k.bk;ctx.lineWidth=2;ctx.stroke();
-      const hp=f,ma=-Math.PI/2-f/2;T(ctx,'h = φ',ox+Math.cos(ma)*R*0.42,oy+Math.sin(ma)*R*0.42+5,k.bk,{w:800,a:'right'});
-      $('st').innerHTML=`<li style="--c:var(--blauw)"><b>Hoogte poolster</b>h = <span class="num">${dm(hp/d2r)}</span></li><li style="--c:var(--ink)"><b>Breedte</b>φ = h = <span class="num">${dm(f/d2r)}</span></li>`;
+      Ln(ctx,ox,oy,ox,oy-R*0.85,k.as,2.5);Tri(ctx,ox,oy-R*0.9,8,k.as);T(ctx,'naar de poolster (∥ aardas)',ox+10,oy-R*0.85,k.as,{s:12,w:700});
+      ctx.beginPath();ctx.arc(ox,oy,R*0.3,-Math.PI/2,-Math.PI/2-f,true);ctx.strokeStyle=k.hz;ctx.lineWidth=2;ctx.stroke();
+      const hp=f,ma=-Math.PI/2-f/2;T(ctx,'h = φ',ox+Math.cos(ma)*R*0.42,oy+Math.sin(ma)*R*0.42+5,k.hz,{w:800,a:'right'});
+      $('st').innerHTML=`<li style="--c:var(--vis-horizon)"><b>Hoogte poolster</b>h = <span class="num">${dm(hp/d2r)}</span></li><li style="--c:var(--vis-breedte)"><b>Breedte</b>φ = h = <span class="num">${dm(f/d2r)}</span></li>`;
       $('rs').textContent='De poolster ligt op ongeveer 0,7° van de hemelpool; voor nauwkeurig werk corrigeer je daarvoor.';
     } else {
-      const sx=-Math.cos(dl),sy=-Math.sin(dl);for(let i=-2;i<=2;i++){const off=i*R*0.25;Ln(ctx,cx-R*1.9+(-sy)*off,cy+R*0.0-(-sx)*off,cx-R*1.9-sx*R*3.2+(-sy)*off,cy+sy*R*3.2-(-sx)*off,k.cy,1)}
-      const ux=Math.cos(dl),uy=-Math.sin(dl);Ln(ctx,ox,oy,ox+ux*R*1.0,oy+uy*R*1.0,k.bk,2.5);
-      T(ctx,'naar de zon',ox+ux*R*1.0+6,oy+uy*R*1.0,k.bk,{s:12,w:700});
+      const sx=-Math.cos(dl),sy=-Math.sin(dl);for(let i=-2;i<=2;i++){const off=i*R*0.25;Ln(ctx,cx-R*1.9+(-sy)*off,cy+R*0.0-(-sx)*off,cx-R*1.9-sx*R*3.2+(-sy)*off,cy+sy*R*3.2-(-sx)*off,k.zo,1)}
+      const ux=Math.cos(dl),uy=-Math.sin(dl);Ln(ctx,ox,oy,ox+ux*R*1.0,oy+uy*R*1.0,k.zo,2.5);
+      T(ctx,'naar de zon',ox+ux*R*1.0+6,oy+uy*R*1.0,k.zo,{s:12,w:700});
       const h=Math.PI/2-f+dl;
-      $('st').innerHTML=`<li style="--c:var(--cyaan-t)"><b>Declinatie op dag ${N}</b>δ ≈ <span class="num">${dm(dl/d2r)}</span></li><li style="--c:var(--blauw)"><b>Culminatiehoogte</b>h = 90° − φ + δ = <span class="num">${dm(h/d2r)}</span></li><li style="--c:var(--ink)"><b>Omgekeerd</b>φ = 90° − h + δ</li>`;
+      $('st').innerHTML=`<li style="--c:var(--vis-zon)"><b>Declinatie op dag ${N}</b>δ ≈ <span class="num">${dm(dl/d2r)}</span></li><li style="--c:var(--vis-horizon)"><b>Culminatiehoogte</b>h = 90° − φ + δ = <span class="num">${dm(h/d2r)}</span></li><li style="--c:var(--vis-breedte)"><b>Omgekeerd</b>φ = 90° − h + δ</li>`;
       $('rs').innerHTML=dOverride?dOverride:'Vul een datum en een gemeten culminatiehoogte in om φ te berekenen.';
     }
   });
@@ -2117,14 +2127,14 @@ init(){
   const calc=()=>{const N=parseD(),m=$('tm').value.match(/^(\d{1,2})[:.h](\d{2})(?::(\d{2}))?$/);if(N==null||!m)return null;const t=+m[1]+(+m[2])/60+(+(m[3]||0))/3600;if(t>=24)return null;const E=eqc.checked?eot(N):0,noonG=12-E/60;let l=(noonG-t)*15;if(l<-180)l+=360;if(l>180)l-=360;return {N,t,E,noonG,l}};
   const c=setupCanvas(cv,(ctx,W,H)=>{
     const k=K();ctx.clearRect(0,0,W,H);const R=Math.min(W,H)*0.34,cx=W/2,cy=H/2;
-    Dot(ctx,cx,cy,R,k.p2,k.ink,1.5);for(let a=0;a<360;a+=15)Ln(ctx,cx,cy,cx+R*Math.cos(a*d2r),cy+R*Math.sin(a*d2r),k.ln,.6);
+    AB(ctx,k,cx,cy,R);for(let a=0;a<360;a+=15)Ln(ctx,cx,cy,cx+R*Math.cos(a*d2r),cy+R*Math.sin(a*d2r),k.ln,.6);
     const ang=l=>-Math.PI/2-l*d2r;
     const gx=cx+R*Math.cos(ang(0)),gy=cy+R*Math.sin(ang(0));Ln(ctx,cx,cy,gx,gy,k.ink,2.5);T(ctx,'Greenwich 0°',gx,gy-10,k.ink,{w:700,s:12,a:'center'});
-    const px=cx+R*Math.cos(ang(lam)),py=cy+R*Math.sin(ang(lam));Ln(ctx,cx,cy,px,py,k.bk,3);Dot(ctx,px,py,7,k.bk,k.pp,2);T(ctx,'jij',px+(px>cx?10:-10),py,k.bk,{w:800,a:px>cx?'left':'right'});
-    ctx.beginPath();ctx.arc(cx,cy,R*0.3,ang(0),ang(lam),lam>0);ctx.strokeStyle=k.bk;ctx.lineWidth=2;ctx.stroke();T(ctx,'λ',cx+R*0.38*Math.cos(ang(lam/2)),cy+R*0.38*Math.sin(ang(lam/2)),k.bk,{w:800,s:15,a:'center'});
+    const px=cx+R*Math.cos(ang(lam)),py=cy+R*Math.sin(ang(lam));Ln(ctx,cx,cy,px,py,k.la,3);Dot(ctx,px,py,7,k.bk,k.pp,2);T(ctx,'jij',px+(px>cx?10:-10),py,k.bk,{w:800,a:px>cx?'left':'right'});
+    ctx.beginPath();ctx.arc(cx,cy,R*0.3,ang(0),ang(lam),lam>0);ctx.strokeStyle=k.la;ctx.lineWidth=2;ctx.stroke();T(ctx,'λ',cx+R*0.38*Math.cos(ang(lam/2)),cy+R*0.38*Math.sin(ang(lam/2)),k.la,{w:800,s:15,a:'center'});
     T(ctx,'oost',cx+R+12,cy+4,k.mu,{s:12});T(ctx,'west',cx-R-12,cy+4,k.mu,{s:12,a:'right'});T(ctx,'draaizin aarde ↺',cx,cy+R+26,k.mu,{s:12,a:'center'});
     const r=calc();
-    if(r){$('st').innerHTML=`<li style="--c:var(--cyaan-t)"><b>Ware middag in Greenwich</b>12:00 − tijdsvereffening (${sg(r.E,1)} min) = <span class="num">${String(Math.floor(r.noonG)).padStart(2,'0')}:${String(Math.round((r.noonG%1)*60)).padStart(2,'0')}</span> UTC</li><li style="--c:var(--blauw)"><b>Tijdsverschil</b>${nl((r.noonG-r.t)*60,1)} min × 15°/uur</li>`;
+    if(r){$('st').innerHTML=`<li style="--c:var(--vis-zon)"><b>Ware middag in Greenwich</b>12:00 − tijdsvereffening (${sg(r.E,1)} min) = <span class="num">${String(Math.floor(r.noonG)).padStart(2,'0')}:${String(Math.round((r.noonG%1)*60)).padStart(2,'0')}</span> UTC</li><li style="--c:var(--vis-lengte)"><b>Tijdsverschil</b>${nl((r.noonG-r.t)*60,1)} min × 15°/uur</li>`;
       $('rs').innerHTML=`λ = <span class="num">${dm(Math.abs(r.l))}</span> ${r.l>=0?'oost':'west'}`}
   });
   const go=()=>{const r=calc();if(!r){$('er').textContent='Geef de datum als dag/maand en de tijd als uu:mm, bijvoorbeeld 14:24.';return}lam=r.l;c.redraw()};
@@ -2580,9 +2590,11 @@ init(){
     const k=K();ctx.clearRect(0,0,W,H);const [pp,hp,ep,hb,eb]=ids.map(e=>+e.value),fp=Math.max(0,1-hp-ep),fb=Math.max(0,1-hb-eb);
     const x0=40,x1=W*0.34,x2=W*0.66,y0=H/2;const leaves=[['privé',pp,[['hybride',hp],['elektrisch',ep],['fossiel',fp]]],['bedrijf',1-pp,[['hybride',hb],['elektrisch',eb],['fossiel',fb]]]];
     Dot(ctx,x0,y0,6,k.ink,null);
+    ctx.ruw=true; /* dikte = kans */
     leaves.forEach(([n,p,ch],i)=>{const y1=H*(i?0.74:0.26);Ln(ctx,x0,y0,x1,y1,k.ink,Math.max(1,p*8));T(ctx,nl(p,3),(x0+x1)/2,(y0+y1)/2-8,k.ink,{s:12,a:'center',m:1});Dot(ctx,x1,y1,6,k.ink,null);T(ctx,n,x1,y1-12,k.ink,{w:800,s:13,a:'center'});
       ch.forEach(([m,q],j)=>{const y2=y1+(j-1)*H*0.14,hl=(i===0&&j===0)||(j===1);Ln(ctx,x1,y1,x2,y2,j===1?k.ct:i===0&&j===0?k.bk:k.mu,Math.max(1,q*8));T(ctx,nl(q,3),(x1+x2)/2,(y1+y2)/2-6,k.mu,{s:11,a:'center',m:1});
         T(ctx,m,x2+8,y2+4,j===1?k.ct:i===0&&j===0?k.bk:k.ink,{w:700,s:12});T(ctx,nl(p*q,4),W-20,y2+4,hl?(j===1?k.ct:k.bk):k.mu,{s:12,a:'right',m:1})})});
+    ctx.ruw=false;
     T(ctx,'P(tak) = product',W-20,24,k.mu,{s:11,a:'right'});
     const pe=pp*ep+(1-pp)*eb,pi=pp*ep;$('pr').textContent=nl(pp*hp,4);$('pe').textContent=nl(pe,4);$('su').textContent=nl(pp+pe-pi,4);$('by').textContent=pe>0?nl(pi/pe,4):'–';
   });
@@ -3622,63 +3634,65 @@ html:`<div class="mod">${CSS3}${CSS3S}${FIG3('Bovenaanzicht van de aarde op haar
 <p class="lead">Na één volle draai van 360° wijst de aarde opnieuw naar dezelfde ster. De zon staat dan nog niet op haar plaats, want de aarde schoof intussen ongeveer 1° op langs haar baan. Ze moet dus nog 1° verder draaien.</p>
 ${STAP('sn',4)}
 <div class="result" id="fo" aria-live="polite"></div>
-<label class="ctl"><span>Tijd T</span><input type="range" id="t" min="0" max="86400" step="60"><output id="tv"></output></label>
+<label class="ctl"><span>Tijd T</span><input type="range" id="t" min="0" max="1000" step="1"><output id="tv"></output></label>
 <label class="ctl"><span>Overdrijving</span><input type="range" id="e" min="1" max="20" step="1" value="20"><output id="ev"></output></label>
 <div class="btns"><button class="btn" type="button" id="sp"></button></div>
 ${LAYN([['ho','hoeken van ≈ 1°',1],['li','sterrenlicht',1],['be','beginstand',1]])}
 <table class="tbl" style="margin-top:14px"><tbody id="tb"></tbody></table>
 <div class="result" id="rs"></div>
 <details class="afl"><summary>Waarom zijn de twee hoeken gelijk?</summary><p>Een ster staat zo ver weg dat haar licht overal evenwijdig aankomt. De richting naar de ster is dus voor en na de verplaatsing dezelfde. De lijn van de zon naar de aarde snijdt die twee evenwijdige lijnen. De hoek bij de zon (hoe ver de aarde opschoof) en de hoek bij de aarde (hoe ver ze nog moet draaien) zijn dan verwisselende binnenhoeken, en die zijn even groot.</p></details>
-<ol class="steps"><li style="--c:var(--tk-oranje)"><b>Sterrendag</b>opnieuw naar dezelfde ster: 23 h 56 m 04 s</li><li style="--c:var(--tk-groen)"><b>Zonnedag</b>opnieuw naar de zon: 24 h 00 m 00 s</li><li style="--c:var(--rood)"><b>Verschil</b>≈ 1° draaien: 3 m 56 s</li></ol>
-<p class="note"><b>Bediening:</b> doorloop de stappen, speel de dag af of sleep de aarde langs haar baan.<br><b>Beperkingen:</b> zon, aarde en afstand staan niet op schaal. De overdrijving vergroot enkel de getekende hoek op de baan, niet de getallen. 24 h is de middelbare zonnedag. De ware zonnedag varieert door de helling van de aardas en de wisselende baansnelheid. Het verschil tussen zonnewijzer en klok loopt op tot ongeveer +14 en −16 minuten (Equation of Time).<br><b>Bron:</b> syllabus GAC, H2, 2.3.3; 2_1_Astronomie.pptx.</p></aside></div>`,
+<ol class="steps"><li style="--c:var(--vis-ster)"><b>Sterrendag</b>opnieuw naar dezelfde ster: 23 h 56 m 04 s</li><li style="--c:var(--vis-zon)"><b>Zonnedag</b>opnieuw naar de zon: 24 h 00 m 00 s</li><li style="--c:var(--rood)"><b>Verschil</b>≈ 1° draaien: 3 m 56 s</li></ol>
+<p class="note"><b>Bediening:</b> doorloop de stappen, speel de dag af of sleep de aarde langs haar baan. De laatste 3 m 56 s lopen vertraagd: ze krijgen een vijfde van de schuif, en bij het slepen draait de aarde nog door als je iets verder sleept.<br><b>Beperkingen:</b> zon, aarde en afstand staan niet op schaal. De overdrijving vergroot enkel de getekende hoek op de baan, niet de getallen. 24 h is de middelbare zonnedag. De ware zonnedag varieert door de helling van de aardas en de wisselende baansnelheid. Het verschil tussen zonnewijzer en klok loopt op tot ongeveer +14 en −16 minuten (Equation of Time).<br><b>Bron:</b> syllabus GAC, H2, 2.3.3; 2_1_Astronomie.pptx.</p></aside></div>`,
 init(){
-  const TS=KERN.STERRENDAG_H,HD=KERN.HOEK_PER_DAG;let t=0,jaar=false,G=null;const et=$('t'),ee=$('e'),cv=$('cv3');
+  const TS=KERN.STERRENDAG_H,HD=KERN.HOEK_PER_DAG;let t=0,jaar=false,G=null,wacht=0;const et=$('t'),ee=$('e'),cv=$('cv3');
+  /* de laatste 3 m 56 s krijgen 1/5 van de schuif: anders springt de aarde in één stap van de ster naar de zon */
+  const naarS=t=>t<=TS?800*t/TS:800+200*(t-TS)/(24-TS),vanS=v=>v<=800?TS*v/800:TS+(24-TS)*(v-800)/200;
   const st=()=>{const E=+ee.value,d1=E*HD,d=d1*t/24,rot=t<=TS?360*t/TS:360+d1*(t-TS)/(24-TS);return {E,d1,d,rot,ster:t>=TS-1e-6,zon:t>=24-1e-6}};
-  GREEP(cv,()=>G?[[...G.p,'a',G.r+6]]:[],(_,x,y)=>{if(!G)return;sp.stop();const h=Math.atan2(y-G.sy,G.sx-x)/d2r;t=Math.max(0,Math.min(24,h/(+ee.value*HD)*24));jaar=false;all()});
+  GREEP(cv,()=>G?[[...G.p,'a',G.r+6]]:[],(_,x,y)=>{if(!G)return;sp.stop();const h=Math.atan2(y-G.sy,G.sx-x)/d2r;const u=Math.max(0,h/(+ee.value*HD)*24);t=u<=TS?u:Math.min(24,TS+(u-TS)/6*(24-TS));jaar=false;all()});
   const cA=setupCanvas(cv,(ctx,W,H)=>{const k=K(),o=st(),sm=W<560;ctx.clearRect(0,0,W,H);G=null;
     P2.title(ctx,k,jaar?'Een heel jaar van bovenaf':'Bovenaanzicht vanaf de noordkant',jaar?'twaalf posities op de baan':o.E===1?'hoek op de baan op ware grootte':`hoek op de baan ×${o.E} overdreven`);if(W<250||H<260)return;const L=PLAK(ctx,k,[6,48,W-12,H-54]);
     if(jaar){const x=W/2,y=H/2+12,R=Math.min(W/2-50,H/2-62),r=sm?9:13;Dot(ctx,x,y,R,null,k.mu,1.2);BG(ctx,x,y,R*.6,200,250,k.ink,{w:2,kop:1});L(x+R*.6*Math.cos(225*d2r),y+R*.6*Math.sin(135*d2r),'1 jaar',k.ink,{r:-.8,d:6,s:12});ZON(ctx,k,x,y,sm?22:30);T(ctx,'zon',x,y+5,'black',{a:'center',s:13,w:800});
-      for(let i=0;i<12;i++){const h=(180+i*30)*d2r,X=x+R*Math.cos(h),Y=y-R*Math.sin(h);AARDE(ctx,k,X,Y,r);PIJL(ctx,X,Y,X+r+20,Y,k.to,2,7);PIJL(ctx,X,Y,X-(r+18)*Math.cos(h),Y+(r+18)*Math.sin(h),k.tg,2.4,7)}
-      T(ctx,'oranje: naar de ster',14,H-28,k.to,{s:12,w:700});T(ctx,'groen: naar de zon, draait in een jaar één keer rond',14,H-11,k.tg,{s:sm?11:12,w:700});return}
+      for(let i=0;i<12;i++){const h=(180+i*30)*d2r,X=x+R*Math.cos(h),Y=y-R*Math.sin(h);AARDE(ctx,k,X,Y,r);PIJL(ctx,X,Y,X+r+20,Y,k.st,2,7);PIJL(ctx,X,Y,X-(r+18)*Math.cos(h),Y+(r+18)*Math.sin(h),k.zo,2.4,7)}
+      T(ctx,'magenta: naar de ster',14,H-28,k.st,{s:12,w:700});T(ctx,'oranje: naar de zon, draait in een jaar één keer rond',14,H-11,k.zo,{s:sm?11:12,w:700});return}
     const r=Math.max(17,Math.min(36,W*.043)),sr=sm?26:46,sx=W-(sm?52:178),Rb=sx-(sm?46:150),sy=Math.min(H*.36,H-90-Rb*Math.sin(20*HD*d2r)),P=a=>[sx-Rb*Math.cos(a*d2r),sy+Rb*Math.sin(a*d2r)],p0=P(0),p=P(o.d);G={p,r,sx,sy};
     ctx.beginPath();for(let a=-8;a<=30;a++){const q=P(a);if(q[1]<H-34&&q[1]>52)ctx.lineTo(...q)}ctx.setLineDash([6,5]);ctx.strokeStyle=k.mu;ctx.lineWidth=1.3;ctx.stroke();ctx.setLineDash([]);
-    if(on('li')){const n=sm?[70]:[88,120,H*.56,H*.64,H*.8,H*.86];n.forEach(y=>PIJL(ctx,W-12,y,W-(sm?70:66),y,k.to,1.3,7));T(ctx,'evenwijdig sterrenlicht',W-12,sm?60:76,k.to,{a:'right',s:11.5,w:700})}
+    if(on('li')){const n=sm?[70]:[88,120,H*.56,H*.64,H*.8,H*.86];n.forEach(y=>PIJL(ctx,W-12,y,W-(sm?70:66),y,k.st,1.3,7));T(ctx,'evenwijdig sterrenlicht',W-12,sm?60:76,k.st,{a:'right',s:11.5,w:700})}
     const verder=Math.hypot(p[0]-p0[0],p[1]-p0[1]);
     ZON(ctx,k,sx,sy,sr);
     if(on('be')||verder<1){Ln(ctx,p0[0],p0[1],sx-sr,sy,k.ink,1.5);if(verder>2){AARDE(ctx,k,...p0,r);PIJL(ctx,p0[0]+r,p0[1],p0[0]+r+26,p0[1],k.tb,2.4,9);Dot(ctx,p0[0]+r,p0[1],4,k.tb,null)}}
-    const u=o.d*d2r,ex=sx-sr*Math.cos(u),ey=sy+sr*Math.sin(u);Ln(ctx,p[0],p[1],ex,ey,o.zon?k.tg:k.mu,o.zon?2.2:1.2,o.zon?null:[4,4]);
-    if(o.ster)PIJL(ctx,p[0],p[1],W-(sm?14:84),p[1],k.to,1.7,9,[6,4]);
+    const u=o.d*d2r,ex=sx-sr*Math.cos(u),ey=sy+sr*Math.sin(u);Ln(ctx,p[0],p[1],ex,ey,o.zon?k.zo:k.mu,o.zon?2.2:1.2,o.zon?null:[4,4]);
+    if(o.ster)PIJL(ctx,p[0],p[1],W-(sm?14:84),p[1],k.st,1.7,9,[6,4]);
     if(on('ho')&&o.ster){const ra=Math.min(128,Rb*.3),rz=Math.min(sr+72,Rb*.4);BG(ctx,p[0],p[1],ra,0,o.d,k.rd,{w:2.4,vul:.15,kop:1});BG(ctx,sx,sy,rz,180,180+o.d,k.rd,{w:2.4,vul:.15});
       const m=o.d/2*d2r;L(p[0]+ra*Math.cos(m),p[1]-ra*Math.sin(m),'≈ 1°',k.rd,{r:-m,d:7,s:14});L(sx-rz*Math.cos(m),sy+rz*Math.sin(m),'≈ 1°',k.rd,{r:Math.PI-m,d:7,s:14})}
     T(ctx,'zon',sx,sy+5,'black',{a:'center',s:13,w:800});AARDE(ctx,k,...p,r);
     const w=o.rot*d2r,wx=p[0]+r*Math.cos(w),wy=p[1]-r*Math.sin(w);if(o.rot>4)BG(ctx,p[0],p[1],r+13,0,Math.min(o.rot,360),k.tb,{w:1.8,kop:1});PIJL(ctx,wx,wy,p[0]+(r+32)*Math.cos(w),p[1]-(r+32)*Math.sin(w),k.tb,3.2,10);Dot(ctx,wx,wy,5,k.tb,k.pp,1.5);
     L.vrij(p[0],p[1],r+14);if(verder>r*2)L.vrij(p0[0],p0[1],r);
     if(on('be')||verder<1)L((p0[0]+sx)/2-20,sy,sm?'T = 0 h':'T = 0 h · zon en ster in dezelfde richting',k.ink,{r:-Math.PI/2,d:7,s:12});
-    if(o.ster)L(p[0]+(W-p[0])*.5,p[1],sm?'naar de ster':'23 h 56 m 04 s · opnieuw naar de ster: 1 sterrendag',k.to,{r:Math.PI/2,d:6,s:12});
-    if(o.zon)L(p[0]+(ex-p[0])*.55,p[1]+(ey-p[1])*.55,sm?'naar de zon':'24 h · opnieuw naar de zon: 1 zonnedag',k.tg,{r:-Math.PI/2+.3,d:9,s:12});
+    if(o.ster)L(p[0]+(W-p[0])*.5,p[1],sm?'naar de ster':'23 h 56 m 04 s · opnieuw naar de ster: 1 sterrendag',k.st,{r:Math.PI/2,d:6,s:12});
+    if(o.zon)L(p[0]+(ex-p[0])*.55,p[1]+(ey-p[1])*.55,sm?'naar de zon':'24 h · opnieuw naar de zon: 1 zonnedag',k.zo,{r:-Math.PI/2+.3,d:9,s:12});
     L(p[0],p[1]+r+14,'gedraaid: '+nl(Math.min(o.rot,360)+(t>TS?HD*(t-TS)/(24-TS):0),t>TS?2:0)+'°',k.tb,{r:Math.PI/2,d:5,s:12});
     if(!sm)L(p0[0]-6,sy-r-30,'baan',k.mu,{r:Math.PI,d:4,s:12});
     T(ctx,sm?'De twee hoeken van ≈ 1° zijn even groot.':'De twee hoeken van ≈ 1° zijn even groot: verwisselende binnenhoeken bij evenwijdige lijnen.',14,H-12,k.mu,{s:sm?11:12})});
   const cB=setupCanvas($('cvz'),(ctx,W,H)=>{const k=K(),o=st();ctx.clearRect(0,0,W,H);P2.title(ctx,k,'Drie momenten',W>300?'de waarnemer en zijn richting recht naar boven':'met de ster recht boven');if(W<230||H<220)return;
     const cw=W/3,r=Math.min(cw*.23,(H-150)*.18),cy=H-86-r,le=Math.min(cy-r-66,r*3)+r,z=o.d1,i0=jaar?-1:o.zon?2:o.ster?1:t<.001?0:-1;
     [['0 h 00 m',0,0,'zon en ster','recht boven'],['23 h 56 m',0,z,'ster boven,','zon nog niet'],['24 h 00 m',z,z,'zon boven,','ster voorbij']].forEach(([n,w,q,a,b],i)=>{const x=cw*(i+.5),op=(h,l)=>[x-l*Math.sin(h*d2r),cy-l*Math.cos(h*d2r)];if(i===i0)VK(ctx,cw*i+4,52,cw-8,H-84,k.tint,k.tb,1.6,8);else if(i)Ln(ctx,cw*i,60,cw*i,H-40,k.ln,1);
-      const S=op(0,le),Z=op(q,le-(q>9?2:20));Ln(ctx,x,cy,...S,k.to,1.6,[5,4]);Ln(ctx,x,cy,...Z,k.tg,1.4);AARDE(ctx,k,x,cy,r);const p=op(w,r),e=op(w,r+Math.min(30,le-r-26));PIJL(ctx,...p,...e,k.tb,3,9);Dot(ctx,...p,4.5,k.tb,null);STER(ctx,S[0],S[1]-4,8,k.to);ZON(ctx,k,...Z,8);
+      const S=op(0,le),Z=op(q,le-(q>9?2:20));Ln(ctx,x,cy,...S,k.st,1.6,[5,4]);Ln(ctx,x,cy,...Z,k.zo,1.4);AARDE(ctx,k,x,cy,r);const p=op(w,r),e=op(w,r+Math.min(30,le-r-26));PIJL(ctx,...p,...e,k.tb,3,9);Dot(ctx,...p,4.5,k.tb,null);STER(ctx,S[0],S[1]-4,8,k.st);ZON(ctx,k,...Z,8);
       T(ctx,n,x,H-66,k.ink,{a:'center',s:cw<110?10.5:12,w:800});T(ctx,a,x,H-50,k.mu,{a:'center',s:cw<110?10:11.5});T(ctx,b,x,H-36,k.mu,{a:'center',s:cw<110?10:11.5})});
     T(ctx,W>330?'De ster blijft op haar plaats, de zon schuift op naar links.':'De ster blijft, de zon schuift op.',14,H-11,k.mu,{s:11.5})});
   const cC=setupCanvas($('cvt'),(ctx,W,H)=>{const k=K();ctx.clearRect(0,0,W,H);P2.title(ctx,k,'De rekensom',W>300?'waarom het verschil bijna 4 minuten is':'');if(W<230||H<220)return;const sm=W<340,rh=Math.min(26,(H-190)/4+4),x2=W*.31;
     [['1 jaar',sm?'360° in 365,2422 dagen':'360° rond de zon in 365,2422 dagen'],['1 dag','360° / 365,2422 = '+nl(HD,4)+'°'],['extra draaien','≈ 1° bovenop de 360°'],['extra tijd',sm?'24 h − 23 h 56 m 04 s':'24 h − 23 h 56 m 04 s = 3 m 56 s']].forEach(([a,b],i)=>{const y=54+rh*(i+.65);T(ctx,a,14,y,k.ink,{s:sm?11:12.5,w:800});T(ctx,b,x2,y,k.ink,{s:sm?11:12.5});Ln(ctx,14,y+rh*.35,W-14,y+rh*.35,k.ln,1)});
     const by=H-60,y=54+rh*4+(by-54-rh*4)*.56,X=m=>30+(m+10)*(W-64)/10,ts=(TS-24)*60;ctx.globalAlpha=.25;ctx.fillStyle=k.rd;ctx.fillRect(X(ts),y-9,X(0)-X(ts),9);ctx.globalAlpha=1;Ln(ctx,18,y,W-18,y,k.ink,1.5);for(let m=-10;m<=0;m+=2)Ln(ctx,X(m),y-5,X(m),y+5,k.ink,1.2);
-    Ln(ctx,X(ts),y-22,X(ts),y+7,k.to,2.6);Ln(ctx,X(0),y-22,X(0),y+7,k.tg,2.6);T(ctx,'sterrendag',X(ts)+8,y-27,k.to,{a:'right',s:12,w:800});T(ctx,'zonnedag',W-14,y-27,k.tg,{a:'right',s:12,w:800});T(ctx,'23 h 50 m',18,y+20,k.mu,{s:11});T(ctx,'24 h',X(0),y+20,k.mu,{a:'center',s:11});T(ctx,'3 m 56 s',(X(ts)+X(0))/2,y+21,k.rd,{a:'center',s:12.5,w:800});
+    Ln(ctx,X(ts),y-22,X(ts),y+7,k.st,2.6);Ln(ctx,X(0),y-22,X(0),y+7,k.zo,2.6);T(ctx,'sterrendag',X(ts)+8,y-27,k.st,{a:'right',s:12,w:800});T(ctx,'zonnedag',W-14,y-27,k.zo,{a:'right',s:12,w:800});T(ctx,'23 h 50 m',18,y+20,k.mu,{s:11});T(ctx,'24 h',X(0),y+20,k.mu,{a:'center',s:11});T(ctx,'3 m 56 s',(X(ts)+X(0))/2,y+21,k.rd,{a:'center',s:12.5,w:800});
     const m=(t-24)*60;if(m>=-10&&!jaar){const x=X(m);ctx.beginPath();ctx.moveTo(x,y-1);ctx.lineTo(x-6,y-12);ctx.lineTo(x+6,y-12);ctx.closePath();ctx.fillStyle=k.tb;ctx.fill()}
     VK(ctx,12,by,W-24,48,k.tint,jaar?k.tb:null,2,8);T(ctx,sm?'1 jaar: 365,24 zonnedagen':'Na een jaar: 365,24 zonnedagen = 366,24 sterrendagen.',22,by+20,k.ink,{s:sm?11:W<400?11:12,w:800});T(ctx,sm?'= 366,24 sterrendagen':'De aarde draait dus precies één keer vaker.',22,by+37,k.ink,{s:sm?11:W<400?11:12})});
   const on=lagen(['ho','li','be'],()=>all());
-  const all=()=>{const o=st();et.value=t*3600;$('tv').textContent=jaar?'1 jaar':HMS(t);$('ev').textContent=o.E===1?'×1 (echt)':'×'+o.E;cA.redraw();cB.redraw();cC.redraw();
+  const all=()=>{const o=st();et.value=naarS(t);et.setAttribute('aria-valuetext',HMS(t));$('tv').textContent=jaar?'1 jaar':HMS(t);$('ev').textContent=o.E===1?'×1 (echt)':'×'+o.E;cA.redraw();cB.redraw();cC.redraw();
     $('fo').innerHTML=jaar?'<b>Na een jaar</b> zijn er 365,24 zonnedagen en 366,24 sterrendagen voorbij. De aarde draaide één keer vaker om haar as dan je de zon zag terugkomen.':t<.001?'<b>T = 0 h.</b> Zon en ster staan in dezelfde richting.':o.zon?'<b>24 h 00 m 00 s.</b> De waarnemer wijst opnieuw naar de zon: <b>1 zonnedag</b>. De ster is al voorbij.':o.ster?'<b>23 h 56 m 04 s.</b> De aarde draaide 360° en wijst opnieuw naar de ster: <b>1 sterrendag</b>. De zon staat nog ≈ 1° verder.':`<b>${HMS(t)}.</b> De aarde draait en schuift tegelijk op langs haar baan.`;
     const sd=t/TS;$('tb').innerHTML=(jaar?[['Zonnedagen','365,2422'],['Sterrendagen','366,2422'],['Verplaatst op de baan','360°']]:[['Gedraaid om de as',nl(360*sd,2)+'°'],['Verplaatst op de baan, echt',nl(HD*t/24,4)+'°'],['Verplaatst, zoals getekend',nl(o.d,1)+'°'],['Nog te draaien tot de zon',nl(Math.max(0,360+HD-360*sd),2)+'°']]).map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
     $('rs').innerHTML='Controle met de draaisnelheid: de aarde draait 360,9856° in 24 h. Voor 0,9856° heeft ze 24 h · 0,9856 / 360,9856 = <b>3 m 56 s</b> nodig.'};
-  let klaar=false;stapper('sn',4,s=>{if(klaar)sp.stop();jaar=s===3;t=[0,TS,24,24][s];if(klaar)all()});
-  const sp=speler($('sp'),dt=>{jaar=false;if(t>=24)t=0;const v=t<TS-.05?4.5:.045,n=t+dt*v;t=Math.min(24,n);all();if(t>=24)return false});
-  et.addEventListener('input',()=>{sp.stop();jaar=false;t=+et.value/3600;all()});ee.addEventListener('input',all);
+  let klaar=false;stapper('sn',4,s=>{if(klaar)sp.stop();const draai=klaar&&s===2&&!jaar&&Math.abs(t-TS)<1e-6;jaar=s===3;if(draai){wacht=0;$('sp').click();return}t=[0,TS,24,24][s];if(klaar)all()});
+  const sp=speler($('sp'),dt=>{jaar=false;if(t>=24)t=0;if(t<TS){t=Math.min(TS,t+dt*4.5);wacht=t===TS?.8:0}else if(wacht>0)wacht-=dt;else t=Math.min(24,t+dt*(24-TS)/3);all();if(t>=24)return false});
+  et.addEventListener('input',()=>{sp.stop();jaar=false;t=vanS(+et.value);all()});ee.addEventListener('input',all);
   const lay=split3($('vw3'),$('row3'),$('sph'),$('spv'),$('fs3'),'split3-sterrendag');klaar=true;all();
   return {redraw:all,stop:()=>{sp.stop();cA.stop();cB.stop();cC.stop();lay.stop()}};
 }});
@@ -3702,7 +3716,7 @@ ${LAYN([['ve','verticaal',1],['ho','horizon',1],['eq','hemelequator',1],['as','h
 <table class="tbl" style="margin-top:14px"><tbody id="tb"></tbody></table>
 <div class="result" id="rs"></div>
 <details class="afl"><summary>Waarom is de poolshoogte gelijk aan φ?</summary><p>In de doorsnede staat het zenit φ boven de hemelequator: dat is de breedte van de waarnemer. De horizon staat loodrecht op de verticaal, de hemelas staat loodrecht op de hemelequator. Draai je de hoek tussen hemelequator en verticaal over 90°, dan valt hij samen met de hoek tussen de hemelas en de horizon. Die twee hoeken zijn dus even groot.</p></details>
-<ol class="steps"><li style="--c:var(--tk-rood)"><b>Hemelas</b>het verlengde van de aardas</li><li style="--c:var(--tk-blauw)"><b>Hemelequator</b>het vlak van de evenaar, doorgetrokken tot de hemelsfeer</li><li style="--c:var(--tk-oranje)"><b>Verticaal</b>de richting van het schietlood: zenit boven, nadir onder</li><li style="--c:var(--tk-groen)"><b>Hemelhorizon</b>de grootcirkel loodrecht op de verticaal</li><li style="--c:var(--tk-paars)"><b>Lokale meridiaan</b>de grootcirkel door de polen en het zenit</li><li style="--c:var(--tk-magenta)"><b>Ster</b>δ en α liggen vast, GHA groeit met de tijd</li></ol>
+<ol class="steps"><li style="--c:var(--vis-as)"><b>Hemelas</b>het verlengde van de aardas</li><li style="--c:var(--vis-evenaar)"><b>Hemelequator</b>het vlak van de evenaar, doorgetrokken tot de hemelsfeer</li><li style="--c:var(--vis-verticaal)"><b>Verticaal</b>de richting van het schietlood: zenit boven, nadir onder</li><li style="--c:var(--vis-horizon)"><b>Hemelhorizon</b>de grootcirkel loodrecht op de verticaal</li><li style="--c:var(--vis-lengte)"><b>Lokale meridiaan</b>de grootcirkel door de polen en het zenit</li><li style="--c:var(--vis-ster)"><b>Ster</b>δ en α liggen vast, GHA groeit met de tijd</li></ol>
 <p class="note"><b>Bediening:</b> sleep de bol om te draaien, of gebruik de knoppen. Sleep het zenit in de doorsnede om de breedte te wijzigen.<br><b>Beperkingen:</b> de aarde is sterk vergroot. In werkelijkheid is ze een punt tegenover de hemelsfeer: daarom gaat het vlak van de horizon hier door haar middelpunt.<br><b>Verder:</b> <a href="#plaatselijke-coordinaten">plaatselijke coördinaten</a> (h, z en A) staan op een eigen pagina.<br><b>Bron:</b> syllabus GAC, H2, 2.2 en 2.4.1; 2_1_Astronomie.pptx.</p></aside></div>`,
 init(){
   const PL={bru:[50.85,4.35],eq:[0,4.35],np:[89,4.35]};let f=50.85,la=4.35,stand='as',mix=0,G=null,raf=0;const cv=$('cv3'),mod=KERN.mod,cv2=$('cvz');
@@ -3710,48 +3724,48 @@ init(){
   const g=G3(cv,{l:-62,t:17,glas:true,ext:2.5,wf:.36,dy:.02,zin:'zin',zut:'zut',cen:'cen',hog:'hog',lag:'lag'});
   const cA=setupCanvas(cv,(ctx,W,H)=>{const k=K(),o=st(),sm=W<560;ctx.clearRect(0,0,W,H);P2.title(ctx,k,'Hemelsfeer in 3D',sm?'sleep om te draaien':'sleep om te draaien · '+(stand==='as'?'hemelas rechtop, zoals in de cursus':'horizon waterpas, zoals je ze buiten ziet'));if(W<240||H<240)return;
     g.begin(ctx,k,[0,0,W,H]);const psi=(90-f)*d2r*mix,cp=Math.cos(psi),sp_=Math.sin(psi),P=v=>g.P(v[0]*cp-v[2]*sp_,v[1],v[0]*sp_+v[2]*cp),pad=(q,c,w,o_=1,ds)=>g.path(q.map(P),c,w,ds,o_),{gx,gy,gr}=g.s,X=[1,0,0],Y=[0,1,0],U=[0,0,1],{Z,N,S,E}=o,vlak=(q,c,a)=>{ctx.beginPath();q.map(P).forEach(p=>ctx.lineTo(p[0],p[1]));ctx.closePath();ctx.globalAlpha=a;ctx.fillStyle=c;ctx.fill();ctx.globalAlpha=1};
-    Dot(ctx,gx,gy,gr,null,k.ln,1.4);ctx.globalAlpha=.05;Dot(ctx,gx,gy,gr,k.tp,null);ctx.globalAlpha=1;
-    const ch=V3.cirkel(N,Y),ce=V3.cirkel(X,Y);if(on('eq'))vlak(ce,k.tb,.07);if(on('ho'))vlak(ch,k.tg,.1);
-    if(on('me'))pad(V3.cirkel(X,U),k.tp,2.6);if(on('eq'))pad(ce,k.tb,2.4);if(on('ho'))pad(ch,k.tg,2.4);
-    if(on('st')){pad(V3.tussen(U,E),k.mu,1.2);pad(V3.tussen(E,V3.m(U,-1)),k.mu,1);pad(V3.tussen(E,S),k.tm,4.5)}
-    if(on('vc')){const w=V3.n(V3.p(S,V3.m(Z,-V3.d(S,Z))));pad(V3.cirkel(Z,w),k.to,1.6)}
-    const rechte=(v,l,c)=>{const a=P(V3.m(v,-l)),b=P(V3.m(v,l));Ln(ctx,a[0],a[1],b[0],b[1],c,2.6)};if(on('as'))rechte(U,1.2,k.tr);if(on('ve'))rechte(Z,1.24,k.to);
-    const re=.15,Pe=v=>P(V3.m(v,re));AARDE(ctx,k,gx,gy,gr*re);g.path(V3.cirkel(X,Y,re).map(P),k.tb,1.3,null,.25);
-    if(on('as')){const s=P(U)[2]>=0?1:-1,a=Pe(V3.m(U,s)),b=P(V3.m(U,s*.3));Ln(ctx,a[0],a[1],b[0],b[1],k.tr,2.6)}
-    const w0=Pe(Z),voor=P(Z)[2]>=0;if(on('ve')&&voor){const b=P(V3.m(Z,.3));Ln(ctx,w0[0],w0[1],b[0],b[1],k.to,2.6)}
+    const w_=VW(),dl=w_.me*1.1;Dot(ctx,gx,gy,gr,null,k.ln,1);ctx.globalAlpha=.05;Dot(ctx,gx,gy,gr,k.mu,null);ctx.globalAlpha=1;
+    const ch=V3.cirkel(N,Y),ce=V3.cirkel(X,Y);if(on('eq'))vlak(ce,k.ev,.07);if(on('ho'))vlak(ch,k.hz,.1);
+    if(on('me'))pad(V3.cirkel(X,U),k.la,dl);if(on('eq'))pad(ce,k.ev,dl);if(on('ho'))pad(ch,k.hz,dl);
+    if(on('st')){pad(V3.tussen(U,E),k.mu,.7);pad(V3.tussen(E,V3.m(U,-1)),k.mu,.7);pad(V3.tussen(E,S),k.st,2.2)}
+    if(on('vc')){const w=V3.n(V3.p(S,V3.m(Z,-V3.d(S,Z))));pad(V3.cirkel(Z,w),k.ve,1)}
+    const rechte=(v,l,c)=>{const a=P(V3.m(v,-l)),b=P(V3.m(v,l));Ln(ctx,a[0],a[1],b[0],b[1],c,dl)};if(on('as'))rechte(U,1.2,k.as);if(on('ve'))rechte(Z,1.24,k.ve);
+    const re=.15,Pe=v=>P(V3.m(v,re));AARDE(ctx,k,gx,gy,gr*re);g.path(V3.cirkel(X,Y,re).map(P),k.ev,.8,null,.25);
+    if(on('as')){const s=P(U)[2]>=0?1:-1,a=Pe(V3.m(U,s)),b=P(V3.m(U,s*.3));Ln(ctx,a[0],a[1],b[0],b[1],k.as,dl)}
+    const w0=Pe(Z),voor=P(Z)[2]>=0;if(on('ve')&&voor){const b=P(V3.m(Z,.3));Ln(ctx,w0[0],w0[1],b[0],b[1],k.ve,dl)}
     const L=PLAK(ctx,k,[6,48,W-12,H-56]),ra=q=>Math.atan2(q[1]-gy,q[0]-gx);
-    Dot(ctx,w0[0],w0[1],4.6,voor?k.ink:k.pp,k.ink,1.4);
+    Dot(ctx,w0[0],w0[1],3.4,voor?k.ink:k.pp,k.ink,1.4);
     /* hoeken φ */
     const af=Math.abs(f),n=f<0?-1:1,NN=V3.m(N,n),UU=V3.m(U,n);
-    if(on('ph')&&af>3){const q=P(X),nn=P(NN);Ln(ctx,gx,gy,q[0],q[1],k.tb,1.2,[4,4]);Ln(ctx,gx,gy,nn[0],nn[1],k.tg,1.2,[4,4]);[[X,Z],[NN,UU]].forEach(([a,b])=>{g.path(V3.tussen(a,b,.5).map(P),k.ink,2,null,2);const m=P(V3.m(V3.n(V3.p(a,b)),.52));L(m[0],m[1],'φ',k.ink,{r:ra(m),d:3,s:15})})}
+    if(on('ph')&&af>3){const q=P(X),nn=P(NN);Ln(ctx,gx,gy,q[0],q[1],k.ev,.8,[4,4]);Ln(ctx,gx,gy,nn[0],nn[1],k.hz,.8,[4,4]);[[X,Z],[NN,UU]].forEach(([a,b])=>{g.path(V3.tussen(a,b,.5).map(P),k.fi,1.2,null,2);const m=P(V3.m(V3.n(V3.p(a,b)),.52));L(m[0],m[1],'φ',k.fi,{r:ra(m),d:3,s:15})})}
     /* punten, dan labels */
-    const pt=[];const punt=(v,c,r,t,s,ex={})=>{const q=P(v);Dot(ctx,q[0],q[1],r,q[2]>=0?c:k.pp,c,2);L.vrij(q[0],q[1],r+1);pt.push([q,t,c,s,ex])};
-    if(on('ve')){punt(Z,k.to,7,'zenit',15);punt(V3.m(Z,-1),k.to,7,'nadir',15)}
-    if(on('as')){punt(U,k.tr,5,'hemelnoordpool',13);punt(V3.m(U,-1),k.tr,5,'hemelzuidpool',13)}
-    if(on('ho')){punt(N,k.tg,5,'noordpunt',12.5);punt(V3.m(N,-1),k.tg,5,'zuidpunt',12.5);punt([0,-1,0],k.tg,4,'westpunt',12);punt([0,1,0],k.tg,4,'oostpunt',12)}
-    if(on('st')){const q=P(S);STER(ctx,q[0],q[1],10,k.tm);L.vrij(q[0],q[1],9);pt.push([q,'ster',k.tm,13,{}]);if(Math.abs(o.de)>8){const m=P(V3.n(V3.p(E,S)));L(m[0],m[1],'δ',k.tm,{r:ra(m)+Math.PI,d:6,s:15})}}
+    const pt=[];const punt=(v,c,r,t,s,ex={})=>{const q=P(v);Dot(ctx,q[0],q[1],r,q[2]>=0?c:k.pp,c,1.3);L.vrij(q[0],q[1],r+1);pt.push([q,t,c,s,ex])};
+    if(on('ve')){punt(Z,k.ve,4.5,'zenit',15);punt(V3.m(Z,-1),k.ve,4.5,'nadir',15)}
+    if(on('as')){punt(U,k.as,3.5,'hemelnoordpool',13);punt(V3.m(U,-1),k.as,3.5,'hemelzuidpool',13)}
+    if(on('ho')){punt(N,k.hz,3.5,'noordpunt',12.5);punt(V3.m(N,-1),k.hz,3.5,'zuidpunt',12.5);punt([0,-1,0],k.hz,3,'westpunt',12);punt([0,1,0],k.hz,3,'oostpunt',12)}
+    if(on('st')){const q=P(S);STER(ctx,q[0],q[1],8,k.st);L.vrij(q[0],q[1],9);pt.push([q,'ster',k.st,13,{}]);if(Math.abs(o.de)>8){const m=P(V3.n(V3.p(E,S)));L(m[0],m[1],'δ',k.st,{r:ra(m)+Math.PI,d:6,s:15})}}
     pt.forEach(([q,t,c,s])=>L(q[0],q[1],t,c,{r:ra(q),s,d:11}));L(w0[0],w0[1],'waarnemer',k.ink,{r:0,d:9,s:12});
     const kl=(q,t,c)=>{let b=null,m=-1;q.map(P).forEach(p=>{const e=Math.hypot(p[0]-gx,p[1]-gy)/gr-.25*Math.max(0,(p[0]-gx)/gr);if(p[2]>=0&&e>m){m=e;b=p}});if(b)L(b[0],b[1],t,c,{r:ra(b),d:9,s:12.5})};
-    if(on('eq'))kl(ce,'hemelequator',k.tb);if(on('ho'))kl(ch,'hemelhorizon',k.tg);if(on('me')&&W>700)kl(V3.cirkel(X,U),'lokale meridiaan',k.tp);
-    if(!sm){if(on('ve')){const q=P(V3.m(Z,1.24));L(q[0],q[1],'verticaal',k.to,{r:ra(q),d:5,s:12,w:600})}if(on('as')){const q=P(V3.m(U,1.2));L(q[0],q[1],'hemelas',k.tr,{r:Math.PI,d:6,s:12,w:600})}L(gx,gy+gr*re,'aarde',k.mu,{r:1.2,d:4,s:11.5,w:600})}
+    if(on('eq'))kl(ce,'hemelequator',k.ev);if(on('ho'))kl(ch,'hemelhorizon',k.hz);if(on('me')&&W>700)kl(V3.cirkel(X,U),'lokale meridiaan',k.la);
+    if(!sm){if(on('ve')){const q=P(V3.m(Z,1.24));L(q[0],q[1],'verticaal',k.ve,{r:ra(q),d:5,s:12,w:600})}if(on('as')){const q=P(V3.m(U,1.2));L(q[0],q[1],'hemelas',k.as,{r:Math.PI,d:6,s:12,w:600})}L(gx,gy+gr*re,'aarde',k.mu,{r:1.2,d:4,s:11.5,w:600})}
     g.end();
-    if(W>760)[['lokale meridiaan',k.tp],['hemelequator',k.tb],['hemelhorizon',k.tg],['verticaal: zenit – nadir',k.to],['hemelas',k.tr]].forEach(([t,c],i)=>{Ln(ctx,14,74+i*19,36,74+i*19,c,3);T(ctx,t,44,78+i*19,k.ink,{s:11.5})})});
+    if(W>760)[['lokale meridiaan',k.la],['hemelequator',k.ev],['hemelhorizon',k.hz],['verticaal: zenit – nadir',k.ve],['hemelas',k.as]].forEach(([t,c],i)=>{Ln(ctx,14,74+i*19,36,74+i*19,c,1.6);T(ctx,t,44,78+i*19,k.ink,{s:11.5})})});
   g.redraw=cA.redraw;
   const cB=setupCanvas(cv2,(ctx,W,H)=>{const k=K();ctx.clearRect(0,0,W,H);P2.title(ctx,k,W>450?'Doorsnede in het vlak van de lokale meridiaan':'Doorsnede: lokale meridiaan','gezien vanuit het westen · sleep het zenit');G=null;if(W<220||H<200)return;
-    const x=W/2,y=H/2+20,R=Math.min(W*.29,H/2-52),D=(a,r)=>[x+r*Math.cos(a*d2r),y-r*Math.sin(a*d2r)],as=(a,c,l=R+22)=>Ln(ctx,...D(a,-l),...D(a,l),c,2.2),L=PLAK(ctx,k,[4,46,W-8,H-50]);G={x,y,q:D(f,R)};
-    ctx.globalAlpha=.06;Dot(ctx,x,y,R,k.tp,null);ctx.globalAlpha=1;Dot(ctx,x,y,R,null,k.tp,2.2);as(0,k.tb);as(90,k.tr,R+14);as(90+f,k.tg);as(f,k.to);AARDE(ctx,k,x,y,15);Ln(ctx,x,y-15,x,y+15,k.tr,1.5);Ln(ctx,x-15,y,x+15,y,k.tb,1.5);Dot(ctx,...D(f,15),4,k.ink,null);
-    if(Math.abs(f)>3){const b=f>0?[[0,f],[90,90+f]]:[[f,0],[270+f,270]];b.forEach(([a,c])=>{BG(ctx,x,y,R*.48,a,c,k.ink,{w:1.8,vul:.07});const m=(a+c)/2;L(...D(m,R*.5),'φ',k.ink,{r:-m*d2r,d:3,s:14})})}
-    [[f,k.to,'zenit',6.5],[180+f,k.to,'nadir',6],[90,k.tr,'hemelnoordpool',5],[270,k.tr,'hemelzuidpool',5],[90+f,k.tg,'noordpunt',5],[270+f,k.tg,'zuidpunt',5]].map(q=>{const p=D(q[0],R);Dot(ctx,...p,q[3],q[1],k.pp,1.5);L.vrij(...p,5);return [p,q]}).forEach(([p,q])=>L(...p,q[2],q[1],{r:-q[0]*d2r,d:9,s:12.5}));
-    L(...D(0,R+14),'hemelequator',k.tb,{r:.9,d:5,s:11.5});L(x+12,y+10,'aarde',k.mu,{r:.7,d:4,s:11,w:600})});
+    const x=W/2,y=H/2+20,R=Math.min(W*.29,H/2-52),D=(a,r)=>[x+r*Math.cos(a*d2r),y-r*Math.sin(a*d2r)],as=(a,c,l=R+22)=>Ln(ctx,...D(a,-l),...D(a,l),c,VW().me*1.1),L=PLAK(ctx,k,[4,46,W-8,H-50]);G={x,y,q:D(f,R)};
+    ctx.globalAlpha=.06;Dot(ctx,x,y,R,k.mu,null);ctx.globalAlpha=1;Dot(ctx,x,y,R,null,k.la,VW().me*1.1);as(0,k.ev);as(90,k.as,R+14);as(90+f,k.hz);as(f,k.ve);AARDE(ctx,k,x,y,15);Ln(ctx,x,y-15,x,y+15,k.as,1);Ln(ctx,x-15,y,x+15,y,k.ev,1);Dot(ctx,...D(f,15),3,k.ink,null);
+    if(Math.abs(f)>3){const b=f>0?[[0,f],[90,90+f]]:[[f,0],[270+f,270]];b.forEach(([a,c])=>{BG(ctx,x,y,R*.48,a,c,k.fi,{w:1.2,vul:.07});const m=(a+c)/2;L(...D(m,R*.5),'φ',k.fi,{r:-m*d2r,d:3,s:14})})}
+    [[f,k.ve,'zenit',5.5],[180+f,k.ve,'nadir',4.5],[90,k.as,'hemelnoordpool',3.8],[270,k.as,'hemelzuidpool',3.8],[90+f,k.hz,'noordpunt',3.8],[270+f,k.hz,'zuidpunt',3.8]].map(q=>{const p=D(q[0],R);Dot(ctx,...p,q[3],q[1],k.pp,1.5);L.vrij(...p,5);return [p,q]}).forEach(([p,q])=>L(...p,q[2],q[1],{r:-q[0]*d2r,d:9,s:12.5}));
+    L(...D(0,R+14),'hemelequator',k.ev,{r:.9,d:5,s:11.5});L(x+12,y+10,'aarde',k.mu,{r:.7,d:4,s:11,w:600})});
   const cC=setupCanvas($('cvt'),(ctx,W,H)=>{const k=K(),o=st();ctx.clearRect(0,0,W,H);P2.title(ctx,k,W>300?'Gezien vanaf de hemelnoordpool':'Vanaf de hemelnoordpool','hoeken langs de hemelequator');if(W<220||H<200)return;
-    const x=W*.46,y=(H-46)/2+24,R=Math.min(W*.27,(H-46)/2-44),D=(a,r)=>[x+r*Math.cos(a*d2r),y-r*Math.sin(a*d2r)],L=PLAK(ctx,k,[4,46,W-8,H-92]);ctx.globalAlpha=.05;Dot(ctx,x,y,R,k.tb,null);ctx.globalAlpha=1;Dot(ctx,x,y,R,null,k.tb,2.4);
-    const s=(a,c,w,ds)=>Ln(ctx,x,y,...D(a,R+12),c,w,ds);s(0,k.ink,2);s(la,k.tp,2.4);s(-o.th,k.to,1.8,[5,4]);s(-o.gha,k.tm,2.2);Dot(ctx,x,y,4.5,k.tr,null);
-    const r1=R*.72,r2=R*.44,r3=R*.86;BG(ctx,x,y,r1,0,-o.gha,k.tm,{w:2.2,kop:1});BG(ctx,x,y,r2,-o.th,-o.th+o.al,k.to,{w:2.2,kop:1});BG(ctx,x,y,r3,0,la,k.tp,{w:2.2,kop:1});
-    const q=D(-o.gha,R);STER(ctx,...q,9,k.tm);L.vrij(...q,8);
-    L(...D(0,R+12),'Greenwich',k.ink,{r:0,d:5});L(...D(la,R+12),'lokale meridiaan',k.tp,{r:-la*d2r-(Math.abs(la)<25?.8*Math.sign(la||1):0),d:6});L(...q,'ster',k.tm,{r:o.gha*d2r,d:10});L(...D(-o.th,R+12),'lentepunt',k.to,{r:o.th*d2r,d:5});
-    if(o.gha>12)L(...D(-o.gha/2,r1),'GHA',k.tm,{r:o.gha/2*d2r,d:4});if(o.al>12)L(...D(-o.th+o.al/2,r2),'α',k.to,{r:(o.th-o.al/2)*d2r,d:4,s:14});if(Math.abs(la)>12)L(...D(la/2,r3),'λ',k.tp,{r:-la/2*d2r,d:4,s:14});
-    BG(ctx,x,y,R+30,118,150,k.mu,{w:1.5,kop:1});L(...D(134,R+32),'oost',k.mu,{r:-134*d2r,d:3,s:11,w:600});
-    TR(ctx,[['GHA',k.tm],[W>330?': westwaarts vanaf Greenwich tot de ster':': west vanaf Greenwich',k.mu]],14,H-26,{s:11.5});TR(ctx,[['α',k.to],[W>330?': oostwaarts vanaf het lentepunt · ':': oost vanaf lentepunt · ',k.mu],['λ',k.tp],[W>330?': lengte van de plaats':': lengte',k.mu]],14,H-10,{s:W>330?11.5:10.5})});
+    const x=W*.46,y=(H-46)/2+24,R=Math.min(W*.27,(H-46)/2-44),D=(a,r)=>[x+r*Math.cos(a*d2r),y-r*Math.sin(a*d2r)],L=PLAK(ctx,k,[4,46,W-8,H-92]);ctx.globalAlpha=.05;Dot(ctx,x,y,R,k.ev,null);ctx.globalAlpha=1;Dot(ctx,x,y,R,null,k.ev,VW().me*1.1);
+    const s=(a,c,w,ds)=>Ln(ctx,x,y,...D(a,R+12),c,w,ds);s(0,k.ink,1.2);s(la,k.la,1.3);s(-o.th,k.ve,1.1,[5,4]);s(-o.gha,k.st,1.3);Dot(ctx,x,y,3.5,k.as,null);
+    const r1=R*.72,r2=R*.44,r3=R*.86;BG(ctx,x,y,r1,0,-o.gha,k.st,{w:1.3,kop:1});BG(ctx,x,y,r2,-o.th,-o.th+o.al,k.ve,{w:1.3,kop:1});BG(ctx,x,y,r3,0,la,k.la,{w:1.3,kop:1});
+    const q=D(-o.gha,R);STER(ctx,...q,8,k.st);L.vrij(...q,8);
+    L(...D(0,R+12),'Greenwich',k.ink,{r:0,d:5});L(...D(la,R+12),'lokale meridiaan',k.la,{r:-la*d2r-(Math.abs(la)<25?.8*Math.sign(la||1):0),d:6});L(...q,'ster',k.st,{r:o.gha*d2r,d:10});L(...D(-o.th,R+12),'lentepunt',k.ve,{r:o.th*d2r,d:5});
+    if(o.gha>12)L(...D(-o.gha/2,r1),'GHA',k.st,{r:o.gha/2*d2r,d:4});if(o.al>12)L(...D(-o.th+o.al/2,r2),'α',k.ve,{r:(o.th-o.al/2)*d2r,d:4,s:14});if(Math.abs(la)>12)L(...D(la/2,r3),'λ',k.la,{r:-la/2*d2r,d:4,s:14});
+    BG(ctx,x,y,R+30,118,150,k.mu,{w:1,kop:1});L(...D(134,R+32),'oost',k.mu,{r:-134*d2r,d:3,s:11,w:600});
+    TR(ctx,[['GHA',k.st],[W>330?': westwaarts vanaf Greenwich tot de ster':': west vanaf Greenwich',k.mu]],14,H-26,{s:11.5});TR(ctx,[['α',k.ve],[W>330?': oostwaarts vanaf het lentepunt · ':': oost vanaf lentepunt · ',k.mu],['λ',k.la],[W>330?': lengte van de plaats':': lengte',k.mu]],14,H-10,{s:W>330?11.5:10.5})});
   const all=()=>{zs(stand);zp(Object.keys(PL).find(i=>Math.abs(PL[i][0]-f)<.01&&Math.abs(PL[i][1]-la)<.01)||'');const o=st();$('f').value=f;$('l').value=la;$('fv').textContent=GM(f);$('lv').textContent=GM(Math.abs(la))+(la<0?' W':' O');$('dv').textContent=nl(o.de,0)+'°';$('av').textContent=o.al+'°';$('thv').textContent=nl(o.th,1)+'°';cA.redraw();cB.redraw();cC.redraw();
     const q=KERN.plaatselijk(f,o.de,o.t);$('fo').innerHTML=`Greenwich-uurhoek GHA = θ − α = <b>${nl(o.gha,1)}°</b><br>Uurhoek op jouw plaats t = GHA + λ = <b>${nl(o.t,1)}°</b>${o.t<.05||o.t>359.95?': de ster staat op de lokale meridiaan.':o.t<180?': de ster staat ten westen van de lokale meridiaan.':': de ster staat ten oosten van de lokale meridiaan.'}`;
     $('tb').innerHTML=[['Hoogte van het zenit boven de hemelequator',GM(f)],[f<0?'Hemelzuidpool boven het zuidpunt':'Hemelnoordpool boven het noordpunt',GM(Math.abs(f))],['Declinatie δ (vast)',nl(o.de,0)+'°'],['Rechte klimming α (vast)',o.al+'°'],['De ster staat nu',q.h>=0?'boven de horizon':'onder de horizon']].map(r=>`<tr><td>${r[0]}</td><td style="white-space:normal">${r[1]}</td></tr>`).join('');
@@ -3781,7 +3795,7 @@ ${LAYN([['hk','hoeken bij de waarnemer',1],['bo','bogen op de hemelsfeer',1],['p
 <table class="tbl" style="margin-top:14px"><tbody id="tb"></tbody></table>
 <div class="result" id="rs"></div>
 <details class="afl"><summary>Van universeel naar plaatselijk (aanvulling)</summary><p>Met de breedte φ, de declinatie δ en de uurhoek t vind je de hoogte: sin h = sin φ · sin δ + cos φ · cos δ · cos t.</p><p>Het azimut volgt uit de richting oost en de richting noord van de ster: tan A = (−cos δ · sin t) / (cos φ · sin δ − sin φ · cos δ · cos t). Let op het kwadrant.</p></details>
-<ol class="steps"><li style="--c:var(--tk-groen)"><b>Hoogte h</b>langs de verticaalcirkel vanaf de hemelhorizon, positief erboven</li><li style="--c:var(--tk-oranje)"><b>Zenitafstand z</b>langs de verticaalcirkel vanaf het zenit: z = 90° − h</li><li style="--c:var(--tk-paars)"><b>Azimut A</b>langs de hemelhorizon vanaf het noordpunt, met de klok mee, van 0° tot 360°</li></ol>
+<ol class="steps"><li style="--c:var(--vis-horizon)"><b>Hoogte h</b>langs de verticaalcirkel vanaf de hemelhorizon, positief erboven</li><li style="--c:var(--vis-verticaal)"><b>Zenitafstand z</b>langs de verticaalcirkel vanaf het zenit: z = 90° − h</li><li style="--c:var(--vis-noordhoek)"><b>Azimut A</b>langs de hemelhorizon vanaf het noordpunt, met de klok mee, van 0° tot 360°</li></ol>
 <p class="note"><b>Bediening:</b> sleep de bol om te draaien. Sleep de ster in het zijaanzicht (hoogte) of in het bovenaanzicht (azimut). In de modus "Van plaats veranderen" blijft de ster aan de hemel staan en kies je enkel φ.<br><b>Beperkingen:</b> de aarde is sterk vergroot. Straalbreking en de hoogte van de waarnemer tellen niet mee. In het zenit en het nadir heeft A geen betekenis.<br><b>Verder:</b> hemelas, hemelequator en GHA staan op de pagina <a href="#hemelsfeer">De hemelsfeer</a>.<br><b>Bron:</b> syllabus GAC, H2, 2.4.2. De formule en de uurhoek zijn een aanvulling.</p></aside></div>`,
 init(){
   let md='ster',h=48,A=125,f=51,de=0,t=0,GB=null,GC=null;const cv=$('cv3'),U=[0,0,1],N=[0,1,0],O=[1,0,0],op=KERN.uitPlaatselijk,neg=a=>V3.m(a,-1),g1=v=>nl(v,1)+'°',r1=v=>Math.round(v*10)/10===0?0:v;
@@ -3789,32 +3803,32 @@ init(){
   const g=G3(cv,{l:-62,t:20,glas:true,ext:2.5,wf:.36,dy:.02,zin:'zin',zut:'zut',cen:'cen',hog:'hog',lag:'lag'});
   const cA=setupCanvas(cv,(ctx,W,H)=>{const k=K(),sm=W<560;ctx.clearRect(0,0,W,H);P2.title(ctx,k,'Plaatselijke coördinaten in 3D','sleep om te draaien · horizon waterpas');if(W<240||H<240)return;
     g.begin(ctx,k,[0,0,W,H]);const P=v=>g.P(...v),pad=(q,c,w,b=1,ds)=>g.path(q.map(P),c,w,ds,b),{gx,gy,gr}=g.s,S=op(h,A),V=op(0,A),ra=q=>Math.atan2(q[1]-gy,q[0]-gx),L=PLAK(ctx,k,[6,48,W-12,H-(sm?56:56)]),pool=op(f,0);
-    Dot(ctx,gx,gy,gr,null,k.ln,1.4);ctx.beginPath();V3.cirkel(O,N).map(P).forEach(q=>ctx.lineTo(q[0],q[1]));ctx.closePath();ctx.globalAlpha=.1;ctx.fillStyle=k.tg;ctx.fill();ctx.globalAlpha=1;
-    if(on('po')){pad(V3.cirkel(O,[0,-Math.sin(f*d2r),Math.cos(f*d2r)]),k.tb,1.1,.35);const a=P(V3.m(pool,-1.15)),b=P(V3.m(pool,1.15));Ln(ctx,a[0],a[1],b[0],b[1],k.tr,1.3,[7,5])}
-    pad(V3.cirkel(O,N),k.tg,2.5);pad(V3.cirkel(U,V),k.to,1.4);const a0=P(V3.m(U,-1.2)),b0=P(V3.m(U,1.2));Ln(ctx,a0[0],a0[1],b0[0],b0[1],k.to,2.6);
-    if(on('bo')){const az=[];for(let i=0;i<=60;i++)az.push(op(0,A*i/60));pad(az,k.tp,5,.6);if(A>4){const p=P(op(0,A-3)),q=P(V);PIJL(ctx,p[0],p[1],q[0],q[1],k.tp,1,13)}pad(V3.tussen(S,U),k.to,5,.6);if(h>=0)pad(V3.tussen(V,S),k.tg,6,.6);else g.path(V3.tussen(V,S).map(P),k.tg,4,[6,5],2)}
+    Dot(ctx,gx,gy,gr,null,k.ln,1.4);ctx.beginPath();V3.cirkel(O,N).map(P).forEach(q=>ctx.lineTo(q[0],q[1]));ctx.closePath();ctx.globalAlpha=.1;ctx.fillStyle=k.hz;ctx.fill();ctx.globalAlpha=1;
+    if(on('po')){pad(V3.cirkel(O,[0,-Math.sin(f*d2r),Math.cos(f*d2r)]),k.ev,1.1,.35);const a=P(V3.m(pool,-1.15)),b=P(V3.m(pool,1.15));Ln(ctx,a[0],a[1],b[0],b[1],k.as,1.3,[7,5])}
+    pad(V3.cirkel(O,N),k.hz,2.5);pad(V3.cirkel(U,V),k.ve,1.4);const a0=P(V3.m(U,-1.2)),b0=P(V3.m(U,1.2));Ln(ctx,a0[0],a0[1],b0[0],b0[1],k.ve,2.6);
+    if(on('bo')){const az=[];for(let i=0;i<=60;i++)az.push(op(0,A*i/60));pad(az,k.nh,5,.6);if(A>4){const p=P(op(0,A-3)),q=P(V);PIJL(ctx,p[0],p[1],q[0],q[1],k.nh,1,13)}pad(V3.tussen(S,U),k.ve,5,.6);if(h>=0)pad(V3.tussen(V,S),k.hz,6,.6);else g.path(V3.tussen(V,S).map(P),k.hz,4,[6,5],2)}
     AARDE(ctx,k,gx,gy,gr*.1);const vp=P(V),s=P(S),n=P(N),w=P([0,0,.1]);
-    if(on('hk')){Ln(ctx,gx,gy,n[0],n[1],k.tp,1.4,[5,4]);Ln(ctx,gx,gy,vp[0],vp[1],k.tg,1.5);Ln(ctx,gx,gy,s[0],s[1],k.ink,1.6);const b=(u,v,r,c,l,m)=>{const q=V3.tussen(u,v,r);g.path(q.map(P),c,2.2,null,2);if(l){const z=P(V3.m(q[20],1.12));L(z[0],z[1],l,c,{r:ra(z),d:3,s:15})}};if(Math.abs(h)>5)b(V,S,.36,k.tg,'h');if(90-h>5)b(S,U,.52,k.to,'z');
-      if(A>6){const q=[];for(let i=0;i<=50;i++)q.push(V3.m(op(0,A*i/50),.24));g.path(q.map(P),k.tp,2.2,null,2);const z=P(V3.m(op(0,A/2),.3));L(z[0],z[1],'A',k.tp,{r:ra(z),d:3,s:15})}}
+    if(on('hk')){Ln(ctx,gx,gy,n[0],n[1],k.nh,1.4,[5,4]);Ln(ctx,gx,gy,vp[0],vp[1],k.hz,1.5);Ln(ctx,gx,gy,s[0],s[1],k.ink,1.6);const b=(u,v,r,c,l,m)=>{const q=V3.tussen(u,v,r);g.path(q.map(P),c,2.2,null,2);if(l){const z=P(V3.m(q[20],1.12));L(z[0],z[1],l,c,{r:ra(z),d:3,s:15})}};if(Math.abs(h)>5)b(V,S,.36,k.hz,'h');if(90-h>5)b(S,U,.52,k.ve,'z');
+      if(A>6){const q=[];for(let i=0;i<=50;i++)q.push(V3.m(op(0,A*i/50),.24));g.path(q.map(P),k.nh,2.2,null,2);const z=P(V3.m(op(0,A/2),.3));L(z[0],z[1],'A',k.nh,{r:ra(z),d:3,s:15})}}
     Dot(ctx,w[0],w[1],4.6,k.ink,null);
     const pt=[];const punt=(v,c,r,l,z,wt)=>{const q=P(v);Dot(ctx,q[0],q[1],r,q[2]>=0?c:k.pp,c,2);L.vrij(q[0],q[1],r+1);pt.push([q,l,c,z,wt])};
-    punt(S,k.tm,8,'ster',14);punt(U,k.to,7,'zenit',15);punt(neg(U),k.to,7,'nadir',15);punt(N,k.tg,5,'noordpunt · 0°',12.5);punt(O,k.tg,5,'oost · 90°',12.5);punt(neg(N),k.tg,5,'zuidpunt · 180°',12.5);punt(neg(O),k.tg,5,'west · 270°',12.5);if(Math.abs(h)>4)punt(V,k.tg,4.5,'voetpunt',11.5,600);
-    if(on('po')){punt(V3.m(pool,f<0?-1:1),k.tr,4,f<0?'hemelzuidpool':'hemelnoordpool',11.5,600)}
-    pt.forEach(([q,l,c,z,wt])=>L(q[0],q[1],l,c,{r:ra(q),s:z,w:wt,d:11}));if(!sm){L(w[0],w[1],'waarnemer',k.ink,{r:Math.PI,d:10,s:12});L(b0[0],b0[1],'verticaal',k.to,{r:Math.PI,d:6,s:12,w:600});let q=null;V3.cirkel(O,N).map(P).forEach(p=>{if(p[2]>=0&&(!q||p[0]<q[0]))q=p});L(q[0],q[1],'hemelhorizon',k.tg,{r:Math.PI,d:9})}
-    g.end();if(W>760)[['h = '+g1(r1(h)),'hoogte, vanaf de horizon',k.tg],['z = '+g1(90-h),'zenitafstand = 90° − h',k.to],['A = '+g1(A),'azimut, vanaf het noordpunt',k.tp]].forEach(([a,b,c],i)=>{const y=62+i*52;VK(ctx,W-214,y,200,45,k.pp,c,1.8,7);T(ctx,a,W-202,y+20,c,{s:14.5,w:800});T(ctx,b,W-202,y+36,k.mu,{s:11.5})})});
+    punt(S,k.st,7,'ster',14);punt(U,k.ve,4.5,'zenit',15);punt(neg(U),k.ve,4.5,'nadir',15);punt(N,k.hz,3.5,'noordpunt · 0°',12.5);punt(O,k.hz,3.5,'oost · 90°',12.5);punt(neg(N),k.hz,3.5,'zuidpunt · 180°',12.5);punt(neg(O),k.hz,3.5,'west · 270°',12.5);if(Math.abs(h)>4)punt(V,k.hz,3.5,'voetpunt',11.5,600);
+    if(on('po')){punt(V3.m(pool,f<0?-1:1),k.as,4,f<0?'hemelzuidpool':'hemelnoordpool',11.5,600)}
+    pt.forEach(([q,l,c,z,wt])=>L(q[0],q[1],l,c,{r:ra(q),s:z,w:wt,d:11}));if(!sm){L(w[0],w[1],'waarnemer',k.ink,{r:Math.PI,d:10,s:12});L(b0[0],b0[1],'verticaal',k.ve,{r:Math.PI,d:6,s:12,w:600});let q=null;V3.cirkel(O,N).map(P).forEach(p=>{if(p[2]>=0&&(!q||p[0]<q[0]))q=p});L(q[0],q[1],'hemelhorizon',k.hz,{r:Math.PI,d:9})}
+    g.end();if(W>760)[['h = '+g1(r1(h)),'hoogte, vanaf de horizon',k.hz],['z = '+g1(90-h),'zenitafstand = 90° − h',k.ve],['A = '+g1(A),'azimut, vanaf het noordpunt',k.nh]].forEach(([a,b,c],i)=>{const y=62+i*52;VK(ctx,W-214,y,200,45,k.pp,c,1.8,7);T(ctx,a,W-202,y+20,c,{s:14.5,w:800});T(ctx,b,W-202,y+36,k.mu,{s:11.5})})});
   g.redraw=cA.redraw;
   const cB=setupCanvas($('cvz'),(ctx,W,H)=>{const k=K();ctx.clearRect(0,0,W,H);P2.title(ctx,k,W>450?'Zijaanzicht in het vlak van de verticaalcirkel':'Vlak van de verticaalcirkel',md==='ster'?'sleep de ster: hoogte h':'hoogte h en zenitafstand z');GB=null;if(W<220||H<200)return;
     const x=W/2,y=H/2+18,R=Math.min(W*.31,H/2-50),D=(a,r)=>[x+r*Math.cos(a*d2r),y-r*Math.sin(a*d2r)],s=D(h,R),L=PLAK(ctx,k,[4,46,W-8,H-50]);GB={x,y,q:s};
-    Dot(ctx,x,y,R,null,k.to,1.4);Ln(ctx,x-R-14,y,x+R+14,y,k.tg,2.4);Ln(ctx,x,y-R-12,x,y+R+12,k.to,2);if(90-h>.5){BG(ctx,x,y,R,h,90,k.to,{w:5,vul:.1})}if(h>=0)BG(ctx,x,y,R,0,h,k.tg,{w:6,vul:.12});else BG(ctx,x,y,R,h,0,k.tg,{w:4,vul:.12,dash:[6,5]});
+    Dot(ctx,x,y,R,null,k.ve,1.4);Ln(ctx,x-R-14,y,x+R+14,y,k.hz,2.4);Ln(ctx,x,y-R-12,x,y+R+12,k.ve,2);if(90-h>.5){BG(ctx,x,y,R,h,90,k.ve,{w:5,vul:.1})}if(h>=0)BG(ctx,x,y,R,0,h,k.hz,{w:6,vul:.12});else BG(ctx,x,y,R,h,0,k.hz,{w:4,vul:.12,dash:[6,5]});
     Ln(ctx,x,y,...s,k.ink,1.7);AARDE(ctx,k,x,y,12);Dot(ctx,x,y-12,4,k.ink,null);
-    if(Math.abs(h)>5){BG(ctx,x,y,R*.42,Math.min(0,h),Math.max(0,h),k.tg,{w:2});L(...D(h/2,R*.42),'h',k.tg,{r:-h/2*d2r,d:4,s:15})}if(90-h>5){BG(ctx,x,y,R*.27,h,90,k.to,{w:2});L(...D((90+h)/2,R*.27),'z',k.to,{r:-(90+h)/2*d2r,d:4,s:15})}
-    Dot(ctx,x,y-R,5.5,k.to,k.pp,1.5);Dot(ctx,x,y+R,5.5,k.to,k.pp,1.5);Dot(ctx,x+R,y,4.5,k.tg,k.pp,1.5);Dot(ctx,...s,8,k.tm,k.pp,2);L.vrij(...s,8);L.vrij(x,y-R,5);L(...s,'ster',k.tm,{r:-h*d2r,d:12,s:13});L(x,y-R,'zenit',k.to,{r:-.6,d:9});L(x,y+R,'nadir',k.to,{r:.6,d:9});L(x+R,y,'voetpunt',k.tg,{r:h>=0?.7:-.7,d:9,s:11.5});L(x-R,y,'horizon',k.tg,{r:Math.PI+.6*(h>=0?-1:1),d:9,s:12});
+    if(Math.abs(h)>5){BG(ctx,x,y,R*.42,Math.min(0,h),Math.max(0,h),k.hz,{w:2});L(...D(h/2,R*.42),'h',k.hz,{r:-h/2*d2r,d:4,s:15})}if(90-h>5){BG(ctx,x,y,R*.27,h,90,k.ve,{w:2});L(...D((90+h)/2,R*.27),'z',k.ve,{r:-(90+h)/2*d2r,d:4,s:15})}
+    Dot(ctx,x,y-R,5.5,k.ve,k.pp,1.5);Dot(ctx,x,y+R,5.5,k.ve,k.pp,1.5);Dot(ctx,x+R,y,4.5,k.hz,k.pp,1.5);Dot(ctx,...s,8,k.st,k.pp,2);L.vrij(...s,8);L.vrij(x,y-R,5);L(...s,'ster',k.st,{r:-h*d2r,d:12,s:13});L(x,y-R,'zenit',k.ve,{r:-.6,d:9});L(x,y+R,'nadir',k.ve,{r:.6,d:9});L(x+R,y,'voetpunt',k.hz,{r:h>=0?.7:-.7,d:9,s:11.5});L(x-R,y,'horizon',k.hz,{r:Math.PI+.6*(h>=0?-1:1),d:9,s:12});
     const b=W>330?128:104;VK(ctx,8,H-46,b,38,k.pp,k.ln,1.2,7);T(ctx,'h + z = 90°',8+b/2,H-30,k.ink,{a:'center',s:12.5,w:800});T(ctx,`${nl(r1(h),1)} + ${nl(90-h,1)}`,8+b/2,H-14,k.mu,{a:'center',s:11})});
   const cC=setupCanvas($('cvt'),(ctx,W,H)=>{const k=K();ctx.clearRect(0,0,W,H);P2.title(ctx,k,W>360?'Bovenaanzicht: gezien vanuit het zenit':'Gezien vanuit het zenit',md==='ster'?'sleep de ster: azimut A':'azimut A');GC=null;if(W<220||H<200)return;
-    const x=W/2,y=H/2+8,R=Math.min(W*.31,H/2-66),D=(a,r)=>[x+r*Math.sin(a*d2r),y-r*Math.cos(a*d2r)],r=R*Math.cos(h*d2r),s=D(A,r),v=D(A,R),L=PLAK(ctx,k,[4,46,W-8,H-50]);GC={x,y,s,v};ctx.globalAlpha=.07;Dot(ctx,x,y,R,k.tg,null);ctx.globalAlpha=1;Dot(ctx,x,y,R,null,k.tg,2.5);for(let a=0;a<360;a+=10)Ln(ctx,...D(a,R),...D(a,R-(a%90?a%30?5:9:12)),k.tg,1.2);
-    Ln(ctx,x,y,...D(0,R),k.tp,1.6,[6,4]);if(A>.5)BG(ctx,x,y,R*.45,90,90-A,k.tp,{w:2.4,kop:1,vul:.1});Ln(ctx,x,y,...v,k.to,2,h<0?[5,4]:null);if(A>8)L(...D(A/2,R*.45),'A',k.tp,{r:(A/2-90)*d2r,d:5,s:16});
-    Dot(ctx,x,y,5,k.to,null);Dot(ctx,...v,5,k.tg,k.pp,1.5);Dot(ctx,...s,8,h>=0?k.tm:k.pp,k.tm,2);L.vrij(...s,8);L.vrij(...v,5);[['noord',0],['oost',90],['zuid',180],['west',270]].forEach(([n,a])=>L(...D(a,R),n,k.tg,{r:(a-90)*d2r,d:8,s:13}));L(...v,'voetpunt',k.tg,{r:(A-90)*d2r,d:9,s:11.5});L(...s,'ster',k.tm,{r:(A-90)*d2r+1.5,d:11,s:13});L(x,y,'zenit',k.to,{r:(A+90)*d2r,d:8,s:12});
-    T(ctx,'met de klok mee, 0° tot 360°',W-12,H-10,k.mu,{a:'right',s:11.5});if(h<0&&W>300)T(ctx,'ster onder de horizon',12,H-10,k.tm,{s:11.5,w:700})});
+    const x=W/2,y=H/2+8,R=Math.min(W*.31,H/2-66),D=(a,r)=>[x+r*Math.sin(a*d2r),y-r*Math.cos(a*d2r)],r=R*Math.cos(h*d2r),s=D(A,r),v=D(A,R),L=PLAK(ctx,k,[4,46,W-8,H-50]);GC={x,y,s,v};ctx.globalAlpha=.07;Dot(ctx,x,y,R,k.hz,null);ctx.globalAlpha=1;Dot(ctx,x,y,R,null,k.hz,2.5);for(let a=0;a<360;a+=10)Ln(ctx,...D(a,R),...D(a,R-(a%90?a%30?5:9:12)),k.hz,1.2);
+    Ln(ctx,x,y,...D(0,R),k.nh,1.6,[6,4]);if(A>.5)BG(ctx,x,y,R*.45,90,90-A,k.nh,{w:2.4,kop:1,vul:.1});Ln(ctx,x,y,...v,k.ve,2,h<0?[5,4]:null);if(A>8)L(...D(A/2,R*.45),'A',k.nh,{r:(A/2-90)*d2r,d:5,s:16});
+    Dot(ctx,x,y,5,k.ve,null);Dot(ctx,...v,5,k.hz,k.pp,1.5);Dot(ctx,...s,8,h>=0?k.st:k.pp,k.st,2);L.vrij(...s,8);L.vrij(...v,5);[['noord',0],['oost',90],['zuid',180],['west',270]].forEach(([n,a])=>L(...D(a,R),n,k.hz,{r:(a-90)*d2r,d:8,s:13}));L(...v,'voetpunt',k.hz,{r:(A-90)*d2r,d:9,s:11.5});L(...s,'ster',k.st,{r:(A-90)*d2r+1.5,d:11,s:13});L(x,y,'zenit',k.ve,{r:(A+90)*d2r,d:8,s:12});
+    T(ctx,'met de klok mee, 0° tot 360°',W-12,H-10,k.mu,{a:'right',s:11.5});if(h<0&&W>300)T(ctx,'ster onder de horizon',12,H-10,k.st,{s:11.5,w:700})});
   const all=()=>{const m=md==='ster';zm(md);$('h').disabled=$('A').disabled=!m;$('h').value=h;$('A').value=A;$('f').value=f;$('hv').textContent=g1(r1(h));$('Av').textContent=g1(A>=359.95?0:A);$('fv').textContent=g1(f);cA.redraw();cB.redraw();cC.redraw();
     const q=KERN.plaatselijk(f,de,t),circ=Math.abs(f+de)>90,nooit=Math.abs(f-de)>90;$('fo').innerHTML=m?`De ster staat op hoogte <b>h = ${GM(h)}</b> en azimut <b>A = ${g1(A)}</b>.${h<0?' Ze staat onder de horizon: je ziet ze niet.':''}`:`Op φ = ${g1(f)} zie je dezelfde ster op <b>h = ${GM(h)}</b> en <b>A = ${g1(A)}</b>. Haar declinatie blijft <b>δ = ${g1(r1(de))}</b>. Plaatselijke coördinaten hangen af van je plaats, universele niet.`;
     $('tb').innerHTML=[['Hoogte h',nl(r1(h),2)+'°'],['Zenitafstand z = 90° − h',nl(90-h,2)+'°'],['Azimut A',Math.abs(h)>89.95?'onbepaald':nl(A,2)+'°'],['Declinatie δ (universeel)',nl(r1(de),2)+'°'],['Uurhoek t (aanvulling)',nl(t,2)+'°'],['In de loop van een dag',circ?'gaat ze hier nooit onder':nooit?'komt ze hier nooit op':'komt ze op en gaat ze onder']].map(r=>`<tr><td>${r[0]}</td><td style="white-space:normal">${r[1]}</td></tr>`).join('');
@@ -3844,7 +3858,7 @@ html:`<div class="mod">${CSS3}${CSS3S}${FIG3('De aarde op haar baan om de zon me
 <table class="tbl" style="margin-top:14px"><tbody id="tb"></tbody></table>
 <div class="result" id="rs"></div>
 <details class="afl"><summary>Waar komen de formules vandaan?</summary><p>De zon staat δ boven de hemelequator. De hemelequator staat op de lokale meridiaan 90° − φ boven het zuidpunt. Samen geeft dat de bovenculminatie: h = 90° − φ + δ.</p><p>Een halve dag later staat de zon aan de andere kant van de hemelas, 90° − δ van de hemelnoordpool. Die staat zelf φ boven het noordpunt. De onderculminatie is dus h = φ − (90° − δ) = φ + δ − 90° (aanvulling).</p><p>Staat de zon ten noorden van het zenit (φ < δ), dan meet je vanaf het noordpunt: h = 90° + φ − δ. Overal op aarde geldt h = 90° − |φ − δ| boven en h = |φ + δ| − 90° onder.</p></details>
-<ol class="steps"><li style="--c:var(--tk-blauw)"><b>Bovenculminatie</b>aan de kant van het zenit: lokale middag</li><li style="--c:var(--tk-paars)"><b>Onderculminatie</b>aan de kant van het nadir: lokale middernacht</li><li style="--c:var(--tk-rood)"><b>Aardas</b>houdt het hele jaar dezelfde richting</li></ol>
+<ol class="steps"><li style="--c:var(--tk-blauw)"><b>Bovenculminatie</b>aan de kant van het zenit: lokale middag</li><li style="--c:var(--tk-paars)"><b>Onderculminatie</b>aan de kant van het nadir: lokale middernacht</li><li style="--c:var(--vis-as)"><b>Aardas</b>houdt het hele jaar dezelfde richting</li></ol>
 <p class="note"><b>Bediening:</b> sleep de grote aarde langs haar baan, of sleep ernaast om de figuur te draaien.<br><b>Beperkingen:</b> zon, aarde en afstanden staan niet op schaal. De overdreven ellips heeft e = 0,4, in werkelijkheid is e ≈ 1/60. De richting van de aarde en de declinatie komen altijd uit de echte baan. De declinatie geldt om 12 u UT en is op ongeveer 0,01° juist. Op 20 maart en 23 september is ze daarom niet exact 0°. De pagina's <a href="#breedte-poolster-zon">Breedte bepalen</a> en <a href="#lengte-zon">Lengte bepalen</a> gebruiken een ruwere benadering: die wijkt in de herfst tot 1° af. Straalbreking telt niet mee.<br><b>Bron:</b> syllabus GAC, H2, 2.3; 2_2_Astronomie.pptx. De formule voor de onderculminatie is een aanvulling.</p></aside></div>`,
 init(){
   const EPS=KERN.EPS,AS=[0,Math.sin(EPS*d2r),Math.cos(EPS*d2r)],MND=['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'],DM=[31,28,31,30,31,30,31,31,30,31,30,31],datum=n=>{let m=0;while(n>DM[m])n-=DM[m++];return n+' '+MND[m]};
@@ -3860,7 +3874,7 @@ init(){
   const aarde=(ctx,k,x,y,r,s,vol)=>{const {cl,ti}=g.s,P=bol(x,y,r),kijk=[Math.cos(ti)*Math.cos(cl),Math.cos(ti)*Math.sin(cl),Math.sin(ti)],re=[-Math.sin(cl),Math.cos(cl),0],op=V3.x(kijk,re);Dot(ctx,x,y,r,k.pp,null);ctx.globalAlpha=.4;Dot(ctx,x,y,r,k.aarde,null);ctx.globalAlpha=1;
     /* nachtkant: de halve rand die van de zon weg ligt, gesloten langs de zichtbare helft van de dag-nachtlijn */
     const m=V3.p(s,V3.m(kijk,-V3.d(s,kijk))),L=Math.hypot(...m);if(L<.02){if(V3.d(s,kijk)<0)nacht(ctx,V3.cirkel(re,op).map(P))}else{const d=V3.m(m,-1/L),z=V3.x(kijk,d),w=V3.n(V3.p(kijk,V3.m(s,-V3.d(kijk,s))));nacht(ctx,[...V3.cirkel(z,d,1,0,180,40).map(P),...V3.cirkel(V3.m(z,-1),w,1,0,180,40).map(P)])}
-    Dot(ctx,x,y,r,null,k.aardeR,1.3);const u=V3.n(V3.x(AS,s)),e=V3.x(u,AS),l=vol?1.45:1.5;g.path(V3.cirkel(u,e).map(P),k.tb,vol?1.5:1,null,.35);[1,-1].forEach(t=>{const a=P(V3.m(AS,t)),b=P(V3.m(AS,t*l)),q=a[2]>=0?a:[x,y];if(a[2]>=0)Ln(ctx,a[0],a[1],b[0],b[1],k.tr,vol?2.5:1.8);else{const h=Math.atan2(b[1]-y,b[0]-x),R=Math.hypot(b[0]-x,b[1]-y);if(R>r)Ln(ctx,x+r*Math.cos(h),y+r*Math.sin(h),b[0],b[1],k.tr,vol?2.5:1.8)}});
+    Dot(ctx,x,y,r,null,k.aardeR,1.3);const u=V3.n(V3.x(AS,s)),e=V3.x(u,AS),l=vol?1.45:1.5;g.path(V3.cirkel(u,e).map(P),k.tb,vol?1.5:1,null,.35);[1,-1].forEach(t=>{const a=P(V3.m(AS,t)),b=P(V3.m(AS,t*l)),q=a[2]>=0?a:[x,y];if(a[2]>=0)Ln(ctx,a[0],a[1],b[0],b[1],k.as,vol?2.5:1.8);else{const h=Math.atan2(b[1]-y,b[0]-x),R=Math.hypot(b[0]-x,b[1]-y);if(R>r)Ln(ctx,x+r*Math.cos(h),y+r*Math.sin(h),b[0],b[1],k.as,vol?2.5:1.8)}});
     return {P,u,e}};
   const cA=setupCanvas(cv,(ctx,W,H)=>{const k=K(),o=st(),sm=W<560;ctx.clearRect(0,0,W,H);G=null;P2.title(ctx,k,'De aarde op haar baan om de zon',(over?'ellips sterk overdreven, echt e ≈ 1/60':'ware vorm van de ellips')+(sm?'':' · sleep de aarde of kies een datum'));if(W<250||H<260)return;
     og.ext=1.45+.95*Math.sin(g.v.t*d2r)**2;g.begin(ctx,k,[0,0,W,H-(sm?30:22)]);const e=E(),pr=KERN.PERIHELIUM*d2r,c=[-e*Math.cos(pr),-e*Math.sin(pr),0],Q=v=>g.P(v[0]-c[0],v[1]-c[1],v[2]),rp=(L)=>{const r=(1-e*e)/(1+e*Math.cos(L*d2r-pr));return [r*Math.cos(L*d2r),r*Math.sin(L*d2r),0]},z=Q([0,0,0]),L=PLAK(ctx,k,[6,48,W-12,H-(sm?84:76)]),zs=g.s.gr/260,R=Math.max(26,Math.min(54,W*.06))*g.v.z**.5,rk=Math.max(9,R*.32),rz=Math.max(16,34*Math.min(1.2,zs*1.15));
@@ -3870,7 +3884,7 @@ init(){
     const D=[[79,'20 maart'],[172,'21 juni'],[266,'23 september'],[355,'21 december']].map(([n,t])=>({n,t,v:plek(n,e)})).map(d=>({...d,q:Q(d.v)})),dicht=d=>Math.hypot(d.q[0]-p[0],d.q[1]-p[1])<R+rk+4,diep=v=>(v[0]-c[0])*Math.cos(g.s.cl)+(v[1]-c[1])*Math.sin(g.s.cl);let r=null;
     const zon=()=>{ctx.globalAlpha=.25;Dot(ctx,z[0],z[1],rz*1.35,'gold',null);ctx.globalAlpha=1;ZON(ctx,k,z[0],z[1],rz);T(ctx,'zon',z[0],z[1]+5,'black',{a:'center',s:13,w:800})};
     const groot=()=>{const h=Math.hypot(p[0]-z[0],p[1]-z[1]);if(h>rz+R+12){const ux=(p[0]-z[0])/h,uy=(p[1]-z[1])/h;PIJL(ctx,z[0]+ux*rz,z[1]+uy*rz,p[0]-ux*(R+5),p[1]-uy*(R+5),k.to,2,10,[7,5])}
-      r=aarde(ctx,k,p[0],p[1],R,s,1);const cf=Math.cos(f*d2r),sf=Math.sin(f*d2r),pt=h=>V3.p(V3.m(AS,sf),V3.p(V3.m(r.e,cf*Math.cos(h*d2r)),V3.m(V3.x(AS,r.e),cf*Math.sin(h*d2r)))),pa=[];for(let h=0;h<=360;h+=5)pa.push(r.P(pt(h)));g.path(pa,k.tg,2.3,null,.5);r.b=r.P(pt(0));r.o=r.P(pt(180));r.n=r.P(pt(o.H));
+      r=aarde(ctx,k,p[0],p[1],R,s,1);const cf=Math.cos(f*d2r),sf=Math.sin(f*d2r),pt=h=>V3.p(V3.m(AS,sf),V3.p(V3.m(r.e,cf*Math.cos(h*d2r)),V3.m(V3.x(AS,r.e),cf*Math.sin(h*d2r)))),pa=[];for(let h=0;h<=360;h+=5)pa.push(r.P(pt(h)));g.path(pa,k.fi,2.3,null,.5);r.b=r.P(pt(0));r.o=r.P(pt(180));r.n=r.P(pt(o.H));
       [[r.o,k.tp],[r.b,k.tb]].forEach(([q,c])=>Dot(ctx,q[0],q[1],6.5,q[2]>=0?c:k.pp,c,2));if(Math.abs(T_-12)>.1&&Math.abs(T_-12)<11.9)Dot(ctx,r.n[0],r.n[1],4.5,r.n[2]>=0?k.ink:k.pp,k.ink,1.6)};
     [{d:0,f:zon},{d:diep(p3),f:groot},...D.filter(d=>!dicht(d)).map(d=>({d:diep(d.v),f:()=>aarde(ctx,k,d.q[0],d.q[1],rk,V3.n(V3.m(d.v,-1)))}))].sort((a,b)=>a.d-b.d).forEach(q=>q.f());
     L.vrij(z[0],z[1],rz);L.vrij(p[0],p[1],R*.8);D.forEach(d=>{if(!dicht(d))L.vrij(d.q[0],d.q[1],rk)});
@@ -3883,19 +3897,19 @@ init(){
   const cB=setupCanvas($('cvz'),(ctx,W,H)=>{const k=K(),o=st(),de=o.de;ctx.clearRect(0,0,W,H);P2.title(ctx,k,'Zonlicht op de aarde, van opzij',W>300?`${datum(N)}, waarnemer op φ = ${GM(f)}`:datum(N));if(W<230||H<210)return;
     const x=W*.54,y=H/2+12,R=Math.min(W*.2,H/2-74),D=(a,r)=>[x-r*Math.cos(a*d2r),y-r*Math.sin(a*d2r)],L=PLAK(ctx,k,[4,46,W-8,H-72]);
     [-1.15,-.58,0,.58,1.15].forEach(q=>PIJL(ctx,12,y+q*R,Math.min(58,x-R-52),y+q*R,k.to,1.6,8));T(ctx,'zonlicht',12,y-1.15*R-9,k.to,{s:12,w:700});Dot(ctx,x,y,R,k.pp,null);ctx.globalAlpha=.4;Dot(ctx,x,y,R,k.aarde,null);ctx.globalAlpha=1;nacht(ctx,Array.from({length:41},(_,i)=>D(90+i*4.5,R)));Dot(ctx,x,y,R,null,k.aardeR,1.4);
-    const pl=90-de;Ln(ctx,...D(pl,R*1.38),...D(pl+180,R*1.25),k.tr,2.3);Ln(ctx,...D(-de,R),...D(180-de,R),k.tb,2);
-    const ab=f-de,ao=180-f-de,pt=(a,h,c)=>{const p=D(a,R),q=[Math.sin(a*d2r),-Math.cos(a*d2r)],n=R*.7,zw=D(a,R+40);Ln(ctx,x,y,...p,k.mu,1,[4,3]);Ln(ctx,p[0]-q[0]*n,p[1]-q[1]*n,p[0]+q[0]*n,p[1]+q[1]*n,k.tg,2.4);PIJL(ctx,...p,...zw,k.to,2,9);PIJL(ctx,p[0],p[1],p[0]-R*.72,p[1],k.to,2,8,h<0?[4,3]:null);
+    const pl=90-de;Ln(ctx,...D(pl,R*1.38),...D(pl+180,R*1.25),k.as,2.3);Ln(ctx,...D(-de,R),...D(180-de,R),k.tb,2);
+    const ab=f-de,ao=180-f-de,pt=(a,h,c)=>{const p=D(a,R),q=[Math.sin(a*d2r),-Math.cos(a*d2r)],n=R*.7,zw=D(a,R+40);Ln(ctx,x,y,...p,k.mu,1,[4,3]);Ln(ctx,p[0]-q[0]*n,p[1]-q[1]*n,p[0]+q[0]*n,p[1]+q[1]*n,k.hz,2.4);PIJL(ctx,...p,...zw,k.to,2,9);PIJL(ctx,p[0],p[1],p[0]-R*.72,p[1],k.to,2,8,h<0?[4,3]:null);
       /* hoek h tussen de richting van de zon en de horizon */const zen=[-Math.cos(a*d2r),-Math.sin(a*d2r)],d=-zen[0];let t=[-1+d*zen[0],d*zen[1]];const l=Math.hypot(...t);if(l>.02&&Math.abs(h)>3){const A=180,B=mod(Math.atan2(-t[1]/l,t[0]/l)/d2r,360),v=B-A;BG(ctx,p[0],p[1],R*.48,A,A+(v>180?v-360:v),c,{w:2.4});const m=A+v/2;L(p[0]+R*.48*Math.cos(m*d2r),p[1]-R*.48*Math.sin(m*d2r),'h',c,{r:-m*d2r,d:3,s:14})}return [p,zw,a]};
-    const b=pt(ab,o.hb,k.tb),n=pt(ao,o.ho,k.tp);Dot(ctx,...b[0],6,k.tb,k.pp,1.5);Dot(ctx,...n[0],6,k.tp,k.pp,1.5);L.vrij(...b[0],6);L.vrij(...n[0],6);const ri=a=>Math.atan2(-Math.sin(a*d2r),-Math.cos(a*d2r));[b,n].forEach(q=>L(...q[1],'zenit',k.to,{r:ri(q[2]),d:4,s:11.5}));L(...D(pl,R*1.38),'aardas',k.tr,{r:ri(pl),d:4,s:12});
+    const b=pt(ab,o.hb,k.tb),n=pt(ao,o.ho,k.tp);Dot(ctx,...b[0],6,k.tb,k.pp,1.5);Dot(ctx,...n[0],6,k.tp,k.pp,1.5);L.vrij(...b[0],6);L.vrij(...n[0],6);const ri=a=>Math.atan2(-Math.sin(a*d2r),-Math.cos(a*d2r));[b,n].forEach(q=>L(...q[1],'zenit',k.to,{r:ri(q[2]),d:4,s:11.5}));L(...D(pl,R*1.38),'aardas',k.as,{r:ri(pl),d:4,s:12});
     L(...n[0],'middernacht',k.tp,{r:ri(n[2])+Math.PI-.5,d:12,s:12});L(...b[0],'middag',k.tb,{r:ri(b[2])+Math.PI+.35,d:12,s:12});L(...D(180-de,R),'evenaar',k.tb,{r:0,d:6,s:11.5});
     T(ctx,`δ = ${GM(de)}: ${Math.abs(de)<.5?'de aardas helt niet naar de zon of ervan weg':de>0?'de noordpool helt naar de zon':'de noordpool helt weg van de zon'}`,14,H-12,k.mu,{s:W>370?12:10.5})});
   const cC=setupCanvas($('cvt'),(ctx,W,H)=>{const k=K(),o=st();ctx.clearRect(0,0,W,H);P2.title(ctx,k,Math.abs(f-50.85)<.01?'Dezelfde dag aan de hemel van Brussel':'Dezelfde dag aan de hemel','lokale meridiaan, gezien vanuit het westen');if(W<230||H<210)return;
-    const x=W/2,y=(H-24)/2+22,R=Math.min(W*.27,(H-24)/2-48),D=(a,r=R)=>[x+r*Math.cos(a*d2r),y-r*Math.sin(a*d2r)],L=PLAK(ctx,k,[4,46,W-8,H-72]);ctx.globalAlpha=.08;ctx.beginPath();ctx.arc(x,y,R,0,Math.PI);ctx.fillStyle=k.ink;ctx.fill();ctx.globalAlpha=1;Dot(ctx,x,y,R,null,k.tp,2);
+    const x=W/2,y=(H-24)/2+22,R=Math.min(W*.27,(H-24)/2-48),D=(a,r=R)=>[x+r*Math.cos(a*d2r),y-r*Math.sin(a*d2r)],L=PLAK(ctx,k,[4,46,W-8,H-72]);ctx.globalAlpha=.08;ctx.beginPath();ctx.arc(x,y,R,0,Math.PI);ctx.fillStyle=k.ink;ctx.fill();ctx.globalAlpha=1;Dot(ctx,x,y,R,null,k.la,2);
     const wa=90-f+o.de,wo=270-f-o.de,b=D(wa),n=D(wo),c=(1+Math.cos(o.H*d2r))/2,z=[n[0]+(b[0]-n[0])*c,n[1]+(b[1]-n[1])*c];
-    Ln(ctx,x-R-14,y,x+R+14,y,k.tg,2.4);Ln(ctx,x,y-R-8,x,y+R+6,k.to,1.8);Ln(ctx,...D(180-f,R+13),...D(-f,R+8),k.tr,1.8);Ln(ctx,...b,...n,k.to,2.6);Ln(ctx,x,y,...b,k.tb,1.4);Ln(ctx,x,y,...n,k.tp,1.4);
+    Ln(ctx,x-R-14,y,x+R+14,y,k.hz,2.4);Ln(ctx,x,y-R-8,x,y+R+6,k.to,1.8);Ln(ctx,...D(180-f,R+13),...D(-f,R+8),k.as,1.8);Ln(ctx,...b,...n,k.to,2.6);Ln(ctx,x,y,...b,k.tb,1.4);Ln(ctx,x,y,...n,k.tp,1.4);
     const zui=wa<=90,nz=mod(wo,360),nrd=Math.abs(nz-180)<=90;if(Math.abs(o.hb)>3){BG(ctx,x,y,R*.42,zui?0:180,wa,k.tb,{w:2.5});L(...D((wa+(zui?0:180))/2,R*.42),'h',k.tb,{r:-(wa+(zui?0:180))/2*d2r,d:4,s:15})}if(Math.abs(o.ho)>3){const v=nrd?180:nz>270?360:0;BG(ctx,x,y,R*.55,v,nz,k.tp,{w:2.5})}
-    ZON(ctx,k,...b,8,k.tb);ZON(ctx,k,...n,8,k.tp);if(Math.abs(T_-12)>.1&&Math.abs(T_-12)<11.9)ZON(ctx,k,...z,6.5,k.ink);AARDE(ctx,k,x,y,10);Dot(ctx,x,y-10,4,k.ink,null);Dot(ctx,...D(180-f),4.5,k.tr,null);Dot(ctx,...D(90),4.5,k.to,null);
-    [b,n].forEach(q=>L.vrij(...q,9));L(...b,'boven: '+nl(o.hb,1)+'°',k.tb,{r:-wa*d2r,d:13,s:13});L(...n,'onder: '+nl(o.ho,1)+'°',k.tp,{r:-wo*d2r,d:13,s:13});L(x,y-R,'zenit',k.to,{r:-Math.PI/2,d:8});L(...D(180-f),'pool',k.tr,{r:(f-180)*d2r,d:11,s:12});L(x-R-14,y,'noord',k.tg,{r:Math.PI,d:4,s:12});L(x+R+14,y,'zuid',k.tg,{r:0,d:4,s:12});
+    ZON(ctx,k,...b,8,k.tb);ZON(ctx,k,...n,8,k.tp);if(Math.abs(T_-12)>.1&&Math.abs(T_-12)<11.9)ZON(ctx,k,...z,6.5,k.ink);AARDE(ctx,k,x,y,10);Dot(ctx,x,y-10,4,k.ink,null);Dot(ctx,...D(180-f),4.5,k.as,null);Dot(ctx,...D(90),4.5,k.to,null);
+    [b,n].forEach(q=>L.vrij(...q,9));L(...b,'boven: '+nl(o.hb,1)+'°',k.tb,{r:-wa*d2r,d:13,s:13});L(...n,'onder: '+nl(o.ho,1)+'°',k.tp,{r:-wo*d2r,d:13,s:13});L(x,y-R,'zenit',k.to,{r:-Math.PI/2,d:8});L(...D(180-f),'pool',k.as,{r:(f-180)*d2r,d:11,s:12});L(x-R-14,y,'noord',k.hz,{r:Math.PI,d:4,s:12});L(x+R+14,y,'zuid',k.hz,{r:0,d:4,s:12});
     const m=o.ho>.05?'de zon gaat niet onder':o.hb<-.05?'de zon komt niet op':'dagbaan van de zon ⊥ hemelas';T(ctx,m,14,H-12,o.ho>.05||o.hb<-.05?k.rd:k.to,{s:12,w:700})});
   const all=()=>{const o=st();zd(String(N));zw(wat);ze(over?'over':'echt');$('n').value=N;$('f').value=f;$('t').value=T_;$('nv').textContent=datum(N).replace(/ (\S{3})\S*/,' $1').replace('maa','mrt');$('fv').textContent=GM(f);$('tv').textContent=`${Math.floor(T_+1e-6)} u ${String(Math.round((T_%1)*60)%60).padStart(2,'0')}`;cA.redraw();cB.redraw();cC.redraw();
     const F=v=>v<0?`(${GM(v)})`:GM(v);$('fo').innerHTML=`Bovenculminatie: h = ${f>=o.de?`90° − φ + δ = 90° − ${F(f)} + ${F(o.de)}`:`90° + φ − δ = 90° + ${F(f)} − ${F(o.de)}`} = <b>${GM(o.hb)}</b><br>Onderculminatie: h = ${f+o.de>=0?`φ + δ − 90°`:`−φ − δ − 90°`} = <b>${GM(o.ho)}</b>${o.ho>.05?'<br><b>De zon gaat niet onder.</b> Ook om middernacht staat ze boven de horizon.':o.hb<-.05?'<br><b>De zon komt niet op.</b> Ook op de middag blijft ze onder de horizon.':''}`;
@@ -4005,8 +4019,8 @@ ${LAYN([['ho','hoeken β',1],['or','orthodroom',0]])}
 <div class="scroll"><table class="tbl" style="margin-top:14px"><thead><tr id="th"></tr></thead><tbody id="tc"></tbody></table></div>
 <div class="result" id="rs"></div>
 <details class="afl"><summary>Waarom is de loxodroom recht op Mercator?</summary><p>Mercator is hoekgetrouw: elke hoek β op de bol is op de kaart ook β. De meridianen zijn er bovendien evenwijdige rechten. Een lijn die evenwijdige rechten overal onder dezelfde hoek snijdt, kan alleen een rechte zijn.</p><p>De stereografische kaart is ook hoekgetrouw, maar daar komen de meridianen samen in de pool. De loxodroom blijft ze onder β snijden en wordt dus een spiraal.</p><p>Formules: y = R · ln tan(45° + φ/2), tan β = Δλ / Δ(y/R) met het juiste kwadrant, en afstand = R · Δφ / cos β.</p><p>Vertrekazimut van de orthodroom: tan A = sin Δλ · cos φ₂ / (cos φ₁ · sin φ₂ − sin φ₁ · cos φ₂ · cos Δλ).</p></details>
-<ol class="steps"><li style="--c:var(--tk-magenta)"><b>Loxodroom</b>vaste koers, op de bol een spiraal naar de pool</li><li style="--c:var(--tk-blauw)"><b>Orthodroom</b>kortste weg, de koers verandert</li><li style="--c:var(--tk-oranje)"><b>Hoek β</b>vanaf het noorden, met de klok mee</li></ol>
-<p class="note"><b>Bediening:</b> sleep op de bol het vertrekpunt of de oranje greep van de koers. Sleep ernaast om de bol te draaien. In de modus "van – naar" kies je twee steden.<br><b>Beperkingen:</b> de aarde is hier een bol met R = 6 371 km. Een spiraal tekenen we over hoogstens drie omwentelingen. De polaire kaarten tonen de pool waar de loxodroom naartoe gaat. In de praktijk volg je de orthodroom met tussenpunten en pas je telkens de koers aan.<br><b>Bron:</b> syllabus GAC, H3 en H4; 4_2_Boldriehoeksmeetkunde.pptx.</p></aside></div>`,
+<ol class="steps"><li style="--c:var(--vis-loxodroom)"><b>Loxodroom</b>vaste koers, op de bol een spiraal naar de pool</li><li style="--c:var(--vis-grootcirkel)"><b>Orthodroom</b>kortste weg, de koers verandert</li><li style="--c:var(--vis-noordhoek)"><b>Hoek β</b>vanaf het noorden, met de klok mee</li></ol>
+<p class="note"><b>Bediening:</b> sleep op de bol het vertrekpunt of de paarse greep van de koers. Sleep ernaast om de bol te draaien. In de modus "van – naar" kies je twee steden.<br><b>Beperkingen:</b> de aarde is hier een bol met R = 6 371 km. Een spiraal tekenen we over hoogstens drie omwentelingen. De polaire kaarten tonen de pool waar de loxodroom naartoe gaat. In de praktijk volg je de orthodroom met tussenpunten en pas je telkens de koers aan.<br><b>Bron:</b> syllabus GAC, H3 en H4; 4_2_Boldriehoeksmeetkunde.pptx.</p></aside></div>`,
 init(){
   const {iso,isoInv,mod}=KERN,NP={mercator:'Mercator',platecarree:'Plate Carrée',lambertcilinder:'Lambert-cilinder',centraalcilinder:'Centrale cilinder',stereografisch:'Stereografisch (polair)',gnomisch:'Gnomisch (polair)'},CONF=['mercator','stereografisch'],pool=p=>p==='stereografisch'||p==='gnomisch';
   let md='koers',f0=0,l0=-100,be=60,pr='platecarree',G=null;const cv=$('cv3'),bolp=(f,l)=>{f*=d2r;l*=d2r;return [Math.cos(f)*Math.cos(l),Math.cos(f)*Math.sin(l),Math.sin(f)]},gl=v=>[Math.asin(Math.max(-1,Math.min(1,v[2])))/d2r,Math.atan2(v[1],v[0])/d2r],BR=v=>nl(Math.abs(v),0)+'° '+(v<0?'Z':'N'),LE=v=>nl(Math.abs(v),0)+'° '+(v<0?'W':'O'),W0=w=>w>359.95?0:w;
@@ -4026,26 +4040,26 @@ init(){
   const g=G3(cv,{l:-28,t:26,ext:2.35,wf:.38,dy:.01,hit:1.25,zin:'zin',zut:'zut',cen:'cen',hog:'hog',lag:'lag'});
   const cA=setupCanvas(cv,(ctx,W,H)=>{const k=K(),o=st(),sm=W<560;ctx.clearRect(0,0,W,H);P2.title(ctx,k,'Loxodroom op de bol',md==='koers'?`vaste koers β = ${nl(o.k,0)}°`+(sm?'':' · sleep het vertrekpunt of de koers'):`${STEDEN[+$('pa').value][0]} – ${STEDEN[+$('pb').value][0]}: vaste koers β = ${nl(o.k,1)}°`);G=null;if(W<240||H<240)return;
     g.begin(ctx,k,[0,0,W,H]);g.sphere();const L=PLAK(ctx,k,[6,48,W-12,H-54]),{gx,gy,gr}=g.s,pad=(q,c,w,b)=>g.path(q.map(p=>g.S(p[0],p[1])),c,w,null,b);
-    for(let l=-180;l<180;l+=30)pad(Array.from({length:61},(_,i)=>[-90+3*i,l]),k.tg,1.1,.2);
-    if(on('or'))pad(o.or,k.tb,2.6,.35);pad(o.lx,k.tm,3.6,.4);
+    for(let l=-180;l<180;l+=30)pad(Array.from({length:61},(_,i)=>[-90+3*i,l]),k.la,1.1,.2);
+    if(on('or'))pad(o.or,k.gc,2.6,.35);pad(o.lx,k.lx,3.6,.4);
     const p0=bolp(...o.a),v=g.S(...o.a),dr=raak(o.a[0],o.a[1],o.k),h=g.P(...V3.p(p0,V3.m(dr,.34)));h[2]=v[2];G={v,h};L.vrij(v[0],v[1],9);
-    const np=g.S(90,0),hoek=(f,l,nm)=>{const p=bolp(f,l),z=g.P(...p);if(z[2]<0)return;const n=Math.max(8,Math.ceil(o.k/6)),R=.13,bg=Array.from({length:n+1},(_,i)=>g.P(...V3.p(p,V3.m(raak(f,l,o.k*i/n),R))));ctx.beginPath();ctx.moveTo(z[0],z[1]);bg.forEach(q=>ctx.lineTo(q[0],q[1]));ctx.closePath();ctx.globalAlpha=.28;ctx.fillStyle=k.to;ctx.fill();ctx.globalAlpha=1;g.path(bg,k.to,2,null,2);Dot(ctx,z[0],z[1],3.5,k.tm,null);if(nm){const m=g.P(...V3.p(p,V3.m(raak(f,l,o.k/2),R*1.25)));L(m[0],m[1],'β',k.to,{r:Math.atan2(m[1]-z[1],m[0]-z[0]),d:2,s:14})}};
+    const np=g.S(90,0),hoek=(f,l,nm)=>{const p=bolp(f,l),z=g.P(...p);if(z[2]<0)return;const n=Math.max(8,Math.ceil(o.k/6)),R=.13,bg=Array.from({length:n+1},(_,i)=>g.P(...V3.p(p,V3.m(raak(f,l,o.k*i/n),R))));ctx.beginPath();ctx.moveTo(z[0],z[1]);bg.forEach(q=>ctx.lineTo(q[0],q[1]));ctx.closePath();ctx.globalAlpha=.28;ctx.fillStyle=k.nh;ctx.fill();ctx.globalAlpha=1;g.path(bg,k.nh,2,null,2);Dot(ctx,z[0],z[1],3.5,k.lx,null);if(nm){const m=g.P(...V3.p(p,V3.m(raak(f,l,o.k/2),R*1.25)));L(m[0],m[1],'β',k.nh,{r:Math.atan2(m[1]-z[1],m[0]-z[0]),d:2,s:14})}};
     if(on('ho')){let vo=md==='koers'?v:null;o.kr.forEach(([f,l])=>{const z=g.S(f,l);if(z[2]<0)return;if(vo&&Math.hypot(z[0]-vo[0],z[1]-vo[1])<40)return;const zicht=(1-Math.hypot(z[0]-gx,z[1]-gy)/gr);if(zicht<.015)return;vo=z;hoek(f,l,1)})}
-    if(md==='koers'&&v[2]>=0){PIJL(ctx,v[0],v[1],h[0],h[1],k.to,2.4,10);Dot(ctx,h[0],h[1],6.5,k.to,k.pp,2);L.vrij(h[0],h[1],7)}
+    if(md==='koers'&&v[2]>=0){PIJL(ctx,v[0],v[1],h[0],h[1],k.nh,2.4,10);Dot(ctx,h[0],h[1],6.5,k.nh,k.pp,2);L.vrij(h[0],h[1],7)}
     if(v[2]>=0){Dot(ctx,v[0],v[1],8,k.tb,k.pp,2);L(v[0],v[1],md==='koers'?'vertrek':STEDEN[+$('pa').value][0],k.tb,{r:Math.atan2(v[1]-gy,v[0]-gx),d:12,s:13})}if(o.b){const b=g.S(...o.b);if(b[2]>=0){Dot(ctx,b[0],b[1],7,k.tb,k.pp,2);L(b[0],b[1],STEDEN[+$('pb').value][0],k.tb,{r:Math.atan2(b[1]-gy,b[0]-gx),d:11,s:13})}}
-    {let q=null;for(let l=0;l<360;l+=4){const p=g.S(0,l);if(p[2]>=0&&(!q||p[0]>q[0]))q=p}if(q&&!sm)L(q[0],q[1],'evenaar',k.mu,{r:.3,d:8,s:12,w:700})}
-    g.end();if(W>800){const x=W-248;['Een loxodroom snijdt alle','meridianen onder dezelfde hoek β.'].forEach((t,i)=>T(ctx,t,x,74+i*17,k.ink,{s:12,w:800,g:null}));[o.mer?'Koers 0° of 180°: een meridiaan.':o.par?'Koers 90° of 270°: een parallel.':'Op de bol: een spiraal naar de pool.'].forEach((t,i)=>T(ctx,t,x,116+i*16,k.mu,{s:11.5}));[['loxodroom: vaste koers',k.tm,3.6],['meridianen om de 30°',k.tg,1.6],...(on('or')?[['orthodroom: kortste weg',k.tb,2.6]]:[])].forEach(([t,c,w],i)=>{const y=H-66+i*19;Ln(ctx,x,y,x+24,y,c,w);T(ctx,t,x+32,y+4,k.ink,{s:12})})}});
+    {let q=null;for(let l=0;l<360;l+=4){const p=g.S(0,l);if(p[2]>=0&&(!q||p[0]>q[0]))q=p}if(q&&!sm)L(q[0],q[1],'evenaar',k.ev,{r:.3,d:8,s:12,w:700})}
+    g.end();if(W>800){const x=W-248;['Een loxodroom snijdt alle','meridianen onder dezelfde hoek β.'].forEach((t,i)=>T(ctx,t,x,74+i*17,k.ink,{s:12,w:800,g:null}));[o.mer?'Koers 0° of 180°: een meridiaan.':o.par?'Koers 90° of 270°: een parallel.':'Op de bol: een spiraal naar de pool.'].forEach((t,i)=>T(ctx,t,x,116+i*16,k.mu,{s:11.5}));[['loxodroom: vaste koers',k.lx,3.6],['meridianen om de 30°',k.la,1.6],...(on('or')?[['orthodroom: kortste weg',k.gc,2.6]]:[])].forEach(([t,c,w],i)=>{const y=H-66+i*19;Ln(ctx,x,y,x+24,y,c,w);T(ctx,t,x+32,y+4,k.ink,{s:12})})}});
   g.redraw=cA.redraw;
   /* venster met alles wat getekend moet worden; de schaal is in x en y gelijk, anders kloppen de hoeken niet */
   const kaart=(ctx,k,p,o,B)=>{const [x0,y0,w,h]=B,po=pool(p),F=KERN.PROJECTIES[p],zd=po&&o.zuid,xy=po?(f,l)=>{const q=F(zd?-f:f,l-o.a[1]);return zd?[q[0],-q[1]]:q}:(f,l)=>F(f,l-lc);let lc=0,X,Y,binnen,s,buiten=false;
     if(po){const u=zd?-1:1,mn=Math.min(o.a[0]*u,o.b?o.b[0]*u:90),e=p==='gnomisch'?Math.max(22,Math.min(50,mn-6)):Math.max(-40,Math.min(50,mn-6)),r=Math.abs(F(e,0)[1]);buiten=mn<e;s=Math.min(w,h)/2/r;X=q=>x0+w/2+q*s;Y=q=>y0+h/2-q*s;binnen=f=>f*u>=e;ctx.save();ctx.beginPath();ctx.arc(X(0),Y(0),r*s,0,7);ctx.fillStyle=k.p2;ctx.fill();ctx.strokeStyle=k.ln;ctx.stroke();ctx.clip();
-      const Q=(f,l)=>{const q=xy(f,l);return [X(q[0]),Y(q[1])]};for(let f=0;f<90;f+=15)if(f>e-1){Dot(ctx,X(0),Y(0),Math.abs(F(f,0)[1])*s,null,f?k.ln:k.mu,f?1:1.6)}for(let l=-180;l<180;l+=30)Ln(ctx,...Q(89.99*u,l),...Q(e*u,l),k.tg,1)}
+      const Q=(f,l)=>{const q=xy(f,l);return [X(q[0]),Y(q[1])]};for(let f=0;f<90;f+=15)if(f>e-1){Dot(ctx,X(0),Y(0),Math.abs(F(f,0)[1])*s,null,f?k.ln:k.ev,f?1:1.6)}for(let l=-180;l<180;l+=30)Ln(ctx,...Q(89.99*u,l),...Q(e*u,l),k.la,1)}
     else{const li=[...o.lx.filter(q=>Math.abs(q[0])<=77),...(on('or')&&o.b?o.or:[])],ls=li.map(q=>q[1]),fs=li.map(q=>q[0]);let a=Math.min(...ls,o.a[1]),b=Math.max(...ls,o.a[1]),c=Math.min(...fs,o.a[0]),d=Math.max(...fs,o.a[0]);if(b-a>330){if(o.lx[600][1]>o.a[1])b=a+330;else a=b-330}if(md==='koers'&&o.par){c-=25;d+=25}const mg=o.b?10:14;a-=mg;b+=mg;if(b-a<90){const m=(a+b)/2;a=m-45;b=m+45}c=Math.max(-79,c-8);d=Math.min(79,d+(o.b?8:2));lc=(a+b)/2;
       const yy=f=>F(f,0)[1],yl=(b-a)*d2r;s=Math.min(w/yl,h/(yy(d)-yy(c)));const mx=w/2/s,my=h/2/s,ym=(yy(c)+yy(d))/2,yo=Math.max(yy(-80),ym-my),yb=Math.min(yy(80),ym+my),hh=(yb-yo)*s,yt=y0+(h-hh)/2;X=q=>x0+w/2+q*s;Y=q=>yt+(yb-q)*s;binnen=f=>yy(f)>=yo-1e-9&&yy(f)<=yb+1e-9;ctx.save();ctx.beginPath();ctx.rect(x0,yt,w,hh);ctx.fillStyle=k.p2;ctx.fill();ctx.strokeStyle=k.ln;ctx.stroke();ctx.clip();
-      for(let f=-75;f<=75;f+=15)Ln(ctx,x0,Y(yy(f)),x0+w,Y(yy(f)),f?k.ln:k.mu,f?1:1.7);for(let l=Math.ceil((lc-mx/d2r)/30)*30;l<=lc+mx/d2r;l+=30)Ln(ctx,X((l-lc)*d2r),yt,X((l-lc)*d2r),yt+hh,k.tg,1.1)}
+      for(let f=-75;f<=75;f+=15)Ln(ctx,x0,Y(yy(f)),x0+w,Y(yy(f)),f?k.ln:k.ev,f?1:1.7);for(let l=Math.ceil((lc-mx/d2r)/30)*30;l<=lc+mx/d2r;l+=30)Ln(ctx,X((l-lc)*d2r),yt,X((l-lc)*d2r),yt+hh,k.la,1.1)}
     const Q=(f,l)=>{const q=xy(f,l);return [X(q[0]),Y(q[1])]},lijn=(q,c,w_)=>{ctx.beginPath();let aan=false;q.forEach(([f,l])=>{if(po&&f*(zd?-1:1)<-60){aan=false;return}if(!po&&Math.abs(f)>89.9){aan=false;return}if(p==='gnomisch'&&f*(zd?-1:1)<3){aan=false;return}const z=Q(f,l);aan?ctx.lineTo(...z):ctx.moveTo(...z);aan=true});ctx.strokeStyle=c;ctx.lineWidth=w_;ctx.stroke()};
-    if(on('or'))lijn(o.or,k.tb,2.2);lijn(o.lx,k.tm,3.2);const LB=PLAK(ctx,k,[x0+1,y0+1,w-2,h-2]);
-    if(on('ho')){let vo=null;o.kr.forEach(([f,l])=>{if(!binnen(f)||Math.abs(f)>80)return;const z=Q(f,l);if(z[0]<x0+4||z[0]>x0+w-4||vo&&Math.hypot(z[0]-vo[0],z[1]-vo[1])<32)return;vo=z;const n=Q(f+.01,l),r=17,hk=W0(KERN.hoekOpKaart(xy,f,l,o.k)),t=Math.atan2(n[1]-z[1],n[0]-z[0]);ctx.beginPath();ctx.moveTo(...z);ctx.arc(z[0],z[1],r,t,t+hk*d2r);ctx.closePath();ctx.globalAlpha=.28;ctx.fillStyle=k.to;ctx.fill();ctx.globalAlpha=1;ctx.beginPath();ctx.arc(z[0],z[1],r,t,t+hk*d2r);ctx.strokeStyle=k.to;ctx.lineWidth=1.7;ctx.stroke();Dot(ctx,...z,3,k.tm,null);LB.vrij(z[0],z[1],4);LB(z[0],z[1],nl(hk,0)+'°',k.to,{r:t+(hk>200?hk/2:hk+45)*d2r,d:7,s:11})})}
+    if(on('or'))lijn(o.or,k.gc,2.2);lijn(o.lx,k.lx,3.2);const LB=PLAK(ctx,k,[x0+1,y0+1,w-2,h-2]);
+    if(on('ho')){let vo=null;o.kr.forEach(([f,l])=>{if(!binnen(f)||Math.abs(f)>80)return;const z=Q(f,l);if(z[0]<x0+4||z[0]>x0+w-4||vo&&Math.hypot(z[0]-vo[0],z[1]-vo[1])<32)return;vo=z;const n=Q(f+.01,l),r=17,hk=W0(KERN.hoekOpKaart(xy,f,l,o.k)),t=Math.atan2(n[1]-z[1],n[0]-z[0]);ctx.beginPath();ctx.moveTo(...z);ctx.arc(z[0],z[1],r,t,t+hk*d2r);ctx.closePath();ctx.globalAlpha=.28;ctx.fillStyle=k.nh;ctx.fill();ctx.globalAlpha=1;ctx.beginPath();ctx.arc(z[0],z[1],r,t,t+hk*d2r);ctx.strokeStyle=k.nh;ctx.lineWidth=1.7;ctx.stroke();Dot(ctx,...z,3,k.lx,null);LB.vrij(z[0],z[1],4);LB(z[0],z[1],nl(hk,0)+'°',k.nh,{r:t+(hk>200?hk/2:hk+45)*d2r,d:7,s:11})})}
     const v=Q(...o.a);if(!po||!buiten){Dot(ctx,...v,6.5,k.tb,k.pp,1.6)}if(o.b)Dot(ctx,...Q(o.b[0],o.lx[600][1]),6,k.tb,k.pp,1.6);ctx.restore();return buiten};
   const cB=setupCanvas($('cvz'),(ctx,W,H)=>{const k=K(),o=st();ctx.clearRect(0,0,W,H);P2.title(ctx,k,'Mercator',`elke gemeten hoek blijft ${nl(W0(o.k),0)}°`);if(W<220||H<200)return;kaart(ctx,k,'mercator',o,[10,52,W-20,H-52-46]);WR(ctx,W>330?'Hoekgetrouw én evenwijdige meridianen: de loxodroom moet dan wel een rechte lijn zijn.':'Hoekgetrouw én evenwijdige meridianen: dus een rechte.',14,H-28,W-28,k.mu,{s:11.5})});
   const meet=(p,f,o)=>{if(p==='gnomisch'&&f===0)return null;const u=pool(p)&&o.zuid,F=KERN.PROJECTIES[p],xy=u?(a,l)=>{const q=F(-a,l);return [q[0],-q[1]]}:F;return W0(KERN.hoekOpKaart(xy,f,20,o.k))};
@@ -4087,20 +4101,19 @@ ${LAYN([['ho','hoeken in O',1],['rr','M′ en straal r',1],['gc','volledige groo
 <details class="afl"><summary>Afleiding van d<sub>parr</sub></summary><p>1. In driehoek O–M′–P₁ staat de rechte hoek in M′. De schuine zijde is O–P₁ = R.</p><p>2. M′–P₁ is evenwijdig met het evenaarsvlak, dus is de hoek in P₁ ook φ. Dan is cos φ = r / R en <b>r = R · cos φ</b>.</p><p>3. De volledige parallel is 2π · r lang. Je volgt er het deel Δλ / 360 van: <b>d<sub>parr</sub> = 2π · R · cos φ · Δλ / 360</b>, met Δλ in graden.</p></details>
 <details class="afl"><summary>Afleiding van d met de cosinusregel</summary><p>Gekend zijn twee zijden en de hoek ertussen: N–P₁ = N–P₂ = 90° − φ en de hoek Δλ in N.</p><p>cos θ = cos(90° − φ) · cos(90° − φ) + sin(90° − φ) · sin(90° − φ) · cos Δλ</p><p>cos(90° − φ) = sin φ en sin(90° − φ) = cos φ, dus <b>θ = arccos(sin φ · sin φ + cos φ · cos φ · cos Δλ)</b> en <b>d = θ · 2πR / 360</b>.</p></details>
 <details class="afl"><summary>Wanneer is iets een grootcirkel?</summary><p>Als het vlak van de cirkel door het middelpunt O gaat. De aardas hoeft er niet in te liggen.</p><table class="tbl"><thead><tr><th>Cirkel</th><th>Vlak door O</th><th>Bevat de aardas</th></tr></thead><tbody><tr><td>meridiaancirkel</td><td>ja</td><td>ja</td></tr><tr><td>evenaar</td><td>ja</td><td>nee</td></tr><tr><td>cirkel van d</td><td>ja</td><td>meestal niet</td></tr><tr><td>parallel (φ ≠ 0°)</td><td>nee, door M′</td><td>nee</td></tr></tbody></table></details>
-<ol class="steps"><li style="--c:var(--tk-paars)"><b>d, grootcirkelafstand</b>kortste weg, zijde van de boldriehoek</li><li style="--c:var(--tk-rood)"><b>d<sub>parr</sub></b>langs de parallel, geen zijde van de boldriehoek</li><li style="--c:var(--tk-groen)"><b>Δλ en r</b>lengteverschil, en de straal van de parallel</li><li style="--c:var(--tk-oranje)"><b>φ</b>breedte, gemeten in O vanaf de evenaar</li></ol>
+<ol class="steps"><li style="--c:var(--vis-grootcirkel)"><b>d, grootcirkelafstand</b>kortste weg, zijde van de boldriehoek</li><li style="--c:var(--tk-rood)"><b>d<sub>parr</sub></b>langs de parallel, geen zijde van de boldriehoek</li><li style="--c:var(--vis-lengte)"><b>Δλ en r</b>lengteverschil, en de straal van de parallel</li><li style="--c:var(--vis-breedte)"><b>φ</b>breedte, gemeten in O vanaf de evenaar</li></ol>
 <p class="note"><b>Bediening:</b> sleep P₁ of P₂ over de bol, sleep ernaast om te draaien. In de doorsnede sleep je P₁ (breedte), in het bovenaanzicht P₁ en P₂ (lengte).<br><b>Beperkingen:</b> de aarde is hier een bol met R = 6 371 km. Beide punten liggen altijd op dezelfde noorderbreedte. De naam M′ en de controle met de koorde zijn een aanvulling.<br><b>Verder:</b> twee punten op een verschillende breedte vind je bij <a href="#cosinusregel-grootcirkel">Cosinusregel en grootcirkelafstand</a>.<br><b>Bron:</b> syllabus GAC, H4; 4_1_Boldriehoeksmeetkunde.pptx.</p></aside></div>`,
 init(){
   const mod=KERN.mod,R=KERN.R,cv=$('cv3'),U=[0,0,1],O=[0,0,0];let f=45,a=-50,b=40,s=4,GA=null,GB=null,GC=null;
   const bolp=(p,l)=>{p*=d2r;l*=d2r;return [Math.cos(p)*Math.cos(l),Math.cos(p)*Math.sin(l),Math.sin(p)]},gr_=v=>nl(v,Math.abs(v-Math.round(v))<5e-5?0:2)+'°',LE=v=>gr_(Math.abs(v))+(Math.abs(v)<1e-9||Math.abs(v)===180?'':v<0?' W':' O'),km=v=>nl(v,0)+' km';
   /* diktes uit de huisstijl, op deze drukke tekening 25 % dunner; de omtrek van de aarde blijft gelijk */
-  const DUN=()=>{const v=VW();return Object.fromEntries(Object.entries(v).map(([n,x])=>[n,['ae','aa','ea'].includes(n)?x:Math.max(.6,x*.75)]))};
   const st=()=>{let D=mod(b-a+180,360)-180;if(D===-180)D=180;const dl=Math.abs(D),r=R*Math.cos(f*d2r),c=Math.sin(f*d2r)**2+Math.cos(f*d2r)**2*Math.cos(dl*d2r),th=f===0?dl:Math.acos(Math.max(-1,Math.min(1,c)))/d2r;
     return {D,dl,r,th,m:a+D/2,dp:2*Math.PI*r*dl/360,d:th*2*Math.PI*R/360,nul:dl<1e-6}};
   const rij=(p,o,n=60,q=1)=>Array.from({length:n+1},(_,i)=>V3.m(bolp(p,a+o.D*i/n),q)),boogd=o=>f===0?rij(0,o):V3.tussen(bolp(f,a),bolp(f,b),1,60);
   const zetL=(w,l)=>{l=mod(Math.round(l)+180,360)-180;if(w==='a')a=l;else b=l};
   GREEP(cv,()=>GA&&s>0?GA:[],(w,x,y)=>{const {gx,gy,gr,cl,ti}=g.s;let u=(x-gx)/gr,v=(gy-y)/gr;const q=Math.hypot(u,v);if(q>.995){u*=.995/q;v*=.995/q}const e=Math.sqrt(1-u*u-v*v),z=Math.cos(ti)*v+Math.sin(ti)*e,p=Math.cos(ti)*e-Math.sin(ti)*v;f=Math.max(0,Math.min(85,Math.round(Math.asin(z)/d2r)));zetL(w,Math.atan2(p*Math.sin(cl)+u*Math.cos(cl),p*Math.cos(cl)-u*Math.sin(cl))/d2r);all()});
   const g=G3(cv,{l:-5,t:26,glas:true,ext:2.22,wf:.42,dy:.02,hit:1.2,zin:'zin',zut:'zut',cen:'cen',hog:'hog',lag:'lag'});
-  const cA=setupCanvas(cv,(ctx,W,H)=>{const k=K(),w=DUN(),o=st(),sm=W<560,kern=s===5;ctx.clearRect(0,0,W,H);P2.title(ctx,k,'Boldriehoek in 3D',s?'sleep P₁ of P₂ · sleep ernaast om te draaien':'sleep om te draaien');GA=null;if(W<240||H<240)return;
+  const cA=setupCanvas(cv,(ctx,W,H)=>{const k=K(),w=VW(),o=st(),sm=W<560,kern=s===5;ctx.clearRect(0,0,W,H);P2.title(ctx,k,'Boldriehoek in 3D',s?'sleep P₁ of P₂ · sleep ernaast om te draaien':'sleep om te draaien');GA=null;if(W<240||H<240)return;
     g.begin(ctx,k,[0,0,W,H]);const P=v=>g.P(...v),pad=(q,c,w,ds,bk=.35)=>g.path(q.map(P),c,w,ds,bk),{gx,gy,gr}=g.s,L=PLAK(ctx,k,[6,48,W-12,H-54],1),ra=q=>Math.atan2(q[1]-gy,q[0]-gx),vul=(q,c,al)=>{ctx.beginPath();q.map(P).forEach(p=>ctx.lineTo(p[0],p[1]));ctx.closePath();ctx.globalAlpha=al;ctx.fillStyle=c;ctx.fill();ctx.globalAlpha=1},
       /* het boloppervlak zelf vullen, in driehoekjes met dezelfde draaizin: zo klopt het ook als de boldriehoek over de rand naar achter vouwt */
       bolvlak=(d,c,al)=>{const R=d.map(v=>V3.tussen(U,v,1,16).map(P)),drie=(a,b,e)=>{const o=(b[0]-a[0])*(e[1]-a[1])-(b[1]-a[1])*(e[0]-a[0]);if(Math.abs(o)<1e-6)return;(o>0?[a,b,e]:[a,e,b]).forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.closePath()};
@@ -4108,41 +4121,41 @@ init(){
       lijn=(u,v,c,w,ds)=>{const p=P(u),q=P(v);Ln(ctx,p[0],p[1],q[0],q[1],c,w,ds)};
     const p1=bolp(f,a),p2=bolp(f,b),q1=bolp(0,a),q2=bolp(0,b),M=[0,0,Math.sin(f*d2r)],ev=V3.cirkel([1,0,0],[0,1,0]),dd=boogd(o),zw=P(V3.m(V3.p(V3.p(U,p1),p2),1/3)),weg=v=>{const q=P(v);return Math.atan2(q[1]-zw[1],q[0]-zw[0])},pp=rij(f,o),lb=[],zeg=(v,t,c,op={})=>lb.push([P(v),t,c,op]);
     ctx.globalAlpha=.07;Dot(ctx,gx,gy,gr,k.aarde,null);ctx.globalAlpha=1;Dot(ctx,gx,gy,gr,null,k.aardeR,w.ae);
-    if(!kern)vul(ev,k.tb,.05);pad(ev,k.tb,w.ev);lijn([0,0,-1.1],[0,0,1.1],k.as,w.as,kern?[2,4]:null);
-    if(s>=1&&!kern){if(on('ho')){lijn(O,q1,k.to,w.st);lijn(O,q2,k.to,w.st);lijn(O,p1,k.to,w.st);lijn(O,p2,k.to,w.st);
-        if(f>4)[[q1,p1],[q2,p2]].forEach(([u,v])=>{const c=V3.tussen(u,v,.42);g.path(c.map(P),k.to,w.ho,null,2);if(!o.nul)zeg(c[20],'φ',k.to,{d:4,s:14})});
-        if(o.dl>5){g.path(rij(0,o,40,.27).map(P),k.tg,w.bo,null,2);zeg(V3.m(bolp(0,o.m),.27),'Δλ',k.tg,{r:Math.PI/2,d:3,s:13})}zeg(q1,'λ₁',k.tg,{s:13});zeg(q2,'λ₂',k.tg,{s:13})}
+    if(!kern)vul(ev,k.ev,.05);pad(ev,k.ev,w.ev);lijn([0,0,-1.1],[0,0,1.1],k.as,w.as,kern?[2,4]:null);
+    if(s>=1&&!kern){if(on('ho')){lijn(O,q1,k.fi,w.st);lijn(O,q2,k.fi,w.st);lijn(O,p1,k.fi,w.st);lijn(O,p2,k.fi,w.st);
+        if(f>4)[[q1,p1],[q2,p2]].forEach(([u,v])=>{const c=V3.tussen(u,v,.42);g.path(c.map(P),k.fi,w.ho,null,2);if(!o.nul)zeg(c[20],'φ',k.fi,{d:4,s:14})});
+        if(o.dl>5){g.path(rij(0,o,40,.27).map(P),k.la,w.bo,null,2);zeg(V3.m(bolp(0,o.m),.27),'Δλ',k.la,{r:Math.PI/2,d:3,s:13})}zeg(q1,'λ₁',k.la,{s:13});zeg(q2,'λ₂',k.la,{s:13})}
       [a,b].forEach(l=>pad(V3.cirkel(bolp(0,l),U),k.mu,Math.max(.8,w.rs),[5,4],2))}
     if(s>=2){if(!kern)pad(V3.cirkel([Math.cos(f*d2r),0,0],[0,Math.cos(f*d2r),0]).map(v=>[v[0],v[1],M[2]]),k.ink,Math.max(.8,w.pp),[6,5],2);
-      if(!kern&&on('rr')&&f>0){lijn(M,p1,k.tg,w.st,[5,4]);lijn(M,p2,k.tg,w.st,[5,4]);if(o.dl>5&&s<4){const c=rij(f,o,40).map(v=>[v[0]*.34,v[1]*.34,M[2]]);g.path(c.map(P),k.tg,w.bo,null,2);zeg(c[20],'Δλ',k.tg,{r:Math.PI/2,d:3,s:13})}zeg(V3.m(V3.p(M,p1),.5),'r',k.tg,{r:-Math.PI/2,d:4,s:14})}}
-    if(s>=3&&!kern&&on('gc')&&f>0&&!o.nul){const n=V3.n(V3.x(p1,p2)),n2=V3.x(n,p1);if(o.dl<179.99||f<89)pad(V3.cirkel(p1,n2),k.tp,w.st,[2,4],2);if(s===3)vul([O,...dd],k.tp,.09)}
-    if(s>=4&&!o.nul){const m1=V3.tussen(U,p1),m2=V3.tussen(U,p2);if(f>0||o.dl<179.99)bolvlak(dd,k.tp,.13);pad(m1,k.tp,w.to);pad(m2,k.tp,w.to);
-      zeg(m1[20],'90° − φ',k.tp,{r:weg(m1[20])});zeg(m2[20],'90° − φ',k.tp,{r:weg(m2[20])});
-      if(o.dl>5){const h=Math.max(f+3,90-Math.min(20,(90-f)*.45)),c=rij(h,o,40);g.path(c.map(P),k.tg,w.bo,null,2);zeg(c[20],'Δλ',k.tg,{r:Math.PI/2,d:3,s:14})}}
+      if(!kern&&on('rr')&&f>0){lijn(M,p1,k.la,w.st,[5,4]);lijn(M,p2,k.la,w.st,[5,4]);if(o.dl>5&&s<4){const c=rij(f,o,40).map(v=>[v[0]*.34,v[1]*.34,M[2]]);g.path(c.map(P),k.la,w.bo,null,2);zeg(c[20],'Δλ',k.la,{r:Math.PI/2,d:3,s:13})}zeg(V3.m(V3.p(M,p1),.5),'r',k.la,{r:-Math.PI/2,d:4,s:14})}}
+    if(s>=3&&!kern&&on('gc')&&f>0&&!o.nul){const n=V3.n(V3.x(p1,p2)),n2=V3.x(n,p1);if(o.dl<179.99||f<89)pad(V3.cirkel(p1,n2),k.gc,w.st,[2,4],2);if(s===3)vul([O,...dd],k.gc,.09)}
+    if(s>=4&&!o.nul){const m1=V3.tussen(U,p1),m2=V3.tussen(U,p2);if(f>0||o.dl<179.99)bolvlak(dd,k.gc,.13);pad(m1,k.gc,w.to);pad(m2,k.gc,w.to);
+      zeg(m1[20],'90° − φ',k.gc,{r:weg(m1[20])});zeg(m2[20],'90° − φ',k.gc,{r:weg(m2[20])});
+      if(o.dl>5){const h=Math.max(f+3,90-Math.min(20,(90-f)*.45)),c=rij(h,o,40);g.path(c.map(P),k.la,w.bo,null,2);zeg(c[20],'Δλ',k.la,{r:Math.PI/2,d:3,s:14})}}
     if(s>=2&&!o.nul){pad(pp,k.tr,w.ra,[9,4],2);zeg(pp[30],f===0&&s>=3?'d = dparr':'dparr',k.tr,{r:weg(pp[30]),d:7,s:14})}
-    if(s>=3&&!o.nul){pad(dd,k.tp,w.ra,null,.5);if(f>0)zeg(dd[41],'d',k.tp,{r:weg(dd[41])+(Math.hypot(P(dd[41])[0]-zw[0],P(dd[41])[1]-zw[1])>34?Math.PI:0),d:6,s:14.5})}
+    if(s>=3&&!o.nul){pad(dd,k.gc,w.ra,null,.5);if(f>0)zeg(dd[41],'d',k.gc,{r:weg(dd[41])+(Math.hypot(P(dd[41])[0]-zw[0],P(dd[41])[1]-zw[1])>34?Math.PI:0),d:6,s:14.5})}
     const stip=(v,r,c)=>{const q=P(v);Dot(ctx,q[0],q[1],r,q[2]>=0?c:k.pp,c,1);L.vrij(q[0],q[1],r+2);return q};
     stip(U,1.8,k.ink);zeg(U,'N',k.ink,{r:-.7,s:14});if(!kern){stip([0,0,-1],1.6,k.ink);zeg([0,0,-1],'zuidpool',k.ink,{r:.7,s:12,w:600})}
-    if(!kern){stip(O,1.8,k.ink);zeg(O,'O',k.ink,{r:Math.PI*.75,s:14})}if(s>=2&&!kern&&on('rr')&&f>0){stip(M,1.6,k.tg);zeg(M,'M′',k.tg,{r:-2.5,s:13})}
-    if(s>=1){const u=stip(p1,3,k.to),v=stip(p2,3,k.to);GA=[[u[0],u[1],'a',20],[v[0],v[1],'b',20]];zeg(p1,'P₁',k.to,{r:weg(p1),s:14,d:9});zeg(p2,'P₂',k.to,{r:weg(p2),s:14,d:9})}
+    if(!kern){stip(O,1.8,k.ink);zeg(O,'O',k.ink,{r:Math.PI*.75,s:14})}if(s>=2&&!kern&&on('rr')&&f>0){stip(M,1.6,k.la);zeg(M,'M′',k.la,{r:-2.5,s:13})}
+    if(s>=1){const u=stip(p1,3,k.fi),v=stip(p2,3,k.fi);GA=[[u[0],u[1],'a',20],[v[0],v[1],'b',20]];zeg(p1,'P₁',k.fi,{r:weg(p1),s:14,d:9});zeg(p2,'P₂',k.fi,{r:weg(p2),s:14,d:9})}
     const VOOR=['P₁','P₂','N','O','d','dparr','90° − φ'];lb.sort((x,y)=>(VOOR.includes(y[1])?1:0)-(VOOR.includes(x[1])?1:0)).forEach(([q,t,c,op])=>L(q[0],q[1],t,c,{r:op.r??ra(q),s:op.s||12.5,d:op.d||9,w:op.w}));
-    if(!sm){let q=null;ev.map(P).forEach(p=>{if(p[2]>=0&&(!q||p[0]>q[0]))q=p});L(q[0],q[1],'evenaar',k.tb,{r:.5,d:8,s:12});const z=P([0,0,1.1]);L(z[0],z[1],'aardas',k.ink,{r:0,d:8,s:12,w:600});if(s>=2&&!kern&&f>0){let u=null;V3.cirkel([Math.cos(f*d2r),0,0],[0,Math.cos(f*d2r),0]).map(v=>P([v[0],v[1],M[2]])).forEach(p=>{if(!u||p[0]>u[0])u=p});L(u[0],u[1],'parallel',k.ink,{r:-.3,d:8,s:12,w:600})}}
-    g.end();if(W>800&&s>=2){[['d_parr = '+km(o.dp),'langs de parallel',k.tr],...(s>=3?[['d = '+km(o.d),'langs de grootcirkel',k.tp]]:[])].forEach(([t,u,c],i)=>{const y=62+i*52;Ln(ctx,W-182,y+6,W-182,y+38,c,1.4);TI(ctx,t,W-172,y+19,c,{s:14,w:700,u:0});T(ctx,u,W-172,y+36,k.mu,{s:11.5})})}});
-  const cB=setupCanvas($('cvz'),(ctx,W,H)=>{const k=K(),w=DUN(),o=st();ctx.clearRect(0,0,W,H);P2.title(ctx,k,W>380?'Doorsnede door de aardas':'Doorsnede',"straal r van de parallel · sleep P₁");GB=null;if(W<220||H<200)return;
+    if(!sm){let q=null;ev.map(P).forEach(p=>{if(p[2]>=0&&(!q||p[0]>q[0]))q=p});L(q[0],q[1],'evenaar',k.ev,{r:.5,d:8,s:12});const z=P([0,0,1.1]);L(z[0],z[1],'aardas',k.ink,{r:0,d:8,s:12,w:600});if(s>=2&&!kern&&f>0){let u=null;V3.cirkel([Math.cos(f*d2r),0,0],[0,Math.cos(f*d2r),0]).map(v=>P([v[0],v[1],M[2]])).forEach(p=>{if(!u||p[0]>u[0])u=p});L(u[0],u[1],'parallel',k.ink,{r:-.3,d:8,s:12,w:600})}}
+    g.end();if(W>800&&s>=2){[['d_parr = '+km(o.dp),'langs de parallel',k.tr],...(s>=3?[['d = '+km(o.d),'langs de grootcirkel',k.gc]]:[])].forEach(([t,u,c],i)=>{const y=62+i*52;Ln(ctx,W-182,y+6,W-182,y+38,c,1.4);TI(ctx,t,W-172,y+19,c,{s:14,w:700,u:0});T(ctx,u,W-172,y+36,k.mu,{s:11.5})})}});
+  const cB=setupCanvas($('cvz'),(ctx,W,H)=>{const k=K(),w=VW(),o=st();ctx.clearRect(0,0,W,H);P2.title(ctx,k,W>380?'Doorsnede door de aardas':'Doorsnede',"straal r van de parallel · sleep P₁");GB=null;if(W<220||H<200)return;
     const Q=Math.min((W-90)/1.55,H-122,(W-70)/1.3),x=Math.max(46,(W-Q)/2-8),y=H-52,F=f*d2r,px=x+Q*Math.cos(F),py=y-Q*Math.sin(F),L=PLAK(ctx,k,[4,46,W-8,H-76],1);GB={x,y,p:[px,py]};
-    Ln(ctx,x,y+12,x,y-Q-14,k.as,w.as);Ln(ctx,x-12,y,x+Q+14,y,k.tb,w.ev);ctx.beginPath();ctx.arc(x,y,Q,-Math.PI/2,0);ctx.strokeStyle=k.aardeR;ctx.lineWidth=w.ae;ctx.stroke();
-    ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,py);ctx.lineTo(px,py);ctx.closePath();ctx.globalAlpha=.07;ctx.fillStyle=k.tg;ctx.fill();ctx.globalAlpha=1;
-    BG(ctx,x,y,Q,f,90,k.tp,{w:w.to});Ln(ctx,x,y,px,py,k.to,w.to);Ln(ctx,x,py,px,py,k.tg,w.to);if(f>8&&f<82){Ln(ctx,x,py+9,x+9,py+9,k.ink,w.as);Ln(ctx,x+9,py+9,x+9,py,k.ink,w.as)}
-    if(f>5){BG(ctx,x,y,Q*.3,0,f,k.to,{w:w.ho,vul:.07});L(x+Q*.3*Math.cos(F/2),y-Q*.3*Math.sin(F/2),'φ',k.to,{r:-F/2,d:4,s:15});const e=Math.min(Q*.24,(px-x)*.6);if(f<80){BG(ctx,px,py,e,180,180+f,k.to,{w:w.ho,vul:.07});L(px-e*Math.cos(F/2),py+e*Math.sin(F/2),'φ',k.to,{r:Math.PI-F/2,d:3,s:14})}}
-    Dot(ctx,x,y,2.4,k.ink,null);Dot(ctx,x,y-Q,2.4,k.ink,null);if(f>0)Dot(ctx,x,py,2.2,k.tg,null);Dot(ctx,px,py,3.6,k.to,null);L.vrij(px,py,5);L.vrij(x,y,5);L(px,py,'P₁',k.to,{r:-F*.6,d:12,s:15});L(x,y-Q,'N',k.ink,{r:Math.PI,d:9,s:15});L(x,y,'O',k.ink,{r:Math.PI*.8,d:9,s:14});if(f>0)L(x,py,'M′',k.tg,{r:Math.PI,d:8,s:13});
-    if(f>3)L(x+(px-x)*(f>25?.36:.5),py,'r',k.tg,{r:f>25?Math.PI/2:-Math.PI/2,d:5,s:16});L((x+px)/2+2,(y+py)/2,'R',k.to,{r:.7,d:5,s:15});{const h=(90+f)/2*d2r;if(f<82)L(x+Q*Math.cos(h),y-Q*Math.sin(h),'90° − φ',k.tp,{r:-h,d:8})}
-    T(ctx,`r = R · cos φ = ${nl(R,0)} · ${nl(Math.cos(F),4)} = ${km(o.r)}`,W/2,H-12,k.tg,{a:'center',s:W<330?11:12.5,w:800,g:null})});
-  const cC=setupCanvas($('cvt'),(ctx,W,H)=>{const k=K(),w=DUN(),o=st();ctx.clearRect(0,0,W,H);P2.title(ctx,k,W>400?'Bovenaanzicht: recht boven de noordpool':'Boven de noordpool',f?'d ligt tussen N en de parallel':'op de evenaar is d = dparr');GC=null;if(W<220||H<200)return;
+    Ln(ctx,x,y+12,x,y-Q-14,k.as,w.as);Ln(ctx,x-12,y,x+Q+14,y,k.ev,w.ev);ctx.beginPath();ctx.arc(x,y,Q,-Math.PI/2,0);ctx.strokeStyle=k.aardeR;ctx.lineWidth=w.ae;ctx.stroke();
+    ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,py);ctx.lineTo(px,py);ctx.closePath();ctx.globalAlpha=.07;ctx.fillStyle=k.la;ctx.fill();ctx.globalAlpha=1;
+    BG(ctx,x,y,Q,f,90,k.gc,{w:w.to});Ln(ctx,x,y,px,py,k.fi,w.to);Ln(ctx,x,py,px,py,k.la,w.to);if(f>8&&f<82){Ln(ctx,x,py+9,x+9,py+9,k.ink,w.as);Ln(ctx,x+9,py+9,x+9,py,k.ink,w.as)}
+    if(f>5){BG(ctx,x,y,Q*.3,0,f,k.fi,{w:w.ho,vul:.07});L(x+Q*.3*Math.cos(F/2),y-Q*.3*Math.sin(F/2),'φ',k.fi,{r:-F/2,d:4,s:15});const e=Math.min(Q*.24,(px-x)*.6);if(f<80){BG(ctx,px,py,e,180,180+f,k.fi,{w:w.ho,vul:.07});L(px-e*Math.cos(F/2),py+e*Math.sin(F/2),'φ',k.fi,{r:Math.PI-F/2,d:3,s:14})}}
+    Dot(ctx,x,y,2.4,k.ink,null);Dot(ctx,x,y-Q,2.4,k.ink,null);if(f>0)Dot(ctx,x,py,2.2,k.la,null);Dot(ctx,px,py,3.6,k.fi,null);L.vrij(px,py,5);L.vrij(x,y,5);L(px,py,'P₁',k.fi,{r:-F*.6,d:12,s:15});L(x,y-Q,'N',k.ink,{r:Math.PI,d:9,s:15});L(x,y,'O',k.ink,{r:Math.PI*.8,d:9,s:14});if(f>0)L(x,py,'M′',k.la,{r:Math.PI,d:8,s:13});
+    if(f>3)L(x+(px-x)*(f>25?.36:.5),py,'r',k.la,{r:f>25?Math.PI/2:-Math.PI/2,d:5,s:16});L((x+px)/2+2,(y+py)/2,'R',k.fi,{r:.7,d:5,s:15});{const h=(90+f)/2*d2r;if(f<82)L(x+Q*Math.cos(h),y-Q*Math.sin(h),'90° − φ',k.gc,{r:-h,d:8})}
+    T(ctx,`r = R · cos φ = ${nl(R,0)} · ${nl(Math.cos(F),4)} = ${km(o.r)}`,W/2,H-12,k.la,{a:'center',s:W<330?11:12.5,w:800,g:null})});
+  const cC=setupCanvas($('cvt'),(ctx,W,H)=>{const k=K(),w=VW(),o=st();ctx.clearRect(0,0,W,H);P2.title(ctx,k,W>400?'Bovenaanzicht: recht boven de noordpool':'Boven de noordpool',f?'d ligt tussen N en de parallel':'op de evenaar is d = dparr');GC=null;if(W<220||H<200)return;
     const x=W/2,Q=Math.min(W/2-34,(H-96)/2),y=52+Q+6,h0=g.v.l*d2r,X=v=>[x+Q*(-v[0]*Math.sin(h0)+v[1]*Math.cos(h0)),y+Q*(v[0]*Math.cos(h0)+v[1]*Math.sin(h0))],pad=(q,c,w,ds)=>{ctx.beginPath();q.map(X).forEach(p=>ctx.lineTo(...p));ctx.setLineDash(ds||[]);ctx.strokeStyle=c;ctx.lineWidth=w;ctx.stroke();ctx.setLineDash([])},u=X(bolp(f,a)),v=X(bolp(f,b)),L=PLAK(ctx,k,[4,46,W-8,H-72],1);GC={x,y,h0,u,v};
-    ctx.globalAlpha=.04;Dot(ctx,x,y,Q,k.tb,null);ctx.globalAlpha=1;Dot(ctx,x,y,Q,null,k.tb,w.ev);ctx.setLineDash([6,5]);Dot(ctx,x,y,Q*Math.cos(f*d2r),null,k.ink,w.pp);ctx.setLineDash([]);
-    const dd=boogd(o),pp=rij(f,o);if(!o.nul){ctx.beginPath();ctx.moveTo(x,y);pp.map(X).forEach(p=>ctx.lineTo(...p));ctx.closePath();ctx.globalAlpha=.06;ctx.fillStyle=k.tg;ctx.fill();ctx.globalAlpha=1}
-    Ln(ctx,x,y,...u,k.tp,w.to);Ln(ctx,x,y,...v,k.tp,w.to);if(!o.nul){pad(pp,k.tr,w.ra,[8,4]);pad(dd,k.tp,w.ra);const m=X(pp[30]),n=X(dd[30]),h=Math.atan2(m[1]-y,m[0]-x);if(o.dl>8){const c=rij(0,o,30,.16);pad(c,k.tg,w.bo);const z=X(c[15]);if(f<75)L(z[0],z[1],'Δλ',k.tg,{r:h,d:3,s:13})}L(m[0],m[1],f===0?'d = dparr':'dparr',k.tr,{r:h,d:7,s:13.5});if(f>0)L(n[0],n[1],'d',k.tp,{r:h+Math.PI,d:6,s:15})}
-    Dot(ctx,x,y,2.4,k.ink,null);[[u,'P₁'],[v,'P₂']].forEach(([p,t])=>{Dot(ctx,...p,3.6,k.to,null);L.vrij(...p,5)});[[u,'P₁'],[v,'P₂']].forEach(([p,t])=>L(...p,t,k.to,{r:Math.atan2(p[1]-y,p[0]-x),d:11,s:14.5}));L(x,y,'N',k.ink,{r:-Math.PI/2,d:7,s:15});
+    ctx.globalAlpha=.04;Dot(ctx,x,y,Q,k.ev,null);ctx.globalAlpha=1;Dot(ctx,x,y,Q,null,k.ev,w.ev);ctx.setLineDash([6,5]);Dot(ctx,x,y,Q*Math.cos(f*d2r),null,k.ink,w.pp);ctx.setLineDash([]);
+    const dd=boogd(o),pp=rij(f,o);if(!o.nul){ctx.beginPath();ctx.moveTo(x,y);pp.map(X).forEach(p=>ctx.lineTo(...p));ctx.closePath();ctx.globalAlpha=.06;ctx.fillStyle=k.la;ctx.fill();ctx.globalAlpha=1}
+    Ln(ctx,x,y,...u,k.gc,w.to);Ln(ctx,x,y,...v,k.gc,w.to);if(!o.nul){pad(pp,k.tr,w.ra,[8,4]);pad(dd,k.gc,w.ra);const m=X(pp[30]),n=X(dd[30]),h=Math.atan2(m[1]-y,m[0]-x);if(o.dl>8){const c=rij(0,o,30,.16);pad(c,k.la,w.bo);const z=X(c[15]);if(f<75)L(z[0],z[1],'Δλ',k.la,{r:h,d:3,s:13})}L(m[0],m[1],f===0?'d = dparr':'dparr',k.tr,{r:h,d:7,s:13.5});if(f>0)L(n[0],n[1],'d',k.gc,{r:h+Math.PI,d:6,s:15})}
+    Dot(ctx,x,y,2.4,k.ink,null);[[u,'P₁'],[v,'P₂']].forEach(([p,t])=>{Dot(ctx,...p,3.6,k.fi,null);L.vrij(...p,5)});[[u,'P₁'],[v,'P₂']].forEach(([p,t])=>L(...p,t,k.fi,{r:Math.atan2(p[1]-y,p[0]-x),d:11,s:14.5}));L(x,y,'N',k.ink,{r:-Math.PI/2,d:7,s:15});
     TR(ctx,[['d_parr',k.tr],[` = ${nl(o.dl/3.6,1)} % van de volledige parallel`,k.ink]],W/2,H-12,{a:'center',s:W<330?11:12.5,w:700})});
   const UIT=['De aarde als bol met middelpunt O. De aardas gaat door O, de noordpool N en de zuidpool. De evenaar staat loodrecht op de aardas.',
     'P₁ en P₂ liggen op dezelfde breedte φ: de hoek in O vanaf de evenaar. Hun lengtes λ₁ en λ₂ verschillen Δλ.',
@@ -4330,34 +4343,34 @@ init(){
   const stapT=o=>o.insn?[[`kaarthoek van de basis`,`${basisN(o)} = ${z(o.base)}${U()}`],['kijk waar P ligt',o.sgn>0?'in wijzerzin vanaf de basis':'tegen wijzerzin vanaf de basis'],[`meet ${o.hn} vanaf de basis`,`${o.hn} = ${z(o.hoek)}${U()}`],[o.sgn>0?`tel ${o.hn} bij`:`trek ${o.hn} af`,`${nieuwN(o)} = ${basisN(o)} ${o.sgn>0?'+':'−'} ${o.hn}`]]
     :o.eerst?[['gekende kaarthoek',`${basisN(o)} = ${z(o.base)}${U()}`],['geen verlengde nodig',`${basisN(o)} vertrekt al uit ${o.S}`],[`meet β vanaf ${o.ach}`,`β = ${z(o.hoek)}${U()}`],['tel β volledig bij',`${nieuwN(o)} = ${basisN(o)} + β`]]
     :[['vorige kaarthoek',`φ_vorig = ${z(o.base)}${U()}`],['trek de vorige zijde door','verlengde: zelfde kaarthoek'],['meet β vanaf het achterpunt',`β = ${z(o.hoek)} (${o.hoek>=h2()?h2()+' te veel':'minder dan '+h2()})`],[o.hoek>=h2()?'tel alleen het groene stuk bij':'trek het groene stuk af',`φ_nieuw = φ_vorig + β − ${h2()}`]];
-  const kleur=k=>[k.to,k.mu,k.tb,k.tp];
+  const kleur=k=>[k.to,k.mu,k.tb,k.nh];
   /* vak A: het station */
   let G=null;const cv=$('cv3');
   const cA=setupCanvas(cv,(ctx,W,H)=>{const k=K(),s=st(),o=s.L[act],br=W>=680,H1=H-34;ctx.clearRect(0,0,W,H);P2.title(ctx,k,`Kaarthoek van de nieuwe zijde in station ${kaal(o.S)}`,`stap ${stap+1} van 4`+(stap>1&&!o.insn?` · sleep ${kaal(o.Pn)}`:''));G=null;if(H<230||W<250)return;
     const lx=W-242,cx=br?(lx-10)/2:W/2,cy=52+(H1-52)/2+4,R=Math.min((H1-60)/2-6,cx-26),L=plaatser(ctx,k,W,H,50,H1),E=on('vor'),pN=op(cx,cy,0,R),pR=op(cx,cy,o.rug,R*(o.eerst?.9:.82)),pV=op(cx,cy,o.base,R*.98),pP=op(cx,cy,o.fi,R*.97),toonP=stap>1;G={cx,cy,p:pP};
     if(br)L.vak(lx-8,0,W,H);L.vak(W-52,0,W,52);
     const b1=o.rug,b2=o.rug+o.hoek,sg1=o.sgn>0?[o.rug,b2]:[o.rug-o.hoek,o.rug],dv=o.hoek-h2(),gr=o.eerst?sg1:dv>=0?[o.base,o.base+dv]:[o.base+dv,o.base],rN=R*.86,rO=R*.73,rG=R*.6,rB=R*.42,rH=R*.31;
-    if(stap>2){sector(ctx,cx,cy,rN,0,o.fi,k.tp,.1);if(on('stuk'))sector(ctx,cx,cy,rG,...gr,k.tg,.25)}if(stap>1&&!o.eerst&&on('bet'))sector(ctx,cx,cy,rH,o.rug,o.rug+h2(),k.mu,.14);
+    if(stap>2){sector(ctx,cx,cy,rN,0,o.fi,k.nh,.1);if(on('stuk'))sector(ctx,cx,cy,rG,...gr,k.tg,.25)}if(stap>1&&!o.eerst&&on('bet'))sector(ctx,cx,cy,rH,o.rug,o.rug+h2(),k.mu,.14);
     noord(ctx,cx,cy,R,k.ink,2,R*.2);L.lijn([cx,cy+R*.2],pN);
     if(E||o.eerst){Ln(ctx,...pR,cx,cy,k.ink,3.4);L.lijn(pR,[cx,cy],2)}
     if(!o.eerst&&stap>0&&E){Ln(ctx,cx,cy,...pV,k.ink,2,[8,6]);L.lijn([cx,cy],pV)}
     if(toonP){Ln(ctx,cx,cy,...pP,k.tb,4.2);L.lijn([cx,cy],pP,2)}
     if(E){if(o.eerst||stap>0){boog(ctx,cx,cy,rO,0,o.base,k.to,4.5,1);L.boog(cx,cy,rO,0,o.base)}
-      if(!o.eerst){noord(ctx,pR[0],pR[1],R*.24,k.mu,1.4);boog(ctx,pR[0],pR[1],R*.14,0,o.base,k.to,3,1);L.boog(...pR,R*.14,0,o.base);L.lijn(pR,[pR[0],pR[1]-R*.24])}}
+      if(!o.eerst){noord(ctx,pR[0],pR[1],R*.24,k.as,1.4);boog(ctx,pR[0],pR[1],R*.14,0,o.base,k.to,3,1);L.boog(...pR,R*.14,0,o.base);L.lijn(pR,[pR[0],pR[1]-R*.24])}}
     if(toonP&&on('bet')){if(!o.eerst){boog(ctx,cx,cy,rH,o.rug,o.rug+h2(),k.mu,3);L.boog(cx,cy,rH,o.rug,o.rug+h2())}
       if(o.sgn>0)boog(ctx,cx,cy,rB,b1,b2,k.tb,3.6,1);else{boog(ctx,cx,cy,rB,...sg1,k.tb,3.6)}L.boog(cx,cy,rB,...sg1)}
-    if(stap>2){if(on('stuk')){boog(ctx,cx,cy,rG,...gr,k.tg,5);L.boog(cx,cy,rG,...gr)}boog(ctx,cx,cy,rN,0,o.fi,k.tp,7);L.boog(cx,cy,rN,0,o.fi,2)}
+    if(stap>2){if(on('stuk')){boog(ctx,cx,cy,rG,...gr,k.tg,5);L.boog(cx,cy,rG,...gr)}boog(ctx,cx,cy,rN,0,o.fi,k.nh,7);L.boog(cx,cy,rN,0,o.fi,2)}
     if(E||o.eerst)Dot(ctx,...pR,6,k.ink,k.pp);Dot(ctx,cx,cy,7,k.ink,k.pp);if(toonP)Dot(ctx,...pP,8,k.tb,k.pp,2);[pR,pP,[cx,cy]].forEach(p=>L.vak(p[0]-7,p[1]-7,p[0]+7,p[1]+7,3));
     L.zet('N (Y-as)',[[cx+10,pN[1]+10,'left'],[cx-10,pN[1]+10,'right']],k.ink);
     if(toonP)L.zet(o.Pn+(br?' (nieuw punt)':''),rond(...pP,13),k.tb,{s:13.5});if(E||o.eerst)L.zet(o.ach+(br&&!o.eerst?' (vorig station)':''),rond(...pR,12),k.ink,{s:13});
     L.zet(o.S,rond(cx,cy,12),k.ink,{s:14.5});
-    if(stap>2){L.zet(nieuwN(o),langs(cx,cy,rN,0,o.fi,15),k.tp,{s:14});if(on('stuk')&&!o.eerst)L.zet(dv>=0?`β − ${h2()}`:`${h2()} − β`,langs(cx,cy,rG,...gr,14),k.tg)}
+    if(stap>2){L.zet(nieuwN(o),langs(cx,cy,rN,0,o.fi,15),k.nh,{s:14});if(on('stuk')&&!o.eerst)L.zet(dv>=0?`β − ${h2()}`:`${h2()} − β`,langs(cx,cy,rG,...gr,14),k.tg)}
     if(E&&(o.eerst||stap>0))L.zet(basisN(o),langs(cx,cy,rO,0,o.base,13),k.to,{s:13});
     if(toonP&&on('bet')){L.zet(o.hn,langs(cx,cy,rB,...sg1,13),k.tb,{s:16});if(!o.eerst)L.zet(String(h2()),langs(cx,cy,rH,o.rug,o.rug+h2(),-12),k.mu,{s:12})}
     if(!o.eerst&&E){const q=op(cx,cy,o.rug,R*.55);L.zet('vorige zijde',[[q[0]+8,q[1]+16,'left'],[q[0]-8,q[1]-10,'right'],[q[0]+8,q[1]-8,'left'],[q[0]-8,q[1]+16,'right']],k.mu,{s:12});if(stap>0)L.zet('verlengde',rond(...pV,8),k.mu,{s:12})}
-    if(br){if(stap>2){TR(ctx,[[nieuwN(o),k.tp]],lx,84,{s:17,w:800});T(ctx,'= '+z(o.fi)+U(),lx,110,k.tp,{s:20,w:800,g:null})}
+    if(br){if(stap>2){TR(ctx,[[nieuwN(o),k.nh]],lx,84,{s:17,w:800});T(ctx,'= '+z(o.fi)+U(),lx,110,k.nh,{s:20,w:800,g:null})}
       const y0=Math.max(140,cy-50),dy=Math.min(48,(H1-y0-14)/4);stapT(o).forEach(([t,u],i)=>{const y=y0+i*dy,a=i<=stap,c=kleur(k)[i];ctx.globalAlpha=a?1:.35;Dot(ctx,lx+11,y,11,c,null);T(ctx,String(i+1),lx+11,y+4.5,k.pp,{a:'center',s:12.5,w:800,g:null});TI(ctx,t,lx+29,y-1,k.ink,{s:12.5,w:800});TI(ctx,u,lx+29,y+15,c,{s:11.5,w:700});ctx.globalAlpha=1})}
-    if(stap>2){const d=[[nieuwN(o),k.tp],[' = ',k.ink],[z(o.base),k.to],[o.sgn>0?' + ':' − ',k.ink],[z(o.hoek),k.tb],[(o.eerst?'':` − ${h2()}`)+corr(o)+' = ',k.ink],[z(o.fi)+U(),k.tp]];let f=16;while(f>10&&TR(ctx,d,0,0,{s:f,w:800,meet:1})>W-20)f-=.5;TR(ctx,d,W/2,H-13,{s:f,w:800,a:'center'})}
+    if(stap>2){const d=[[nieuwN(o),k.nh],[' = ',k.ink],[z(o.base),k.to],[o.sgn>0?' + ':' − ',k.ink],[z(o.hoek),k.tb],[(o.eerst?'':` − ${h2()}`)+corr(o)+' = ',k.ink],[z(o.fi)+U(),k.nh]];let f=16;while(f>10&&TR(ctx,d,0,0,{s:f,w:800,meet:1})>W-20)f-=.5;TR(ctx,d,W/2,H-13,{s:f,w:800,a:'center'})}
     else TI(ctx,stapT(o)[stap][0]+': '+(stapT(o)[stap][1]),W/2,H-13,kleur(k)[stap],{s:br?14:11.5,w:800,a:'center'})});
   /* vak B: de hele figuur */
   let Q=null;const cz=$('cvz');
@@ -4366,21 +4379,21 @@ init(){
     Q={P,inv:([a,b])=>[w.x0+(a-ox)/sc,w.y1-(b-oy)/sc],w:{x0,x1,y0,y1},st:L0.map(o=>P(o.X)),p:ins?P(L0[0].P):null};L.vak(W-52,0,W,52);
     const A=P(V.A),O=P(V.O);Ln(ctx,...A,...O,k.ink,1.7,[5,4]);L.lijn(A,O);
     L0.forEach((o,i)=>{const a=P(o.X),b=P(o.P);Ln(ctx,...a,...b,k.tb,i===act?4:2.4);L.lijn(a,b)});
-    L0.forEach((o,i)=>{const [a,b]=P(o.X),n=i===act;noord(ctx,a,b,r+9,k.mu,1.2);L.lijn([a,b],[a,b-r-9]);sector(ctx,a,b,r,0,o.fi,k.tp,n?.3:.12);boog(ctx,a,b,r,0,o.fi,k.tp,n?3.4:2,1);L.boog(a,b,r,0,o.fi)});
+    L0.forEach((o,i)=>{const [a,b]=P(o.X),n=i===act;noord(ctx,a,b,r+9,k.as,1.2);L.lijn([a,b],[a,b-r-9]);sector(ctx,a,b,r,0,o.fi,k.nh,n?.3:.12);boog(ctx,a,b,r,0,o.fi,k.nh,n?3.4:2,1);L.boog(a,b,r,0,o.fi)});
     const drie=(p,c)=>{ctx.beginPath();ctx.moveTo(p[0],p[1]-7);ctx.lineTo(p[0]+7,p[1]+5);ctx.lineTo(p[0]-7,p[1]+5);ctx.closePath();ctx.fillStyle=c;ctx.fill()};drie(O,k.ink);drie(A,k.ink);
     (ins?[]:L0.slice(1)).forEach((o,i)=>Dot(ctx,...P(o.X),i+1===act?7:5,i+1===act?k.ink:k.tb,k.pp,1.6));const e=L0[L0.length-1],pe=P(e.P);if(vb!=='dicht'||Math.hypot(pe[0]-A[0],pe[1]-A[1])>4)Dot(ctx,...pe,ins?8:5,k.tb,k.pp,1.8);
     L0.forEach((o,i)=>{const [a,b]=P(o.X);L.vak(a-6,b-6,a+6,b+6,2);L.zet(o.S,rond(a,b,11),i===act?k.tb:k.ink,{s:13})});if(!ins)L.zet(V.o,rond(...O,11),k.ink,{s:13});if(vb!=='dicht')L.zet(e.Pn,rond(...pe,11),k.tb,{s:13});
-    L0.forEach((o,i)=>{const [a,b]=P(o.X);L.zet(z(o.fi),[...langs(a,b,r,0,o.fi,9),...rond(a,b,r+8)],k.tp,{s:11.5})});
-    if(W>250)T(ctx,`φ in ${cir===400?'gon':'graden'}`,W-10,H-9,k.tp,{a:'right',s:11.5,w:700})});
+    L0.forEach((o,i)=>{const [a,b]=P(o.X);L.zet(z(o.fi),[...langs(a,b,r,0,o.fi,9),...rond(a,b,r+8)],k.nh,{s:11.5})});
+    if(W>250)T(ctx,`φ in ${cir===400?'gon':'graden'}`,W-10,H-9,k.nh,{a:'right',s:11.5,w:700})});
   /* vak C: van kaarthoek naar coördinaten */
   const kw=(dx,dy)=>dx>=0?(dy>=0?1:2):dy<0?3:4,RO=['','I','II','III','IV'];
   const cC=setupCanvas($('cvt'),(ctx,W,H)=>{const k=K(),o=st().L[act],dx=o.P[0]-o.X[0],dy=o.P[1]-o.X[1],q=kw(dx,dy);ctx.clearRect(0,0,W,H);P2.title(ctx,k,'Van kaarthoek naar coördinaten',W>240?`kwadrant ${RO[q]}: ΔX ${dx>=0?'+':'−'}, ΔY ${dy>=0?'+':'−'}`:'');if(H<190||W<210)return;
     const twee=W>=390,tk=twee?46:80,y0=66,y1=H-tk-24,lw=66,w=W-2*lw,h=y1-y0-18,sc=Math.min(w/Math.max(8,Math.abs(dx)),h/Math.max(8,Math.abs(dy))),X=W/2-dx*sc/2,Y=(y0+18+y1)/2+dy*sc/2,p=[X+dx*sc,Y-dy*sc],r=Math.min(28,o.d*sc*.45),L=plaatser(ctx,k,W,H,48,H-tk-4);L.vak(W-52,0,W,52);
-    noord(ctx,X,Y,Math.min(44,Y-52),k.ink,1.3);L.lijn([X,Y],[X,Y-40]);sector(ctx,X,Y,r,0,o.fi,k.tp,.15);boog(ctx,X,Y,r,0,o.fi,k.tp,3,1);L.boog(X,Y,r,0,o.fi);
-    Ln(ctx,X,Y,X,p[1],k.to,2.8);Ln(ctx,X,p[1],...p,k.tg,2.8);Ln(ctx,X,Y,...p,k.tb,3.4);L.lijn([X,Y],[X,p[1]]);L.lijn([X,p[1]],p);L.lijn([X,Y],p);Dot(ctx,X,Y,6,k.ink,k.pp);Dot(ctx,...p,7,k.tb,k.pp);L.vak(X-7,Y-7,X+7,Y+7,3);L.vak(p[0]-8,p[1]-8,p[0]+8,p[1]+8,3);
-    L.zet(o.S,rond(X,Y,12),k.ink,{s:13});L.zet(o.Pn,rond(...p,12),k.tb,{s:13});L.zet('φ',langs(X,Y,r,0,o.fi,11),k.tp,{s:14});
-    const mx=(X+p[0])/2,my=(Y+p[1])/2;L.zet(`d = ${c2(o.d)} m`,[[mx+10,my-6,'left'],[mx-10,my-6,'right'],[mx+10,my+14,'left'],[mx-10,my+14,'right']],k.tb,{s:12});L.zet(`ΔX = ${sg(dx,2)}`,[[mx,p[1]+17,'center'],[mx,p[1]-8,'center'],[mx+30,p[1]+17,'center'],[mx-30,p[1]+17,'center']],k.tg,{s:12});L.zet(`ΔY = ${sg(dy,2)}`,[[X-8,my+4,'right'],[X+8,my+4,'left'],[X-8,my+20,'right'],[X+8,my-14,'left']],k.to,{s:12});
-    const t=[[`ΔX = d · sin φ`,k.tg],[`ΔY = d · cos φ`,k.to],[`X = ${c2(o.X[0])} ${dx<0?'−':'+'} ${c2(Math.abs(dx))} = ${c2(o.P[0])}`,k.ink],[`Y = ${c2(o.X[1])} ${dy<0?'−':'+'} ${c2(Math.abs(dy))} = ${c2(o.P[1])}`,k.ink]];
+    noord(ctx,X,Y,Math.min(44,Y-52),k.ink,1.3);L.lijn([X,Y],[X,Y-40]);sector(ctx,X,Y,r,0,o.fi,k.nh,.15);boog(ctx,X,Y,r,0,o.fi,k.nh,3,1);L.boog(X,Y,r,0,o.fi);
+    Ln(ctx,X,Y,X,p[1],k.as,2.8);Ln(ctx,X,p[1],...p,k.ev,2.8);Ln(ctx,X,Y,...p,k.nh,3.4);L.lijn([X,Y],[X,p[1]]);L.lijn([X,p[1]],p);L.lijn([X,Y],p);Dot(ctx,X,Y,6,k.ink,k.pp);Dot(ctx,...p,7,k.tb,k.pp);L.vak(X-7,Y-7,X+7,Y+7,3);L.vak(p[0]-8,p[1]-8,p[0]+8,p[1]+8,3);
+    L.zet(o.S,rond(X,Y,12),k.ink,{s:13});L.zet(o.Pn,rond(...p,12),k.tb,{s:13});L.zet('φ',langs(X,Y,r,0,o.fi,11),k.nh,{s:14});
+    const mx=(X+p[0])/2,my=(Y+p[1])/2;L.zet(`d = ${c2(o.d)} m`,[[mx+10,my-6,'left'],[mx-10,my-6,'right'],[mx+10,my+14,'left'],[mx-10,my+14,'right']],k.nh,{s:12});L.zet(`ΔX = ${sg(dx,2)}`,[[mx,p[1]+17,'center'],[mx,p[1]-8,'center'],[mx+30,p[1]+17,'center'],[mx-30,p[1]+17,'center']],k.ev,{s:12});L.zet(`ΔY = ${sg(dy,2)}`,[[X-8,my+4,'right'],[X+8,my+4,'left'],[X-8,my+20,'right'],[X+8,my-14,'left']],k.as,{s:12});
+    const t=[[`ΔX = d · sin φ`,k.ev],[`ΔY = d · cos φ`,k.as],[`X = ${c2(o.X[0])} ${dx<0?'−':'+'} ${c2(Math.abs(dx))} = ${c2(o.P[0])}`,k.ink],[`Y = ${c2(o.X[1])} ${dy<0?'−':'+'} ${c2(Math.abs(dy))} = ${c2(o.P[1])}`,k.ink]];
     t.forEach(([q,c],i)=>T(ctx,q,twee&&i>1?W-12:12,twee?H-28+(i%2)*18:H-62+i*17,c,{s:12,w:800,a:twee&&i>1?'right':'left'}))});
   const terug=(A,B,n)=>{const dx=B[0]-A[0],dy=B[1]-A[1],q=kw(dx,dy),a=Math.atan(dx/dy)*cir/TAU,f=KERN.kaarthoek(A,B,cir);return Math.abs(dy)<1e-9?`${n}: ΔY = 0, dus φ = ${z(f)}${U()}`:`${n}: arctan(${c2(dx)} / ${c2(dy)})${q===1?'':(q===4?' + '+cir:' + '+h2())+' = '+nl(a,4)+(q===4?' + '+cir:' + '+h2())} = <b>${nl(f,4)}${U()}</b>`};
   const nums=()=>{const s=st(),o=s.L[act],L=s.L,ins=s.insn,dv=o.hoek-h2(),u=U();
@@ -4419,7 +4432,7 @@ html:`<div class="mod">${CSS3}<style>
 .fb .pn3[data-v=d3]{display:flex;flex-direction:column}
 .fb .kp{padding:10px 56px 4px 14px;font-size:12px;line-height:1.35;color:var(--muted)}.fb .kp strong{display:block;font-size:14px;font-weight:800;color:var(--ink)}
 #bo{flex:1;min-height:0;overflow:auto;position:relative}#bi{position:relative;margin:0 auto}#bi svg{position:absolute;inset:0;overflow:visible}
-#bi .ld{fill:none;stroke:var(--ink);stroke-width:1.4}#bi .pd{fill:none;stroke:var(--tk-oranje);stroke-width:5;stroke-linejoin:round}
+#bi .ld{fill:none;stroke:var(--ink);stroke-width:1.4}#bi .pd{fill:none;stroke:var(--tk-oranje);stroke-width:2.6;stroke-linejoin:round}
 #bi .st{fill:var(--tk-oranje);stroke:var(--paper);stroke-width:2}#bi .sn{fill:var(--paper);font:800 13px Montserrat,Arial,sans-serif;text-anchor:middle}
 .fk{position:absolute;padding:0;border:1.5px solid var(--line);border-radius:8px;background:var(--paper);color:var(--muted);font-weight:800;line-height:1;cursor:pointer;white-space:nowrap}
 .fk:hover{border-color:var(--blauw)}.fk.erft{background:var(--blauw);border-color:var(--blauw);color:var(--op-blauw)}.fk.lle{border:2.5px solid var(--blauw);color:var(--blauw)}
@@ -4642,8 +4655,8 @@ ${methodBtns('mt',[['gno','Gnomisch','centrum bol'],['ste','Stereografisch','con
 <div class="result" id="rs" aria-live="polite"></div>
 <details class="afl" id="afl"><summary>Afleiding van r</summary><div id="aflb"></div></details>
 <ol class="steps">
-<li style="--c:var(--blauw)"><b>Θ = λ − λ₀</b>de hoek tussen de meridianen in de pool. Het vlak staat loodrecht op de aardas, dus die hoek komt ongewijzigd op de kaart: richtingen vanuit het centrum kloppen altijd.</li>
-<li style="--c:var(--ink)"><b>D = 90° − φ</b>de poolafstand: de boog langs de meridiaan van de pool tot P.</li>
+<li style="--c:var(--vis-lengte)"><b>Θ = λ − λ₀</b>de hoek tussen de meridianen in de pool. Het vlak staat loodrecht op de aardas, dus die hoek komt ongewijzigd op de kaart: richtingen vanuit het centrum kloppen altijd.</li>
+<li style="--c:var(--vis-poolafstand)"><b>D = 90° − φ</b>de poolafstand: de boog langs de meridiaan van de pool tot P.</li>
 <li style="--c:var(--rood)"><b>r = f(D)</b>alleen hier verschillen de methodes: waar de lichtbron staat (gnomisch, stereografisch, orthografisch) of welke eigenschap je oplegt (equidistant, equivalent).</li>
 <li style="--c:var(--cyaan-t)"><b>x = r · cos(Θ), y = r · sin(Θ)</b>van poolcoördinaten naar rechthoekige coördinaten, met de x-as langs λ₀.</li>
 </ol>
@@ -4699,11 +4712,11 @@ init(){
     if(on('str'))for(let f=80;f>=-30;f-=10){const c=(90-f)*d2r,rr=rho(c,z0);if(!isFinite(rr)||rr>Lp||c>cMax()+1e-9)continue;cons(c,z0,false).forEach(o=>{if(o.role==='s')path(o.p.map(U3),k.straal,.7,DSTR,2)})}
     {const a=[];for(let l=0;l<=360;l+=3)a.push(S(F,l));path(a,k.pb,W_.pp,null,.4)}
     const Pp=[Math.cos(F*d2r)*Math.cos(lc),Math.cos(F*d2r)*Math.sin(lc),Math.sin(F*d2r)],inP=isFinite(r)&&r<=Lp*1.1,Pi=onPl(r,L1);
-    if(inP){g.ring(r,z0,k.pb,W_.pp,1);{const w=VW();cons(D,z0,true).forEach(o=>{const [cc,ww,dd]=STY(o,k,w);path(o.p.map(U3),cc,ww,dd,2);if(o.lab&&o.at){const q=U3(o.at);lab([q[0]+6,q[1],q[2]],o.lab,k.toon)}});seg([0,0,z0],Pi,k.toon,w.to)}}
-    if(on('bog')){{const a=[];for(let i=0;i<=n;i++)a.push(S(F,L0+dl*i/n));path(a,k.pb,W_.bo,null,1)}
-      if(inP){const a=[];for(let i=0;i<=n;i++)a.push(P(...onPl(r,L0+dl*i/n)));path(a,k.pb,W_.bo,[7,4],1)}
-      if(dl!==0){const a=[];for(let i=0;i<=n;i++)a.push(P(...onPl(.32,L0+dl*i/n)));path(a,k.ink,2,null,1);const q=P(...onPl(.52,L0+dl/2));lab([q[0],q[1]+4,q[2]],'Θ = Δλ',k.ink,{a:'center'})}
-      {const q=S((90+F)/2,L1);lab([q[0]+10,q[1],q[2]],'D = 90° − φ',k.ink)}}
+    if(inP){g.ring(r,z0,k.pb,W_.pp,1);{const w=VW();cons(D,z0,true).forEach(o=>{const [cc,ww,dd]=STY(o,k,w);path(o.p.map(U3),cc,ww,dd,2);if(o.lab&&o.at){const q=U3(o.at);lab([q[0]+6,q[1],q[2]],o.lab,cc)}});seg([0,0,z0],Pi,k.toon,w.to)}}
+    if(on('bog')){{const a=[];for(let i=0;i<=n;i++)a.push(S(F,L0+dl*i/n));path(a,k.la,W_.bo,null,1)}
+      if(inP){const a=[];for(let i=0;i<=n;i++)a.push(P(...onPl(r,L0+dl*i/n)));path(a,k.la,W_.bo,[7,4],1)}
+      if(dl!==0){const a=[];for(let i=0;i<=n;i++)a.push(P(...onPl(.32,L0+dl*i/n)));path(a,k.la,2,null,1);const q=P(...onPl(.52,L0+dl/2));lab([q[0],q[1]+4,q[2]],'Θ = Δλ',k.la,{a:'center'})}
+      {const q=S((90+F)/2,L1);lab([q[0]+10,q[1],q[2]],'D = 90° − φ',k.pa)}}
     if(on('stk')){const cs=[k.ok,k.bk];for(let i=0;i<12;i++){const Da=i*10,Db=Da+10;if(90-Db< -30||Db*d2r>cMax()+1e-9)break;const ra=rho(Da*d2r,z0),rb=rho(Db*d2r,z0);if(!isFinite(rb)||rb>Lp)break;const col=cs[i%2],a=[];for(let f=90-Da;f>=90-Db;f-=1)a.push(S(f,L1));path(a,col,4.5,null,1);seg(onPl(ra,L1),onPl(rb,L1),col,4.5);
         if(i%2===0){const q=P(...onPl((ra+rb)/2,L1));lab([q[0]+10,q[1]-8,q[2]],'×'+nl((rb-ra)/(10*d2r),2),col)}}}
     if(pc){const o=P(...pc);Dot(ctx,o[0],o[1],5,k.pool,null);lab([o[0]+9,o[1]+14,1],'projectiepunt',k.pool)}
@@ -4733,11 +4746,11 @@ init(){
     if(on('str'))for(let f=80;f>=-30;f-=10){const c=(90-f)*d2r,rr=rho(c,z0);if(!isFinite(rr)||rr>uR||c>cMax()+1e-9)continue;cons(c,z0,false).forEach(o=>{if(o.role==='s')poly(o.p,k.straal,.7,DSTR)})}
     if(m==='ort')for(let u=-0.9;u<=Math.min(uR,1.2);u+=0.3)Ln(ctx,X(u),Y(zT-0.05),X(u),Y(zT-0.3),k.straal,w0.st,DSTR);
     const Pu=Math.cos(F*d2r),Pz=Math.sin(F*d2r),inP=isFinite(r)&&r<=uR+0.05;
-    if(on('bog')){const mD=(90+F)/2*d2r;lab2(ctx,k,X(Math.cos(mD)*0.74),Y(Math.sin(mD)*0.74)+4,'D = 90° − φ',k.ink,'center');
-      ctx.beginPath();ctx.arc(cx,cy,24,0,-F*d2r,F>0);ctx.strokeStyle=k.ct;ctx.lineWidth=2;ctx.stroke();Ln(ctx,X(0),Y(0),X(Pu),Y(Pz),k.ct,1);lab2(ctx,k,cx+30,cy-(F>=0?6:-14),'φ',k.ct)}
+    if(on('bog')){const mD=(90+F)/2*d2r;lab2(ctx,k,X(Math.cos(mD)*0.74),Y(Math.sin(mD)*0.74)+4,'D = 90° − φ',k.pa,'center');
+      ctx.beginPath();ctx.arc(cx,cy,24,0,-F*d2r,F>0);ctx.strokeStyle=k.fi;ctx.lineWidth=2;ctx.stroke();Ln(ctx,X(0),Y(0),X(Pu),Y(Pz),k.fi,1);lab2(ctx,k,cx+30,cy-(F>=0?6:-14),'φ',k.fi)}
     if(on('stk')){const cs=[k.ok,k.bk];for(let i=0;i<12;i++){const Da=i*10,Db=Da+10;if(90-Db< -30||Db*d2r>cMax()+1e-9)break;const ra=rho(Da*d2r,z0),rb=rho(Db*d2r,z0);if(!isFinite(rb)||rb>uR)break;const col=cs[i%2];ctx.beginPath();ctx.arc(cx,cy,sc,-(90-Da)*d2r,-(90-Db)*d2r,false);ctx.strokeStyle=col;ctx.lineWidth=4.5;ctx.stroke();Ln(ctx,X(ra),Y(z0),X(rb),Y(z0),col,4.5);
         if(i%2===0)lab2(ctx,k,X((ra+rb)/2),Y(z0)-10,'×'+nl((rb-ra)/(10*d2r),2),col,'center')}}
-    if(inP){const w=VW();cons(D,z0,true).forEach(o=>{const [cc,ww,dd]=STY(o,k,w);poly(o.p,cc,ww,dd);if(o.lab&&o.at)lab2(ctx,k,X(o.at[0])+6,Y(o.at[1])+4,o.lab,k.toon)});
+    if(inP){const w=VW();cons(D,z0,true).forEach(o=>{const [cc,ww,dd]=STY(o,k,w);poly(o.p,cc,ww,dd);if(o.lab&&o.at)lab2(ctx,k,X(o.at[0])+6,Y(o.at[1])+4,o.lab,cc)});
       Ln(ctx,X(0),Y(z0),X(r),Y(z0),k.toon,w.to);const yd=Y(z0)-20;Ln(ctx,X(0),yd,X(r),yd,k.toon,1.4);[X(0),X(r)].forEach(x=>{Ln(ctx,x,yd-5,x,yd+5,k.toon,1.4);Ln(ctx,x,yd+5,x,Y(z0),k.toon,.8,[2,3])});lab2(ctx,k,X(r/2),yd-6,RL[m](s.sn),k.toon,'center')}
     Dot(ctx,X(0),Y(0),3.5,k.pool,null);lab2(ctx,k,X(0)-8,Y(0)+16,'O',k.pool,'right');if(pc){Dot(ctx,X(pc[0]),Y(pc[1]),5,k.pool,null);lab2(ctx,k,X(pc[0])+9,Y(pc[1])+(m==='ste'?-8:16),'projectiepunt',k.pool)}
     if(m==='ort')lab2(ctx,k,X(0)+8,Y(zT)+4,'projectiepunt op oneindig: stralen evenwijdig',k.pool);
@@ -4770,11 +4783,11 @@ init(){
     const pIn=isFinite(r)&&r<=rM;let P=null;
     if(isFinite(r)){ctx.beginPath();ctx.arc(ox,oy,r*sc,0,7);ctx.strokeStyle=k.pb;ctx.lineWidth=VW().pp;ctx.stroke();
       if(on('bog')&&dl!==0){ctx.beginPath();ctx.arc(ox,oy,r*sc,0,-t,t>0);ctx.setLineDash([7,4]);ctx.lineWidth=3.5;ctx.stroke();ctx.setLineDash([])}}
-    if(on('bog')&&dl!==0){ctx.beginPath();ctx.arc(ox,oy,26,0,-t,t>0);ctx.strokeStyle=k.ink;ctx.lineWidth=2;ctx.stroke()}
+    if(on('bog')&&dl!==0){ctx.beginPath();ctx.arc(ox,oy,26,0,-t,t>0);ctx.strokeStyle=k.la;ctx.lineWidth=2;ctx.stroke()}
     if(pIn){P=[X(r*Math.cos(t)),Y(r*Math.sin(t))];Ln(ctx,ox,oy,P[0],P[1],k.toon,VW().to);if(on('bog')){ctx.save();ctx.setLineDash([4,3]);Ln(ctx,P[0],P[1],P[0],oy,k.ink,1.4);Ln(ctx,P[0],P[1],ox,P[1],k.ink,1.4);ctx.restore()}Dot(ctx,P[0],P[1],7,k.bk,k.pp)}
     ctx.restore();ctx.beginPath();ctx.arc(ox,oy,R0,0,7);ctx.strokeStyle=k.ln;ctx.lineWidth=1;ctx.stroke();Dot(ctx,ox,oy,3,k.ink,null);
     lab2(ctx,k,ox+R0-4,oy-8,'x (langs λ₀)',k.m0,'right');lab2(ctx,k,ox+6,oy-R0+14,'y',k.mu);lab2(ctx,k,ox-8,oy+16,'N',k.mu,'right');
-    if(on('bog')&&dl!==0)lab2(ctx,k,ox+40*Math.cos(t/2),oy-40*Math.sin(t/2)+4,'Θ',k.ink);
+    if(on('bog')&&dl!==0)lab2(ctx,k,ox+40*Math.cos(t/2),oy-40*Math.sin(t/2)+4,'Θ',k.la);
     if(P){lab2(ctx,k,P[0]+10,P[1]-8,'P′',k.bk);const rm=r*sc*.5;lab2(ctx,k,ox+rm*Math.cos(t)-10*Math.sin(t),oy-rm*Math.sin(t)-10*Math.cos(t),'r',k.toon,'center');
       if(on('bog')){lab2(ctx,k,P[0],Math.sin(t)>=0?oy+16:oy-8,'x = r·cos Θ',k.ink,'center');lab2(ctx,k,ox+(Math.cos(t)>=0?-8:8),P[1]+4,'y = r·sin Θ',k.ink,Math.cos(t)>=0?'right':'left')}}
     else lab2(ctx,k,W/2,H-12,isFinite(r)?'P′ valt buiten het getekende deel':'P′ bestaat niet bij deze methode',k.rd,'center');
@@ -4893,10 +4906,10 @@ init(){
     const U3=q=>Pw(fromC(q[0],lp,q[1]));
     if(on('str'))for(let q=-75;q<=75;q+=15){const c=q*d2r,y=Y[m](c,c0);if(Math.abs(y)>hz||Math.abs(q)>fLim[m])continue;consC(c,c0,false).forEach(o=>{if(o.role==='s')path(o.p.map(U3),k.straal,.7,DSTR,2)})}
     const Pp=sP(fp),inP=Math.abs(yC)<=hz,Pi=inP?wP(fp):null;
-    if(inP){{const w=VW();consC(fp,c0,true).forEach(o=>{const [cc,ww,dd]=STY(o,k,w);path(o.p.map(U3),cc,ww,dd,2);if(o.lab&&o.at&&!o.lab.startsWith('geen')){const q=U3(o.at);lab([q[0]+6,q[1],q[2]],o.lab,k.toon)}})}}
+    if(inP){{const w=VW();consC(fp,c0,true).forEach(o=>{const [cc,ww,dd]=STY(o,k,w);path(o.p.map(U3),cc,ww,dd,2);if(o.lab&&o.at&&!o.lab.startsWith('geen')){const q=U3(o.at);lab([q[0]+6,q[1],q[2]],o.lab,cc)}})}}
     if(inP){segW(fromC(c0,lp,0),Pi,k.toon,VW().to);const q=Pw(fromC(c0,lp,yC/2));lab([q[0]+10,q[1],q[2]],tr?'x':'y',k.toon)}
     if(on('bog')&&inP){
-      const n=Math.max(2,Math.round(Math.abs(dl)));if(!tr&&dl!==0){const a=[],b=[];for(let i=0;i<=n;i++){a.push(S(F,L0+dl*i/n));b.push(Pw(fromC(c0,dl*i/n*d2r,yC)))}path(a,k.pb,W_.bo,null,1);path(b,k.pb,W_.bo,[7,4],1)}}
+      const n=Math.max(2,Math.round(Math.abs(dl)));if(!tr&&dl!==0){const a=[],b=[];for(let i=0;i<=n;i++){a.push(S(F,L0+dl*i/n));b.push(Pw(fromC(c0,dl*i/n*d2r,yC)))}path(a,k.la,W_.bo,null,1);path(b,k.la,W_.bo,[7,4],1)}}
     if(on('stk')){const cs=[k.ok,k.bk],sg=fp>=0?1:-1;for(let i=0;i<8;i++){const a1=sg*i*10,a2=sg*(i+1)*10;if(Math.abs(a2)>fLim[m])break;const y1=Y[m](a1*d2r,c0),y2=Y[m](a2*d2r,c0);if(Math.abs(y2)>hz)break;const col=cs[i%2],a=[];for(let q=a1;sg*(a2-q)>=0;q+=sg)a.push(Pw(sP(q*d2r)));path(a,col,4.5,null,1);segW(fromC(c0,lp,y1),fromC(c0,lp,y2),col,4.5);
         if(i%2===0){const q=Pw(fromC(c0,lp,(y1+y2)/2));lab([q[0]+10,q[1]+4,q[2]],'×'+nl(Math.abs(y2-y1)/(10*d2r),2),col)}}}
     if(src){const o=Pw(src);Dot(ctx,o[0],o[1],5,k.pool,null);lab([o[0]+9,o[1]+14,1],m==='gno'?'O = projectiepunt':'projectiepunt',k.pool)}else{const o=Pw([0,0,0]);lab([o[0]+8,o[1]+14,1],'O',k.pool)}
@@ -4924,10 +4937,10 @@ init(){
     const poly=(pts,col,w,dash)=>{ctx.beginPath();pts.forEach((q,i)=>i?ctx.lineTo(X(q[0]),Yv(q[1])):ctx.moveTo(X(q[0]),Yv(q[1])));ctx.setLineDash(dash||[]);ctx.strokeStyle=col;ctx.lineWidth=w;ctx.stroke();ctx.setLineDash([])};
     if(on('str'))for(let q=-75;q<=75;q+=15){const c=q*d2r,y=Y[m](c,c0);if(Math.abs(y)>vm||Math.abs(q)>fLim[m])continue;consC(c,c0,false).forEach(o=>{if(o.role==='s')poly(o.p,k.straal,.7,DSTR)})}
     const Pu=Math.cos(fp),Pv=Math.sin(fp),inP=Math.abs(yC)<=vm;
-    if(on('bog'))Ln(ctx,X(0),Yv(0),X(Pu),Yv(Pv),k.ct,1);
+    if(on('bog'))Ln(ctx,X(0),Yv(0),X(Pu),Yv(Pv),k.fi,1);
     if(on('stk')){const cs=[k.ok,k.bk],sg=fp>=0?1:-1;for(let i=0;i<8;i++){const a1=sg*i*10,a2=sg*(i+1)*10;if(Math.abs(a2)>fLim[m])break;const y1=Y[m](a1*d2r,c0),y2=Y[m](a2*d2r,c0);if(Math.abs(y2)>vm)break;const col=cs[i%2];ctx.beginPath();ctx.arc(cx,cy,sc,-a1*d2r,-a2*d2r,sg>0);ctx.strokeStyle=col;ctx.lineWidth=4.5;ctx.stroke();Ln(ctx,X(c0),Yv(y1),X(c0),Yv(y2),col,4.5);
         if(i%2===0)lab(X(c0)-8,Yv((y1+y2)/2)+4,'×'+nl(Math.abs(y2-y1)/(10*d2r),2),col,'right')}}
-    if(inP){const w=VW();consC(fp,c0,true).forEach(o=>{const [cc,ww,dd]=STY(o,k,w);poly(o.p,cc,ww,dd);if(o.lab&&o.at)lab(X(o.at[0])+6,Yv(o.at[1])+4,o.lab,k.toon)});
+    if(inP){const w=VW();consC(fp,c0,true).forEach(o=>{const [cc,ww,dd]=STY(o,k,w);poly(o.p,cc,ww,dd);if(o.lab&&o.at)lab(X(o.at[0])+6,Yv(o.at[1])+4,o.lab,cc)});
       Ln(ctx,X(c0),Yv(0),X(c0),Yv(yC),k.toon,w.to);const xd=X(c0)+22;Ln(ctx,xd,Yv(0),xd,Yv(yC),k.toon,1.4);[Yv(0),Yv(yC)].forEach(yy=>{Ln(ctx,xd-5,yy,xd+5,yy,k.toon,1.4);Ln(ctx,X(c0),yy,xd-5,yy,k.toon,.8,[2,3])});lab(xd+8,Yv(yC/2)+4,(tr?YL[m](s.sn).replace(/^y/,'x'):YL[m](s.sn)),k.toon)}
     if(src&&m==='ste'){Dot(ctx,X(src[0]),Yv(src[1]),5,k.pool,null);lab(X(src[0])+8,Yv(src[1])+16,'projectiepunt',k.pool)}if(m==='gno')lab(X(0)+8,Yv(0)+30,'= projectiepunt',k.pool);if(m==='eqa'&&!s.sn)lab(X(-1.1),Yv(vm)-6,'projectiepunt op oneindig: horizontale stralen',k.pool)
     Dot(ctx,X(Pu),Yv(Pv),7,k.bk,k.pp);lab(X(Pu)-10,Yv(Pv)-8,'P',k.bk,'right');
@@ -4953,11 +4966,11 @@ init(){
     if(on('tis'))for(let f=-60;f<=60;f+=30)for(let l=-150;l<=150;l+=60){const fr_=f*d2r,dd=l*d2r,p=mapXY(fr_,dd),e=1e-5,a=mapXY(fr_+e,dd),b=mapXY(fr_,dd+e),J=[[(a[0]-p[0])/e,(b[0]-p[0])/e/Math.cos(fr_)],[(a[1]-p[1])/e,(b[1]-p[1])/e/Math.cos(fr_)]],r0=0.08;if(!isFinite(p[0])||Math.abs(p[0])>xm||Math.abs(p[1])>ym)continue;
       ctx.beginPath();for(let i=0;i<=36;i++){const t=i/36*2*Math.PI,ux=Math.cos(t),uy=Math.sin(t),qx=p[0]+r0*(J[0][0]*uy+J[0][1]*ux),qy=p[1]+r0*(J[1][0]*uy+J[1][1]*ux);i?ctx.lineTo(X(qx),Yc(qy)):ctx.moveTo(X(qx),Yc(qy))}ctx.closePath();ctx.fillStyle=k.tint;ctx.fill();ctx.strokeStyle=k.bk;ctx.lineWidth=1;ctx.stroke()}
     const Pm=mapXY(F*d2r,dl*d2r),pIn=isFinite(Pm[0])&&Math.abs(Pm[0])<=xm&&Math.abs(Pm[1])<=ym;let PP=null;
-    if(pIn){PP=[X(Pm[0]),Yc(Pm[1])];if(on('bog')){ctx.save();ctx.setLineDash([4,3]);Ln(ctx,PP[0],PP[1],PP[0],oy,k.ink,1.4);Ln(ctx,PP[0],PP[1],ox,PP[1],k.ink,1.4);ctx.restore()}Dot(ctx,PP[0],PP[1],7,k.bk,k.pp)}
+    if(pIn){PP=[X(Pm[0]),Yc(Pm[1])];if(on('bog')){ctx.save();ctx.setLineDash([4,3]);Ln(ctx,PP[0],PP[1],PP[0],oy,k.ink,1.4);Ln(ctx,PP[0],PP[1],ox,PP[1],k.ev,1.4);ctx.restore()}Dot(ctx,PP[0],PP[1],7,k.bk,k.pp)}
     Ln(ctx,X(-xm),oy,X(xm),oy,k.mu,.8);
     ctx.restore();ctx.strokeStyle=k.ln;ctx.lineWidth=1;ctx.strokeRect(X(-xm),Yc(ym),2*xm*sc,2*ym*sc);
     lab(ox+6,Yc(ym)+14,'λ₀ (x = 0)',k.m0);
-    if(PP){lab(PP[0]+10,PP[1]-8,'P′',k.bk);if(on('bog')){lab(PP[0],Pm[1]>=0?oy+16:oy-8,'x = '+nl(R*Pm[0],0)+' km',k.ink,'center');lab(ox+(Pm[0]>=0?-8:8),PP[1]+4,'y = '+nl(R*Pm[1],0)+' km',k.ink,Pm[0]>=0?'right':'left')}}
+    if(PP){lab(PP[0]+10,PP[1]-8,'P′',k.bk);if(on('bog')){lab(PP[0],Pm[1]>=0?oy+16:oy-8,'x = '+nl(R*Pm[0],0)+' km',k.ev,'center');lab(ox+(Pm[0]>=0?-8:8),PP[1]+4,'y = '+nl(R*Pm[1],0)+' km',k.ink,Pm[0]>=0?'right':'left')}}
     else lab(W/2,H-12,'P′ valt buiten het getekende deel',k.rd,'center');
     TG={sc,ox,oy,P:PP};
   });
@@ -5001,7 +5014,7 @@ ${methodBtns('mt',[['gno','Gnomisch','centraal'],['eqd','Equidistant',''],['eqa'
 <label class="ctl">λ lengte van P<input type="range" id="l1" min="-150" max="150" step="1" value="50"><output id="l1v"></output></label>
 <label class="ctl">λ₀ centrale meridiaan<input type="range" id="l0" min="-30" max="30" step="1" value="0"><output id="l0v"></output></label>
 <label class="ctl">midden tussen φ₁ en φ₂<input type="range" id="pm" min="25" max="65" step="any" value="50"><output id="pmv"></output></label>
-<label class="ctl">halve afstand φ₁ ↔ φ₂ (0 = rakend)<input type="range" id="sp" min="0" max="15" step="any" value="0"><output id="spv"></output></label>
+<label class="ctl">halve afstand φ₁ ↔ φ₂ (0 = rakend)<input type="range" id="hf" min="0" max="15" step="any" value="0"><output id="hfv"></output></label>
 ${LAY3}
 <div class="result" id="fo"></div>
 <div class="scroll" style="margin-top:14px"><table class="tbl"><tbody id="tb"></tbody></table></div>
@@ -5009,14 +5022,14 @@ ${LAY3}
 <details class="afl" id="afl"><summary>Afleiding van n en r</summary><div id="aflb"></div></details>
 <ol class="steps">
 <li style="--c:var(--cyaan-t)"><b>n (kegelconstante)</b>lengte van een parallel op de kaart gedeeld door de lengte op de bol, als hoek: de waaier is 360° · n wijd. Rakend: n = sin(φ₀).</li>
-<li style="--c:var(--blauw)"><b>θ = n · (λ − λ₀)</b>de hoek op de waaier tussen de centrale meridiaan en de meridiaan van P.</li>
+<li style="--c:var(--vis-lengte)"><b>θ = n · (λ − λ₀)</b>de hoek op de waaier tussen de centrale meridiaan en de meridiaan van P.</li>
 <li style="--c:var(--rood)"><b>r = f(φ)</b>de afstand van de top tot P′. Hier verschillen de methodes.</li>
 <li style="--c:var(--ink)"><b>x = r · sin(θ), y = r₀ − r · cos(θ)</b>met r₀ de straal van de oorsprongsparallel (hier het midden tussen φ₁ en φ₂).</li>
 </ol>
-<p class="note">3D: sleep om te draaien, scroll of knijp om te zoomen, dubbelklik om te centreren. Zijaanzicht: sleep P langs de cirkel of de rode handle op de kegelwand. Waaier: sleep P′. Gnomisch is een echt perspectief (stralen uit het middelpunt); een snijdende gnomische kegel is een rakende kegel rond een binnenbol R′ = R · cos((φ₂ − φ₁)/2). Equidistant, equivalent en conform zijn berekend; op de 3D-kegel en in het zijaanzicht staan hun parallellen schematisch (bij een rakende kegel exact), op de waaier exact. Berekend op een bol; Lambert 72 gebruikt de ellipsoïde van Hayford (EPSG 31370), Lambert 2008 GRS80 (EPSG 3812). ppm = mm per km. Alle hoeken in graden, R = 6371 km.<br><b>Bron:</b> 3_4_Cartografie.pptx, 3_5_Cartografie.pptx (kegelconstante n, θ = (λ − λ₀) n, snijdende kegel, Belgische Lambert), hoofdbestand.pdf (3.5).</p>
+<p class="note">3D: sleep om te draaien, scroll of knijp om te zoomen, dubbelklik om te centreren. Zijaanzicht: sleep P langs de cirkel of de rode handle op de kegelwand. Waaier: sleep P′. Gnomisch is een echt perspectief (stralen uit het middelpunt); een snijdende gnomische kegel is een rakende kegel rond een binnenbol R′ = R · cos((φ₂ − φ₁)/2). Equidistant rolt de boog af, equivalent gebruikt een passer rond A (aanvulling), conform rolt de boog af en rekt hem dan berekend uit; op de 3D-kegel en in het zijaanzicht staan hun parallellen schematisch (bij een rakende kegel exact), op de waaier exact. Berekend op een bol; Lambert 72 gebruikt de ellipsoïde van Hayford (EPSG 31370), Lambert 2008 GRS80 (EPSG 3812). ppm = mm per km. Alle hoeken in graden, R = 6371 km.<br><b>Bron:</b> 3_4_Cartografie.pptx, 3_5_Cartografie.pptx (kegelconstante n, θ = (λ − λ₀) n, snijdende kegel, Belgische Lambert), hoofdbestand.pdf (3.5).</p>
 </aside></div>`,
 init(){
-  let m='con';const R=6371,ph=slider('ph',v=>v+'°'),l1=slider('l1',v=>v+'°'),l0=slider('l0',v=>v+'°'),pm=slider('pm',fmtDM),sp=slider('sp',fmtDM);
+  let m='con';const R=6371,ph=slider('ph',v=>v+'°'),l1=slider('l1',v=>v+'°'),l0=slider('l0',v=>v+'°'),pm=slider('pm',fmtDM),sp=slider('hf',fmtDM);
   const ly={str:$('ly-str'),bog:$('ly-bog'),stk:$('ly-stk'),tis:$('ly-tis')},on=k=>ly[k].checked;
   const t45=f=>Math.tan(Math.PI/4+f/2);
   const proj=(f1,f2)=>{const tang=Math.abs(f2-f1)<1e-9;let r1=Math.cos(f1),z1=Math.sin(f1),mm;
@@ -5031,13 +5044,26 @@ init(){
     const zOn=f=>{const r=rho(f);return isFinite(r)?za-r*scl*cg:null};
     return {tang,za,ngeo,rz,mm,n,rho,r1,z1,zOn,scl,f1,f2};
   };
+  /* constructie in het vlak door de aardas en P: punten (u,v), u = afstand tot de as; zelfde opbouw als cons (azimutaal) en consC (cilinder) */
+  const consK=(f,pj,full)=>{const out=[],P=[Math.cos(f),Math.sin(f)],z=pj.zOn(f),arcA=(c,ra,a1,a2)=>{const p=[];for(let i=0;i<=24;i++){const a=a1+(a2-a1)*i/24;p.push([c[0]+ra*Math.cos(a),c[1]+ra*Math.sin(a)])}return p};
+    if(full)out.push({p:[[0,0],[1,0]],role:'t'},{p:[[0,0],P],role:'t'},{p:arcA([0,0],.24,0,f),role:'h',lab:'φ',at:[.33*Math.cos(f/2),.33*Math.sin(f/2)]});
+    if(z==null)return out;const Pi=[pj.rz(z),z],ver=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])>1e-6;
+    if(m==='gno')out.push({p:[[0,0],Pi],role:'s'});
+    else if(m==='eqa'){/* n·r = √(|AP|² − k²): passer rond A tot het vlak van de raak- of snijcirkel, dan evenwijdig met de aardas naar de wand */
+      const s1=Math.sin(pj.f1),s2=Math.sin(pj.f2),A=[0,(s1+s2)/2],h=(P[1]>=A[1]?1:-1)*(s2-s1)/2,c=Math.hypot(P[0],P[1]-A[1]),e=Math.asin(h/c),E=[c*Math.cos(e),A[1]+h],bg=arcA(A,c,Math.atan2(P[1]-A[1],P[0]),e);
+      if(full)out.push({p:[A,P],role:'t'},{p:[[0,E[1]],E],role:'l'});
+      if(ver(P,E))out.push({p:bg,role:'s',lab:full?'passer rond A':null,at:[E[0]+.03,E[1]+(P[1]<A[1]?.08:-.14)]});if(ver(E,Pi))out.push({p:[E,Pi],role:'s'})}
+    else{const f0=(pj.f1+pj.f2)/2,iv=[];for(let i=0;i<=40;i++){const t=f+(f0-f)*i/40;iv.push([Math.cos(t)-(f-t)*Math.sin(t),Math.sin(t)+(f-t)*Math.cos(t)])}
+      if(full)out.push({p:arcA([0,0],1,f0,f),role:'t',lab:Math.abs(f-f0)>.12?'boog':null,at:[Math.cos((f0+f)/2)*.74,Math.sin((f0+f)/2)*.74]});
+      out.push({p:iv,role:'s',lab:full&&Math.abs(f-f0)>.12?'boog afgerold':null,at:f<f0?[P[0]+.06,P[1]-.13]:[iv[26][0]+.08,iv[26][1]-.03]});if(ver(iv[40],Pi))out.push({p:[iv[40],Pi],role:'s'})}
+    return out};
   const NM={gno:'gnomisch',eqd:'equidistant',eqa:'equivalent (Albers)',con:'conform (Lambert)'};
   const FO={gno:t=>t?'n = sin(φ₀),   r = R · cot(φ₀) + R · tan(φ₀ − φ)':'φ₀ = (φ₁ + φ₂)/2,   R′ = R · cos((φ₂ − φ₁)/2),   n = sin(φ₀),   r = R′ · cot(φ₀) + R′ · tan(φ₀ − φ)',eqd:t=>t?'n = sin(φ₀),   r = R · cot(φ₀) + R · (φ₀ − φ) · π/180':'n = (cos φ₁ − cos φ₂) / ((φ₂ − φ₁) · π/180),   r = R · cos(φ₁) / n + R · (φ₁ − φ) · π/180',eqa:t=>'n = (sin φ₁ + sin φ₂)/2,   C = cos²(φ₁) + 2n · sin(φ₁),   r = R · √(C − 2n · sin φ) / n'+(t?'   (rakend: φ₁ = φ₂ = φ₀)':''),con:t=>t?'n = sin(φ₀),   r = R · cot(φ₀) · [tan(45° − φ/2) / tan(45° − φ₀/2)]ⁿ':'n = ln(cos φ₁ / cos φ₂) / ln(tan(45° + φ₂/2) / tan(45° + φ₁/2)),   F = cos(φ₁) · tanⁿ(45° + φ₁/2) / n,   r = R · F / tanⁿ(45° + φ/2)'};
   const AFL0=`<p>Op een standaardparallel moet de schaal 1 zijn: de cirkelboog op de waaier (straal r, hoek 360° · n) is even lang als de parallel op de bol (straal R · cos φ). Dus n · r = R · cos φ. Bij een rakende kegel is r op de raaklijn de schuine zijde R · cot(φ₀), en volgt n = cos(φ₀) / cot(φ₀) = sin(φ₀).</p>`;
   const AFL={gno:()=>AFL0+`<p>Gnomisch: de straal uit het middelpunt treft de rakende kegel. In het zijaanzicht staat de kegelwand loodrecht op de straal naar de raaklijn; vanaf de raaklijn gemeten is de afstand langs de wand R · tan(φ₀ − φ). Dus <b>r = R · cot(φ₀) + R · tan(φ₀ − φ)</b>.</p>`,
-    eqd:()=>AFL0+`<p>Equidistant: de meridianen komen op ware lengte. Van de standaardparallel tot P is de boog R · (φ₁ − φ) · π/180, dus <b>r = r₁ + R · (φ₁ − φ) · π/180</b>. Langs de meridiaan is de schaalfactor overal 1 (zet "stukjes van 10°" aan).</p>`,
-    eqa:()=>AFL0+`<p>Equivalent (Albers): een smalle ring tussen twee parallellen heeft op de bol oppervlakte 2πR² · cos φ · dφ, op de waaier 2πn · r · dr. Gelijkstellen en optellen geeft r² = R² · (C − 2n · sin φ) / n², dus <b>r = R · √(C − 2n · sin φ) / n</b>, met n = (sin φ₁ + sin φ₂)/2 zodat beide standaardparallellen schaal 1 krijgen.</p>`,
-    con:()=>AFL0+`<p>Conform (Lambert): de schaalfactor langs de meridiaan moet gelijk zijn aan die langs de parallel: −dr / (R · dφ) = n · r / (R · cos φ). Oplossen geeft <b>r = R · F · tanⁿ(45° − φ/2)</b>. Met twee standaardparallellen (schaal 1 op beide) volgt <b>n = ln(cos φ₁ / cos φ₂) / ln(tan(45° + φ₂/2) / tan(45° + φ₁/2))</b>.</p><p>Belgische Lambert: φ₁ = 49°50′ en φ₂ = 51°10′. Tussen die twee is de kaart iets te klein (enkele mm per km), erbuiten te groot; over heel België blijft de vervorming heel klein.</p>`};
+    eqd:()=>AFL0+`<p>Equidistant: de meridianen komen op ware lengte. Van de standaardparallel tot P is de boog R · (φ₁ − φ) · π/180, dus <b>r = r₁ + R · (φ₁ − φ) · π/180</b>. Langs de meridiaan is de schaalfactor overal 1 (zet "stukjes van 10°" aan).</p><p>In de tekening rol je die boog af, met het raakpunt als vast punt: zo komt P op de kegelwand. Bij een snijdende kegel schuift het punt daarna door naar de wand (schematisch).</p>`,
+    eqa:()=>AFL0+`<p>Equivalent (Albers): een smalle ring tussen twee parallellen heeft op de bol oppervlakte 2πR² · cos φ · dφ, op de waaier 2πn · r · dr. Gelijkstellen en optellen geeft r² = R² · (C − 2n · sin φ) / n², dus <b>r = R · √(C − 2n · sin φ) / n</b>, met n = (sin φ₁ + sin φ₂)/2 zodat beide standaardparallellen schaal 1 krijgen.</p><p><b>Aanvulling</b> (eigen constructie, niet uit de cursus): A is het punt op de aardas op hoogte R · n, bij een rakende kegel het middelpunt van de raakcirkel. Daar geldt r² · n² = |AP|² − k², met k = R · (sin φ₂ − sin φ₁)/2. Zet de passer in A, draai P tot in het vlak van de raakcirkel (snijdend: de dichtste snijcirkel) en ga evenwijdig met de aardas naar de wand. Bij φ₀ = 90° is dat de passer rond NP van de azimutale equivalente projectie.</p>`,
+    con:()=>AFL0+`<p>Conform (Lambert): de schaalfactor langs de meridiaan moet gelijk zijn aan die langs de parallel: −dr / (R · dφ) = n · r / (R · cos φ). Oplossen geeft <b>r = R · F · tanⁿ(45° − φ/2)</b>. Met twee standaardparallellen (schaal 1 op beide) volgt <b>n = ln(cos φ₁ / cos φ₂) / ln(tan(45° + φ₂/2) / tan(45° + φ₁/2))</b>.</p><p>Belgische Lambert: φ₁ = 49°50′ en φ₂ = 51°10′. Tussen die twee is de kaart iets te klein (enkele mm per km), erbuiten te groot; over heel België blijft de vervorming heel klein.</p><p>In de tekening rolt de boog eerst af op ware lengte. Het laatste stukje langs de wand is de uitrekking die conform oplevert: dat is berekend, daar bestaat geen constructie met passer of straal voor.</p>`};
   const st=()=>{const F=+ph.value,L1=+l1.value,L0=+l0.value,f1=(+pm.value - +sp.value)*d2r,f2=(+pm.value + +sp.value)*d2r,pj=proj(f1,f2);const r=pj.rho(F*d2r),th=pj.n*(L1-L0);return {F,L1,L0,dl:L1-L0,f1,f2,pj,r,th,r0:pj.rho(+pm.value*d2r)}};
   const setFL=(f,dl)=>{const L0=+l0.value;P2.setV(ph,f/d2r);P2.setV(l1,L0+dl)};
   /* ---------- 3D ---------- */
@@ -5057,15 +5083,17 @@ init(){
     const mer=(l,col)=>{const a=[];for(let f=0;f<=90;f+=2)a.push(S(f,l));path(a,col,1.8,null,1)};mer(L0,k.m0);mer(L1,k.mp);
     seg(conePt(zb,L0),conePt(Math.min(zt,pj.za-0.02),L0),k.m0,W_.me);seg(conePt(zb,L1),conePt(Math.min(zt,pj.za-0.02),L1),k.mp,W_.me);
     const sPt=f=>[Math.cos(f)*Math.cos(L1*d2r),Math.cos(f)*Math.sin(L1*d2r),Math.sin(f)];
-    if(on('str'))for(let f=10;f<=80;f+=10){const z=pj.zOn(f*d2r);if(z==null||z<zb||z>zt)continue;const b=conePt(z,L1);if(m==='gno')seg([0,0,0],b,k.straal,.7,DSTR,2);else seg(sPt(f*d2r),b,k.straal,.7,DSTR,2)}
+    const U3=q=>P(q[0]*Math.cos(L1*d2r),q[0]*Math.sin(L1*d2r),q[1]);
+    if(on('str'))for(let f=-10;f<=90;f+=10){const z=pj.zOn(f*d2r);if(z==null||z<zb||z>zt)continue;consK(f*d2r,pj,false).forEach(o=>{if(o.role==='s')path(o.p.map(U3),k.straal,.7,DSTR,2)})}
     {const a=[];for(let l=0;l<=360;l+=3)a.push(S(F,l));path(a,k.pb,W_.pp,null,.4)}
     const zP=pj.zOn(F*d2r),inP=zP!=null&&zP>=zb-0.2&&zP<=zt,Pi=inP?conePt(zP,L1):null,Pp=sPt(F*d2r);
-    if(Pi){const w=VW();g.ring(pj.rz(zP),zP,k.pb,W_.pp,1);seg([0,0,0],[Math.cos(F*d2r)*Math.cos(L1*d2r),Math.cos(F*d2r)*Math.sin(L1*d2r),0],k.toon,w.to,null,2);seg([0,0,0],Pp,k.toon,w.to,null,2);if(m==='gno')seg([0,0,0],Pi,k.straal,w.st,DSTR,2);else seg(Pp,Pi,k.straal,w.st,DSTR,2)}
-    if(on('bog')){const n=Math.max(2,Math.round(Math.abs(dl)));if(dl!==0){const a=[];for(let i=0;i<=n;i++){const l=L0+dl*i/n;a.push(P(Math.cos(f1)*Math.cos(l*d2r),Math.cos(f1)*Math.sin(l*d2r),Math.sin(f1)))}path(a,k.pb,W_.bo,null,1)}
+    if(Pi){const w=VW();g.ring(pj.rz(zP),zP,k.pb,W_.pp,1);consK(F*d2r,pj,true).forEach(o=>{const [cc,ww,dd]=STY(o,k,w);path(o.p.map(U3),cc,ww,dd,2);if(o.lab&&o.at&&(o.lab==='φ'||g.s.gr>150)){const q=U3(o.at);lab([q[0]+6,q[1],q[2]],o.lab,cc)}})}
+    if(on('bog')){const n=Math.max(2,Math.round(Math.abs(dl)));if(dl!==0){const a=[];for(let i=0;i<=n;i++){const l=L0+dl*i/n;a.push(P(Math.cos(f1)*Math.cos(l*d2r),Math.cos(f1)*Math.sin(l*d2r),Math.sin(f1)))}path(a,k.la,W_.bo,null,1)}
       if(Pi&&pj.za<=2.4){seg(apex,Pi,k.toon,W_.to);const q=P(...conePt((pj.za+zP)/2,L1));lab([q[0]+10,q[1],q[2]],'r',k.ink)}}
     if(on('stk')&&(m!=='gno')){const cs=[k.ok,k.bk];let j=0;for(let f=10;f<80;f+=10){const zA=pj.zOn(f*d2r),zB=pj.zOn((f+10)*d2r);if(zA==null||zB==null||zA<zb||zB>zt){j++;continue}const col=cs[j%2],a=[];for(let q=f;q<=f+10;q++)a.push(S(q,L1));path(a,col,4.5,null,1);seg(conePt(zA,L1),conePt(zB,L1),col,4.5);
         if(j%2===0){const h=Math.abs(pj.rho((f+10)*d2r)-pj.rho(f*d2r))/(10*d2r),q=P(...conePt((zA+zB)/2,L1));lab([q[0]+10,q[1]+4,q[2]],'×'+nl(h,2),col)}j++}}
-    {const o=P(0,0,0);lab([o[0]+8,o[1]+14,1],m==='gno'?'O = projectiepunt':'O',k.pool)}
+    {const o=P(0,0,0);if(m==='gno')Dot(ctx,o[0],o[1],5,k.pool,null);lab([o[0]+8,o[1]+14,1],m==='gno'?'O = projectiepunt':'O',k.pool)}
+    if(m==='eqa'&&Pi){const a=P(0,0,(Math.sin(f1)+Math.sin(f2))/2);Dot(ctx,a[0],a[1],4,k.pool,null);lab([a[0]-8,a[1]+4,1],'A',k.pool,{a:'right'})}
     const qa=P(...Pp);Dot(ctx,qa[0],qa[1],5,k.bk,k.pp);lab([qa[0]-8,qa[1]+16,qa[2]],'P',k.bk,{a:'right'});
     if(Pi){const qb=P(...Pi);Dot(ctx,qb[0],qb[1],5,k.bk,k.pp);lab([qb[0]+8,qb[1]-8,qb[2]],'P′',k.bk)}
     {const q=P(Math.cos(f1)*Math.cos(L*d2r),Math.cos(f1)*Math.sin(L*d2r),Math.sin(f1));lab([q[0]+6,q[1]+(pj.tang?4:14),1],pj.tang?'raaklijn φ₀':'snijlijn φ₁',k.rd)}
@@ -5088,19 +5116,17 @@ init(){
     if(pj.za<=2.4){Dot(ctx,X(0),Yv(pj.za),3.5,k.ink,null);lab(X(0)+8,Yv(pj.za)+4,'top',k.mu)}
     [[f1],[f2]].forEach(([f],i)=>{if(i&&pj.tang)return;[1,-1].forEach(sg=>Dot(ctx,X(sg*Math.cos(f)),Yv(Math.sin(f)),4,k.rd,k.pp))});
     lab(X(-Math.cos(f1))-8,Yv(Math.sin(f1))+4,pj.tang?'raaklijn φ₀':'φ₁ en φ₂',k.rd,'right');
-    if(on('str'))for(let f=10;f<=80;f+=10){const z=pj.zOn(f*d2r);if(z==null||z<zb||z>zt)continue;const u=pj.rz(z);if(m==='gno')Ln(ctx,X(0),Yv(0),X(u),Yv(z),k.straal,.7,DSTR);else Ln(ctx,X(Math.cos(f*d2r)),Yv(Math.sin(f*d2r)),X(u),Yv(z),k.straal,.7,DSTR)}
+    const poly=(pts,col,w,dash)=>{ctx.beginPath();pts.forEach((q,i)=>i?ctx.lineTo(X(q[0]),Yv(q[1])):ctx.moveTo(X(q[0]),Yv(q[1])));ctx.setLineDash(dash||[]);ctx.strokeStyle=col;ctx.lineWidth=w;ctx.stroke();ctx.setLineDash([])};
+    if(on('str'))for(let f=-10;f<=90;f+=10){const z=pj.zOn(f*d2r);if(z==null||z<zb||z>zt)continue;consK(f*d2r,pj,false).forEach(o=>{if(o.role==='s')poly(o.p,k.straal,.7,DSTR)})}
     const Pu=Math.cos(F*d2r),Pv=Math.sin(F*d2r),zP=pj.zOn(F*d2r),inP=zP!=null&&zP>=zb-0.2&&zP<=zt,Pi=inP?[pj.rz(zP),zP]:null;
-    if(on('bog')){ctx.beginPath();ctx.arc(cx,cy,sc,-f1,-F*d2r,F*d2r>f1);ctx.strokeStyle=k.ink;ctx.lineWidth=3;ctx.stroke();ctx.beginPath();ctx.arc(cx,cy,26,0,-F*d2r,true);ctx.strokeStyle=k.ct;ctx.lineWidth=2;ctx.stroke();Ln(ctx,X(0),Yv(0),X(Pu),Yv(Pv),k.ct,1);lab(cx+32,cy-6,'φ',k.ct);
+    if(on('bog')){if(m==='gno'||m==='eqa'){ctx.beginPath();ctx.arc(cx,cy,sc,-f1,-F*d2r,F*d2r>f1);ctx.strokeStyle=k.ink;ctx.lineWidth=3;ctx.stroke()}ctx.beginPath();ctx.arc(cx,cy,26,0,-F*d2r,true);ctx.strokeStyle=k.fi;ctx.lineWidth=2;ctx.stroke();Ln(ctx,X(0),Yv(0),X(Pu),Yv(Pv),k.fi,1);if(!Pi)lab(cx+32,cy-6,'φ',k.fi);
       if(Pi&&pj.za<=2.4)P2.dims(ctx,k,X(0),Yv(pj.za),X(Pi[0]),Yv(Pi[1]),pj.tang?'r':'r (schematisch)',k.ink,-14)}
     if(on('stk')&&m!=='gno'){const cs=[k.ok,k.bk];let j=0;for(let f=10;f<80;f+=10){const zA=pj.zOn(f*d2r),zB=pj.zOn((f+10)*d2r);if(zA==null||zB==null||zA<zb||zB>zt){j++;continue}const col=cs[j%2];ctx.beginPath();ctx.arc(cx,cy,sc,-f*d2r,-(f+10)*d2r,true);ctx.strokeStyle=col;ctx.lineWidth=4.5;ctx.stroke();Ln(ctx,X(pj.rz(zA)),Yv(zA),X(pj.rz(zB)),Yv(zB),col,4.5);
         if(j%2===0){const h=Math.abs(pj.rho((f+10)*d2r)-pj.rho(f*d2r))/(10*d2r);lab(X(pj.rz((zA+zB)/2))+10,Yv((zA+zB)/2)+4,'×'+nl(h,2),col)}j++}}
-    if(Pi){const wq=VW(),col=k.toon,F_=F*d2r,poly=(pts,w,dash)=>{ctx.beginPath();pts.forEach((q,i)=>i?ctx.lineTo(X(q[0]),Yv(q[1])):ctx.moveTo(X(q[0]),Yv(q[1])));ctx.setLineDash(dash||[]);ctx.strokeStyle=col;ctx.lineWidth=w;ctx.stroke();ctx.setLineDash([])};
-      poly([[0,0],[1,0]],wq.to);poly([[0,0],[Pu,Pv]],wq.to);poly((()=>{const a=[];for(let i=0;i<=20;i++){const t=F_*i/20;a.push([.24*Math.cos(t),.24*Math.sin(t)])}return a})(),wq.ho);lab(X(.33*Math.cos(F_/2))+4,Yv(.33*Math.sin(F_/2))+4,'φ',col);
-      if(m==='gno'){poly([[0,0],Pi],wq.st,DSTR);}
-      else if(m==='eqd'){const a=[];for(let i=0;i<=40;i++){const t=f1+(F_-f1)*i/40;a.push([Math.cos(t),Math.sin(t)])}poly(a,wq.to);lab(X(Math.cos((f1+F_)/2)*1.1)+4,Yv(Math.sin((f1+F_)/2)*1.1),'boog',col);
-        if(pj.tang){const iv=[];for(let i=0;i<=40;i++){const t=F_+(f1-F_)*i/40;iv.push([Math.cos(t)-(F_-t)*Math.sin(t),Math.sin(t)+(F_-t)*Math.cos(t)])}poly(iv,wq.st,DSTR);lab(X(iv[30][0])+6,Yv(iv[30][1])+4,'boog afgerold',col)}else poly([[Pu,Pv],Pi],wq.st,DSTR)}
-      else{poly([[Pu,Pv],Pi],wq.st,DSTR);lab(X(Pi[0])+8,Yv(Pi[1])+18,'geen constructie: berekend',col)}
-      if(pj.za<=2.4){const ap=[0,pj.za];poly([ap,Pi],wq.to)}}
+    if(Pi){const w=VW();consK(F*d2r,pj,true).forEach(o=>{const [cc,ww,dd]=STY(o,k,w);poly(o.p,cc,ww,dd);if(o.lab&&o.at&&(sc>95||o.lab==='φ'))lab(X(o.at[0])+6,Yv(o.at[1])+4,o.lab,cc)});
+      if(pj.za<=2.4)poly([[0,pj.za],Pi],k.toon,w.to);
+      if(m==='eqa'){const a=(Math.sin(f1)+Math.sin(f2))/2;Dot(ctx,X(0),Yv(a),4,k.pool,null);lab(X(0)-8,Yv(a)+4,'A',k.pool,'right')}}
+    if(m==='gno')Dot(ctx,X(0),Yv(0),5,k.pool,null);
     if(m==='gno')lab(X(0)+8,Yv(0)+16,'O = projectiepunt',k.pool);
     Dot(ctx,X(Pu),Yv(Pv),7,k.bk,k.pp);lab(X(Pu)-10,Yv(Pv)+16,'P',k.bk,'right');
     if(Pi){Dot(ctx,X(Pi[0]),Yv(Pi[1]),5,k.bk,k.pp);lab(X(Pi[0])+8,Yv(Pi[1])-8,'P′',k.bk)}else lab(W/2,H-12,'P′ valt buiten het getekende deel',k.rd,'center');
@@ -5127,14 +5153,14 @@ init(){
       ctx.beginPath();ctx.ellipse(p[0],p[1],e0*kk*sc,e0*hh*sc,-t,0,7);ctx.fillStyle=k.tint;ctx.fill();ctx.strokeStyle=k.bk;ctx.lineWidth=1;ctx.stroke()}
     const tP=th*d2r;{const a=XY(rmin,0),b=XY(rmax,0);Ln(ctx,a[0],a[1],b[0],b[1],k.m0,VW().me);const c=XY(rmin,tP),d=XY(rmax,tP);Ln(ctx,c[0],c[1],d[0],d[1],k.mp,VW().me)}
     let PP=null,O=XY(r0,0);
-    if(isFinite(r)){arcR(r,-tH,tH,k.pb,VW().pp);if(on('bog')&&dl!==0)arcR(r,0,tP,k.pb,VW().bo,[7,4]);PP=XY(r,tP);
-      if(on('bog')){ctx.save();ctx.setLineDash([4,3]);Ln(ctx,PP[0],PP[1],O[0],PP[1],k.ink,1.4);Ln(ctx,PP[0],PP[1],PP[0],O[1],k.ink,1.4);ctx.restore();Ln(ctx,6,O[1],W-6,O[1],k.mu,.8,[3,3])}
+    if(isFinite(r)){arcR(r,-tH,tH,k.pb,VW().pp);if(on('bog')&&dl!==0)arcR(r,0,tP,k.la,VW().bo,[7,4]);PP=XY(r,tP);
+      if(on('bog')){ctx.save();ctx.setLineDash([4,3]);Ln(ctx,PP[0],PP[1],O[0],PP[1],k.ev,1.4);Ln(ctx,PP[0],PP[1],PP[0],O[1],k.ink,1.4);ctx.restore();Ln(ctx,6,O[1],W-6,O[1],k.mu,.8,[3,3])}
       Dot(ctx,PP[0],PP[1],7,k.bk,k.pp)}
     Dot(ctx,O[0],O[1],3.5,k.ink,null);
-    {const a=XY(0,0);if(a[1]>46){Dot(ctx,a[0],a[1],3,k.ink,null);if(on('bog')&&dl!==0){ctx.beginPath();ctx.arc(a[0],a[1],30,Math.PI/2,Math.PI/2-tP,tP>0);ctx.strokeStyle=k.ink;ctx.lineWidth=2;ctx.stroke();lab(a[0]+36*Math.sin(tP/2),a[1]+36*Math.cos(tP/2)+4,'θ = n·Δλ',k.ink,tP>=0?'left':'right')}}}
+    {const a=XY(0,0);if(a[1]>46){Dot(ctx,a[0],a[1],3,k.ink,null);if(on('bog')&&dl!==0){ctx.beginPath();ctx.arc(a[0],a[1],30,Math.PI/2,Math.PI/2-tP,tP>0);ctx.strokeStyle=k.la;ctx.lineWidth=2;ctx.stroke();lab(a[0]+36*Math.sin(tP/2),a[1]+36*Math.cos(tP/2)+4,'θ = n·Δλ',k.la,tP>=0?'left':'right')}}}
     ctx.restore();
     lab(O[0]-8,O[1]+16,'oorsprong',k.mu,'right');
-    if(PP){lab(PP[0]+10,PP[1]-8,'P′',k.bk);if(on('bog')){lab((PP[0]+O[0])/2,PP[1]-8,'x = '+nl(R*r*Math.sin(tP),0)+' km',k.ink,'center');lab(PP[0]+(tP>=0?8:-8),(PP[1]+O[1])/2+4,'y = '+nl(R*(r0-r*Math.cos(tP)),0)+' km',k.ink,tP>=0?'left':'right')}}
+    if(PP){lab(PP[0]+10,PP[1]-8,'P′',k.bk);if(on('bog')){lab((PP[0]+O[0])/2,PP[1]-8,'x = '+nl(R*r*Math.sin(tP),0)+' km',k.ev,'center');lab(PP[0]+(tP>=0?8:-8),(PP[1]+O[1])/2+4,'y = '+nl(R*(r0-r*Math.cos(tP)),0)+' km',k.ink,tP>=0?'left':'right')}}
     lab(W/2,H-10,'waaier: 360° · n = '+nl(360*pj.n,1)+'°',k.ink,'center');
     TG={XY,ox,oy,sc,P:PP};
   });
