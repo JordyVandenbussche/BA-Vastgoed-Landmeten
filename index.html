@@ -653,7 +653,23 @@ const GLOS={
  [/^Oostende$/,'Plaats A','Vertrekpunt met breedte φ en lengte λ.'],
  [/^New York$/,'Plaats B','Bestemming. De grootcirkelafstand volgt uit cos d = sin φA sin φB + cos φA cos φB cos Δλ.']],
 'parallel-vs-grootcirkel':[
- [/^[AB]$/,'Plaats op dezelfde breedte','Twee plaatsen met dezelfde breedte φ. Langs de parallel is de afstand Δλ · R · cos φ; de grootcirkel ertussen is korter.']],
+ [/^d_?parr( =|$)/,'Afstand langs de parallel d_parr','De boog van P₁ naar P₂ op de cirkel met breedte φ: 2π · R · cos φ · Δλ / 360. Geen zijde van de boldriehoek.'],
+ [/^d = d_?parr$/,'Evenaar','Alleen op de evenaar is de parallel zelf een grootcirkel en zijn beide afstanden gelijk.'],
+ [/^d( = |$)/,'Grootcirkelafstand d','De kortste boog van P₁ naar P₂, op de cirkel met middelpunt O en straal R. Derde zijde van de boldriehoek.'],
+ [/^P[₁₂]$/,'Punten P₁ en P₂','Twee punten op dezelfde breedte φ, met lengte λ₁ en λ₂. Hoekpunten van de boldriehoek.'],
+ [/^N$/,'Noordpool N','Derde hoekpunt van de boldriehoek. De hoek in N is Δλ.'],
+ [/^O$/,'Middelpunt O','Het middelpunt van de aarde en van elke grootcirkel.'],
+ [/^M′$/,'Middelpunt M′ van de parallel','Ligt op de aardas, boven O. De naam M′ is een aanvulling.'],
+ [/^R$/,'Aardstraal R','De afstand van O tot elk punt op de bol: 6 371 km.'],
+ [/^r( =|$)/,'Straal r van de parallel','De afstand van M′ tot P₁: r = R · cos φ.'],
+ [/^φ$/,'Breedte φ','De hoek in O tussen het evenaarsvlak en P₁ of P₂. In de doorsnede vind je ze terug in P₁.'],
+ [/^90° − φ$/,'Zijde 90° − φ','Van de evenaar tot N is het 90°. Vanaf het punt blijft dus 90° − φ over. Gekende zijde van de boldriehoek.'],
+ [/^Δλ$/,'Lengteverschil Δλ','λ₂ − λ₁. Dezelfde hoek in O, in M′ en in N. Gekende hoek van de boldriehoek.'],
+ [/^λ[₁₂]$/,'Lengte λ','Waar de meridiaan van het punt de evenaar snijdt.'],
+ [/^evenaar$/,'Evenaar','De enige parallel die een grootcirkel is.'],
+ [/^parallel$/,'Parallel','Cirkel met alle punten op breedte φ. Haar vlak gaat niet door O.'],
+ [/^aardas$/,'Aardas','De as door O, de noordpool en de zuidpool.'],
+ [/^zuidpool$/,'Zuidpool','Het punt op de aardas tegenover N.']],
 'centrum-scheefheid':[
  [/^x̄$/,'Gemiddelde x̄','Som gedeeld door aantal. De staart van een scheve verdeling trekt het gemiddelde het sterkst mee.'],
  [/^Me$/,'Mediaan','De middelste waarneming: 50 % ligt eronder, 50 % erboven.'],
@@ -897,7 +913,7 @@ const SYMS={
  'foutenvoortplanting':{_:'A P',σ:['Standaardafwijking σ','De typische grootte van een toevallige fout. De index zegt waarop: d = afstand, ψ = hoek, l = lengterichting, q = dwarsrichting.'],ψ:LET.psi,d:['Afstand d','De afstand van standplaats A tot het uit te zetten punt P.'],Σ:LET.som,'∂':['Partiële afgeleide ∂','Hoe sterk het resultaat verandert als je alleen die ene grootheid een beetje wijzigt.'],f:['Functie f','De formule waarmee je het resultaat uit de metingen berekent.'],l:['Lengterichting l','De richting van A naar P.'],q:['Dwarsrichting q','De richting loodrecht op de lijn van A naar P.'],x:['Gemeten grootheid x','Een van de metingen in de formule, zoals een afstand of een hoek.'],X:LET.X,Y:LET.Y,i:LET.i},
  'geoide-hoogtes':{_:'h H N'},
  'cosinusregel-grootcirkel':{φ:LET.phi,Δλ:LET.dlam,λ:LET.lam,R:LET.R,c:['Zijde c','De boog tussen de twee plaatsen, als hoek in het middelpunt van de aarde.'],A:['Plaats A','Het vertrekpunt.'],B:['Plaats B','De bestemming.']},
- 'parallel-vs-grootcirkel':{φ:LET.phi,Δλ:LET.dlam,R:LET.R,c:['Boog c','De grootcirkelafstand, als hoek in het middelpunt van de aarde.']},
+ 'parallel-vs-grootcirkel':{φ:LET.phi,Δλ:LET.dlam,λ:LET.lam,R:LET.R,π:LET.pi,r:['Straal r','De straal van de parallel: r = R · cos φ.'],θ:['Hoek θ','De hoek P₁–O–P₂ in het middelpunt van de aarde: de grootcirkelafstand in graden.'],d:['Afstand d','De grootcirkelafstand tussen P₁ en P₂.']},
  'tissot':{φ:LET.phi,h:['Schaalfactor h','De uitrekking langs de meridiaan. 1 betekent: juiste lengte.'],k:['Schaalfactor k','De uitrekking langs de parallel. 1 betekent: juiste lengte.']},
  'omtrek-aarde':{_:'h R θ',πR:['Omtrek 2πR','De omtrek van een cirkel: 2 maal π (ongeveer 3,14159) maal de aardstraal R.']},
  'ellipsoide':{_:'a b φ ψ',f:['Afplatting f','(a − b)/a: hoe sterk de ellipsoïde aan de polen is ingedrukt.'],'e²':['Eerste excentriciteit e²','Maat voor hoe ver de ellips van een cirkel afwijkt: (a² − b²)/a².']},
@@ -991,8 +1007,8 @@ function glosTekst(){const lg=document.querySelector('#main .legend');if(!lg||!S
 function glosLegend(){const gl=GLOS[HUIDIG],lg=document.querySelector('#main .legend');if(!gl||!lg)return;glosHtml(gl);const seen=new Set(),rows=gl.filter(g=>!seen.has(g[1])&&seen.add(g[1]));
   const d=document.createElement('details');d.className='glos auto';d.innerHTML='<summary>Begrippen in de tekening ('+rows.length+')</summary><p class="note" style="margin:6px 0 10px">Woorden met een stippellijn in de tekening: ga erover met de muis (of tik erop) voor uitleg.</p><dl>'+rows.map(g=>'<dt>'+g[1]+'</dt><dd>'+g[2]+'</dd>').join('')+'</dl>';
   const src=[...lg.querySelectorAll('p.note')].pop();src?lg.insertBefore(d,src):lg.appendChild(d)}
-const T=(ctx,t,x,y,c,o={})=>{ctx.fillStyle=c;ctx.font=(o.w||600)+' '+(o.s||13)+'px '+(o.m?MONO:FONT);ctx.textAlign=o.a||'left';ctx.textBaseline=o.b||'alphabetic';ctx.fillText(t,x,y);
-  const gl=ctx.canvas._gl;if(gl&&o.g!==null){const s=String(o.g||t).trim(),g=gl.find(e=>e[0].test(s));if(g){const sz=o.s||13,w=ctx.measureText(t).width,al=o.a||'left',x0=al==='center'?x-w/2:al==='right'?x-w:x,bl=o.b||'alphabetic',y0=bl==='middle'?y-sz/2:bl==='top'?y:bl==='bottom'?y-sz:y-sz*0.78,y1=y0+sz*1.02;{const m=ctx.getTransform(),d=ctx.canvas.width/(ctx.canvas.clientWidth||1),cs=[[x0,y0],[x0+w,y0],[x0,y1],[x0+w,y1]].map(([a,b])=>[(m.a*a+m.c*b+m.e)/d,(m.b*a+m.d*b+m.f)/d]),xs=cs.map(c=>c[0]),ys=cs.map(c=>c[1]);ctx.canvas._lab.push([Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys),g])}ctx.save();ctx.globalAlpha*=0.7;ctx.setLineDash([1.5,2.5]);ctx.strokeStyle=c;ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(x0,y1+2);ctx.lineTo(x0+w,y1+2);ctx.stroke();ctx.restore()}}
+const T=(ctx,t,x,y,c,o={})=>{ctx.fillStyle=c;ctx.font=(o.w||600)+' '+(o.s||13)+'px '+(o.m?MONO:FONT);ctx.textAlign=o.a||'left';ctx.textBaseline=o.b||'alphabetic';if(o.hal){ctx.save();ctx.lineJoin='round';ctx.lineWidth=4;ctx.globalAlpha*=.85;ctx.strokeStyle=o.hal;ctx.strokeText(t,x,y);ctx.restore()}ctx.fillText(t,x,y);
+  const gl=ctx.canvas._gl;if(gl&&o.g!==null){const s=String(o.g||t).trim(),g=gl.find(e=>e[0].test(s));if(g){const sz=o.s||13,w=ctx.measureText(t).width,al=o.a||'left',x0=al==='center'?x-w/2:al==='right'?x-w:x,bl=o.b||'alphabetic',y0=bl==='middle'?y-sz/2:bl==='top'?y:bl==='bottom'?y-sz:y-sz*0.78,y1=y0+sz*1.02;{const m=ctx.getTransform(),d=ctx.canvas.width/(ctx.canvas.clientWidth||1),cs=[[x0,y0],[x0+w,y0],[x0,y1],[x0+w,y1]].map(([a,b])=>[(m.a*a+m.c*b+m.e)/d,(m.b*a+m.d*b+m.f)/d]),xs=cs.map(c=>c[0]),ys=cs.map(c=>c[1]);ctx.canvas._lab.push([Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys),g])}if(o.u!==0){ctx.save();ctx.globalAlpha*=0.7;ctx.setLineDash([1.5,2.5]);ctx.strokeStyle=c;ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(x0,y1+2);ctx.lineTo(x0+w,y1+2);ctx.stroke();ctx.restore()}}}
   ctx.textAlign='left';ctx.textBaseline='alphabetic'};
 const Ln=(ctx,x1,y1,x2,y2,c,w=1,dash)=>{ctx.beginPath();ctx.setLineDash(dash||[]);ctx.strokeStyle=c;ctx.lineWidth=w;ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.setLineDash([])};
 const Dot=(ctx,x,y,r,fill,stroke,sw=2)=>{ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI);if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=sw;ctx.stroke()}};
@@ -1650,35 +1666,6 @@ init(){
     $('km').textContent=nl(cc*RA,0);$('nm').textContent=nl(cc/d2r*60,0);
   });
   globeDrag(cv,st,c.redraw);[pa,pb].forEach(e=>e.addEventListener('change',c.redraw));
-  return c;
-}},
-{id:'parallel-vs-grootcirkel',
-html:`<div class="mod">
-<figure class="fig"><canvas id="cv" aria-label="Wereldbol met twee punten op dezelfde breedte: route langs de parallel en langs de grootcirkel"></canvas><figcaption>Sleep om de bol te draaien</figcaption></figure>
-<aside class="legend">
-<h2>Langs de parallel of langs de grootcirkel</h2>
-<p class="lead">Twee plaatsen op dezelfde breedte. Langs de parallel lijkt de weg recht op een kaart, maar de grootcirkel buigt naar de pool en is korter.</p>
-<label class="ctl">Breedte φ<input type="range" id="la" min="0" max="80" step="1" value="51"><output id="lav"></output></label>
-<label class="ctl">Lengteverschil<input type="range" id="dl" min="5" max="180" step="5" value="75"><output id="dlv"></output></label>
-<ol class="steps">
-<li style="--c:var(--cyaan-t)"><b>Langs de parallel</b>R · cos φ · Δλ = <span class="num" id="dp"></span> km</li>
-<li style="--c:var(--blauw)"><b>Langs de grootcirkel</b>cos c = sin²φ + cos²φ · cos Δλ → <span class="num" id="dg"></span> km</li>
-</ol>
-<div class="result" id="rs"></div>
-<p class="note">Op de evenaar (φ = 0) is de parallel zelf een grootcirkel en zijn beide gelijk. Bij Δλ = 180° loopt de grootcirkel recht over de pool.<br><b>Bron:</b> 4_1_Boldriehoeksmeetkunde.pptx (afstand langs de parallel).</p>
-</aside></div>`,
-init(){
-  const st={yaw:-0.4,pitch:0.6},cv=$('cv'),la=slider('la',v=>v+'°'),dl=slider('dl',v=>v+'°');
-  const c=setupCanvas(cv,(ctx,W,H)=>{
-    const k=K();ctx.clearRect(0,0,W,H);const g=globe(ctx,W,H,st.yaw,st.pitch,k);
-    const f=+la.value,d=+dl.value,l0=-d/2,va=sph(f,l0),vb=sph(f,l0+d);
-    const par=[];for(let i=0;i<=80;i++)par.push(sph(f,l0+d*i/80));g.path(par,k.ct,3,[7,4]);g.path(slerp2(va,vb,90),k.bk,3.5);
-    [[va,'A'],[vb,'B']].forEach(([v,t])=>{const p=g.pr(v);ctx.globalAlpha=p[2]>0?1:.35;Dot(ctx,p[0],p[1],6,k.bk,k.pp,2);T(ctx,t,p[0]+9,p[1]-9,k.ink,{w:800,s:14});ctx.globalAlpha=1});
-    const fr=f*d2r,dp=RA*Math.cos(fr)*d*d2r,cc=Math.acos(Math.max(-1,Math.min(1,Math.sin(fr)**2+Math.cos(fr)**2*Math.cos(d*d2r)))),dg=cc*RA;
-    $('dp').textContent=nl(dp,0);$('dg').textContent=nl(dg,0);
-    $('rs').innerHTML=`De grootcirkel is <span class="num">${nl(dp-dg,0)}</span> km korter (${nl(dp>0?(dp-dg)/dp*100:0,1)} %).`;
-  });
-  globeDrag(cv,st,c.redraw);[la,dl].forEach(e=>e.addEventListener('input',c.redraw));
   return c;
 }},
 {id:'tissot',
@@ -3055,11 +3042,11 @@ const V3={m:(a,s)=>a.map(q=>q*s),p:(a,b)=>a.map((q,i)=>q+b[i]),d:(a,b)=>a[0]*b[0
 const BG=(ctx,x,y,r,a,b,c,o={})=>{const p=-a*d2r,q=-b*d2r,l=b<a;if(o.vul){ctx.beginPath();ctx.moveTo(x,y);ctx.arc(x,y,r,p,q,!l);ctx.closePath();ctx.globalAlpha=o.vul;ctx.fillStyle=c;ctx.fill();ctx.globalAlpha=1}
   ctx.beginPath();ctx.arc(x,y,r,p,q,!l);ctx.setLineDash(o.dash||[]);ctx.strokeStyle=c;ctx.lineWidth=o.w||2;ctx.stroke();ctx.setLineDash([]);
   if(o.kop&&Math.abs(b-a)*d2r*r>10){const X=x+r*Math.cos(q),Y=y+r*Math.sin(q),h=q+(l?1:-1)*(Math.PI/2-4/r),s=6+(o.w||2);ctx.beginPath();ctx.moveTo(X,Y);[.42,-.42].forEach(d=>ctx.lineTo(X-s*Math.cos(h+d),Y-s*Math.sin(h+d)));ctx.closePath();ctx.fillStyle=c;ctx.fill()}};
-/* 17. labels die elkaar ontwijken: const L=PLAK(ctx,k,[x,y,b,h]); L(x,y,'tekst',kleur,{r:richting in radialen,d:afstand,s:grootte}); L.vrij(x,y,straal) houdt een plek vrij */
-const PLAK=(ctx,k,B)=>{const z=[],L=(x,y,t,c,o={})=>{const s=o.s||12.5,h=s*1.25;ctx.font=(o.w||800)+' '+s+'px '+FONT;const w=ctx.measureText(t).width,r=o.r||0;let best=null;
+/* 17. labels die elkaar ontwijken: const L=PLAK(ctx,k,[x,y,b,h]); L(x,y,'tekst',kleur,{r:richting in radialen,d:afstand,s:grootte}); L.vrij(x,y,straal) houdt een plek vrij. Met zacht=1: lichtere letters met een zachte rand in plaats van een vlak */
+const PLAK=(ctx,k,B,zacht)=>{const z=[],L=(x,y,t,c,o={})=>{const s=o.s||12.5,h=s*1.25;ctx.font=(o.w||(zacht?600:800))+' '+s+'px '+FONT;const w=ctx.measureText(t).width,r=o.r||0;let best=null;
     for(const d of [0,10,22,38,56,76,100])for(const e of [0,.45,-.45,.9,-.9,1.5,-1.5,2.2,-2.2,3.1]){if(best)break;const f=(o.d||10)+d,C=Math.cos(r+e),S=Math.sin(r+e),X=x+C*f-w/2+C*w/2,Y=y+S*f-h/2+S*h/2,q=[X-3,Y-1,X+w+3,Y+h+1];if(q[0]<B[0]||q[1]<B[1]||q[2]>B[0]+B[2]||q[3]>B[1]+B[3]||z.some(m=>q[0]<m[2]&&q[2]>m[0]&&q[1]<m[3]&&q[3]>m[1]))continue;best=q}
     if(!best){const C=Math.cos(r),S=Math.sin(r),f=o.d||10,X=Math.max(B[0]+3,Math.min(B[0]+B[2]-w-3,x+C*f-w/2+C*w/2)),Y=Math.max(B[1]+1,Math.min(B[1]+B[3]-h-1,y+S*f-h/2+S*h/2));best=[X-3,Y-1,X+w+3,Y+h+1]}
-    z.push(best);ctx.globalAlpha=.8;ctx.fillStyle=k.pp;ctx.fillRect(best[0],best[1],best[2]-best[0],best[3]-best[1]);ctx.globalAlpha=1;T(ctx,t,best[0]+3,best[1]+1+h*.78,c,{s,w:o.w||800})};
+    z.push(best);if(zacht){TI(ctx,t.replace('dparr','d_parr'),best[0]+3,best[1]+1+h*.78,c,{s,w:o.w||600,hal:k.pp,u:0});return}ctx.globalAlpha=.8;ctx.fillStyle=k.pp;ctx.fillRect(best[0],best[1],best[2]-best[0],best[3]-best[1]);ctx.globalAlpha=1;T(ctx,t,best[0]+3,best[1]+1+h*.78,c,{s,w:o.w||800})};
   L.vrij=(x,y,r)=>z.push([x-r,y-r,x+r,y+r]);return L};
 /* 18. ster met vijf punten, zon en kleine aarde */
 const STER=(ctx,x,y,r,c)=>{ctx.beginPath();for(let i=0;i<10;i++){const h=-Math.PI/2+i*Math.PI/5,q=i%2?r*.42:r;ctx.lineTo(x+q*Math.cos(h),y+q*Math.sin(h))}ctx.closePath();ctx.fillStyle=c;ctx.fill()};
@@ -4074,6 +4061,108 @@ init(){
   const zm=kiezer('md',v=>{md=v;if(v==='steden'){$('ly-or').checked=true;kijk()}else{$('ly-or').checked=false;g.v.l=mod(l0+72+180,360)-180;g.v.t=26}all()}),zp=kiezer('pr',v=>{pr=v;if(v==='gnomisch')$('ly-or').checked=true;all()});
   [['f',v=>f0=v],['l',v=>l0=v],['b',v=>be=v]].forEach(([i,z])=>$(i).addEventListener('input',()=>{z(+$(i).value);all()}));['pa','pb'].forEach(i=>$(i).addEventListener('change',()=>{kijk();all()}));
   const lay=split3($('vw3'),$('row3'),$('sph'),$('spv'),$('fs3'),'split3-loxodroom');all();
+  return {redraw:all,stop:()=>{cA.stop();cB.stop();cC.stop();lay.stop()}};
+}});
+
+/* ================= BOLDRIEHOEK: LANGS DE PARALLEL OF LANGS DE GROOTCIRKEL ================= */
+mods.push({id:'parallel-vs-grootcirkel',
+html:`<div class="mod">${CSS3}${CSS3S}${FIG3('Doorzichtige aarde met de boldriehoek N, P₁, P₂, de grootcirkelafstand d en de afstand langs de parallel d_parr','Doorsnede door de aardas met de straal r van de parallel','Bovenaanzicht vanaf de noordpool met d en d_parr','Bovenaanzicht','Boldriehoek in 3D','Doorsnede').replace('fig f3','fig f3 st')}
+<aside class="legend"><h2>Boldriehoek: d en d<sub>parr</sub></h2>
+<p class="lead">Twee punten op dezelfde breedte φ. Je kunt de parallel volgen (d<sub>parr</sub>) of de grootcirkel (d). De grootcirkel buigt naar de pool en is korter. Samen met de noordpool N vormen P₁ en P₂ de boldriehoek.</p>
+<div class="sec">Bouw de tekening op</div>${STAP('sn',6)}
+<div class="result" id="sx" aria-live="polite" style="margin-bottom:14px"></div>
+<label class="ctl"><span>Breedte φ</span><input type="range" id="f" min="0" max="85" step="1"><output id="fv"></output></label>
+<label class="ctl"><span>Lengte λ₁ van P₁</span><input type="range" id="a" min="-180" max="180" step="1"><output id="av"></output></label>
+<label class="ctl"><span>Lengte λ₂ van P₂</span><input type="range" id="b" min="-180" max="180" step="1"><output id="bv"></output></label>
+${KZ('vb',[['start','Beginstand'],['mb','Madrid – Beijing'],['pool','60° N, Δλ = 180°'],['ev','op de evenaar']],'Voorbeelden')}
+<details class="afl"><summary>Eigen coördinaten invullen</summary><p>In graden (41,89) of in graden, minuten en seconden (41° 53′ 26″ of 41 53 26). Zet W achter een westerlengte.</p>
+<div class="inp" style="grid-template-columns:1fr 1fr 1fr"><label>φ (N)<input id="tf" type="text" autocomplete="off" aria-describedby="tm"></label><label>λ₁<input id="ta" type="text" autocomplete="off" aria-describedby="tm"></label><label>λ₂<input id="tb2" type="text" autocomplete="off" aria-describedby="tm"></label></div>
+<div class="btns" style="margin-top:10px"><button class="btn pri" type="button" id="tk">Toon deze punten</button></div><p id="tm" aria-live="polite" style="color:var(--rood);font-weight:700"></p></details>
+<div class="btns"><button class="btn" type="button" id="zin">+ Inzoomen</button><button class="btn" type="button" id="zut">− Uitzoomen</button><button class="btn" type="button" id="hog">Hoger kijken</button><button class="btn" type="button" id="lag">Lager kijken</button><button class="btn" type="button" id="cen">Kijkrichting terug</button></div>
+${LAYN([['ho','hoeken in O',1],['rr','M′ en straal r',1],['gc','volledige grootcirkel',1]])}
+<div class="result" id="fo" aria-live="polite"></div>
+<table class="tbl" style="margin-top:14px"><tbody id="tb"></tbody></table>
+<div class="result" id="rs"></div>
+<details class="afl"><summary>Afleiding van d<sub>parr</sub></summary><p>1. In driehoek O–M′–P₁ staat de rechte hoek in M′. De schuine zijde is O–P₁ = R.</p><p>2. M′–P₁ is evenwijdig met het evenaarsvlak, dus is de hoek in P₁ ook φ. Dan is cos φ = r / R en <b>r = R · cos φ</b>.</p><p>3. De volledige parallel is 2π · r lang. Je volgt er het deel Δλ / 360 van: <b>d<sub>parr</sub> = 2π · R · cos φ · Δλ / 360</b>, met Δλ in graden.</p></details>
+<details class="afl"><summary>Afleiding van d met de cosinusregel</summary><p>Gekend zijn twee zijden en de hoek ertussen: N–P₁ = N–P₂ = 90° − φ en de hoek Δλ in N.</p><p>cos θ = cos(90° − φ) · cos(90° − φ) + sin(90° − φ) · sin(90° − φ) · cos Δλ</p><p>cos(90° − φ) = sin φ en sin(90° − φ) = cos φ, dus <b>θ = arccos(sin φ · sin φ + cos φ · cos φ · cos Δλ)</b> en <b>d = θ · 2πR / 360</b>.</p></details>
+<details class="afl"><summary>Wanneer is iets een grootcirkel?</summary><p>Als het vlak van de cirkel door het middelpunt O gaat. De aardas hoeft er niet in te liggen.</p><table class="tbl"><thead><tr><th>Cirkel</th><th>Vlak door O</th><th>Bevat de aardas</th></tr></thead><tbody><tr><td>meridiaancirkel</td><td>ja</td><td>ja</td></tr><tr><td>evenaar</td><td>ja</td><td>nee</td></tr><tr><td>cirkel van d</td><td>ja</td><td>meestal niet</td></tr><tr><td>parallel (φ ≠ 0°)</td><td>nee, door M′</td><td>nee</td></tr></tbody></table></details>
+<ol class="steps"><li style="--c:var(--tk-paars)"><b>d, grootcirkelafstand</b>kortste weg, zijde van de boldriehoek</li><li style="--c:var(--tk-rood)"><b>d<sub>parr</sub></b>langs de parallel, geen zijde van de boldriehoek</li><li style="--c:var(--tk-groen)"><b>Δλ en r</b>lengteverschil, en de straal van de parallel</li><li style="--c:var(--tk-oranje)"><b>φ</b>breedte, gemeten in O vanaf de evenaar</li></ol>
+<p class="note"><b>Bediening:</b> sleep P₁ of P₂ over de bol, sleep ernaast om te draaien. In de doorsnede sleep je P₁ (breedte), in het bovenaanzicht P₁ en P₂ (lengte).<br><b>Beperkingen:</b> de aarde is hier een bol met R = 6 371 km. Beide punten liggen altijd op dezelfde noorderbreedte. De naam M′ en de controle met de koorde zijn een aanvulling.<br><b>Verder:</b> twee punten op een verschillende breedte vind je bij <a href="#cosinusregel-grootcirkel">Cosinusregel en grootcirkelafstand</a>.<br><b>Bron:</b> syllabus GAC, H4; 4_1_Boldriehoeksmeetkunde.pptx.</p></aside></div>`,
+init(){
+  const mod=KERN.mod,R=KERN.R,cv=$('cv3'),U=[0,0,1],O=[0,0,0];let f=45,a=-50,b=40,s=4,GA=null,GB=null,GC=null;
+  const bolp=(p,l)=>{p*=d2r;l*=d2r;return [Math.cos(p)*Math.cos(l),Math.cos(p)*Math.sin(l),Math.sin(p)]},gr_=v=>nl(v,Math.abs(v-Math.round(v))<5e-5?0:2)+'°',LE=v=>gr_(Math.abs(v))+(Math.abs(v)<1e-9||Math.abs(v)===180?'':v<0?' W':' O'),km=v=>nl(v,0)+' km';
+  /* diktes uit de huisstijl, op deze drukke tekening 25 % dunner; de omtrek van de aarde blijft gelijk */
+  const DUN=()=>{const v=VW();return Object.fromEntries(Object.entries(v).map(([n,x])=>[n,['ae','aa','ea'].includes(n)?x:Math.max(.6,x*.75)]))};
+  const st=()=>{let D=mod(b-a+180,360)-180;if(D===-180)D=180;const dl=Math.abs(D),r=R*Math.cos(f*d2r),c=Math.sin(f*d2r)**2+Math.cos(f*d2r)**2*Math.cos(dl*d2r),th=f===0?dl:Math.acos(Math.max(-1,Math.min(1,c)))/d2r;
+    return {D,dl,r,th,m:a+D/2,dp:2*Math.PI*r*dl/360,d:th*2*Math.PI*R/360,nul:dl<1e-6}};
+  const rij=(p,o,n=60,q=1)=>Array.from({length:n+1},(_,i)=>V3.m(bolp(p,a+o.D*i/n),q)),boogd=o=>f===0?rij(0,o):V3.tussen(bolp(f,a),bolp(f,b),1,60);
+  const zetL=(w,l)=>{l=mod(Math.round(l)+180,360)-180;if(w==='a')a=l;else b=l};
+  GREEP(cv,()=>GA&&s>0?GA:[],(w,x,y)=>{const {gx,gy,gr,cl,ti}=g.s;let u=(x-gx)/gr,v=(gy-y)/gr;const q=Math.hypot(u,v);if(q>.995){u*=.995/q;v*=.995/q}const e=Math.sqrt(1-u*u-v*v),z=Math.cos(ti)*v+Math.sin(ti)*e,p=Math.cos(ti)*e-Math.sin(ti)*v;f=Math.max(0,Math.min(85,Math.round(Math.asin(z)/d2r)));zetL(w,Math.atan2(p*Math.sin(cl)+u*Math.cos(cl),p*Math.cos(cl)-u*Math.sin(cl))/d2r);all()});
+  const g=G3(cv,{l:-5,t:26,glas:true,ext:2.22,wf:.42,dy:.02,hit:1.2,zin:'zin',zut:'zut',cen:'cen',hog:'hog',lag:'lag'});
+  const cA=setupCanvas(cv,(ctx,W,H)=>{const k=K(),w=DUN(),o=st(),sm=W<560,kern=s===5;ctx.clearRect(0,0,W,H);P2.title(ctx,k,'Boldriehoek in 3D',s?'sleep P₁ of P₂ · sleep ernaast om te draaien':'sleep om te draaien');GA=null;if(W<240||H<240)return;
+    g.begin(ctx,k,[0,0,W,H]);const P=v=>g.P(...v),pad=(q,c,w,ds,bk=.35)=>g.path(q.map(P),c,w,ds,bk),{gx,gy,gr}=g.s,L=PLAK(ctx,k,[6,48,W-12,H-54],1),ra=q=>Math.atan2(q[1]-gy,q[0]-gx),vul=(q,c,al)=>{ctx.beginPath();q.map(P).forEach(p=>ctx.lineTo(p[0],p[1]));ctx.closePath();ctx.globalAlpha=al;ctx.fillStyle=c;ctx.fill();ctx.globalAlpha=1},
+      /* het boloppervlak zelf vullen, in driehoekjes met dezelfde draaizin: zo klopt het ook als de boldriehoek over de rand naar achter vouwt */
+      bolvlak=(d,c,al)=>{const R=d.map(v=>V3.tussen(U,v,1,16).map(P)),drie=(a,b,e)=>{const o=(b[0]-a[0])*(e[1]-a[1])-(b[1]-a[1])*(e[0]-a[0]);if(Math.abs(o)<1e-6)return;(o>0?[a,b,e]:[a,e,b]).forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.closePath()};
+        ctx.beginPath();for(let i=1;i<R.length;i++)for(let n=1;n<=16;n++){drie(R[i-1][n-1],R[i-1][n],R[i][n]);drie(R[i-1][n-1],R[i][n],R[i][n-1])}ctx.globalAlpha=al;ctx.fillStyle=c;ctx.fill('nonzero');ctx.globalAlpha=1},
+      lijn=(u,v,c,w,ds)=>{const p=P(u),q=P(v);Ln(ctx,p[0],p[1],q[0],q[1],c,w,ds)};
+    const p1=bolp(f,a),p2=bolp(f,b),q1=bolp(0,a),q2=bolp(0,b),M=[0,0,Math.sin(f*d2r)],ev=V3.cirkel([1,0,0],[0,1,0]),dd=boogd(o),zw=P(V3.m(V3.p(V3.p(U,p1),p2),1/3)),weg=v=>{const q=P(v);return Math.atan2(q[1]-zw[1],q[0]-zw[0])},pp=rij(f,o),lb=[],zeg=(v,t,c,op={})=>lb.push([P(v),t,c,op]);
+    ctx.globalAlpha=.07;Dot(ctx,gx,gy,gr,k.aarde,null);ctx.globalAlpha=1;Dot(ctx,gx,gy,gr,null,k.aardeR,w.ae);
+    if(!kern)vul(ev,k.tb,.05);pad(ev,k.tb,w.ev);lijn([0,0,-1.1],[0,0,1.1],k.as,w.as,kern?[2,4]:null);
+    if(s>=1&&!kern){if(on('ho')){lijn(O,q1,k.to,w.st);lijn(O,q2,k.to,w.st);lijn(O,p1,k.to,w.st);lijn(O,p2,k.to,w.st);
+        if(f>4)[[q1,p1],[q2,p2]].forEach(([u,v])=>{const c=V3.tussen(u,v,.42);g.path(c.map(P),k.to,w.ho,null,2);if(!o.nul)zeg(c[20],'φ',k.to,{d:4,s:14})});
+        if(o.dl>5){g.path(rij(0,o,40,.27).map(P),k.tg,w.bo,null,2);zeg(V3.m(bolp(0,o.m),.27),'Δλ',k.tg,{r:Math.PI/2,d:3,s:13})}zeg(q1,'λ₁',k.tg,{s:13});zeg(q2,'λ₂',k.tg,{s:13})}
+      [a,b].forEach(l=>pad(V3.cirkel(bolp(0,l),U),k.mu,Math.max(.8,w.rs),[5,4],2))}
+    if(s>=2){if(!kern)pad(V3.cirkel([Math.cos(f*d2r),0,0],[0,Math.cos(f*d2r),0]).map(v=>[v[0],v[1],M[2]]),k.ink,Math.max(.8,w.pp),[6,5],2);
+      if(!kern&&on('rr')&&f>0){lijn(M,p1,k.tg,w.st,[5,4]);lijn(M,p2,k.tg,w.st,[5,4]);if(o.dl>5&&s<4){const c=rij(f,o,40).map(v=>[v[0]*.34,v[1]*.34,M[2]]);g.path(c.map(P),k.tg,w.bo,null,2);zeg(c[20],'Δλ',k.tg,{r:Math.PI/2,d:3,s:13})}zeg(V3.m(V3.p(M,p1),.5),'r',k.tg,{r:-Math.PI/2,d:4,s:14})}}
+    if(s>=3&&!kern&&on('gc')&&f>0&&!o.nul){const n=V3.n(V3.x(p1,p2)),n2=V3.x(n,p1);if(o.dl<179.99||f<89)pad(V3.cirkel(p1,n2),k.tp,w.st,[2,4],2);if(s===3)vul([O,...dd],k.tp,.09)}
+    if(s>=4&&!o.nul){const m1=V3.tussen(U,p1),m2=V3.tussen(U,p2);if(f>0||o.dl<179.99)bolvlak(dd,k.tp,.13);pad(m1,k.tp,w.to);pad(m2,k.tp,w.to);
+      zeg(m1[20],'90° − φ',k.tp,{r:weg(m1[20])});zeg(m2[20],'90° − φ',k.tp,{r:weg(m2[20])});
+      if(o.dl>5){const h=Math.max(f+3,90-Math.min(20,(90-f)*.45)),c=rij(h,o,40);g.path(c.map(P),k.tg,w.bo,null,2);zeg(c[20],'Δλ',k.tg,{r:Math.PI/2,d:3,s:14})}}
+    if(s>=2&&!o.nul){pad(pp,k.tr,w.ra,[9,4],2);zeg(pp[30],f===0&&s>=3?'d = dparr':'dparr',k.tr,{r:weg(pp[30]),d:7,s:14})}
+    if(s>=3&&!o.nul){pad(dd,k.tp,w.ra,null,.5);if(f>0)zeg(dd[41],'d',k.tp,{r:weg(dd[41])+(Math.hypot(P(dd[41])[0]-zw[0],P(dd[41])[1]-zw[1])>34?Math.PI:0),d:6,s:14.5})}
+    const stip=(v,r,c)=>{const q=P(v);Dot(ctx,q[0],q[1],r,q[2]>=0?c:k.pp,c,1);L.vrij(q[0],q[1],r+2);return q};
+    stip(U,1.8,k.ink);zeg(U,'N',k.ink,{r:-.7,s:14});if(!kern){stip([0,0,-1],1.6,k.ink);zeg([0,0,-1],'zuidpool',k.ink,{r:.7,s:12,w:600})}
+    if(!kern){stip(O,1.8,k.ink);zeg(O,'O',k.ink,{r:Math.PI*.75,s:14})}if(s>=2&&!kern&&on('rr')&&f>0){stip(M,1.6,k.tg);zeg(M,'M′',k.tg,{r:-2.5,s:13})}
+    if(s>=1){const u=stip(p1,3,k.to),v=stip(p2,3,k.to);GA=[[u[0],u[1],'a',20],[v[0],v[1],'b',20]];zeg(p1,'P₁',k.to,{r:weg(p1),s:14,d:9});zeg(p2,'P₂',k.to,{r:weg(p2),s:14,d:9})}
+    const VOOR=['P₁','P₂','N','O','d','dparr','90° − φ'];lb.sort((x,y)=>(VOOR.includes(y[1])?1:0)-(VOOR.includes(x[1])?1:0)).forEach(([q,t,c,op])=>L(q[0],q[1],t,c,{r:op.r??ra(q),s:op.s||12.5,d:op.d||9,w:op.w}));
+    if(!sm){let q=null;ev.map(P).forEach(p=>{if(p[2]>=0&&(!q||p[0]>q[0]))q=p});L(q[0],q[1],'evenaar',k.tb,{r:.5,d:8,s:12});const z=P([0,0,1.1]);L(z[0],z[1],'aardas',k.ink,{r:0,d:8,s:12,w:600});if(s>=2&&!kern&&f>0){let u=null;V3.cirkel([Math.cos(f*d2r),0,0],[0,Math.cos(f*d2r),0]).map(v=>P([v[0],v[1],M[2]])).forEach(p=>{if(!u||p[0]>u[0])u=p});L(u[0],u[1],'parallel',k.ink,{r:-.3,d:8,s:12,w:600})}}
+    g.end();if(W>800&&s>=2){[['d_parr = '+km(o.dp),'langs de parallel',k.tr],...(s>=3?[['d = '+km(o.d),'langs de grootcirkel',k.tp]]:[])].forEach(([t,u,c],i)=>{const y=62+i*52;Ln(ctx,W-182,y+6,W-182,y+38,c,1.4);TI(ctx,t,W-172,y+19,c,{s:14,w:700,u:0});T(ctx,u,W-172,y+36,k.mu,{s:11.5})})}});
+  const cB=setupCanvas($('cvz'),(ctx,W,H)=>{const k=K(),w=DUN(),o=st();ctx.clearRect(0,0,W,H);P2.title(ctx,k,W>380?'Doorsnede door de aardas':'Doorsnede',"straal r van de parallel · sleep P₁");GB=null;if(W<220||H<200)return;
+    const Q=Math.min((W-90)/1.55,H-122,(W-70)/1.3),x=Math.max(46,(W-Q)/2-8),y=H-52,F=f*d2r,px=x+Q*Math.cos(F),py=y-Q*Math.sin(F),L=PLAK(ctx,k,[4,46,W-8,H-76],1);GB={x,y,p:[px,py]};
+    Ln(ctx,x,y+12,x,y-Q-14,k.as,w.as);Ln(ctx,x-12,y,x+Q+14,y,k.tb,w.ev);ctx.beginPath();ctx.arc(x,y,Q,-Math.PI/2,0);ctx.strokeStyle=k.aardeR;ctx.lineWidth=w.ae;ctx.stroke();
+    ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,py);ctx.lineTo(px,py);ctx.closePath();ctx.globalAlpha=.07;ctx.fillStyle=k.tg;ctx.fill();ctx.globalAlpha=1;
+    BG(ctx,x,y,Q,f,90,k.tp,{w:w.to});Ln(ctx,x,y,px,py,k.to,w.to);Ln(ctx,x,py,px,py,k.tg,w.to);if(f>8&&f<82){Ln(ctx,x,py+9,x+9,py+9,k.ink,w.as);Ln(ctx,x+9,py+9,x+9,py,k.ink,w.as)}
+    if(f>5){BG(ctx,x,y,Q*.3,0,f,k.to,{w:w.ho,vul:.07});L(x+Q*.3*Math.cos(F/2),y-Q*.3*Math.sin(F/2),'φ',k.to,{r:-F/2,d:4,s:15});const e=Math.min(Q*.24,(px-x)*.6);if(f<80){BG(ctx,px,py,e,180,180+f,k.to,{w:w.ho,vul:.07});L(px-e*Math.cos(F/2),py+e*Math.sin(F/2),'φ',k.to,{r:Math.PI-F/2,d:3,s:14})}}
+    Dot(ctx,x,y,2.4,k.ink,null);Dot(ctx,x,y-Q,2.4,k.ink,null);if(f>0)Dot(ctx,x,py,2.2,k.tg,null);Dot(ctx,px,py,3.6,k.to,null);L.vrij(px,py,5);L.vrij(x,y,5);L(px,py,'P₁',k.to,{r:-F*.6,d:12,s:15});L(x,y-Q,'N',k.ink,{r:Math.PI,d:9,s:15});L(x,y,'O',k.ink,{r:Math.PI*.8,d:9,s:14});if(f>0)L(x,py,'M′',k.tg,{r:Math.PI,d:8,s:13});
+    if(f>3)L(x+(px-x)*(f>25?.36:.5),py,'r',k.tg,{r:f>25?Math.PI/2:-Math.PI/2,d:5,s:16});L((x+px)/2+2,(y+py)/2,'R',k.to,{r:.7,d:5,s:15});{const h=(90+f)/2*d2r;if(f<82)L(x+Q*Math.cos(h),y-Q*Math.sin(h),'90° − φ',k.tp,{r:-h,d:8})}
+    T(ctx,`r = R · cos φ = ${nl(R,0)} · ${nl(Math.cos(F),4)} = ${km(o.r)}`,W/2,H-12,k.tg,{a:'center',s:W<330?11:12.5,w:800,g:null})});
+  const cC=setupCanvas($('cvt'),(ctx,W,H)=>{const k=K(),w=DUN(),o=st();ctx.clearRect(0,0,W,H);P2.title(ctx,k,W>400?'Bovenaanzicht: recht boven de noordpool':'Boven de noordpool',f?'d ligt tussen N en de parallel':'op de evenaar is d = dparr');GC=null;if(W<220||H<200)return;
+    const x=W/2,Q=Math.min(W/2-34,(H-96)/2),y=52+Q+6,h0=g.v.l*d2r,X=v=>[x+Q*(-v[0]*Math.sin(h0)+v[1]*Math.cos(h0)),y+Q*(v[0]*Math.cos(h0)+v[1]*Math.sin(h0))],pad=(q,c,w,ds)=>{ctx.beginPath();q.map(X).forEach(p=>ctx.lineTo(...p));ctx.setLineDash(ds||[]);ctx.strokeStyle=c;ctx.lineWidth=w;ctx.stroke();ctx.setLineDash([])},u=X(bolp(f,a)),v=X(bolp(f,b)),L=PLAK(ctx,k,[4,46,W-8,H-72],1);GC={x,y,h0,u,v};
+    ctx.globalAlpha=.04;Dot(ctx,x,y,Q,k.tb,null);ctx.globalAlpha=1;Dot(ctx,x,y,Q,null,k.tb,w.ev);ctx.setLineDash([6,5]);Dot(ctx,x,y,Q*Math.cos(f*d2r),null,k.ink,w.pp);ctx.setLineDash([]);
+    const dd=boogd(o),pp=rij(f,o);if(!o.nul){ctx.beginPath();ctx.moveTo(x,y);pp.map(X).forEach(p=>ctx.lineTo(...p));ctx.closePath();ctx.globalAlpha=.06;ctx.fillStyle=k.tg;ctx.fill();ctx.globalAlpha=1}
+    Ln(ctx,x,y,...u,k.tp,w.to);Ln(ctx,x,y,...v,k.tp,w.to);if(!o.nul){pad(pp,k.tr,w.ra,[8,4]);pad(dd,k.tp,w.ra);const m=X(pp[30]),n=X(dd[30]),h=Math.atan2(m[1]-y,m[0]-x);if(o.dl>8){const c=rij(0,o,30,.16);pad(c,k.tg,w.bo);const z=X(c[15]);if(f<75)L(z[0],z[1],'Δλ',k.tg,{r:h,d:3,s:13})}L(m[0],m[1],f===0?'d = dparr':'dparr',k.tr,{r:h,d:7,s:13.5});if(f>0)L(n[0],n[1],'d',k.tp,{r:h+Math.PI,d:6,s:15})}
+    Dot(ctx,x,y,2.4,k.ink,null);[[u,'P₁'],[v,'P₂']].forEach(([p,t])=>{Dot(ctx,...p,3.6,k.to,null);L.vrij(...p,5)});[[u,'P₁'],[v,'P₂']].forEach(([p,t])=>L(...p,t,k.to,{r:Math.atan2(p[1]-y,p[0]-x),d:11,s:14.5}));L(x,y,'N',k.ink,{r:-Math.PI/2,d:7,s:15});
+    TR(ctx,[['d_parr',k.tr],[` = ${nl(o.dl/3.6,1)} % van de volledige parallel`,k.ink]],W/2,H-12,{a:'center',s:W<330?11:12.5,w:700})});
+  const UIT=['De aarde als bol met middelpunt O. De aardas gaat door O, de noordpool N en de zuidpool. De evenaar staat loodrecht op de aardas.',
+    'P₁ en P₂ liggen op dezelfde breedte φ: de hoek in O vanaf de evenaar. Hun lengtes λ₁ en λ₂ verschillen Δλ.',
+    'De parallel is de cirkel met alle punten op breedte φ. Haar middelpunt M′ ligt op de aardas, haar straal is r. Het stuk van P₁ naar P₂ is d<sub>parr</sub>.',
+    'Een vlak door O, P₁ en P₂ snijdt de bol in een grootcirkel. De boog tussen P₁ en P₂ is d. Ze ligt aan de kant van N.',
+    'N, P₁ en P₂ zijn de hoekpunten van de boldriehoek. Gekend zijn de zijden 90° − φ en de hoek Δλ in N. De derde zijde is d.',
+    'De kernschets om zelf na te tekenen: hoekpunten N, P₁ en P₂, de zijde d, de gestippelde d<sub>parr</sub>, twee keer 90° − φ en Δλ in N.'];
+  const nums=()=>{const o=st();$('f').value=f;$('a').value=a;$('b').value=b;$('fv').textContent=gr_(f)+(f?' N':'');$('av').textContent=LE(a);$('bv').textContent=LE(b);$('sx').innerHTML=UIT[s];const dn='d<sub>parr</sub>',C=nl(Math.cos(f*d2r),4);
+    $('fo').innerHTML=`${dn} = 2π · R · cos φ · Δλ / 360 = 2π · ${nl(R,0)} · ${C} · ${nl(o.dl,2)} / 360 = <b>${km(o.dp)}</b><br>d = θ · 2πR / 360 = ${nl(o.th,3)} · ${nl(2*Math.PI*R/360,3)} = <b>${km(o.d)}</b>`;
+    $('tb').innerHTML=[['Lengteverschil Δλ',nl(o.dl,2)+'°'],['Zijden N–P₁ en N–P₂ = 90° − φ',nl(90-f,2)+'°'],['Straal van de parallel r = R · cos φ',km(o.r)],['Hoek θ = P₁–O–P₂',nl(o.th,3)+'°'],[dn+' is langer dan d',`${km(o.dp-o.d)} (${nl(o.d?(o.dp/o.d-1)*100:0,1)} %)`],['Ter vergelijking: op de evenaar van λ₁ tot λ₂',km(2*Math.PI*R*o.dl/360)]].map(q=>`<tr><td style="white-space:normal">${q[0]}</td><td>${q[1]}</td></tr>`).join('');
+    $('rs').innerHTML=o.nul?'P₁ en P₂ vallen samen. Kies twee verschillende lengtes.':(f===0?'Op de evenaar is r = R. De parallel is zelf een grootcirkel, dus d = '+dn+'.<br>':o.dl===180?'Bij Δλ = 180° loopt d recht over de noordpool. De boldriehoek is dan plat.<br>':'')+`Controle: beide bogen hebben dezelfde rechte koorde door de aarde. Uit de parallel: 2 · r · sin(Δλ/2) = <b>${km(2*o.r*Math.sin(o.dl/2*d2r))}</b>. Uit de grootcirkel: 2 · R · sin(θ/2) = <b>${km(2*R*Math.sin(o.th/2*d2r))}</b>.`};
+  let klaar_=false;const all=()=>{if(!klaar_)return;cA.redraw();cB.redraw();cC.redraw();nums()},on=lagen(['ho','rr','gc'],()=>all()),kijk=()=>{g.v.l=st().m};g.redraw=()=>{cA.redraw();cC.redraw()};
+  stapper('sn',6,v=>{s=v;all()},4);
+  const zv=kiezer('vb',v=>{[f,a,b]={start:[45,-50,40],mb:[40,-3,116],pool:[60,-90,90],ev:[0,-50,40]}[v];kijk();all()});
+  $('f').addEventListener('input',()=>{f=+$('f').value;all()});[['a',v=>a=v],['b',v=>b=v]].forEach(([i,z])=>$(i).addEventListener('input',()=>{z(+$(i).value);kijk();all()}));
+  const lees=(t,lo,hi,neg)=>{const m=t.trim().replace(/,/g,'.').replace(/−/g,'-').match(/^(-?)(\d+(?:\.\d+)?)\s*°?\s*(?:(\d+(?:\.\d+)?)\s*['′’]?\s*(?:(\d+(?:\.\d+)?)\s*(?:["″”]|'')?)?)?\s*([a-z]?)$/i);if(!m)return NaN;const h=m[5].toUpperCase();if(h&&!(neg?'OEW':'N').includes(h)||+(m[3]||0)>=60||+(m[4]||0)>=60)return NaN;const v=(+m[2]+(m[3]||0)/60+(m[4]||0)/3600)*(m[1]||h==='W'?-1:1);return v>=lo&&v<=hi?v:NaN};
+  $('tk').addEventListener('click',()=>{const x=lees($('tf').value,0,85,0),y=lees($('ta').value,-180,180,1),z=lees($('tb2').value,-180,180,1),fout=[[x,'φ tussen 0° en 85° N'],[y,'λ₁ tussen 180° W en 180° O'],[z,'λ₂ tussen 180° W en 180° O']].filter(q=>Number.isNaN(q[0])).map(q=>q[1]);$('tm').textContent=fout.length?'Vul in: '+fout.join('; ')+'.':'';if(fout.length)return;f=x;a=y;b=z;kijk();all()});
+  ['tf','ta','tb2'].forEach(i=>$(i).addEventListener('input',()=>{$('tm').textContent=''}));
+  const hoekC=(x,y)=>(GC.h0+Math.atan2(x-GC.x,y-GC.y))/d2r,hB=()=>GB?[[...GB.p,'f',22]]:[],hC=()=>GC?[[...GC.u,'a',20],[...GC.v,'b',20]]:[];
+  P2.drag($('cvz'),hB,(_,x,y)=>{f=Math.max(0,Math.min(85,Math.round(Math.atan2(GB.y-y,Math.max(1,x-GB.x))/d2r)));all()});P2.drag($('cvt'),hC,(w,x,y)=>{if(Math.hypot(x-GC.x,y-GC.y)>5){zetL(w,hoekC(x,y));all()}});vinger($('cvz'),hB);vinger($('cvt'),hC);
+  const lay=split3($('vw3'),$('row3'),$('sph'),$('spv'),$('fs3'),'split3-boldriehoek');klaar_=true;all();
   return {redraw:all,stop:()=>{cA.stop();cB.stop();cC.stop();lay.stop()}};
 }});
 
@@ -5334,7 +5423,7 @@ const vakken=[
  ['Boldriehoeksmeetkunde',[
   V('bol-sinusregel','Sinusregel op de bol'),
   V('cosinusregel-grootcirkel','Cosinusregel en grootcirkelafstand','Afstand tussen twee plaatsen via de cosinusregel, in graden, km en zeemijl.','4_1_Boldriehoeksmeetkunde.pptx','Twee steden kiezen of punten slepen'),
-  V('parallel-vs-grootcirkel','Langs de parallel of langs de grootcirkel','Waarom de kortste weg van Brussel naar New York over het noorden loopt.','4_1_Boldriehoeksmeetkunde.pptx','Breedte en lengteverschil instellen'),
+  V('parallel-vs-grootcirkel','Boldriehoek: langs de grootcirkel of langs de parallel','Stap voor stap de boldriehoek N, P₁, P₂ tekenen, en zien waarom de kortste weg niet langs de parallel loopt.','syllabus GAC, H4; 4_1_Boldriehoeksmeetkunde.pptx','P₁ en P₂ over de bol slepen, tekening in zes stappen opbouwen',1),
   V('orthodroom-loxodroom','Orthodroom en loxodroom, azimut en aankomsthoek','Vaste koers tegenover grootcirkelroute, op de bol, op Mercator en op vijf andere kaarten met de gemeten hoek.','syllabus GAC, H3 en H4; 4_2_Boldriehoeksmeetkunde.pptx','Vertrekpunt en koers slepen of twee steden kiezen',1)]]
 ]},
 {id:'meetmethodes-01',t:'Meetmethodes 01',naam:'Meetmethodes 01',sub:'Van puntsbepaling tot waterpassing en polygonatie. Hier helpen visualisaties vooral om te zien waar fouten ontstaan en hoe ze zich voortplanten.',groepen:[
