@@ -57,8 +57,8 @@ Alle tekstkleuren halen minstens 4,5:1 op `paper` en `paper-2`, in beide thema's
 | Kleur | Betekenis | Voorbeeld |
 | --- | --- | --- |
 | `ink` | Gegeven, vast | Gekende punten, basislijn, de driehoek zelf |
-| `blauw` | Gemeten of berekend, het onderwerp | Hoogte h, kaarthoek, het nieuwe punt |
-| `hogent-cyaan` / `cyaan-tekst` | Hulp: assen, projecties, tweede grootheid | Assenstelsel, loodlijn, tweede reeks |
+| `blauw` | Gemeten of berekend, het onderwerp | Hoogte h, het nieuwe punt |
+| `hogent-cyaan` / `cyaan-tekst` | Hulp: projecties, tweede grootheid | Loodlijn, tweede reeks |
 | `meetrood` | Fout of afwijking | Sluitfout, collimatiefout, uitschieter |
 | `controle` | Klopt, binnen tolerantie | Sluitfout onder de toegelaten fout |
 | `ink-muted` + `line` | Achtergrond | Raster, hulplabels |
