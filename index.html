@@ -4097,45 +4097,45 @@ init(){
   const zetL=(w,l)=>{l=mod(Math.round(l)+180,360)-180;if(w==='a')a=l;else b=l};
   GREEP(cv,()=>GA&&s>0?GA:[],(w,x,y)=>{const {gx,gy,gr,cl,ti}=g.s;let u=(x-gx)/gr,v=(gy-y)/gr;const q=Math.hypot(u,v);if(q>.995){u*=.995/q;v*=.995/q}const e=Math.sqrt(1-u*u-v*v),z=Math.cos(ti)*v+Math.sin(ti)*e,p=Math.cos(ti)*e-Math.sin(ti)*v;f=Math.max(0,Math.min(85,Math.round(Math.asin(z)/d2r)));zetL(w,Math.atan2(p*Math.sin(cl)+u*Math.cos(cl),p*Math.cos(cl)-u*Math.sin(cl))/d2r);all()});
   const g=G3(cv,{l:-5,t:26,glas:true,ext:2.22,wf:.42,dy:.02,hit:1.2,zin:'zin',zut:'zut',cen:'cen',hog:'hog',lag:'lag'});
-  const cA=setupCanvas(cv,(ctx,W,H)=>{const k=K(),o=st(),sm=W<560,kern=s===5;ctx.clearRect(0,0,W,H);P2.title(ctx,k,'Boldriehoek in 3D',s?'sleep P₁ of P₂ · sleep ernaast om te draaien':'sleep om te draaien');GA=null;if(W<240||H<240)return;
+  const cA=setupCanvas(cv,(ctx,W,H)=>{const k=K(),w=VW(),o=st(),sm=W<560,kern=s===5;ctx.clearRect(0,0,W,H);P2.title(ctx,k,'Boldriehoek in 3D',s?'sleep P₁ of P₂ · sleep ernaast om te draaien':'sleep om te draaien');GA=null;if(W<240||H<240)return;
     g.begin(ctx,k,[0,0,W,H]);const P=v=>g.P(...v),pad=(q,c,w,ds,bk=.35)=>g.path(q.map(P),c,w,ds,bk),{gx,gy,gr}=g.s,L=PLAK(ctx,k,[6,48,W-12,H-54]),ra=q=>Math.atan2(q[1]-gy,q[0]-gx),vul=(q,c,al)=>{ctx.beginPath();q.map(P).forEach(p=>ctx.lineTo(p[0],p[1]));ctx.closePath();ctx.globalAlpha=al;ctx.fillStyle=c;ctx.fill();ctx.globalAlpha=1},lijn=(u,v,c,w,ds)=>{const p=P(u),q=P(v);Ln(ctx,p[0],p[1],q[0],q[1],c,w,ds)};
     const p1=bolp(f,a),p2=bolp(f,b),q1=bolp(0,a),q2=bolp(0,b),M=[0,0,Math.sin(f*d2r)],ev=V3.cirkel([1,0,0],[0,1,0]),dd=boogd(o),pp=rij(f,o),lb=[],zeg=(v,t,c,op={})=>lb.push([P(v),t,c,op]);
-    ctx.globalAlpha=.07;Dot(ctx,gx,gy,gr,k.aarde,null);ctx.globalAlpha=1;Dot(ctx,gx,gy,gr,null,k.aardeR,1.6);
-    if(!kern)vul(ev,k.tb,.1);pad(ev,k.tb,kern?1.1:1.8);lijn([0,0,-1.1],[0,0,1.1],k.as,kern?.8:1.3,kern?[2,4]:null);
-    if(s>=1&&!kern){if(on('ho')){lijn(O,q1,k.to,1.8);lijn(O,q2,k.to,1.8);lijn(O,p1,k.to,1.8);lijn(O,p2,k.to,1.8);
-        if(f>4)[[q1,p1],[q2,p2]].forEach(([u,v])=>{const c=V3.tussen(u,v,.42);g.path(c.map(P),k.to,2.4,null,2);if(!o.nul)zeg(c[20],'φ',k.to,{d:4,s:14})});
-        if(o.dl>5){g.path(rij(0,o,40,.27).map(P),k.tg,2.4,null,2);zeg(V3.m(bolp(0,o.m),.27),'Δλ',k.tg,{r:Math.PI/2,d:3,s:13})}zeg(q1,'λ₁',k.tg,{s:13});zeg(q2,'λ₂',k.tg,{s:13})}
-      [a,b].forEach(l=>pad(Array.from({length:61},(_,i)=>bolp(-90+3*i,l)),k.mu,1,[4,4],.3))}
-    if(s>=2){if(!kern)pad(V3.cirkel([Math.cos(f*d2r),0,0],[0,Math.cos(f*d2r),0]).map(v=>[v[0],v[1],M[2]]),k.ink,1.4,[6,5]);
-      if(!kern&&on('rr')&&f>0){lijn(M,p1,k.tg,2,[5,4]);lijn(M,p2,k.tg,2,[5,4]);if(o.dl>5&&s<4){const c=rij(f,o,40).map(v=>[v[0]*.34,v[1]*.34,M[2]]);g.path(c.map(P),k.tg,2.2,null,2);zeg(c[20],'Δλ',k.tg,{r:Math.PI/2,d:3,s:13})}zeg(V3.m(V3.p(M,p1),.5),'r',k.tg,{r:-Math.PI/2,d:4,s:14})}}
-    if(s>=3&&!kern&&on('gc')&&f>0&&!o.nul){const n=V3.n(V3.x(p1,p2)),w=V3.x(n,p1);if(o.dl<179.99||f<89)pad(V3.cirkel(p1,w),k.tp,1.3,[2,4],.5);vul([O,...dd],k.tp,.1)}
-    if(s>=4&&!o.nul){const m1=V3.tussen(U,p1),m2=V3.tussen(U,p2);if(f>0||o.dl<179.99)vul([...m1,...dd,...m2.slice().reverse()],k.tp,.2);pad(m1,k.tp,3);pad(m2,k.tp,3);
+    ctx.globalAlpha=.07;Dot(ctx,gx,gy,gr,k.aarde,null);ctx.globalAlpha=1;Dot(ctx,gx,gy,gr,null,k.aardeR,w.ae);
+    if(!kern)vul(ev,k.tb,.1);pad(ev,k.tb,w.ev);lijn([0,0,-1.1],[0,0,1.1],k.as,w.as,kern?[2,4]:null);
+    if(s>=1&&!kern){if(on('ho')){lijn(O,q1,k.to,w.st);lijn(O,q2,k.to,w.st);lijn(O,p1,k.to,w.st);lijn(O,p2,k.to,w.st);
+        if(f>4)[[q1,p1],[q2,p2]].forEach(([u,v])=>{const c=V3.tussen(u,v,.42);g.path(c.map(P),k.to,w.ho,null,2);if(!o.nul)zeg(c[20],'φ',k.to,{d:4,s:14})});
+        if(o.dl>5){g.path(rij(0,o,40,.27).map(P),k.tg,w.bo,null,2);zeg(V3.m(bolp(0,o.m),.27),'Δλ',k.tg,{r:Math.PI/2,d:3,s:13})}zeg(q1,'λ₁',k.tg,{s:13});zeg(q2,'λ₂',k.tg,{s:13})}
+      [a,b].forEach(l=>pad(Array.from({length:61},(_,i)=>bolp(-90+3*i,l)),k.mu,w.rs,[4,4],.4))}
+    if(s>=2){if(!kern)pad(V3.cirkel([Math.cos(f*d2r),0,0],[0,Math.cos(f*d2r),0]).map(v=>[v[0],v[1],M[2]]),k.ink,w.pp,[6,5],.5);
+      if(!kern&&on('rr')&&f>0){lijn(M,p1,k.tg,w.st,[5,4]);lijn(M,p2,k.tg,w.st,[5,4]);if(o.dl>5&&s<4){const c=rij(f,o,40).map(v=>[v[0]*.34,v[1]*.34,M[2]]);g.path(c.map(P),k.tg,w.bo,null,2);zeg(c[20],'Δλ',k.tg,{r:Math.PI/2,d:3,s:13})}zeg(V3.m(V3.p(M,p1),.5),'r',k.tg,{r:-Math.PI/2,d:4,s:14})}}
+    if(s>=3&&!kern&&on('gc')&&f>0&&!o.nul){const n=V3.n(V3.x(p1,p2)),n2=V3.x(n,p1);if(o.dl<179.99||f<89)pad(V3.cirkel(p1,n2),k.tp,w.st,[2,4],.5);vul([O,...dd],k.tp,.1)}
+    if(s>=4&&!o.nul){const m1=V3.tussen(U,p1),m2=V3.tussen(U,p2);if(f>0||o.dl<179.99)vul([...m1,...dd,...m2.slice().reverse()],k.tp,.2);pad(m1,k.tp,w.to);pad(m2,k.tp,w.to);
       zeg(m1[20],'90° − φ',k.tp,{r:o.D>=0?Math.PI:0});zeg(m2[20],'90° − φ',k.tp,{r:o.D>=0?0:Math.PI});
-      if(o.dl>5){const h=Math.max(f+3,90-Math.min(20,(90-f)*.45)),c=rij(h,o,40);g.path(c.map(P),k.tg,2.6,null,2);zeg(c[20],'Δλ',k.tg,{r:Math.PI/2,d:3,s:14})}}
-    if(s>=2&&!o.nul){pad(pp,k.tr,3.4,[9,4]);zeg(pp[30],f===0&&s>=3?'d = dparr':'dparr',k.tr,{r:Math.PI/2,d:7,s:14.5})}
-    if(s>=3&&!o.nul){pad(dd,k.tp,4.6,null,.5);if(f>0)zeg(dd[41],'d',k.tp,{r:-Math.PI/2,d:6,s:16})}
+      if(o.dl>5){const h=Math.max(f+3,90-Math.min(20,(90-f)*.45)),c=rij(h,o,40);g.path(c.map(P),k.tg,w.bo,null,2);zeg(c[20],'Δλ',k.tg,{r:Math.PI/2,d:3,s:14})}}
+    if(s>=2&&!o.nul){pad(pp,k.tr,w.ra,[9,4]);zeg(pp[30],f===0&&s>=3?'d = dparr':'dparr',k.tr,{r:Math.PI/2,d:7,s:14.5})}
+    if(s>=3&&!o.nul){pad(dd,k.tp,w.ra,null,.5);if(f>0)zeg(dd[41],'d',k.tp,{r:-Math.PI/2,d:6,s:16})}
     const stip=(v,r,c)=>{const q=P(v);Dot(ctx,q[0],q[1],r,q[2]>=0?c:k.pp,c,2);L.vrij(q[0],q[1],r+1);return q};
     stip(U,4.5,k.ink);zeg(U,'N',k.ink,{r:-.7,s:16});if(!kern){stip([0,0,-1],3.5,k.ink);zeg([0,0,-1],'zuidpool',k.ink,{r:.7,s:12,w:600})}
     if(!kern){stip(O,4.5,k.ink);zeg(O,'O',k.ink,{r:Math.PI*.75,s:14})}if(s>=2&&!kern&&on('rr')&&f>0){stip(M,4,k.tg);zeg(M,'M′',k.tg,{r:-2.5,s:13})}
-    if(s>=1){const u=stip(p1,8,k.to),v=stip(p2,8,k.to);GA=[[u[0],u[1],'a',20],[v[0],v[1],'b',20]];zeg(p1,'P₁',k.to,{r:o.D>=0?Math.PI-.3:.3,s:15.5,d:13});zeg(p2,'P₂',k.to,{r:o.D>=0?.3:Math.PI-.3,s:15.5,d:13})}
+    if(s>=1){const u=stip(p1,7,k.to),v=stip(p2,7,k.to);GA=[[u[0],u[1],'a',20],[v[0],v[1],'b',20]];zeg(p1,'P₁',k.to,{r:o.D>=0?Math.PI-.3:.3,s:15.5,d:13});zeg(p2,'P₂',k.to,{r:o.D>=0?.3:Math.PI-.3,s:15.5,d:13})}
     const VOOR=['P₁','P₂','N','O','d','dparr','90° − φ'];lb.sort((x,y)=>(VOOR.includes(y[1])?1:0)-(VOOR.includes(x[1])?1:0)).forEach(([q,t,c,op])=>L(q[0],q[1],t,c,{r:op.r??ra(q),s:op.s||12.5,d:op.d||9,w:op.w}));
     if(!sm){let q=null;ev.map(P).forEach(p=>{if(p[2]>=0&&(!q||p[0]>q[0]))q=p});L(q[0],q[1],'evenaar',k.tb,{r:.5,d:8,s:12});const z=P([0,0,1.1]);L(z[0],z[1],'aardas',k.ink,{r:0,d:8,s:12,w:600});if(s>=2&&!kern&&f>0){let u=null;V3.cirkel([Math.cos(f*d2r),0,0],[0,Math.cos(f*d2r),0]).map(v=>P([v[0],v[1],M[2]])).forEach(p=>{if(!u||p[0]>u[0])u=p});L(u[0],u[1],'parallel',k.ink,{r:-.3,d:8,s:12,w:600})}}
     g.end();if(W>800&&s>=2){[['d_parr = '+km(o.dp),'langs de parallel',k.tr],...(s>=3?[['d = '+km(o.d),'langs de grootcirkel',k.tp]]:[])].forEach(([t,u,c],i)=>{const y=62+i*52;VK(ctx,W-204,y,190,45,k.pp,c,1.8,7);TI(ctx,t,W-192,y+20,c,{s:14.5,w:800});T(ctx,u,W-192,y+37,k.mu,{s:11.5})})}});
-  const cB=setupCanvas($('cvz'),(ctx,W,H)=>{const k=K(),o=st();ctx.clearRect(0,0,W,H);P2.title(ctx,k,W>380?'Doorsnede door de aardas':'Doorsnede',"straal r van de parallel · sleep P₁");GB=null;if(W<220||H<200)return;
+  const cB=setupCanvas($('cvz'),(ctx,W,H)=>{const k=K(),w=VW(),o=st();ctx.clearRect(0,0,W,H);P2.title(ctx,k,W>380?'Doorsnede door de aardas':'Doorsnede',"straal r van de parallel · sleep P₁");GB=null;if(W<220||H<200)return;
     const Q=Math.min((W-90)/1.55,H-122,(W-70)/1.3),x=Math.max(46,(W-Q)/2-8),y=H-52,F=f*d2r,px=x+Q*Math.cos(F),py=y-Q*Math.sin(F),L=PLAK(ctx,k,[4,46,W-8,H-76]);GB={x,y,p:[px,py]};
-    Ln(ctx,x,y+12,x,y-Q-14,k.as,1.5);Ln(ctx,x-12,y,x+Q+14,y,k.tb,2);ctx.beginPath();ctx.arc(x,y,Q,-Math.PI/2,0);ctx.strokeStyle=k.aardeR;ctx.lineWidth=1.5;ctx.stroke();
+    Ln(ctx,x,y+12,x,y-Q-14,k.as,w.as);Ln(ctx,x-12,y,x+Q+14,y,k.tb,w.ev);ctx.beginPath();ctx.arc(x,y,Q,-Math.PI/2,0);ctx.strokeStyle=k.aardeR;ctx.lineWidth=w.ae;ctx.stroke();
     ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,py);ctx.lineTo(px,py);ctx.closePath();ctx.globalAlpha=.13;ctx.fillStyle=k.tg;ctx.fill();ctx.globalAlpha=1;
-    BG(ctx,x,y,Q,f,90,k.tp,{w:4});Ln(ctx,x,y,px,py,k.to,2.4);Ln(ctx,x,py,px,py,k.tg,3.4);if(f>8&&f<82){Ln(ctx,x,py+9,x+9,py+9,k.ink,1.2);Ln(ctx,x+9,py+9,x+9,py,k.ink,1.2)}
-    if(f>5){BG(ctx,x,y,Q*.3,0,f,k.to,{w:2.2,vul:.12});L(x+Q*.3*Math.cos(F/2),y-Q*.3*Math.sin(F/2),'φ',k.to,{r:-F/2,d:4,s:15});const e=Math.min(Q*.24,(px-x)*.6);if(f<80){BG(ctx,px,py,e,180,180+f,k.to,{w:2.2,vul:.12});L(px-e*Math.cos(F/2),py+e*Math.sin(F/2),'φ',k.to,{r:Math.PI-F/2,d:3,s:14})}}
-    Dot(ctx,x,y,4.5,k.ink,null);Dot(ctx,x,y-Q,4.5,k.ink,null);if(f>0)Dot(ctx,x,py,4.5,k.tg,null);Dot(ctx,px,py,8,k.to,k.pp,2);L.vrij(px,py,9);L.vrij(x,y,5);L(px,py,'P₁',k.to,{r:-F*.6,d:12,s:15});L(x,y-Q,'N',k.ink,{r:Math.PI,d:9,s:15});L(x,y,'O',k.ink,{r:Math.PI*.8,d:9,s:14});if(f>0)L(x,py,'M′',k.tg,{r:Math.PI,d:8,s:13});
+    BG(ctx,x,y,Q,f,90,k.tp,{w:w.to});Ln(ctx,x,y,px,py,k.to,w.to);Ln(ctx,x,py,px,py,k.tg,w.to);if(f>8&&f<82){Ln(ctx,x,py+9,x+9,py+9,k.ink,w.as);Ln(ctx,x+9,py+9,x+9,py,k.ink,w.as)}
+    if(f>5){BG(ctx,x,y,Q*.3,0,f,k.to,{w:w.ho,vul:.12});L(x+Q*.3*Math.cos(F/2),y-Q*.3*Math.sin(F/2),'φ',k.to,{r:-F/2,d:4,s:15});const e=Math.min(Q*.24,(px-x)*.6);if(f<80){BG(ctx,px,py,e,180,180+f,k.to,{w:w.ho,vul:.12});L(px-e*Math.cos(F/2),py+e*Math.sin(F/2),'φ',k.to,{r:Math.PI-F/2,d:3,s:14})}}
+    Dot(ctx,x,y,4.5,k.ink,null);Dot(ctx,x,y-Q,4.5,k.ink,null);if(f>0)Dot(ctx,x,py,4.5,k.tg,null);Dot(ctx,px,py,7,k.to,k.pp,2);L.vrij(px,py,9);L.vrij(x,y,5);L(px,py,'P₁',k.to,{r:-F*.6,d:12,s:15});L(x,y-Q,'N',k.ink,{r:Math.PI,d:9,s:15});L(x,y,'O',k.ink,{r:Math.PI*.8,d:9,s:14});if(f>0)L(x,py,'M′',k.tg,{r:Math.PI,d:8,s:13});
     if(f>3)L(x+(px-x)*(f>25?.36:.5),py,'r',k.tg,{r:f>25?Math.PI/2:-Math.PI/2,d:5,s:16});L((x+px)/2+2,(y+py)/2,'R',k.to,{r:.7,d:5,s:15});{const h=(90+f)/2*d2r;if(f<82)L(x+Q*Math.cos(h),y-Q*Math.sin(h),'90° − φ',k.tp,{r:-h,d:8})}
     T(ctx,`r = R · cos φ = ${nl(R,0)} · ${nl(Math.cos(F),4)} = ${km(o.r)}`,W/2,H-12,k.tg,{a:'center',s:W<330?11:12.5,w:800,g:null})});
-  const cC=setupCanvas($('cvt'),(ctx,W,H)=>{const k=K(),o=st();ctx.clearRect(0,0,W,H);P2.title(ctx,k,W>400?'Bovenaanzicht: recht boven de noordpool':'Boven de noordpool',f?'d ligt tussen N en de parallel':'op de evenaar is d = dparr');GC=null;if(W<220||H<200)return;
+  const cC=setupCanvas($('cvt'),(ctx,W,H)=>{const k=K(),w=VW(),o=st();ctx.clearRect(0,0,W,H);P2.title(ctx,k,W>400?'Bovenaanzicht: recht boven de noordpool':'Boven de noordpool',f?'d ligt tussen N en de parallel':'op de evenaar is d = dparr');GC=null;if(W<220||H<200)return;
     const x=W/2,Q=Math.min(W/2-34,(H-96)/2),y=52+Q+6,h0=g.v.l*d2r,X=v=>[x+Q*(-v[0]*Math.sin(h0)+v[1]*Math.cos(h0)),y+Q*(v[0]*Math.cos(h0)+v[1]*Math.sin(h0))],pad=(q,c,w,ds)=>{ctx.beginPath();q.map(X).forEach(p=>ctx.lineTo(...p));ctx.setLineDash(ds||[]);ctx.strokeStyle=c;ctx.lineWidth=w;ctx.stroke();ctx.setLineDash([])},u=X(bolp(f,a)),v=X(bolp(f,b)),L=PLAK(ctx,k,[4,46,W-8,H-72]);GC={x,y,h0,u,v};
-    ctx.globalAlpha=.07;Dot(ctx,x,y,Q,k.tb,null);ctx.globalAlpha=1;Dot(ctx,x,y,Q,null,k.tb,1.8);ctx.setLineDash([6,5]);Dot(ctx,x,y,Q*Math.cos(f*d2r),null,k.ink,1.3);ctx.setLineDash([]);
+    ctx.globalAlpha=.07;Dot(ctx,x,y,Q,k.tb,null);ctx.globalAlpha=1;Dot(ctx,x,y,Q,null,k.tb,w.ev);ctx.setLineDash([6,5]);Dot(ctx,x,y,Q*Math.cos(f*d2r),null,k.ink,w.pp);ctx.setLineDash([]);
     const dd=boogd(o),pp=rij(f,o);if(!o.nul){ctx.beginPath();ctx.moveTo(x,y);pp.map(X).forEach(p=>ctx.lineTo(...p));ctx.closePath();ctx.globalAlpha=.1;ctx.fillStyle=k.tg;ctx.fill();ctx.globalAlpha=1}
-    Ln(ctx,x,y,...u,k.tp,2.4);Ln(ctx,x,y,...v,k.tp,2.4);if(!o.nul){pad(pp,k.tr,3.2,[8,4]);pad(dd,k.tp,4);const m=X(pp[30]),n=X(dd[30]),h=Math.atan2(m[1]-y,m[0]-x);if(o.dl>8){const c=rij(0,o,30,.16);pad(c,k.tg,2.4);const z=X(c[15]);if(f<75)L(z[0],z[1],'Δλ',k.tg,{r:h,d:3,s:13})}L(m[0],m[1],f===0?'d = dparr':'dparr',k.tr,{r:h,d:7,s:13.5});if(f>0)L(n[0],n[1],'d',k.tp,{r:h+Math.PI,d:6,s:15})}
-    Dot(ctx,x,y,4.5,k.ink,null);[[u,'P₁'],[v,'P₂']].forEach(([p,t])=>{Dot(ctx,...p,7.5,k.to,k.pp,2);L.vrij(...p,8)});[[u,'P₁'],[v,'P₂']].forEach(([p,t])=>L(...p,t,k.to,{r:Math.atan2(p[1]-y,p[0]-x),d:11,s:14.5}));L(x,y,'N',k.ink,{r:-Math.PI/2,d:7,s:15});
+    Ln(ctx,x,y,...u,k.tp,w.to);Ln(ctx,x,y,...v,k.tp,w.to);if(!o.nul){pad(pp,k.tr,w.ra,[8,4]);pad(dd,k.tp,w.ra);const m=X(pp[30]),n=X(dd[30]),h=Math.atan2(m[1]-y,m[0]-x);if(o.dl>8){const c=rij(0,o,30,.16);pad(c,k.tg,w.bo);const z=X(c[15]);if(f<75)L(z[0],z[1],'Δλ',k.tg,{r:h,d:3,s:13})}L(m[0],m[1],f===0?'d = dparr':'dparr',k.tr,{r:h,d:7,s:13.5});if(f>0)L(n[0],n[1],'d',k.tp,{r:h+Math.PI,d:6,s:15})}
+    Dot(ctx,x,y,4.5,k.ink,null);[[u,'P₁'],[v,'P₂']].forEach(([p,t])=>{Dot(ctx,...p,7,k.to,k.pp,2);L.vrij(...p,8)});[[u,'P₁'],[v,'P₂']].forEach(([p,t])=>L(...p,t,k.to,{r:Math.atan2(p[1]-y,p[0]-x),d:11,s:14.5}));L(x,y,'N',k.ink,{r:-Math.PI/2,d:7,s:15});
     TR(ctx,[['d_parr',k.tr],[` = ${nl(o.dl/3.6,1)} % van de volledige parallel`,k.ink]],W/2,H-12,{a:'center',s:W<330?11:12.5,w:700})});
   const UIT=['De aarde als bol met middelpunt O. De aardas gaat door O, de noordpool N en de zuidpool. De evenaar staat loodrecht op de aardas.',
     'P₁ en P₂ liggen op dezelfde breedte φ: de hoek in O vanaf de evenaar. Hun lengtes λ₁ en λ₂ verschillen Δλ.',
