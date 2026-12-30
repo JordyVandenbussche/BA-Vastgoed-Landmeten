@@ -58,11 +58,23 @@ const doek=document.createElement('canvas').getContext('2d',{willReadFrequently:
 /* css-variabele (ook light-dark) naar een kleur die canvas begrijpt */
 const kl=(v,a=1)=>{const p=$('probe');p.style.color=`var(${v})`;p.hidden=false;const c=getComputedStyle(p).color;p.hidden=true;doek.clearRect(0,0,1,1);doek.fillStyle=c;doek.fillRect(0,0,1,1);const d=doek.getImageData(0,0,1,1).data;return `rgba(${d[0]},${d[1]},${d[2]},${a})`};
 const S=ol.style,kruis=new ol.layer.Vector({source:new ol.source.Vector(),zIndex:999,style:()=>new S.Style({image:new S.Circle({radius:7,fill:new S.Fill({color:kl('--blauw')}),stroke:new S.Stroke({color:'#fff',width:2})})})});
-const map=new ol.Map({target:'kmap',layers:[kruis],
+/* onFocusOnly uit: anders reageert OpenLayers pas op muis en wiel nadat je eerst op de kaart klikte. Het wiel regelt sectie 3b */
+const map=new ol.Map({target:'kmap',layers:[kruis],interactions:ol.interaction.defaults.defaults({onFocusOnly:false,mouseWheelZoom:false}),
   controls:[new ol.control.Zoom({zoomInTipLabel:'Inzoomen',zoomOutTipLabel:'Uitzoomen'}),new ol.control.ScaleLine(),new ol.control.Attribution({collapsible:false})],
-  view:new ol.View({center:st.mid,zoom:st.zoom,minZoom:7,maxZoom:21,constrainResolution:true,extent:[150000,6200000,850000,6850000],constrainOnlyCenter:true})});
+  view:new ol.View({center:st.mid,zoom:st.zoom,minZoom:7,maxZoom:21,extent:[150000,6200000,850000,6850000],constrainOnlyCenter:true})});
 /* ware meters per pixel op het midden van de kaart (Web Mercator rekt uit met 1/cos φ) */
 const res=()=>ol.proj.getPointResolution(MERC,map.getView().getResolution(),map.getView().getCenter());
+
+/* 3b. Scrolwiel en trackpad: de kaart vertrekt meteen naar een doelzoom en glijdt ernaartoe; snelle tikken tellen op.
+   150 = scrolafstand voor een zoomniveau (een tik van 100 is 2/3 niveau); knijpen op een trackpad komt binnen als ctrl + wiel met kleine stapjes */
+const wiel={doel:null,px:null,t:0,raf:0};
+const wielStop=()=>{if(wiel.doel==null)return;cancelAnimationFrame(wiel.raf);wiel.doel=null;map.getView().endInteraction(0)};
+function wielStap(t){const v=map.getView(),z=v.getZoom(),rest=wiel.doel-z,d=Math.abs(rest)<.004?rest:rest*(1-Math.exp(-Math.min(50,Math.max(8,t-wiel.t))/60));wiel.t=t;
+  if(d)v.adjustZoom(d,map.getCoordinateFromPixel(wiel.px));if(d===rest)return wielStop();wiel.raf=requestAnimationFrame(wielStap)}
+$('kmap').addEventListener('wheel',e=>{e.preventDefault();const v=map.getView(),dy=e.deltaY*[1,40,300][e.deltaMode]*(e.ctrlKey&&Math.abs(e.deltaY)<50?3:1);if(!dy||!map.getSize())return;
+  const nieuw=wiel.doel==null;if(nieuw){v.cancelAnimations();v.beginInteraction();wiel.t=performance.now()}
+  wiel.px=map.getEventPixel(e);wiel.doel=Math.max(v.getMinZoom(),Math.min(v.getMaxZoom(),(nieuw?v.getZoom():wiel.doel)-dy/150));if(nieuw)wiel.raf=requestAnimationFrame(wielStap)},{passive:false});
+$('kmap').addEventListener('pointerdown',wielStop,true);
 
 /* 4. Diensten lezen */
 const adres=(u,p)=>{const x=new URL(u);for(const [k,v] of Object.entries(p)){for(const q of [...x.searchParams.keys()])if(q.toLowerCase()===k.toLowerCase())x.searchParams.delete(q);x.searchParams.set(k,v)}return x.href};
@@ -203,6 +215,8 @@ const zetBalk=v=>{st.balk=Math.max(0,Math.min(1,v));$('kswipe').style.left=st.ba
  g.addEventListener('pointermove',e=>{if(d==null)return;const b=$('kmap').getBoundingClientRect();zetBalk((e.clientX-b.left-d)/b.width)});
  const los=()=>{if(d!=null){d=null;bewaar()}};g.addEventListener('pointerup',los);g.addEventListener('pointercancel',los);
  $('kgreep').addEventListener('keydown',e=>{const v={ArrowLeft:st.balk-.02,ArrowRight:st.balk+.02,Home:0,End:1}[e.key];if(v==null)return;e.preventDefault();zetBalk(v);bewaar()})}
+/* scrollen boven de schuifbalk zoomt ook de kaart */
+$('kswipe').addEventListener('wheel',e=>{e.preventDefault();$('kmap').dispatchEvent(new WheelEvent('wheel',e))},{passive:false});
 $('kbaan').addEventListener('change',e=>{st.balkAan=e.target.checked;werkBij();bewaar()});
 
 /* 6d. Eigen dienst */
@@ -260,5 +274,5 @@ $('kreset').addEventListener('click',()=>{lagen.filter(l=>l.spec.groep==='eigen'
   basis.aan=false;toon(basis);basis=bases[0];basis.aan=true;toon(basis);$('kbasis').value=basis.spec.id;st.balkAan=$('kbaan').checked=true;zetBalk(BEGIN.balk);zetJaar(BEGIN.jaar,true);map.getView().setCenter(BEGIN.mid);map.getView().setZoom(BEGIN.zoom);bewaar()});
 const ro=new ResizeObserver(()=>{maat();legLabels()});ro.observe(document.querySelector('header'));ro.observe($('kticks'));addEventListener('resize',maat);
 maat();zetMenu(st.menu);teken();legLabels();$('kbasis').value=basis.spec.id;$('kbaan').checked=st.balkAan;basis.aan=true;toon(basis);lagen.forEach(l=>l.aan&&toon(l));zetBalk(st.balk);werkBij();schaal();
-return {redraw(){kruis.changed();lagen.forEach(l=>l.verf?.())},stop(){dood=true;klik++;cancelAnimationFrame(raf);lagen.forEach(l=>l.stop?.abort());removeEventListener('resize',maat);ro.disconnect();map.setTarget(null)},map}
+return {redraw(){kruis.changed();lagen.forEach(l=>l.verf?.())},stop(){dood=true;klik++;wielStop();cancelAnimationFrame(raf);lagen.forEach(l=>l.stop?.abort());removeEventListener('resize',maat);ro.disconnect();map.setTarget(null)},map}
 }};
