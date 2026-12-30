@@ -20,7 +20,7 @@ const kies=(l,v=VOORKEUR)=>{const e=l.map(epsg);return v.find(c=>e.includes(c))}
 
 /* 2. Bewaarde toestand. Elke laag is {spec,aan,tr,ol,status,fout}; tr = transparantie in procent */
 const NU=new Date().getFullYear(),J0=1550,OUD=KAARTLAGEN.filter(l=>l.groep==='oud').sort((a,b)=>a.jaar-b.jaar);
-const BEGIN={mid:ol.proj.transform([49050,214300],L72,MERC),zoom:15,jaar:1777,basis:'osm',balk:.5,balkAan:true,menu:innerWidth>820,aan:{ferraris:1},tr:{},eigen:[]};
+const BEGIN={mid:ol.proj.transform([49050,214300],L72,MERC),zoom:15,jaar:1777,basis:'osm',balk:.5,balkAan:true,menu:innerWidth>820,aan:{ferraris:1},tr:{},eigen:[],uit:null,tempo:10};
 let st={...BEGIN};try{const o=JSON.parse(localStorage.getItem('kaart2'));if(o&&Array.isArray(o.mid)&&o.mid.every(Number.isFinite)&&o.zoom>0&&o.jaar>=J0&&Array.isArray(o.eigen))st={...st,...o}}catch(e){}
 const nieuw=spec=>({spec,aan:!!st.aan[spec.id],tr:st.tr[spec.id]||0,status:''});
 let lagen=[...KAARTLAGEN.filter(l=>l.groep!=='basis'),...st.eigen].map(nieuw);
@@ -36,9 +36,10 @@ const groep=(t,g)=>`<div class="sec">${t}</div><ul class="klg" data-g="${g}"></u
 main.innerHTML=`<div class="kapp" id="kapp"><div class="kvak">
 <div class="kkaart"><div id="kmap" tabindex="0" role="application" aria-label="Kaart. Pijltjes verschuiven, + en − zoomen."></div>
 <div class="kswipe" id="kswipe"><span class="kzij l" id="kzl"></span><span class="kzij r" id="kzr"></span><button type="button" class="kgreep" id="kgreep" role="slider" aria-label="Schuifbalk tussen de oude kaart en de onderlaag" aria-valuemin="0" aria-valuemax="100">◁ ▷</button></div>
+<div class="kknop"><button type="button" class="kk" id="knoord" title="Noorden boven" aria-label="Noorden boven"><svg viewBox="0 0 24 34" width="22" height="31" aria-hidden="true"><path d="M12 11 19 33 12 28 5 33Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 11V28L5 33Z" fill="currentColor"/><text x="12" y="8.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="currentColor">N</text></svg></button><button type="button" class="kk" id="klagen" aria-pressed="false"></button></div>
 <div class="kinfo" id="kinfo" aria-live="polite" hidden></div>
 <button type="button" class="kk kmk" id="kopen" aria-controls="kmenu" title="Kaartlagen tonen">☰ Kaartlagen</button></div>
-<div class="ktijd"><div class="kjaar"><output class="num" id="kj"></output><span id="kjn"></span></div><div class="ktl"><div class="kticks" id="kticks"></div><div class="kas"><i id="kper"></i></div><input type="range" id="kt" min="${J0}" max="${NU}" step="1" aria-label="Jaar"><div class="keeuw" id="keeuw"></div></div></div>
+<div class="ktijd"><div class="kjaar"><div class="kspeel"><button type="button" class="kk" id="kplay"></button><button type="button" class="kk" id="kmin" title="Een jaar terug" aria-label="Een jaar terug">‹</button><button type="button" class="kk" id="kplus" title="Een jaar verder" aria-label="Een jaar verder">›</button><select id="ktempo" aria-label="Snelheid van het afspelen">${[1,5,10,25].map(v=>`<option value="${v}">${v} jaar/s</option>`).join('')}</select></div><output class="num" id="kj"></output><span id="kjn"></span></div><div class="ktl"><div class="kticks" id="kticks"></div><div class="kas"><i id="kper"></i></div><input type="range" id="kt" min="${J0}" max="${NU}" step="1" aria-label="Jaar"><div class="keeuw" id="keeuw"></div></div></div>
 <div class="kbalk"><span>Lambert 72 &nbsp;<span class="num" id="kxy">–</span></span><span>schaal ca. <span class="num" id="ksch"></span></span><span id="kwijs">Klik op de kaart voor coördinaten en gegevens</span></div></div>
 <aside class="kmenu" id="kmenu" aria-label="Kaartlagen"><div class="kkop"><h2>Kaartlagen</h2><button type="button" class="kk" id="kdicht" aria-controls="kmenu" title="Kaartlagen verbergen" aria-label="Kaartlagen verbergen">☰ ▸</button></div>
 <label class="sec" for="kbasis">Onderlaag</label><select id="kbasis">${bases.map(b=>`<option value="${b.spec.id}">${esc(b.spec.t)}</option>`).join('')}</select><div class="kst" id="kbst" role="status"></div>
@@ -175,23 +176,29 @@ const rijHtml=l=>{const s=l.spec,i=esc(s.id);return `<li data-l="${i}"><div clas
 <div class="kinst" hidden><label>Transparantie <output class="num">${l.tr} %</output><input type="range" min="0" max="100" step="5" value="${l.tr}" data-a="tr"></label>${s.uitleg?`<p class="kst">${esc(s.uitleg)}</p>`:''}${s.groep==='eigen'?`<div class="kr">${s.soort==='wms'?'<button type="button" class="kk" data-a="leg">Legende</button>':''}<button type="button" class="kk" data-a="weg">Verwijderen</button></div>`:''}</div><div class="kst${l.fout?' fout':''}">${esc(l.status)}</div></li>`};
 const teken=()=>app.querySelectorAll('.klg').forEach(u=>u.innerHTML=(u.dataset.g==='oud'?oud:lagen.filter(l=>l.spec.groep===u.dataset.g)).map(rijHtml).join(''));
 const bij=e=>{const li=e.target.closest('[data-l]');return li&&lagen.find(l=>l.spec.id===li.dataset.l)};
-const zetAan=(l,a)=>{l.aan=a;const c=rij(l)?.querySelector('[data-a=aan]');if(c)c.checked=a;toon(l)};
+/* alle lagen boven de onderlaag uit; st.uit onthoudt welke vectorlagen en eigen diensten terug moeten. Zolang het uit staat, wisselt de tijdlijn geen oude kaarten */
+const lagenKnop=()=>{const b=$('klagen'),u=!!st.uit;b.setAttribute('aria-pressed',u);b.textContent=u?'Lagen aan':'Lagen uit';b.title=u?'De uitgezette lagen opnieuw tonen':'Alle lagen boven de onderlaag uitzetten'};
+function lagenUit(){if(st.uit){const t=st.uit;st.uit=null;const p=periode(jaar);lagen.forEach(l=>{if(l.spec.groep==='oud'?l===p:t.includes(l.spec.id))zetAan(l,true)})}
+  else{st.uit=lagen.filter(l=>l.aan&&l.spec.groep!=='oud').map(l=>l.spec.id);lagen.forEach(l=>l.aan&&zetAan(l,false))}lagenKnop();werkBij();bewaar()}
+$('klagen').addEventListener('click',lagenUit);
+const zetAan=(l,a)=>{if(a&&st.uit){st.uit=null;lagenKnop()}l.aan=a;const c=rij(l)?.querySelector('[data-a=aan]');if(c)c.checked=a;toon(l)};
 function weg(l){l.stop?.abort();if(l.ol)map.removeLayer(l.ol);lagen=lagen.filter(x=>x!==l);rij(l)?.remove();bewaar()}
-function voegToe(spec){const b=lagen.find(l=>l.spec.id===spec.id);if(b){zetAan(b,true);return bewaar()}const l={spec:{...spec,groep:'eigen'},aan:true,tr:0,status:''};lagen.push(l);app.querySelector('.klg[data-g=eigen]').insertAdjacentHTML('beforeend',rijHtml(l));toon(l);bewaar()}
+function voegToe(spec){const b=lagen.find(l=>l.spec.id===spec.id);if(b){zetAan(b,true);return bewaar()}st.uit=null;lagenKnop();const l={spec:{...spec,groep:'eigen'},aan:true,tr:0,status:''};lagen.push(l);app.querySelector('.klg[data-g=eigen]').insertAdjacentHTML('beforeend',rijHtml(l));toon(l);bewaar()}
 $('kmenu').addEventListener('input',e=>{const l=bij(e),a=e.target.dataset.a;if(!l)return;
   if(a==='tr'){l.tr=+e.target.value;e.target.parentNode.querySelector('output').textContent=l.tr+' %';l.ol?.setOpacity(1-l.tr/100)}
-  else if(a==='aan'){l.aan=e.target.checked;toon(l);if(l.spec.groep==='oud'){if(l.aan)zetJaar(l.spec.jaar,true);else werkBij()}}bewaar()});
+  else if(a==='aan'){l.aan=e.target.checked;if(l.aan&&st.uit){st.uit=null;lagenKnop()}toon(l);if(l.spec.groep==='oud'){if(l.aan)zetJaar(l.spec.jaar,true);else werkBij()}}bewaar()});
 $('kmenu').addEventListener('click',e=>{const b=e.target.closest('button'),a=b?.dataset.a,l=bij(e);if(!a||!l)return;const li=rij(l);
   if(a==='inst'){const p=li.querySelector('.kinst');p.hidden=!p.hidden;b.setAttribute('aria-expanded',!p.hidden);b.textContent=p.hidden?'▽':'△'}
   if(a==='weg')weg(l);
   if(a==='leg'){const im=li.querySelector('img');if(im)return im.remove();const n=new Image();n.alt='Legende van '+l.spec.t;n.onerror=()=>{n.remove();zet(l,'Deze dienst geeft geen legende.')};n.src=l.src?.getLegendUrl(map.getView().getResolution())||'';li.querySelector('.kinst').append(n)}});
-$('kbasis').addEventListener('change',e=>{basis.aan=false;toon(basis);basis=bases.find(b=>b.spec.id===e.target.value);basis.aan=true;zet(basis,'');toon(basis);werkBij();bewaar()});
+const zetBasis=id=>{basis.aan=false;toon(basis);basis=bases.find(b=>b.spec.id===id);basis.aan=true;$('kbasis').value=id;zet(basis,'');toon(basis);werkBij();bewaar()};
+$('kbasis').addEventListener('change',e=>zetBasis(e.target.value));
 const zetMenu=o=>{st.menu=o;app.classList.toggle('dicht',!o);$('kopen').setAttribute('aria-expanded',o);$('kdicht').setAttribute('aria-expanded',o)};
 $('kdicht').addEventListener('click',()=>{zetMenu(false);bewaar();$('kopen').focus()});$('kopen').addEventListener('click',()=>{zetMenu(true);bewaar();$('kdicht').focus()});
 
 /* 6b. Tijdlijn: een oude kaart blijft staan tot de volgende begint; het laatste jaar toont enkel de onderlaag */
 let vorige=periode(jaar);
-function zetJaar(j,houd){jaar=Math.max(J0,Math.min(NU,j));const p=periode(jaar);if(p!==vorige&&!houd)oud.forEach(l=>l.aan!==(l===p)&&zetAan(l,l===p));vorige=p;werkBij()}
+function zetJaar(j,houd){jaar=Math.max(J0,Math.min(NU,j));const p=periode(jaar);if(p!==vorige&&!houd&&!st.uit)oud.forEach(l=>l.aan!==(l===p)&&zetAan(l,l===p));vorige=p;werkBij()}
 let raf=0;
 function werkBij(){const p=periode(jaar),i=oud.indexOf(p),f=j=>(j-J0)/(NU-J0)*100,zicht=oud.filter(l=>l.aan),t=$('kt');
   t.value=jaar;$('kj').textContent=jaar;$('kjn').textContent=p?.aan?naam(p):jaar>=NU?'vandaag':'geen oude kaart';t.setAttribute('aria-valuetext',jaar+', '+$('kjn').textContent);
@@ -199,14 +206,31 @@ function werkBij(){const p=periode(jaar),i=oud.indexOf(p),f=j=>(j-J0)/(NU-J0)*10
   $('kticks').querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',k<oud.length?oud[k].aan:jaar>=NU));
   $('kzl').textContent=zicht.length?zicht.map(l=>`${naam(l)} ${l.spec.periode}`).join(' + '):'';$('kzr').textContent=naam(basis)+(basis.spec.soort==='ohm'?' '+jaar:'');
   $('kswipe').hidden=!balkZicht();if(!raf)raf=requestAnimationFrame(()=>{raf=0;if(basis.vt)basis.vt.changed();map.render()})}
-$('kt').addEventListener('input',e=>zetJaar(+e.target.value));$('kt').addEventListener('change',bewaar);
+$('kt').addEventListener('input',e=>{pauze();zetJaar(+e.target.value)});$('kt').addEventListener('change',bewaar);
 $('kticks').innerHTML=[...oud.map(l=>`<button type="button" title="${esc(l.spec.t)}, ${l.spec.periode}"><i></i><span><b>${l.spec.jaar}</b> ${esc(naam(l))}</span></button>`),`<button type="button" title="Enkel de onderlaag"><i></i><span><b>${NU}</b> Vandaag</span></button>`].join('');
-$('kticks').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const l=oud[[...$('kticks').children].indexOf(b)];oud.forEach(x=>x.aan!==(x===l)&&zetAan(x,x===l));zetJaar(l?l.spec.jaar:NU,true);bewaar()});
+$('kticks').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pauze();const l=oud[[...$('kticks').children].indexOf(b)];oud.forEach(x=>x.aan!==(x===l)&&zetAan(x,x===l));zetJaar(l?l.spec.jaar:NU,true);bewaar()});
 $('keeuw').innerHTML=[1600,1700,1800,1900,2000].map(j=>`<span style="left:${(j-J0)/(NU-J0)*100}%">${j}</span>`).join('');
 /* labels schuiven opzij als ze te dicht bij elkaar staan; het streepje wijst naar het juiste jaar */
 function legLabels(){const w=$('kticks').clientWidth,g=18,x=[...oud.map(l=>l.spec.jaar),NU].map(j=>(j-J0)/(NU-J0)*w),q=[...x];
   for(let i=1;i<q.length;i++)q[i]=Math.max(q[i],q[i-1]+g);q[q.length-1]=Math.min(q[q.length-1],w);for(let i=q.length-2;i>=0;i--)q[i]=Math.min(q[i],q[i+1]-g);
   [...$('kticks').children].forEach((b,i)=>{b.style.left=q[i]+'px';const d=x[i]-q[i],s=b.firstChild.style;s.height=Math.hypot(d,14)+'px';s.transform=`rotate(${-Math.atan2(d,14)}rad)`})}
+
+/* 6b bis. Afspelen: het jaar volgt de klok, zodat een trage pc jaren overslaat in plaats van te vertragen */
+let speelt=0,spT=0,spJ=0;
+const speelKnop=()=>{const b=$('kplay'),a=!!speelt;b.innerHTML=`<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="${a?'M3 2h4v12H3zM9 2h4v12H9z':'M3 1.5 14 8 3 14.5z'}"/></svg>`;b.title=a?'Pauzeren':'Jaren afspelen';b.setAttribute('aria-label',b.title)};
+function pauze(){if(!speelt)return;cancelAnimationFrame(speelt);speelt=0;speelKnop();bewaar()}
+function speelStap(t){spJ+=Math.min(500,Math.max(0,t-spT))/1000*st.tempo;spT=t;const j=Math.min(NU,Math.floor(spJ));if(j!==jaar)zetJaar(j);if(j>=NU)return pauze();speelt=requestAnimationFrame(speelStap)}
+$('kplay').addEventListener('click',()=>{if(speelt)return pauze();if(jaar>=NU)zetJaar(J0);
+  /* zonder oude kaarten verandert enkel OpenHistoricalMap mee met het jaar */
+  if(st.uit&&basis.spec.soort!=='ohm')zetBasis('ohm');
+  spJ=jaar;spT=performance.now();speelt=requestAnimationFrame(speelStap);speelKnop()});
+[['kmin',-1],['kplus',1]].forEach(([i,d])=>$(i).addEventListener('click',()=>{pauze();zetJaar(jaar+d);bewaar()}));
+$('ktempo').addEventListener('change',e=>{st.tempo=+e.target.value;bewaar()});
+
+/* 6b ter. Noordpijl: draait mee met de kaart (Alt + Shift + slepen, of met twee vingers) en zet het noorden terug boven */
+const noord=()=>{const h=map.getView().getRotation();$('knoord').firstChild.style.transform=`rotate(${h}rad)`};
+map.getView().on('change:rotation',noord);
+$('knoord').addEventListener('click',()=>{wielStop();const v=map.getView(),h=v.getRotation();v.cancelAnimations();v.animate({rotation:Math.round(h/2/Math.PI)*2*Math.PI,duration:250},()=>v.setRotation(0))});
 
 /* 6c. Schuifbalk */
 function balkZicht(){return st.balkAan&&oud.some(l=>l.aan)}
@@ -270,9 +294,9 @@ $('kga').addEventListener('submit',e=>{e.preventDefault();const g=v=>{v=v.replac
 let dood=false;
 const schaal=()=>{const s=res()/.00028,r=10**Math.max(0,Math.floor(Math.log10(s))-1);$('ksch').textContent='1:'+nl(Math.round(s/r)*r)};
 map.on('moveend',()=>{if(dood)return;schaal();bewaar();lagen.forEach(l=>l.spec.soort==='wfs'&&laadWfs(l))});
-$('kreset').addEventListener('click',()=>{lagen.filter(l=>l.spec.groep==='eigen').forEach(weg);sluit();lagen.forEach(l=>{l.tr=0;l.aan=!!BEGIN.aan[l.spec.id];toon(l)});teken();
+$('kreset').addEventListener('click',()=>{pauze();st.uit=null;lagenKnop();map.getView().setRotation(0);lagen.filter(l=>l.spec.groep==='eigen').forEach(weg);sluit();lagen.forEach(l=>{l.tr=0;l.aan=!!BEGIN.aan[l.spec.id];toon(l)});teken();
   basis.aan=false;toon(basis);basis=bases[0];basis.aan=true;toon(basis);$('kbasis').value=basis.spec.id;st.balkAan=$('kbaan').checked=true;zetBalk(BEGIN.balk);zetJaar(BEGIN.jaar,true);map.getView().setCenter(BEGIN.mid);map.getView().setZoom(BEGIN.zoom);bewaar()});
 const ro=new ResizeObserver(()=>{maat();legLabels()});ro.observe(document.querySelector('header'));ro.observe($('kticks'));addEventListener('resize',maat);
-maat();zetMenu(st.menu);teken();legLabels();$('kbasis').value=basis.spec.id;$('kbaan').checked=st.balkAan;basis.aan=true;toon(basis);lagen.forEach(l=>l.aan&&toon(l));zetBalk(st.balk);werkBij();schaal();
-return {redraw(){kruis.changed();lagen.forEach(l=>l.verf?.())},stop(){dood=true;klik++;wielStop();cancelAnimationFrame(raf);lagen.forEach(l=>l.stop?.abort());removeEventListener('resize',maat);ro.disconnect();map.setTarget(null)},map}
+maat();if(![1,5,10,25].includes(st.tempo))st.tempo=10;$('ktempo').value=st.tempo;speelKnop();lagenKnop();noord();zetMenu(st.menu);teken();legLabels();$('kbasis').value=basis.spec.id;$('kbaan').checked=st.balkAan;basis.aan=true;toon(basis);lagen.forEach(l=>l.aan&&toon(l));zetBalk(st.balk);werkBij();schaal();
+return {redraw(){kruis.changed();lagen.forEach(l=>l.verf?.())},stop(){dood=true;klik++;cancelAnimationFrame(speelt);wielStop();cancelAnimationFrame(raf);lagen.forEach(l=>l.stop?.abort());removeEventListener('resize',maat);ro.disconnect();map.setTarget(null)},map}
 }};

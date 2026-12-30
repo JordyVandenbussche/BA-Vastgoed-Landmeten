@@ -13,6 +13,10 @@
 #kbasis{width:100%;min-height:40px;border:1px solid var(--line);border-radius:8px;background:var(--paper);padding:6px 8px;font-size:14px;font-weight:600}
 .kmenu .sec{display:block;margin:16px 0 6px}
 .kchk{display:flex;gap:10px;align-items:center;min-height:40px;font-size:13px;cursor:pointer}.kchk input{width:18px;height:18px;flex:none;accent-color:var(--blauw)}
+/* noordpijl en lagen uit, onder de zoomknoppen */
+.kknop{position:absolute;left:12px;top:102px;z-index:3;display:grid;gap:8px;justify-items:start}
+#knoord{width:42px;height:44px;padding:0;display:grid;place-items:center}#knoord svg{overflow:visible;transform-origin:50% 50%}
+#klagen{min-height:40px}#klagen[aria-pressed=true]{background:var(--blauw);color:var(--op-blauw);border-color:var(--blauw)}
 /* schuifbalk */
 .kswipe{position:absolute;top:0;bottom:0;width:0;z-index:2;cursor:ew-resize;touch-action:none}.kswipe[hidden]{display:none}
 .kswipe::before{content:'';position:absolute;top:0;bottom:0;left:-2px;width:4px;background:var(--blauw);box-shadow:0 0 0 1px #fff}
@@ -21,8 +25,11 @@
 .kzij{position:absolute;top:12px;padding:4px 10px;background:var(--paper);border:1px solid var(--line);border-radius:8px;font-size:12px;font-weight:700;white-space:nowrap;max-width:220px;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
 .kzij:empty{display:none}.kzij.l{right:12px}.kzij.r{left:12px}.lr .kzij.l,.rr .kzij.r{display:none}
 /* tijdlijn */
+.kspeel{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:6px}.kspeel .kk{min-width:0;min-height:32px;padding:0;font-size:17px;line-height:1;display:grid;place-items:center}
+#kplay{grid-column:1/-1;background:var(--blauw);color:var(--op-blauw);border-color:var(--blauw)}#kplay:hover{color:var(--op-blauw);opacity:.88}
+#ktempo{grid-column:1/-1;width:100%;min-width:0;height:28px;border:1px solid var(--line);border-radius:8px;background:var(--paper);font-size:12px;padding:0 2px}
 .ktijd{flex:none;display:flex;gap:18px;padding:8px 28px 4px 14px;border-top:1px solid var(--line);background:var(--paper)}
-.kjaar{flex:none;width:96px;align-self:flex-end;padding-bottom:14px;line-height:1.25}.kjaar output{display:block;font-size:26px}.kjaar span{font-size:12px;font-weight:600;color:var(--muted)}
+.kjaar{flex:none;width:96px;align-self:flex-end;padding-bottom:4px;line-height:1.25}.kjaar output{display:block;font-size:26px}.kjaar span{font-size:12px;font-weight:600;color:var(--muted)}
 .ktl{flex:1;position:relative;height:168px}
 .kticks{position:absolute;left:0;right:0;top:0;height:132px}
 .kticks button{all:unset;position:absolute;bottom:0;width:18px;margin-left:-9px;height:132px;cursor:pointer;color:var(--muted)}
