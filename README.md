@@ -31,6 +31,7 @@ De map `huisstijl/` bevat de huisstijl *Ba Vastgoed Landmeten*: HOGENT als basis
 De visualisaties staan in `index.html`:
 
 - `mods`: de uitgewerkte visualisaties (HTML en tekencode per onderdeel).
-- `vakken`: de vakken, hoofdstukken en geplande visualisaties met hun bronbestand.
+- `vakken`: de vakken, hoofdstukken en geplande visualisaties.
+- `UITLEG`: per visualisatie "Hoe het werkt" en de bediening, bovenaan in de rechterkolom.
 
-Een nieuwe visualisatie toevoegen = een object toevoegen aan `mods` met hetzelfde `id` als in `vakken`.
+Een nieuwe visualisatie toevoegen = een object toevoegen aan `mods` met hetzelfde `id` als in `vakken`, plus een uitleg in `UITLEG`.
