@@ -10,7 +10,8 @@ De huisstijl voor Jordy Vandenbussches studiewerk in de bachelor Vastgoed – La
 - **Eén huiskleur.** `blauw` draagt de identiteit. Andere kleuren hebben een vaste betekenis en zijn geen decoratie.
 - **Kleur betekent iets.** In tekeningen betekent een kleur altijd hetzelfde (zie *Kleur in visualisaties*).
 - **Getallen zijn gereedschap.** Coördinaten en aflezingen staan in de mono-letter (`num`), met vaste cijferbreedte, zodat kolommen uitlijnen.
-- **Nederlands, kort, met je.** "Sleep punt C", niet "De gebruiker kan punt C verslepen."
+- **Nederlands, kort, onpersoonlijk.** "Sleep punt C" en "De kaarthoek wordt gemeten vanaf het noorden", zonder "je" of "jouw".
+- **Uitleg bij elke visual.** Bovenaan de rechterkolom staat "Hoe het werkt" met daaronder de bediening. Geen verwijzingen naar cursusbestanden, slides of hoofdstukken.
 
 ## Woordmerk
 
