@@ -113,10 +113,10 @@
   --vis-aarde-alfa: 0.07; /* Doorzichtigheid van de aarde: 0 = onzichtbaar, 1 = vol. */
   --vis-aarde-rand: #9db4ea; /* Omtrek van de aarde. */
   --vis-w-aarde: 1.2; /* Lijndikte van de omtrek van de aarde. */
-  --vis-evenaar: #8a8f99; /* Evenaar: grijs, dikker dan de parallellen; loopt in zijaanzichten door buiten de bol. */
+  --vis-evenaar: var(--tk-blauw); /* Evenaar, hemelequator en X-as (oost). Loopt in zijaanzichten door buiten de bol. */
   --vis-w-evenaar: 1.6; /* Lijndikte van de evenaar. */
-  --vis-evenaarsvlak: #9aa0aa; /* Vulling van het evenaarsvlak in 3D, met transparantie vis-evenaarsvlak-alfa. */
-  --vis-evenaarsvlak-alfa: 0.14; /* Doorzichtigheid van het evenaarsvlak. */
+  --vis-evenaarsvlak: var(--tk-blauw); /* Vulling van het evenaarsvlak in 3D, met transparantie vis-evenaarsvlak-alfa. */
+  --vis-evenaarsvlak-alfa: 0.06; /* Doorzichtigheid van het evenaarsvlak. */
   --vis-as: var(--ink); /* Noord-zuidas, dun gestippeld. */
   --vis-w-as: 1; /* Lijndikte van de as. */
   --vis-pool: var(--ink); /* NP, ZP, middelpunt O en projectiepunt. */
@@ -131,19 +131,27 @@
   --vis-w-straal: 1.1; /* Lijndikte van projectielijnen. */
   --vis-punt: var(--blauw); /* P en P′. */
   --vis-meridiaan0: var(--ink); /* Centrale meridiaan λ₀ (nulmeridiaan van de kaart): zwart, zoals de evenaar een vaste referentie. */
-  --vis-meridiaan: #1e8f4e; /* Meridiaan λ van punt P: groen. */
+  --vis-meridiaan: var(--tk-groen); /* Meridiaan λ van punt P. */
+  --vis-breedte: var(--tk-oranje); /* Breedte φ (ook φ/2). */
+  --vis-lengte: var(--tk-groen); /* Lengte λ, Δλ, Θ, θ op de waaier, meridiaan van de plaats, lokale meridiaan. */
+  --vis-poolafstand: var(--tk-paars); /* Poolafstand D = 90° - φ (ook D/2). */
+  --vis-verticaal: var(--tk-oranje); /* Verticaal, zenit, nadir, zenitafstand z, normaal op de ellipsoïde: de richting die φ bepaalt. */
+  --vis-horizon: var(--cyaan-t); /* Horizon en hoogte h. */
+  --vis-noordhoek: var(--tk-paars); /* Hoek vanaf het noorden, wijzerzin: azimut A, kaarthoek, koers β. */
+  --vis-grootcirkel: var(--tk-paars); /* Grootcirkelafstand d, orthodroom. */
+  --vis-ster: var(--tk-magenta); /* Ster, declinatie δ, GHA, richting naar de ster. */
+  --vis-loxodroom: var(--tk-magenta); /* Loxodroom. */
+  --vis-zon: var(--tk-oranje); /* Zonlicht, baan om de zon, richting naar de zon. */
   --vis-w-meridiaan: 1.4; /* Lijndikte van λ₀ en λ. */
   --vis-parallelbeeld: #8fd0f2; /* Beelden van de parallellen op vlak, cilinder of kegel, en de parallel van P. */
   --vis-w-parallelbeeld: var(--vis-w-raster); /* Lijndikte van de parallelbeelden. */
   --vis-w-parallel-p: var(--vis-w-raster); /* Lijndikte van de parallel van P (op de bol en op het projectievlak). */
   --vis-w-boog: 1.2; /* Lijndikte van de boog Δλ langs de parallel van P (laag 'bogen en maten'). */
+  --vis-fijn: 0.4; /* Hoe fijn lijnen boven 1 px getekend worden: 1 + (dikte - 1) x deze waarde. */
 }
 [data-theme="dark"] {
   --vis-aarde: #7f95d8;
   --vis-aarde-rand: #5f76c4;
-  --vis-evenaar: #8f96a3;
-  --vis-evenaarsvlak: #aab0ba;
-  --vis-meridiaan: #4cc283;
   --vis-parallelbeeld: #3f86b3;
 }
 
