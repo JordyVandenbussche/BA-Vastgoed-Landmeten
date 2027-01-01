@@ -57,13 +57,53 @@ Alle tekstkleuren halen minstens 4,5:1 op `paper` en `paper-2`, in beide thema's
 | Kleur | Betekenis | Voorbeeld |
 | --- | --- | --- |
 | `ink` | Gegeven, vast | Gekende punten, basislijn, de driehoek zelf |
-| `blauw` | Gemeten of berekend, het onderwerp | Hoogte h, kaarthoek, het nieuwe punt |
-| `hogent-cyaan` / `cyaan-tekst` | Hulp: assen, projecties, tweede grootheid | Assenstelsel, loodlijn, tweede reeks |
+| `blauw` | Gemeten of berekend, het onderwerp | Hoogte h, het nieuwe punt |
+| `hogent-cyaan` / `cyaan-tekst` | Hulp: projecties, tweede grootheid | Loodlijn, tweede reeks |
 | `meetrood` | Fout of afwijking | Sluitfout, collimatiefout, uitschieter |
 | `controle` | Klopt, binnen tolerantie | Sluitfout onder de toegelaten fout |
 | `ink-muted` + `line` | Achtergrond | Raster, hulplabels |
 
 Versleepbare punten zijn gevulde blauwe cirkels van 14px met een witte rand van 2px.
+
+### Lijnstijl: fijn en elegant
+
+Geldt voor alle tekeningen in de app. De boldriehoek (`parallel-vs-grootcirkel`) is het voorbeeld.
+
+- Dunne lijnen, veel wit. Een lijn valt op door haar kleur en label, niet door haar dikte.
+- `setupCanvas` maakt elke lijn boven 1 px vanzelf fijner: getekend = 1 + (dikte − 1) · `--vis-fijn`. Dus 2 wordt 1,4 en 4 wordt 2,2. De diktes in deze tabellen en in de code zijn de waarden vóór die stap. De rangorde dik–dun blijft.
+- Vaste punten hebben een straal van 3 tot 4,5 px. Enkel een versleepbaar punt is groter (14 px doormeter).
+- Vlakken zijn doorzichtig (5 tot 15 %).
+- Is de dikte zelf een gegeven, zoals bij de kansboom, zet dan `ctx.ruw = true` rond het tekenen.
+- Teken je in SVG of CSS, neem dan hoogstens 2,6 px voor het accent en 1 tot 1,4 px voor de rest.
+
+### Vaste kleur per begrip, over alle vakken
+
+Een begrip heeft op elke pagina dezelfde kleur, ook als het in een ander vak een andere naam krijgt. De Y-as van een kaart wijst naar het noorden zoals de aardas, en de X-as loopt naar het oosten zoals de evenaar.
+
+| Begrip | Kleur | Variabele | In code | Op de bol | Aan de hemel | In het kaartvlak |
+| --- | --- | --- | --- | --- | --- | --- |
+| Noord-zuid | zwart | `--vis-as`, `--vis-pool` | `k.as` | aardas, NP, ZP | hemelas, hemelpolen | Y-as, noordpijl, ΔY |
+| Oost-west | blauw | `--vis-evenaar` | `--tk-blauw` | `--vis-w-evenaar` 1,6 | evenaar, iets dikker dan de parallellen; loopt in zijaanzichten door |
+| Aarde | lichtblauw, doorzichtig | `--vis-aarde` | `AB(…)` | bol, ellipsoïde, doorsnede | kleine aarde in het midden | – |
+| Breedte | oranje | `--vis-breedte` | `k.fi` | φ, straal naar P | φ | – |
+| Verticaal | oranje | `--vis-verticaal` | `k.ve` | normaal | zenit, nadir, z | – |
+| Lengte | groen | `--vis-lengte`, `--vis-meridiaan` | `k.la`, `k.mp` | λ, Δλ, meridiaan van P | lokale meridiaan | Θ, θ op de waaier |
+| Nulmeridiaan | zwart | `--vis-meridiaan0` | `k.m0` | λ₀, Greenwich | Greenwich | λ₀ |
+| Vanaf de pool | paars | `--vis-poolafstand` | `k.pa` | D = 90° − φ | – | – |
+| Hoek vanaf het noorden | paars | `--vis-noordhoek` | `k.nh` | koers β | azimut A | kaarthoek, zijde (d, ℓ) die erbij hoort |
+| Kortste weg | paars | `--vis-grootcirkel` | `k.gc` | d, orthodroom | – | – |
+| Horizon | cyaan | `--vis-horizon` | `k.hz` | horizon van de waarnemer | hemelhorizon, h | – |
+| Ster | magenta | `--vis-ster` | `k.st` | – | ster, δ, GHA | – |
+| Loxodroom | magenta | `--vis-loxodroom` | `k.lx` | loxodroom | – | loxodroom |
+| Zon | geel, stralen oranje | `--vis-zon` | `k.zo` | zonlicht | zon, baan | – |
+| Raak- en snijlijn, d_parr | rood | `--vis-raak`, `--tk-rood` | `k.raak`, `k.tr` | schaal 1, d_parr | – | schaal 1 |
+
+Regels:
+
+1. Gebruik in een tekening de naam van het begrip (`k.ev`), nooit de kleur (`k.tb`). Zo wijzig je een kleur op één plaats.
+2. Twee kaarthoeken in één tekening: de gezochte is paars, de gekende oranje.
+3. Een versleepbaar punt is blauw en het is altijd een stip, nooit een lijn.
+4. Uitzonderingen, omdat de kleur daar iets anders moet onderscheiden: de goniometrische cirkel (eigen kleuren van Jordy voor sin, cos, tan en cotan), Helmert (stelsel 1 blauw, stelsel 2 zwart) en het bovenaanzicht van de azimutale projectie (x loopt daar langs λ₀, niet naar het oosten).
 
 ### Projectietekeningen (cilinder, azimutaal, kegel, bol)
 
@@ -72,20 +112,21 @@ Deze kleuren en lijndiktes gelden voor alle projectievisualisaties. Ze staan op 
 | Variabele | Waarde (licht) | Dikte | Betekenis |
 | --- | --- | --- | --- |
 | `--vis-aarde` | #a9bdec, transparantie `--vis-aarde-alfa` 0,07 | rand `--vis-w-aarde` 1,2 | de aarde, zeer licht en doorzichtig |
-| `--vis-evenaar` | #8a8f99 | `--vis-w-evenaar` 1,6 | evenaar, grijs en iets dikker dan de parallellen; loopt in zijaanzichten door |
-| `--vis-evenaarsvlak` | #9aa0aa, transparantie 0,14 | – | evenaarsvlak in 3D, lichtgrijs en doorzichtig |
+| `--vis-evenaar` | `--tk-blauw` | `--vis-w-evenaar` 1,6 | evenaar, iets dikker dan de parallellen; loopt in zijaanzichten door |
+| `--vis-evenaarsvlak` | `--tk-blauw`, transparantie 0,06 | – | evenaarsvlak in 3D, doorzichtig |
 | `--vis-as` | `ink` | `--vis-w-as` 1 | noord-zuidas, dun gestippeld |
 | `--vis-pool` | `ink` | – | NP, ZP, middelpunt O en projectiepunt |
 | `--vis-vlak` | `ink` | `--vis-w-vlak` 1,6 | projectievlak: vlak, cilinderwand, kegelmantel |
 | `--vis-raak` | `meetrood` | `--vis-w-raak` 2,4 | raak- en snijlijnen (schaalfactor 1) |
 | `--vis-toon` | `blauw` | `--vis-w-toon` 1,8 | wat geprojecteerd wordt: boog, koorde, straal naar P, r of y |
 | `--vis-straal` | `blauw` | `--vis-w-straal` 1,1, gestippeld | projectielijnen |
-| (hoekbogen) | `blauw` | `--vis-w-hoek` 1,4 | hoeken φ, D, D/2 |
+| (hoekbogen) | per begrip | `--vis-w-hoek` 1,4 | φ oranje, D en D/2 paars |
 | `--vis-punt` | `blauw` | – | P en P′ |
-| `--vis-meridiaan0` | `ink` | `--vis-w-meridiaan` 1,4 | centrale meridiaan λ₀: zwart, zoals de evenaar |
-| `--vis-meridiaan` | #1e8f4e | `--vis-w-meridiaan` 1,4 | meridiaan λ van P: groen |
+| `--vis-meridiaan0` | `ink` | `--vis-w-meridiaan` 1,4 | centrale meridiaan λ₀: zwart |
+| `--vis-meridiaan` | `--tk-groen` | `--vis-w-meridiaan` 1,4 | meridiaan λ van P: groen |
 | `--vis-parallelbeeld` | #8fd0f2 (licht cyaan) | `--vis-w-raster` 0,6 (ook parallel van P) | beelden van de parallellen op vlak, cilinder of kegel |
-| (boog Δλ) | `cyaan-tekst` | `--vis-w-boog` 1,2 | de boog langs de parallel van P tussen λ₀ en λ |
+| (boog Δλ) | `--vis-lengte` | `--vis-w-boog` 1,2 | de boog langs de parallel van P tussen λ₀ en λ |
+| (alle lijnen) | – | `--vis-fijn` 0,4 | hoe fijn lijnen boven 1 px getekend worden, zie *Lijnstijl* |
 
 Het raster op de aarde (overige meridianen en parallellen) is `line`, met dikte `--vis-w-raster` 0,6: dezelfde variabele als alle cyaanlijnen, zodat ze altijd even dun zijn. Lijnen binnen de bol (stralen, stralen naar P, koorde) worden volledig getekend, omdat de aarde transparant is; enkel lijnen op de achterkant van het boloppervlak zijn gestippeld en vager.
 
@@ -102,16 +143,15 @@ Sommige tekeningen tonen drie tot zes grootheden naast elkaar. Daarvoor zijn er 
 | `--tk-paars` | #983ce9 | #be48ff |
 | `--tk-magenta` | #b52c92 | #f378b7 |
 
-Binnen een onderwerp heeft een kleur overal dezelfde betekenis:
+Aarde, hemel en kaartvlak volgen *Vaste kleur per begrip*. Voor de andere onderwerpen geldt:
 
 | Onderwerp | blauw | rood | groen | oranje | paars | magenta |
 | --- | --- | --- | --- | --- | --- | --- |
 | Goniometrie | cos | sin | tan | | | cotan |
 | Discriminant | b | | c | a | | |
 | Stralen | straal 1 | | straal 2 | straal 3 | beeld | |
-| Hemelsfeer | hemelequator | hemelas | horizon, h | verticaal, z | lokale meridiaan, A | ster, δ |
 | Waterpassing | H_B, vizierlijn | | h_a | h_b | | |
-| Kaarthoek | β, nieuwe zijde | | β − 200 | φ vorig | φ nieuw | |
+| Kaarthoek | β, nieuwe zijde | | β − 200 | φ vorig | φ nieuw (hoek vanaf het noorden) | |
 
 Alle zes halen minstens 4,5:1 op `paper` en `paper-2`, in beide thema's. Kleur is nooit de enige drager: elke lijn, hoek en maat krijgt ook een label. `meetrood` blijft voor fouten en voor de sleepgreep.
 
